@@ -112,7 +112,7 @@ trufflehog:
   image:
     name: trufflesecurity/trufflehog:latest
     entrypoint: [""]
-  script: git file://. --since-commit master --branch "$CI_COMMIT_REF_NAME" --fail --only-verified
+  script: trufflehog git file://. --since-commit master --branch "$CI_COMMIT_REF_NAME" --fail --only-verified
 
 
 .verify: &verify
