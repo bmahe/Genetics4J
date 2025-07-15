@@ -107,6 +107,11 @@ semgrep:
     paths:
       - semgrep.xml
 
+trufflehog:
+  stage: test
+  image: trufflesecurity/trufflehog:latest
+  script: trufflehog git file://. --since-commit master --branch "$CI_COMMIT_REF_NAME" --fail --only-verified
+
 
 .verify: &verify
   stage: verify
