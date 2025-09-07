@@ -51,48 +51,50 @@
 		<maven.compiler.source>${java.version}</maven.compiler.source>
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 
-		<maven.asciidoctor.maven.plugin>2.2.5</maven.asciidoctor.maven.plugin>
-		<maven.asciidoctorj.diagram.version>2.2.17</maven.asciidoctorj.diagram.version>
-		<maven.changelog.plugin.version>2.3</maven.changelog.plugin.version>
-		<maven.changes.plugin.version>2.12.1</maven.changes.plugin.version>
-		<maven.clean.plugin.version>3.3.2</maven.clean.plugin.version>
-		<maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
-		<maven.deploy.plugin.version>3.1.2</maven.deploy.plugin.version>
+		<maven.asciidoctor.maven.plugin>3.2.0</maven.asciidoctor.maven.plugin>
+		<maven.asciidoctorj.diagram.version>3.0.1</maven.asciidoctorj.diagram.version>
+		<maven.asciidoctorj.diagram.ditaamini.version>1.0.3</maven.asciidoctorj.diagram.ditaamini.version>
+		<maven.asciidoctorj.diagram.plantuml.version>1.2025.3</maven.asciidoctorj.diagram.plantuml.version>
+		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
+		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
+		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
+		<maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
 		<maven.doxia.module.markdown.version>1.9</maven.doxia.module.markdown.version>
 		<maven.exec.plugin.version>3.1.1</maven.exec.plugin.version>
-		<maven.failsafe.plugin.version>3.2.5</maven.failsafe.plugin.version>
+		<maven.failsafe.plugin.version>3.5.3</maven.failsafe.plugin.version>
 		<maven.findbugs.version>3.0.5</maven.findbugs.version>
 		<maven.git.id.plugin.version>4.9.10</maven.git.id.plugin.version>
-		<maven.install.plugin.version>3.1.2</maven.install.plugin.version>
-		<maven.jacoco.plugin.version>0.8.11</maven.jacoco.plugin.version>
-		<maven.jar.plugin.verison>3.4.1</maven.jar.plugin.verison>
-		<maven.javadoc.plugin.version>3.6.3</maven.javadoc.plugin.version>
-		<maven.jxr.plugin.version>3.3.2</maven.jxr.plugin.version>
-		<maven.pmd.plugin>3.21.0</maven.pmd.plugin>
-		<maven.project.info.reports.plugin.version>3.5.0</maven.project.info.reports.plugin.version>
+		<maven.install.plugin.version>3.1.4</maven.install.plugin.version>
+		<maven.jacoco.plugin.version>0.8.13</maven.jacoco.plugin.version>
+		<maven.jar.plugin.verison>3.4.2</maven.jar.plugin.verison>
+		<maven.javadoc.plugin.version>3.11.3</maven.javadoc.plugin.version>
+		<maven.jxr.plugin.version>3.6.0</maven.jxr.plugin.version>
+		<maven.pmd.plugin>3.27.0</maven.pmd.plugin>
+		<maven.project.info.reports.plugin.version>3.9.0</maven.project.info.reports.plugin.version>
 		<maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
 		<maven.serviceloader.plugin>1.4.0</maven.serviceloader.plugin>
 		<maven.source.plugin.version>3.3.1</maven.source.plugin.version>
-		<maven.site.plugin.version>3.12.1</maven.site.plugin.version>
-		<maven.surefire.plugin.version>3.2.5</maven.surefire.plugin.version>
-		<maven.taglist.plugin>3.0.0</maven.taglist.plugin>
-		<maven.versions.plugin>2.16.2</maven.versions.plugin>
-		<umldoclet.version>2.0.2</umldoclet.version>
-		<pitest.plugin.version>1.19.6</pitest.plugin.version>
-		<pitest.junit5.plugin.version>1.2.2</pitest.junit5.plugin.version>
+		<maven.site.plugin.version>3.21.0</maven.site.plugin.version>
+		<maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
+		<maven.taglist.plugin>3.2.1</maven.taglist.plugin>
+		<maven.versions.plugin>2.18.0</maven.versions.plugin>
+		<umldoclet.version>2.2.2</umldoclet.version>
+		<pitest.plugin.version>1.20.2</pitest.plugin.version>
+		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
 
-		<apache.commons.cli.version>1.7.0</apache.commons.cli.version>
-		<apache.commons.collections.version>4.4</apache.commons.collections.version>
+		<apache.commons.cli.version>1.10.0</apache.commons.cli.version>
+		<apache.commons.collections.version>4.5.0</apache.commons.collections.version>
 		<apache.commons.csv.version>1.11.0</apache.commons.csv.version>
-		<apache.commons.io.version>2.16.1</apache.commons.io.version>
-		<apache.commons.lang.version>3.14.0</apache.commons.lang.version>
+		<apache.commons.io.version>2.20.0</apache.commons.io.version>
+		<apache.commons.lang.version>3.18.0</apache.commons.lang.version>
 		<apache.commons.math.version>3.6.1</apache.commons.math.version>
-		<apache.log4j.version>2.23.1</apache.log4j.version>
-		<immutables.version>2.10.1</immutables.version>
+		<apache.log4j.version>2.25.1</apache.log4j.version>
+		<immutables.version>2.11.3</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
 		<jocl.version>2.0.5</jocl.version>
-		<junit.version>5.10.2</junit.version>
-		<mockito.version>5.12.0</mockito.version>
+		<junit.version>5.13.4</junit.version>
+		<mockito.version>5.19.0</mockito.version>
 
 		<skipPITests>${skipITs}</skipPITests>
 	</properties>
@@ -336,7 +338,6 @@
 						</execution>
 					</executions>
 					<configuration>
-						<locales>en</locales>
 
 						<asciidoc>
 							<attributes>
@@ -350,19 +351,31 @@
 							</attributes>
 							<requires>
 								<require>asciidoctor-diagram</require>
+								<require>asciidoctor-diagram-ditaamini</require>
+								<require>asciidoctor-diagram-plantuml</require>
 							</requires>
 						</asciidoc>
 					</configuration>
 					<dependencies>
 						<dependency>
 							<groupId>org.asciidoctor</groupId>
-							<artifactId>asciidoctor-maven-plugin</artifactId>
+							<artifactId>asciidoctor-parser-doxia-module</artifactId>
 							<version>${maven.asciidoctor.maven.plugin}</version>
 						</dependency>
 						<dependency>
 							<groupId>org.asciidoctor</groupId>
 							<artifactId>asciidoctorj-diagram</artifactId>
 							<version>${maven.asciidoctorj.diagram.version}</version>
+						</dependency>
+						<dependency>
+							<groupId>org.asciidoctor</groupId>
+							<artifactId>asciidoctorj-diagram-plantuml</artifactId>
+							<version>${maven.asciidoctorj.diagram.plantuml.version}</version>
+						</dependency>
+						<dependency>
+							<groupId>org.asciidoctor</groupId>
+							<artifactId>asciidoctorj-diagram-ditaamini</artifactId>
+							<version>${maven.asciidoctorj.diagram.ditaamini.version}</version>
 						</dependency>
 					</dependencies>
 				</plugin>
@@ -569,24 +582,12 @@
 				</reportSets>
 			</plugin>
 
-			<!-- TODO: renable pmd when it supports java 21
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-pmd-plugin</artifactId>
-				<version>${maven.pmd.plugin}</version>
-				<configuration>
-					<aggregate>true</aggregate>
-					<sourceEncoding>${project.build.sourceEncoding}</sourceEncoding>
-					<linkXRef>true</linkXRef>
-					<verbose>true</verbose>
-					<targetJdk>${java.version}</targetJdk>
-					<formats>
-						<format>html</format>
-						<format>xml</format>
-					</formats>
-				</configuration>
-			</plugin>
--->
+			<!-- TODO: renable pmd when it supports java 21 <plugin> <groupId>org.apache.maven.plugins</groupId> 
+				<artifactId>maven-pmd-plugin</artifactId> <version>${maven.pmd.plugin}</version> 
+				<configuration> <aggregate>true</aggregate> <sourceEncoding>${project.build.sourceEncoding}</sourceEncoding> 
+				<linkXRef>true</linkXRef> <verbose>true</verbose> <targetJdk>${java.version}</targetJdk> 
+				<formats> <format>html</format> <format>xml</format> </formats> </configuration> 
+				</plugin> -->
 
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -608,16 +609,14 @@
 				<reportSets>
 					<reportSet>
 						<reports>
-							<report>changes-report</report>
+							<report>changes</report>
 						</reports>
 					</reportSet>
 				</reportSets>
 			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-changelog-plugin</artifactId>
-				<version>${maven.changelog.plugin.version}</version>
-			</plugin>
+			<!-- Disabling until https://github.com/apache/maven-changelog-plugin/issues/200 
+				is fixed <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-changelog-plugin</artifactId> 
+				<version>${maven.changelog.plugin.version}</version> </plugin> -->
 		</plugins>
 	</reporting>
 
