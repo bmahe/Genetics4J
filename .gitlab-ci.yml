@@ -214,7 +214,7 @@ site:
     - apt-get install -yqq gnuplot graphviz
     - apt-get install -yqq python3.10 python3-pip
     - apt-get install -yqq pocl-opencl-icd opencl-headers
-    - apt-get install python3-virtualenv
+    - apt-get install -yqq python3-virtualenv
     - virtualenv /var/lib/genetics4j-venv
     - source /var/lib/genetics4j-venv/bin/activate
     - pip3 install matplotlib pandas
