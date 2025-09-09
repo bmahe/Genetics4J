@@ -218,8 +218,8 @@ site:
     - virtualenv /var/lib/genetics4j-venv
     - source /var/lib/genetics4j-venv/bin/activate
     - pip3 install matplotlib pandas
-    - for x in core gp extras gpu moo neat samples; do echo $x; pushd $x; mvn site -Dproject.recommended.version="${RECOMMENDED_VERSION}"; popd; done
-    - mvn site:site -Dproject.recommended.version="${RECOMMENDED_VERSION}"
+    - mvn install
+    - mvn site -Dproject.recommended.version="${RECOMMENDED_VERSION}"
     - mvn site:stage -Dproject.recommended.version="${RECOMMENDED_VERSION}"
     - "sed -i -e 's/<title>.*<\\/title>/<title>Genetics4j<\\/title>/' target/staging/index.html"
 
