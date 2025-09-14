@@ -115,7 +115,7 @@
 		<profile>
 			<id>pitest-java</id>
 			<activation>
-				<jdk>22</jdk>
+				<jdk>25</jdk>
 			</activation>
 			<properties>
 				<skipPITests>true</skipPITests>
@@ -338,6 +338,7 @@
 						</execution>
 					</executions>
 					<configuration>
+						<locales>en</locales>
 
 						<asciidoc>
 							<attributes>
@@ -345,9 +346,17 @@
 								<source-highlighter>coderay</source-highlighter>
 								<coderay-css>style</coderay-css>
 								<icons>font</icons>
-								<project-recommended-version>
-									${project.recommended.version}</project-recommended-version>
-								<outdir>${project.build.directory}/site/docs</outdir>
+								<project-recommended-version>${project.recommended.version}</project-recommended-version>
+								<!--
+									See https://maven.apache.org/whatsnewinmaven4.html#Declaring_the_root_directory_and_directory_properties
+									Revisit when Apache Maven 4.0 is released
+
+									This is due to a bug in Apache Maven Site/Doxia that get hung up in the first module it executes and renders variables like 
+									${basedir} invalid as they will always return the first module's values
+
+									So either Apache Maven 4.0 gets released or that reuse bug in Apache Maven Site/Doxia gets fixed 
+								-->
+								<root-basedir>${maven.multiModuleProjectDirectory}</root-basedir>
 							</attributes>
 							<requires>
 								<require>asciidoctor-diagram</require>
@@ -582,12 +591,22 @@
 				</reportSets>
 			</plugin>
 
-			<!-- TODO: renable pmd when it supports java 21 <plugin> <groupId>org.apache.maven.plugins</groupId> 
-				<artifactId>maven-pmd-plugin</artifactId> <version>${maven.pmd.plugin}</version> 
-				<configuration> <aggregate>true</aggregate> <sourceEncoding>${project.build.sourceEncoding}</sourceEncoding> 
-				<linkXRef>true</linkXRef> <verbose>true</verbose> <targetJdk>${java.version}</targetJdk> 
-				<formats> <format>html</format> <format>xml</format> </formats> </configuration> 
-				</plugin> -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-pmd-plugin</artifactId>
+				<version>${maven.pmd.plugin}</version>
+				<configuration>
+					<aggregate>true</aggregate>
+					<sourceEncoding>${project.build.sourceEncoding}</sourceEncoding>
+					<linkXRef>true</linkXRef>
+					<verbose>true</verbose>
+					<targetJdk>${java.version}</targetJdk>
+					<formats>
+						<format>html</format>
+						<format>xml</format>
+					</formats>
+				</configuration>
+			</plugin>
 
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>

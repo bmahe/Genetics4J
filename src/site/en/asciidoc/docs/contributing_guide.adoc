@@ -2,7 +2,7 @@
 :stem:
 :toc:
 :docinfo:
-:sourcedir: ../../../samples/src/main/java
+:sourcedir: ../../../../samples/src/main/java
 :icons: font
 
 == Introduction

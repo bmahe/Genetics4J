@@ -19,7 +19,7 @@
 
 	<properties>
 		<exec.cleanupDaemonThreads>false</exec.cleanupDaemonThreads>
-		<base.site.build.directory>${project.build.directory}/site</base.site.build.directory>
+		<base.site.build.directory>${project.build.directory}/site/en</base.site.build.directory>
 
 		<!-- Fitness Sharing Document -->
 		<fitnesssharingexample.filename.csv.without_fitness_sharing>${base.site.build.directory}/docs/FitnessSharingExample_without_fitness_sharing.csv</fitnesssharingexample.filename.csv.without_fitness_sharing>
@@ -99,7 +99,7 @@
 		<mixturemodel.data.moo.gpu.4.csv>${project.build.outputDirectory}/mixturemodel/assigned-mixturemodel-moo-gpu-4.csv.gz</mixturemodel.data.moo.gpu.4.csv>
 		<mixturemodel.data.moo.gpu.4.png.dest>${base.site.build.directory}/docs/mixturemodel/assigned-mixturemodel-moo-gpu-4.png</mixturemodel.data.moo.gpu.4.png.dest>
 		<mixturemodel.data.moo.gpu.5.csv>${project.build.outputDirectory}/mixturemodel/assigned-mixturemodel-moo-gpu-5.csv.gz</mixturemodel.data.moo.gpu.5.csv>
-		<mixturemodel.data.moo.gpu.5.png.dest>${base.site.build.directory}/docs/mixturemodel/assigned-mixturemodel-moo-gpu-5.png</mixturemodel.data.moo.gpu.5.png.dest>
+		<mixturemodel.data.moo.gpu.5.png.dest>${base.site.build.directory}/docs/docs/mixturemodel/assigned-mixturemodel-moo-gpu-5.png</mixturemodel.data.moo.gpu.5.png.dest>
 
 		<mixturemodel.data.moo.gpu-seed.1.csv>${project.build.outputDirectory}/mixturemodel/assigned-mixturemodel-moo-gpu-seed-1.csv.gz</mixturemodel.data.moo.gpu-seed.1.csv>
 		<mixturemodel.data.moo.gpu-seed.1.png.dest>${base.site.build.directory}/docs/mixturemodel/assigned-mixturemodel-moo-gpu-seed-1.png</mixturemodel.data.moo.gpu-seed.1.png.dest>

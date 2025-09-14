@@ -3,8 +3,10 @@
 :toc:
 :toclevels: 4
 :docinfo:
-:sourcedir: ../../../src/main/java
-:outdir: ../../target/site
+:module-basedir: {root-basedir}/samples
+:sourcedir: {module-basedir}/src/main/java
+:outdir: {module-basedir}/target/site/en/docs
+:imagesoutdir: {module-basedir}/target/site/en/docs
 :icons: font
 
 == Preface
