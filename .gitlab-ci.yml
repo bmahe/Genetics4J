@@ -28,7 +28,7 @@ stages:
   - deploy
 
 # This template uses jdk21 for verifying and deploying images
-image: maven:3.9.4-eclipse-temurin-21
+image: maven:3.9.11-eclipse-temurin-21
 
 # Cache downloaded dependencies and plugins between builds.
 # To keep cache across branches add 'key: "$CI_JOB_NAME"'
@@ -89,7 +89,7 @@ validate:jdk21:
 # Validate merge requests using JDK21 - Amazon Corretto
 validate:jdk21-amazoncorretto:
   <<: *validate
-  image: maven:3.9.4-amazoncorretto-21
+  image: maven:3.9.11-amazoncorretto-21
   cache:
     key: "$CI_JOB_NAME-java21-amazoncorretto"
   before_script:
@@ -214,14 +214,19 @@ site:
     - apt-get install -yqq gnuplot graphviz
     - apt-get install -yqq python3.10 python3-pip
     - apt-get install -yqq pocl-opencl-icd opencl-headers
+    - apt-get install -yqq python3-virtualenv
+    - virtualenv /var/lib/genetics4j-venv
+    - source /var/lib/genetics4j-venv/bin/activate
     - pip3 install matplotlib pandas
-    - mvn site site:stage -Dproject.recommended.version="${RECOMMENDED_VERSION}" -Dmaven.compiler.skip=true
-    - "sed -i -e 's/<title>.*<\\/title>/<title>Genetics4j<\\/title>/' target/staging/index.html"
+    - mvn install
+    - mvn site -Dproject.recommended.version="${RECOMMENDED_VERSION}"
+    - mvn site:stage -Dproject.recommended.version="${RECOMMENDED_VERSION}"
+    - "sed -i -e 's/<title>.*<\\/title>/<title>Genetics4j<\\/title>/' target/staging/en/index.html"
 
 pages:
   stage: deploy
   script:
-    - mv target/staging public
+    - mv target/staging/en public
   artifacts:
     paths:
     - public

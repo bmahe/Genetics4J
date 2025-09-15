@@ -2,8 +2,10 @@
 :stem:
 :toc:
 :docinfo:
-:sourcedir: ../../../src/main/java
-:outdir: ../../target/site
+:module-basedir: {root-basedir}/samples
+:sourcedir: {module-basedir}/src/main/java
+:outdir: {module-basedir}/target/site/en/docs
+:imagesoutdir: {module-basedir}/target/site/en/docs
 :icons: font
 
 == Preface
@@ -350,10 +352,10 @@ The painting with 300 iterations might feel too much like a copy of photography 
 
 We should also note a limitation in our fitness function. Since it only prioritizes the differences in pixel, it does not care about which areas are prioritized over others. And in this case, that would explain why the face of the lady lacks so much details in the picture on the left since the algorithm would find a better fitness by improving other areas with larger differences, such as this big brightly colored wheel.
 
-[cols="a,a", frame=none, grid=none]
+[cols="a2*", frame=none, grid=none]
 |===
-| image::../images/evolutionary_painting/paintings/wheel-it-0099.jpg[width=624,height=832]
-| image::../images/evolutionary_painting/paintings/wheel-it-0299.jpg[width=624,height=832]
+| image:../images/evolutionary_painting/paintings/wheel-it-0099.jpg[width=624,height=832]
+| image:../images/evolutionary_painting/paintings/wheel-it-0299.jpg[width=624,height=832]
 |===
 
 Then we have the jellyfish. The lack of details do give it some artistic sense. However the tentacles would benefit from more details
@@ -417,12 +419,12 @@ image::../images/evolutionary_painting/scale_fitness_last_iterations.png[]
 
 To put it into context, let's look at the original picture, followed by paintings with brush sizes of 1x, 2x and 7x:
 
-[cols="a,a,a,a", frame=none, grid=none]
+[cols="a4*", frame=none, grid=none]
 |===
-| image::../images/evolutionary_painting/source/IMG_20220527_151424_scaled_half.jpg[alt=Flower,width=640,height=480]
-| image::../images/evolutionary_painting/paintings/flower-it-0099.jpg[width=624,height=832]
-| image::../images/evolutionary_painting/paintings/flower-scale-2x-it-0099.jpg[width=624,height=832]
-| image::../images/evolutionary_painting/paintings/flower-scale-7x-it-0099.jpg[width=624,height=832]
+| image:../images/evolutionary_painting/source/IMG_20220527_151424_scaled_half.jpg[alt=Flower,width=640,height=480]
+| image:../images/evolutionary_painting/paintings/flower-it-0099.jpg[width=624,height=832]
+| image:../images/evolutionary_painting/paintings/flower-scale-2x-it-0099.jpg[width=624,height=832]
+| image:../images/evolutionary_painting/paintings/flower-scale-7x-it-0099.jpg[width=624,height=832]
 |===
 
 While we can see they are all pretty close, we can observe the areas of low gradients are even less detailed the higher the maximum size of a brush. On the other hand, we can observe better details for the high gradient areas such as the center of the flower. However my favorite is the painting with the maximum brush size of 2x as the higher ones tend to leave too much detail out of the low gradient areas.
