@@ -80,12 +80,13 @@ public class SymbolicRegressionWithDoubleTournament {
 		final Program program = SymbolicRegressionUtils.buildProgram(random);
 
 		// tag::compute_fitness[]
+		final Double[][] inputs = new Double[100][1];
+		for (int i = 0; i < 100; i++) {
+			inputs[i][0] = (i - 50) * 1.2;
+		}
+
 		final Fitness<Double> computeFitness = (genoType) -> {
 			final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genoType.getChromosome(0);
-			final Double[][] inputs = new Double[100][1];
-			for (int i = 0; i < 100; i++) {
-				inputs[i][0] = (i - 50) * 1.2;
-			}
 
 			double mse = 0;
 			for (final Double[] input : inputs) {
@@ -106,16 +107,16 @@ public class SymbolicRegressionWithDoubleTournament {
 
 		// tag::double_tournament[]
 		final Comparator<Individual<Double>> parsimonyComparator = (a, b) -> {
-			final TreeChromosome<Operation<?>> treeChromosomeA = a.genotype()
+			final var treeChromosomeA = a.genotype()
 					.getChromosome(0, TreeChromosome.class);
-			final TreeChromosome<Operation<?>> treeChromosomeB = b.genotype()
+			final var treeChromosomeB = b.genotype()
 					.getChromosome(0, TreeChromosome.class);
 
 			return Integer.compare(treeChromosomeA.getSize(), treeChromosomeB.getSize());
 		};
 
 		final DoubleTournament<Double> doubleTournament = DoubleTournament
-				.of(Tournament.of(3), parsimonyComparator, 1.1d);
+				.of(Tournament.of(3), parsimonyComparator, 1.3d);
 		// end::double_tournament[]
 
 		// tag::ea_config[]
