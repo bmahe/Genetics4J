@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 
@@ -17,7 +18,7 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 	private final RandomGenerator randomGenerator;
 
 	public MultiMutationsPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -25,8 +26,8 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		if (mutationPolicy instanceof MultiMutations == false) {
 			return false;
@@ -43,10 +44,10 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(MultiMutations.class, mutationPolicy);
 
 		final MultiMutations multiMutations = (MultiMutations) mutationPolicy;
@@ -65,13 +66,14 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 		return new Mutator() {
 
 			@Override
-			public Genotype mutate(final Genotype original) {
-				Validate.notNull(original);
+			public Genotype mutate(final long generation, final Genotype original) {
+				Validate.isTrue(generation >= 0);
+				Objects.requireNonNull(original);
 
 				final int selectedMutatorIndex = randomGenerator.nextInt(mutators.size());
 
 				return mutators.get(selectedMutatorIndex)
-						.mutate(original);
+						.mutate(generation, original);
 			}
 		};
 	}

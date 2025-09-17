@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -19,9 +20,9 @@ public class GenericMutatorImpl implements Mutator {
 	public GenericMutatorImpl(final RandomGenerator _randomGenerator,
 			final ChromosomeMutationHandler<? extends Chromosome>[] _chromosomeMutationHandlers,
 			final MutationPolicy _mutationPolicy, final double _populationMutationProbability) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_chromosomeMutationHandlers);
-		Validate.notNull(_mutationPolicy);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_chromosomeMutationHandlers);
+		Objects.requireNonNull(_mutationPolicy);
 		Validate.inclusiveBetween(0.0d, 1.0d, _populationMutationProbability);
 
 		this.randomGenerator = _randomGenerator;
@@ -31,8 +32,9 @@ public class GenericMutatorImpl implements Mutator {
 	}
 
 	@Override
-	public Genotype mutate(final Genotype original) {
-		Validate.notNull(original);
+	public Genotype mutate(final long generation, final Genotype original) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(original);
 
 		final Chromosome[] chromosomes = original.getChromosomes();
 		final Chromosome[] newChromosomes = new Chromosome[chromosomes.length];

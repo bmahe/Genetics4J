@@ -43,7 +43,8 @@ public class ProgramRandomMutateMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
@@ -51,10 +52,12 @@ public class ProgramRandomMutateMutatorTest {
 
 		// 0% chance of mutation
 		final ProgramRandomMutateMutator programRandomMutateMutator = new ProgramRandomMutateMutator(programGenerator,
-				random, mockEaConfiguration, 0.0);
+				random,
+				mockEaConfiguration,
+				0.0);
 
 		final Genotype genotype = new Genotype(new TreeChromosome<Operation<?>>(root));
-		final Genotype notMutatedGenotype = programRandomMutateMutator.mutate(genotype);
+		final Genotype notMutatedGenotype = programRandomMutateMutator.mutate(0, genotype);
 		assertNotNull(notMutatedGenotype);
 		assertEquals(genotype, notMutatedGenotype);
 	}
@@ -91,21 +94,30 @@ public class ProgramRandomMutateMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
 		final ProgramRandomMutateMutator programRandomMutateMutator = new ProgramRandomMutateMutator(programGenerator,
-				random, mockEaConfiguration, 1.0);
+				random,
+				mockEaConfiguration,
+				1.0);
 
 		final TreeNode<Operation<?>> duplicateAndMutate = programRandomMutateMutator
 				.duplicateAndMutate(program, root, 2, 0, 0);
 		assertNotNull(duplicateAndMutate);
-		assertEquals(2, duplicateAndMutate.getChildren().size());
-		assertEquals(PINode.getData(), duplicateAndMutate.getChild(0).getData());
-		assertNotEquals(nodeStrToDouble.getData(), duplicateAndMutate.getChild(1).getData());
+		assertEquals(2,
+				duplicateAndMutate.getChildren()
+						.size());
+		assertEquals(PINode.getData(),
+				duplicateAndMutate.getChild(0)
+						.getData());
+		assertNotEquals(nodeStrToDouble.getData(),
+				duplicateAndMutate.getChild(1)
+						.getData());
 		assertTrue(duplicateAndMutate.getDepth() <= program.maxDepth());
 	}
 }

@@ -230,7 +230,8 @@ public class EASystem<T extends Comparable<T>> {
 		return genotypes;
 	}
 
-	private List<Genotype> mutateGenotypes(final List<Genotype> genotypes) {
+	private List<Genotype> mutateGenotypes(final long generation, final List<Genotype> genotypes) {
+		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(genotypes);
 
 		return genotypes.stream()
@@ -238,7 +239,7 @@ public class EASystem<T extends Comparable<T>> {
 					Genotype mutatedChild = child;
 
 					for (final Mutator mutator : mutators) {
-						mutatedChild = mutator.mutate(mutatedChild);
+						mutatedChild = mutator.mutate(generation, mutatedChild);
 					}
 
 					return mutatedChild;
@@ -360,7 +361,7 @@ public class EASystem<T extends Comparable<T>> {
 		logger.info("Generated {} offsprings", offpsrings.size());
 
 		logger.info("Mutating offsprigns");
-		final List<Genotype> mutatedOffsprings = mutateGenotypes(offpsrings);
+		final List<Genotype> mutatedOffsprings = mutateGenotypes(generation, offpsrings);
 
 		return mutatedOffsprings;
 	}

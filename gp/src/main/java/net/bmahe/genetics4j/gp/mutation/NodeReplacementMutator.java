@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
@@ -30,9 +31,9 @@ public class NodeReplacementMutator implements Mutator {
 
 	public NodeReplacementMutator(final ProgramHelper _programHelper, final RandomGenerator _randomGenerator,
 			final AbstractEAConfiguration _eaConfiguration, final double populationMutationProbability) {
-		Validate.notNull(_programHelper);
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_eaConfiguration);
+		Objects.requireNonNull(_programHelper);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_eaConfiguration);
 		Validate.inclusiveBetween(0.0, 1.0, populationMutationProbability);
 
 		this.programHelper = _programHelper;
@@ -43,7 +44,7 @@ public class NodeReplacementMutator implements Mutator {
 
 	protected TreeNode<Operation<?>> duplicateNode(final Program program, final TreeNode<Operation<?>> root,
 			final int cutPoint, final int nodeIndex) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 		Validate.isTrue(cutPoint >= 0);
 
 		final Operation<?> rootData = root.getData();
@@ -66,7 +67,7 @@ public class NodeReplacementMutator implements Mutator {
 
 	protected List<OperationFactory> findReplacementCandidates(final Program program,
 			final TreeNode<Operation<?>> root) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 
 		final Operation<?> rootData = root.getData();
 
@@ -89,7 +90,8 @@ public class NodeReplacementMutator implements Mutator {
 
 					for (int i = 0; i < acceptedTypes.size(); i++) {
 
-						if (acceptedTypes.get(i).isAssignableFrom(opFactory.acceptedTypes()[i]) == false) {
+						if (acceptedTypes.get(i)
+								.isAssignableFrom(opFactory.acceptedTypes()[i]) == false) {
 							return false;
 						}
 					}
@@ -103,7 +105,7 @@ public class NodeReplacementMutator implements Mutator {
 
 	protected TreeNode<Operation<?>> duplicateAndReplaceNode(final Program program, final TreeNode<Operation<?>> root,
 			final int cutPoint, final int nodeIndex) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 		Validate.isTrue(cutPoint >= 0);
 
 		final Operation<?> rootData = root.getData();
@@ -138,8 +140,9 @@ public class NodeReplacementMutator implements Mutator {
 	}
 
 	@Override
-	public Genotype mutate(final Genotype original) {
-		Validate.notNull(original);
+	public Genotype mutate(final long generation, final Genotype original) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(original);
 
 		if (randomGenerator.nextDouble() < populationMutationProbability == false) {
 			return original;
@@ -157,7 +160,8 @@ public class NodeReplacementMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass()
+								.getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;

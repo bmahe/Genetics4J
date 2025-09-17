@@ -52,7 +52,7 @@ public class GenericMutatorImplTest {
 				mutationPolicy,
 				0);
 
-		assertThrows(NullPointerException.class, () -> genericMutatorImplZeroProb.mutate(null));
+		assertThrows(NullPointerException.class, () -> genericMutatorImplZeroProb.mutate(0, null));
 	}
 
 	@Test
@@ -85,11 +85,11 @@ public class GenericMutatorImplTest {
 				chromosomeMutationHandlers,
 				mutationPolicy,
 				0);
-		final Genotype mutatedGenotypeAZeroProb = genericMutatorImplZeroProb.mutate(genotypeA);
+		final Genotype mutatedGenotypeAZeroProb = genericMutatorImplZeroProb.mutate(0, genotypeA);
 		assertNotNull(mutatedGenotypeAZeroProb);
 		assertEquals(genotypeA, mutatedGenotypeAZeroProb);
 
-		final Genotype mutatedGenotypeAAZeroProb = genericMutatorImplZeroProb.mutate(genotypeAA);
+		final Genotype mutatedGenotypeAAZeroProb = genericMutatorImplZeroProb.mutate(0, genotypeAA);
 		assertNotNull(mutatedGenotypeAAZeroProb);
 		assertEquals(genotypeAA, mutatedGenotypeAAZeroProb);
 
@@ -97,11 +97,11 @@ public class GenericMutatorImplTest {
 				chromosomeMutationHandlers,
 				mutationPolicy,
 				1.0);
-		final Genotype mutatedGenotypeAOneProb = genericMutatorImplOneProb.mutate(genotypeA);
+		final Genotype mutatedGenotypeAOneProb = genericMutatorImplOneProb.mutate(0, genotypeA);
 		assertNotNull(mutatedGenotypeAOneProb);
 		assertEquals(genotypeB, mutatedGenotypeAOneProb);
 
-		final Genotype mutatedGenotypeACOneProb = genericMutatorImplOneProb.mutate(genotypeAC);
+		final Genotype mutatedGenotypeACOneProb = genericMutatorImplOneProb.mutate(0, genotypeAC);
 		assertNotNull(mutatedGenotypeACOneProb);
 		assertEquals(genotypeBB, mutatedGenotypeACOneProb);
 
