@@ -98,7 +98,7 @@ public class TournamentSelectionPolicyHandlerTest {
 				selectionPolicyHandlerResolver,
 				Tournament.of(2));
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
@@ -144,7 +144,7 @@ public class TournamentSelectionPolicyHandlerTest {
 				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
 				selectionPolicyHandlerResolver,
 				Tournament.of(2));
-		final Population<Double> selected = selector.select(eaConfiguration, 2, population, fitnessScore);
+		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());

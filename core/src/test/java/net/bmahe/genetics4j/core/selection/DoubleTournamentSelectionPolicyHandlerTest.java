@@ -103,7 +103,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 				selectionPolicyHandlerResolver,
 				DoubleTournament.<Double>of(Tournament.of(2), (a, b) -> Double.compare(a.fitness(), b.fitness()), 2));
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
@@ -152,7 +152,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 						.parsimonyTournamentSize(2)
 						.build());
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
@@ -208,7 +208,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 										.getChromosome(0, IntChromosome.class)
 										.getAllele(1)),
 						2));
-		final Population<Double> selected = selector.select(eaConfiguration, 2, population, fitnessScore);
+		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());

@@ -150,6 +150,7 @@ public class ElitismImplTest {
 		final int selectionSize = 10;
 
 		final Population<Double> selected = elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				0L,
 				selectionSize,
 				population,
 				fitnessScore,
@@ -222,6 +223,7 @@ public class ElitismImplTest {
 
 		assertThrows(IllegalArgumentException.class,
 				() -> elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+						0L,
 						10,
 						population,
 						fitnessScore,
@@ -229,6 +231,7 @@ public class ElitismImplTest {
 						offspringsFitnessScore));
 
 		final Population<Double> selected = elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				0L,
 				selectionSize,
 				population,
 				fitnessScore,

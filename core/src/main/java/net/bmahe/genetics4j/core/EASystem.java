@@ -282,11 +282,13 @@ public class EASystem<T extends Comparable<T>> {
 	/**
 	 * Create offsprings without mutation
 	 *
+	 * @param generation
 	 * @param population
 	 * @param offspringsNeeded
 	 * @return
 	 */
-	private List<Genotype> createBasicOffsprings(final Population<T> population, final int offspringsNeeded) {
+	private List<Genotype> createBasicOffsprings(final long generation, final Population<T> population,
+			final int offspringsNeeded) {
 		Objects.requireNonNull(population);
 		Validate.isTrue(offspringsNeeded > 0);
 
@@ -294,8 +296,11 @@ public class EASystem<T extends Comparable<T>> {
 
 		final int parentsNeeded = (int) (offspringsNeeded * 2);
 		logger.info("Selecting {} parents as we expect to generate {} offsprings", parentsNeeded, offspringsNeeded);
-		final Population<T> selectedParents = parentSelector
-				.select(eaConfiguration, parentsNeeded, population.getAllGenotypes(), population.getAllFitnesses());
+		final Population<T> selectedParents = parentSelector.select(eaConfiguration,
+				generation,
+				parentsNeeded,
+				population.getAllGenotypes(),
+				population.getAllFitnesses());
 		logger.trace("Selected parents: {}", selectedParents);
 		Validate.isTrue(selectedParents.size() % 2 == 0);
 
@@ -337,17 +342,19 @@ public class EASystem<T extends Comparable<T>> {
 	 * <li>Applying mutation operators to introduce genetic variation</li>
 	 * </ol>
 	 * 
+	 * @param generation       the current generation
 	 * @param population       the current population to select parents from
 	 * @param offspringsNeeded the number of offspring to generate
 	 * @return a list of mutated offspring genotypes
 	 * @throws NullPointerException     if population is null
 	 * @throws IllegalArgumentException if offspringsNeeded is not positive
 	 */
-	public List<Genotype> createOffsprings(final Population<T> population, final int offspringsNeeded) {
+	public List<Genotype> createOffsprings(final long generation, final Population<T> population,
+			final int offspringsNeeded) {
 		Objects.requireNonNull(population);
 		Validate.isTrue(offspringsNeeded > 0);
 
-		final List<Genotype> offpsrings = createBasicOffsprings(population, offspringsNeeded);
+		final List<Genotype> offpsrings = createBasicOffsprings(generation, population, offspringsNeeded);
 		logger.info("Generated {} offsprings", offpsrings.size());
 
 		logger.info("Mutating offsprigns");
@@ -407,7 +414,7 @@ public class EASystem<T extends Comparable<T>> {
 			}
 
 			final int offspringsNeeded = (int) (populationSize * offspringRatio);
-			final List<Genotype> offsprings = createOffsprings(population, offspringsNeeded);
+			final List<Genotype> offsprings = createOffsprings(generation, population, offspringsNeeded);
 
 			logger.info("Evaluating offsprings");
 			final List<T> offspringScores = evaluate(generation, offsprings);
@@ -419,6 +426,7 @@ public class EASystem<T extends Comparable<T>> {
 			logger.info("Executing replacement strategy");
 			final int nextGenerationPopulationSize = eaExecutionContext.populationSize();
 			final Population<T> newPopulation = replacementStrategyImplementor.select(eaConfiguration,
+					generation,
 					nextGenerationPopulationSize,
 					population.getAllGenotypes(),
 					population.getAllFitnesses(),

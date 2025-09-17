@@ -98,7 +98,7 @@ public class RandomSelectionPolicyHandlerTest {
 				selectionPolicyHandlerResolver,
 				RandomSelection.build());
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 100, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 100, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(100, selected.size());

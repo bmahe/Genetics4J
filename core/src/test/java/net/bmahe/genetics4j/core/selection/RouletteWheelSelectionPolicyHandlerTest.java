@@ -95,7 +95,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 				RouletteWheel.build());
 
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 3, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(3, selected.size());
@@ -139,7 +139,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
 				selectionPolicyHandlerResolver,
 				RouletteWheel.build());
-		final Population<Double> selected = selector.select(eaConfiguration, 3, population, fitnessScore);
+		final Population<Double> selected = selector.select(eaConfiguration, 0L, 3, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(3, selected.size());

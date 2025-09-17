@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.selection;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -17,14 +18,14 @@ public class RandomSelectionPolicyHandler<T extends Comparable<T>> implements Se
 	private final RandomGenerator randomGenerator;
 
 	public RandomSelectionPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		return selectionPolicy instanceof RandomSelection;
 	}
 
@@ -33,17 +34,18 @@ public class RandomSelectionPolicyHandler<T extends Comparable<T>> implements Se
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(RandomSelection.class, selectionPolicy);
 
 		return new Selector<T>() {
 
 			@Override
-			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-					final List<Genotype> population, final List<T> fitnessScore) {
-				Validate.notNull(eaConfiguration);
-				Validate.notNull(population);
-				Validate.notNull(fitnessScore);
+			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+					final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
+				Objects.requireNonNull(eaConfiguration);
+				Objects.requireNonNull(population);
+				Objects.requireNonNull(fitnessScore);
+				Validate.isTrue(generation >= 0);
 				Validate.isTrue(numIndividuals > 0);
 				Validate.isTrue(population.size() > 0);
 				Validate.isTrue(fitnessScore.size() > 0);

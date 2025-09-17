@@ -105,8 +105,8 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 		return new Selector<T>() {
 
 			@Override
-			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-					final List<Genotype> population, final List<T> fitnessScore) {
+			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+					final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
 				Objects.requireNonNull(eaConfiguration);
 				Objects.requireNonNull(population);
 				Objects.requireNonNull(fitnessScore);

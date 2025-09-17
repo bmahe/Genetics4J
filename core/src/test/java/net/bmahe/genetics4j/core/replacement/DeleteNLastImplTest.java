@@ -53,8 +53,8 @@ public class DeleteNLastImplTest {
 		final DeleteNLastImpl<Integer> deleteNLastImpl = new DeleteNLastImpl<>(deleteNLast, new Selector<Integer>() {
 
 			@Override
-			public Population<Integer> select(AbstractEAConfiguration<Integer> eaConfiguration, int numIndividuals,
-					List<Genotype> population, List<Integer> fitnessScore) {
+			public Population<Integer> select(AbstractEAConfiguration<Integer> eaConfiguration, final long generation,
+					int numIndividuals, List<Genotype> population, List<Integer> fitnessScore) {
 				return new Population<Integer>(population.subList(0, numIndividuals),
 						fitnessScore.subList(0, numIndividuals));
 			}
@@ -81,6 +81,7 @@ public class DeleteNLastImplTest {
 		when(mockEAConfiguration.fitnessComparator()).thenReturn(Comparator.reverseOrder());
 
 		final Population<Integer> nextGeneration = deleteNLastImpl.select(mockEAConfiguration,
+				0L,
 				populationSize,
 				population.getAllGenotypes(),
 				population.getAllFitnesses(),

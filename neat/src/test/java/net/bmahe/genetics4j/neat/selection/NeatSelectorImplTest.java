@@ -199,7 +199,7 @@ public class NeatSelectorImplTest {
 				speciesSelector);
 
 		final Population<Integer> selected = neatSelectorImpl
-				.select(mockAEAConfiguration, 4, population.getAllGenotypes(), population.getAllFitnesses());
+				.select(mockAEAConfiguration, 0L, 4, population.getAllGenotypes(), population.getAllFitnesses());
 
 		logger.info("Selected: {}", selected);
 		assertNotNull(selected);

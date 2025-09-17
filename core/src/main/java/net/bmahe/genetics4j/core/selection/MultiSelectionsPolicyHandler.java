@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.selection;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.Validate;
@@ -19,7 +20,7 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		return selectionPolicy instanceof MultiSelections;
 	}
 
@@ -28,7 +29,7 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(MultiSelections.class, selectionPolicy);
 
 		final MultiSelections multiSelections = (MultiSelections) selectionPolicy;
@@ -46,21 +47,21 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 		return new Selector<T>() {
 
 			@Override
-			public Population<T> select(AbstractEAConfiguration<T> eaConfiguration, int numIndividuals,
-					List<Genotype> population, List<T> fitnessScore) {
+			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+					final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
 				final int incrementSelection = numIndividuals / selectors.size();
 
 				final Population<T> selectedIndividuals = new Population<>();
 				for (final Selector<T> selector : selectors) {
-					selectedIndividuals
-							.addAll(selector.select(eaConfiguration, incrementSelection, population, fitnessScore));
+					selectedIndividuals.addAll(
+							selector.select(eaConfiguration, generation, incrementSelection, population, fitnessScore));
 				}
 
 				int i = 0;
 				while (selectedIndividuals.size() < numIndividuals) {
 
 					selectedIndividuals.addAll(selectors.get(i)
-							.select(eaConfiguration, incrementSelection, population, fitnessScore));
+							.select(eaConfiguration, generation, incrementSelection, population, fitnessScore));
 
 					i = (i + 1) % selectors.size();
 				}

@@ -32,11 +32,12 @@ public class TournamentSelector<T extends Comparable<T>> implements Selector<T> 
 	}
 
 	@Override
-	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-			final List<Genotype> population, final List<T> fitnessScore) {
+	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
 		Objects.requireNonNull(eaConfiguration);
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
+		Validate.isTrue(generation >= 0);
 		Validate.isTrue(numIndividuals > 0);
 		Validate.isTrue(population.size() == fitnessScore.size());
 

@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BiFunction;
@@ -35,8 +36,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 	}
 
 	protected double[] computeStrength(final Comparator<T> dominance, final Population<T> population) {
-		Validate.notNull(dominance);
-		Validate.notNull(population);
+		Objects.requireNonNull(dominance);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 
 		final double[] strengths = new double[population.size()];
@@ -51,8 +52,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected double[][] computeObjectiveDistances(final BiFunction<T, T, Double> distance,
 			final Population<T> population) {
-		Validate.notNull(distance);
-		Validate.notNull(population);
+		Objects.requireNonNull(distance);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 
 		final double[][] distanceObjectives = new double[population.size()][population.size()];
@@ -71,9 +72,9 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected double[] computeRawFitness(final Comparator<T> dominance, final double[] strengths,
 			final Population<T> population) {
-		Validate.notNull(dominance);
-		Validate.notNull(strengths);
-		Validate.notNull(population);
+		Objects.requireNonNull(dominance);
+		Objects.requireNonNull(strengths);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() == strengths.length);
 		Validate.isTrue(population.size() > 0);
 
@@ -89,8 +90,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected List<List<Pair<Integer, Double>>> computeSortedDistances(final double[][] distanceObjectives,
 			final Population<T> population) {
-		Validate.notNull(distanceObjectives);
-		Validate.notNull(population);
+		Objects.requireNonNull(distanceObjectives);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() == distanceObjectives.length); // won't test all the rows
 		Validate.isTrue(population.size() > 0);
 
@@ -108,10 +109,10 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected double[] computeDensity(final List<List<Pair<Integer, Double>>> distances, final int k,
 			final Population<T> population) {
-		Validate.notNull(distances);
+		Objects.requireNonNull(distances);
 		Validate.isTrue(population.size() == distances.size());
 		Validate.isTrue(k > 0);
-		Validate.notNull(population);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 
 		final double[] density = new double[population.size()];
@@ -126,10 +127,10 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected double[] computeFinalFitness(final double[] rawFitness, final double[] density,
 			final Population<T> population) {
-		Validate.notNull(rawFitness);
-		Validate.notNull(density);
+		Objects.requireNonNull(rawFitness);
+		Objects.requireNonNull(density);
 		Validate.isTrue(rawFitness.length == density.length);
-		Validate.notNull(population);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 		Validate.isTrue(population.size() == density.length);
 
@@ -142,7 +143,7 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 	}
 
 	protected int skipNull(final List<Pair<Integer, Double>> distances, final int i) {
-		Validate.notNull(distances);
+		Objects.requireNonNull(distances);
 		Validate.isTrue(i >= 0);
 		Validate.isTrue(i <= distances.size());
 
@@ -157,9 +158,9 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 	protected List<Integer> computeAdditionalIndividuals(final Set<Integer> selectedIndex, final double[] rawFitness,
 			final Population<T> population, final int numIndividuals) {
-		Validate.notNull(selectedIndex);
-		Validate.notNull(rawFitness);
-		Validate.notNull(population);
+		Objects.requireNonNull(selectedIndex);
+		Objects.requireNonNull(rawFitness);
+		Objects.requireNonNull(population);
 		Validate.isTrue(rawFitness.length == population.size());
 		Validate.isTrue(numIndividuals >= selectedIndex.size());
 
@@ -306,16 +307,17 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 	}
 
 	@Override
-	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-			final List<Genotype> population, final List<T> populationScores, final List<Genotype> offsprings,
-			final List<T> offspringScores) {
-		Validate.notNull(eaConfiguration);
+	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final int numIndividuals, final List<Genotype> population, final List<T> populationScores,
+			final List<Genotype> offsprings, final List<T> offspringScores) {
+		Objects.requireNonNull(eaConfiguration);
+		Validate.isTrue(generation >= 0);
 		Validate.isTrue(numIndividuals > 0);
-		Validate.notNull(population);
-		Validate.notNull(populationScores);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(populationScores);
 		Validate.isTrue(population.size() == populationScores.size());
-		Validate.notNull(offsprings);
-		Validate.notNull(offspringScores);
+		Objects.requireNonNull(offsprings);
+		Objects.requireNonNull(offspringScores);
 		Validate.isTrue(offsprings.size() == offspringScores.size());
 
 		final long startTimeNanos = System.nanoTime();

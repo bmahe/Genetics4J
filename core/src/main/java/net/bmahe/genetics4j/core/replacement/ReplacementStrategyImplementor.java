@@ -8,8 +8,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
 public interface ReplacementStrategyImplementor<T extends Comparable<T>> {
 
-	Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-			final List<Genotype> population, final List<T> populationScores, final List<Genotype> offsprings,
-			final List<T> offspringScores);
+	Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final int numIndividuals, final List<Genotype> population, final List<T> populationScores,
+			final List<Genotype> offsprings, final List<T> offspringScores);
 
 }
