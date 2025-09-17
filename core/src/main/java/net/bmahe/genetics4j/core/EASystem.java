@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
@@ -23,6 +24,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.EvolutionResult;
 import net.bmahe.genetics4j.core.spec.ImmutableEvolutionResult;
+import net.bmahe.genetics4j.core.spec.PostEvaluationProcessor;
 import net.bmahe.genetics4j.core.termination.Termination;
 import net.bmahe.genetics4j.core.util.GenotypeGenerator;
 
@@ -392,6 +394,9 @@ public class EASystem<T extends Comparable<T>> {
 
 		logger.info("Starting evolution");
 
+		final Optional<PostEvaluationProcessor<T>> postEvaluationProcessor = eaConfiguration.postEvaluationProcessor();
+		final List<EvolutionListener<T>> evolutionListeners = eaExecutionContext.evolutionListeners();
+
 		fitnessEvaluator.preEvaluation();
 
 		long generation = 0;
@@ -399,34 +404,35 @@ public class EASystem<T extends Comparable<T>> {
 
 		logger.info("Evaluating initial population");
 		final List<T> fitnessScore = evaluate(generation, genotypes);
+		final Population<T> initialPopulation = Population.of(genotypes, fitnessScore);
 
-		Population<T> population = eaConfiguration.postEvaluationProcessor()
-				.map(pep -> pep.apply(Population.of(genotypes, fitnessScore)))
-				.orElseGet(() -> Population.of(genotypes, fitnessScore));
+		Population<T> population = postEvaluationProcessor.map(pep -> pep.apply(0, initialPopulation))
+				.orElseGet(() -> initialPopulation);
 
 		while (termination
 				.isDone(eaConfiguration, generation, population.getAllGenotypes(), population.getAllFitnesses()) == false) {
-			logger.info("Going through evolution of generation {}", generation);
+			final long currentGeneration = generation;
+			logger.info("Going through evolution of generation {}", currentGeneration);
 
-			for (final EvolutionListener<T> evolutionListener : eaExecutionContext.evolutionListeners()) {
+			for (final EvolutionListener<T> evolutionListener : evolutionListeners) {
 				evolutionListener
-						.onEvolution(generation, population.getAllGenotypes(), population.getAllFitnesses(), false);
+						.onEvolution(currentGeneration, population.getAllGenotypes(), population.getAllFitnesses(), false);
 			}
 
 			final int offspringsNeeded = (int) (populationSize * offspringRatio);
-			final List<Genotype> offsprings = createOffsprings(generation, population, offspringsNeeded);
+			final List<Genotype> offsprings = createOffsprings(currentGeneration, population, offspringsNeeded);
 
 			logger.info("Evaluating offsprings");
-			final List<T> offspringScores = evaluate(generation, offsprings);
+			final List<T> offspringScores = evaluate(currentGeneration, offsprings);
 
-			final Population<T> childrenPopulation = eaConfiguration.postEvaluationProcessor()
-					.map(pep -> pep.apply(Population.of(offsprings, offspringScores)))
+			final Population<T> childrenPopulation = postEvaluationProcessor
+					.map(pep -> pep.apply(currentGeneration, Population.of(offsprings, offspringScores)))
 					.orElseGet(() -> Population.of(offsprings, offspringScores));
 
 			logger.info("Executing replacement strategy");
 			final int nextGenerationPopulationSize = eaExecutionContext.populationSize();
 			final Population<T> newPopulation = replacementStrategyImplementor.select(eaConfiguration,
-					generation,
+					currentGeneration,
 					nextGenerationPopulationSize,
 					population.getAllGenotypes(),
 					population.getAllFitnesses(),
@@ -441,13 +447,13 @@ public class EASystem<T extends Comparable<T>> {
 
 				if (additionalIndividuals.size() > 0) {
 
-					final List<T> additionalFitness = evaluate(generation, additionalIndividuals);
+					final List<T> additionalFitness = evaluate(currentGeneration, additionalIndividuals);
 					newPopulation.addAll(Population.of(additionalIndividuals, additionalFitness));
 				}
 			}
 
 			if (logger.isTraceEnabled()) {
-				logger.trace("[Generation {}] New population: {}", generation, Arrays.asList(newPopulation));
+				logger.trace("[Generation {}] New population: {}", currentGeneration, Arrays.asList(newPopulation));
 			}
 			population = newPopulation;
 			generation++;
@@ -457,7 +463,7 @@ public class EASystem<T extends Comparable<T>> {
 
 		// isDone has returned true and we want to let the evolutionListeners run a last
 		// time
-		for (final EvolutionListener<T> evolutionListener : eaExecutionContext.evolutionListeners()) {
+		for (final EvolutionListener<T> evolutionListener : evolutionListeners) {
 			evolutionListener.onEvolution(generation, population.getAllGenotypes(), population.getAllFitnesses(), true);
 		}
 

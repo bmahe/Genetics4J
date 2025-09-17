@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.gp.postevaluationprocess;
 
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.random.RandomGenerator;
 
@@ -9,9 +10,10 @@ import org.immutables.value.Value;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.Population;
 import net.bmahe.genetics4j.core.chromosomes.TreeChromosome;
+import net.bmahe.genetics4j.core.spec.PostEvaluationProcessor;
 
 @Value.Immutable
-public abstract class TarpeianMethod implements Function<Population<Double>, Population<Double>> {
+public abstract class TarpeianMethod implements PostEvaluationProcessor<Double> {
 
 	@Value.Parameter
 	public abstract RandomGenerator randomGenerator();
@@ -31,8 +33,9 @@ public abstract class TarpeianMethod implements Function<Population<Double>, Pop
 	}
 
 	@Override
-	public Population<Double> apply(final Population<Double> population) {
-		Validate.notNull(population);
+	public Population<Double> apply(final long generation, final Population<Double> population) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(population);
 
 		if (population.isEmpty()) {
 			return population;
@@ -71,7 +74,8 @@ public abstract class TarpeianMethod implements Function<Population<Double>, Pop
 			final double probability, final double newValue) {
 
 		return ImmutableTarpeianMethod.of(randomGenerator,
-				(genotype) -> genotype.getChromosome(chromosomeIndex, TreeChromosome.class).getSize(),
+				(genotype) -> genotype.getChromosome(chromosomeIndex, TreeChromosome.class)
+						.getSize(),
 				probability,
 				newValue);
 	}
