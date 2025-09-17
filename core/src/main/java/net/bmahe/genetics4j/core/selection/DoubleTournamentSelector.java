@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.selection;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
@@ -26,17 +27,17 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 	private final RandomGenerator randomGenerator;
 
 	public DoubleTournamentSelector(final SelectionPolicy _selectionPolicy, final RandomGenerator _randomGenerator) {
-		Validate.notNull(_selectionPolicy);
+		Objects.requireNonNull(_selectionPolicy);
 		Validate.isInstanceOf(DoubleTournament.class, _selectionPolicy);
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.selectionPolicy = _selectionPolicy;
 		this.randomGenerator = _randomGenerator;
 	}
 
 	protected Individual<T> randomIndividual(final List<Genotype> population, final List<T> fitnessScore) {
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(fitnessScore.size() > 0);
 		Validate.isTrue(population.size() == fitnessScore.size());
 
@@ -48,8 +49,8 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 	protected Individual<T> selectForFitness(final AbstractEAConfiguration<T> eaConfiguration,
 			final Comparator<Individual<T>> fitnessComparator, final int numCandidates, final List<Genotype> population,
 			final List<T> fitnessScore) {
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(fitnessScore.isEmpty() == false);
 
 		return IntStream.range(0, numCandidates)
@@ -62,10 +63,10 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 
 	protected Individual<T> parsimonyPick(final Comparator<Individual<T>> parsimonyComparator,
 			final double parsimonyTournamentSize, final Individual<T> first, final Individual<T> second) {
-		Validate.notNull(parsimonyComparator);
+		Objects.requireNonNull(parsimonyComparator);
 		Validate.inclusiveBetween(0.0, 2.0, parsimonyTournamentSize);
-		Validate.notNull(first);
-		Validate.notNull(second);
+		Objects.requireNonNull(first);
+		Objects.requireNonNull(second);
 
 		final int parsimonyCompared = parsimonyComparator.compare(first, second);
 
@@ -86,9 +87,9 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 	@Override
 	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
 			final List<Genotype> population, final List<T> fitnessScore) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(numIndividuals > 0);
 		Validate.isTrue(population.size() == fitnessScore.size());
 

@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.selection;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -22,9 +23,9 @@ public class TournamentSelector<T extends Comparable<T>> implements Selector<T> 
 	private final RandomGenerator randomGenerator;
 
 	public TournamentSelector(final SelectionPolicy _selectionPolicy, final RandomGenerator _randomGenerator) {
-		Validate.notNull(_selectionPolicy);
+		Objects.requireNonNull(_selectionPolicy);
 		Validate.isInstanceOf(Tournament.class, _selectionPolicy);
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.selectionPolicy = _selectionPolicy;
 		this.randomGenerator = _randomGenerator;
@@ -33,9 +34,9 @@ public class TournamentSelector<T extends Comparable<T>> implements Selector<T> 
 	@Override
 	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
 			final List<Genotype> population, final List<T> fitnessScore) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(numIndividuals > 0);
 		Validate.isTrue(population.size() == fitnessScore.size());
 
