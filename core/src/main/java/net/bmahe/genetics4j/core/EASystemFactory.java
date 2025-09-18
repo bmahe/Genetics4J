@@ -2,18 +2,18 @@ package net.bmahe.genetics4j.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ForkJoinPool;
 import java.util.stream.Collectors;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinatorResolver;
 import net.bmahe.genetics4j.core.evaluation.FitnessEvaluator;
 import net.bmahe.genetics4j.core.evaluation.FitnessEvaluatorBulkAsync;
 import net.bmahe.genetics4j.core.evaluation.FitnessEvaluatorSync;
+import net.bmahe.genetics4j.core.evaluation.FitnessEvaluatorVirtualThread;
 import net.bmahe.genetics4j.core.mutation.MutationPolicyHandlerResolver;
 import net.bmahe.genetics4j.core.mutation.Mutator;
 import net.bmahe.genetics4j.core.replacement.ReplacementStrategyHandler;
@@ -138,10 +138,10 @@ public class EASystemFactory {
 	public static <T extends Comparable<T>> EASystem<T> from(final AbstractEAConfiguration<T> eaConfiguration,
 			final AbstractEAExecutionContext<T> eaExecutionContext, final ExecutorService executorService,
 			final FitnessEvaluator<T> fitnessEvaluator) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(executorService);
-		Validate.notNull(fitnessEvaluator);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(executorService);
+		Objects.requireNonNull(fitnessEvaluator);
 
 		final var selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<T>(eaExecutionContext);
 
@@ -314,5 +314,47 @@ public class EASystemFactory {
 			final EAExecutionContext<T> eaExecutionContext) {
 		final ExecutorService executorService = ForkJoinPool.commonPool();
 		return from(eaConfigurationBulkAsync, eaExecutionContext, executorService);
+	}
+
+	/**
+	 * Creates an {@link EASystem} with virtual thread-based fitness evaluation.
+	 *
+	 * <p>This method leverages Java 21+ virtual threads to provide massive parallelism for fitness
+	 * evaluation without the overhead of traditional platform threads. Each genotype gets its own
+	 * virtual thread, making this approach ideal for I/O-bound fitness functions and large populations.
+	 *
+	 * <p>Virtual threads excel in scenarios involving:
+	 * <ul>
+	 * <li><strong>I/O-bound fitness functions</strong>: Database queries, web service calls, file operations</li>
+	 * <li><strong>Large populations</strong>: Thousands of individuals without thread pool limitations</li>
+	 * <li><strong>Complex simulations</strong>: Long-running evaluations that benefit from massive parallelism</li>
+	 * <li><strong>External service integration</strong>: Fitness evaluations requiring network calls</li>
+	 * </ul>
+	 *
+	 * <p>Performance characteristics:
+	 * <ul>
+	 * <li><strong>Memory overhead</strong>: ~200 bytes per virtual thread vs ~2MB per platform thread</li>
+	 * <li><strong>Creation cost</strong>: Nearly zero compared to platform threads</li>
+	 * <li><strong>Blocking behavior</strong>: Virtual threads don't block carrier threads during I/O</li>
+	 * <li><strong>Scalability</strong>: Can handle millions of concurrent virtual threads</li>
+	 * </ul>
+	 *
+	 * <p><strong>Requirements:</strong> Java 21+ with virtual threads enabled
+	 *
+	 * @param <T> the type of fitness values, must be comparable for selection operations
+	 * @param eaConfigurationSync the synchronous EA configuration with a simple fitness function
+	 * @param eaExecutionContext the execution context containing population and termination parameters
+	 * @return a configured {@link EASystem} using virtual thread-based fitness evaluation
+	 * @throws IllegalArgumentException if any parameter is null
+	 * @throws UnsupportedOperationException if virtual threads are not available in current JVM
+	 */
+	public static <T extends Comparable<T>> EASystem<T> fromWithVirtualThreads(final EAConfiguration<T> eaConfigurationSync,
+			final EAExecutionContext<T> eaExecutionContext) {
+
+		final var fitnessEvaluator = new FitnessEvaluatorVirtualThread<>(eaExecutionContext, eaConfigurationSync);
+		// Use a dummy executor service since FitnessEvaluatorVirtualThread manages its own virtual thread executor
+		// The factory method requires a non-null ExecutorService, but our virtual thread evaluator doesn't use it
+		final ExecutorService dummyExecutorService = ForkJoinPool.commonPool();
+		return from(eaConfigurationSync, eaExecutionContext, dummyExecutorService, fitnessEvaluator);
 	}
 }
