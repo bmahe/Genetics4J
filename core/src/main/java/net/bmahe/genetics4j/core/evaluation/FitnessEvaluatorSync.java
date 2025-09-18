@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.evaluation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
@@ -36,9 +37,9 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 
 	public FitnessEvaluatorSync(final EAExecutionContext<T> _eaExecutionContext,
 			final EAConfiguration<T> _eaConfigurationSync, final ExecutorService _executorService) {
-		Validate.notNull(_eaExecutionContext);
-		Validate.notNull(_eaConfigurationSync);
-		Validate.notNull(_executorService);
+		Objects.requireNonNull(_eaExecutionContext);
+		Objects.requireNonNull(_eaConfigurationSync);
+		Objects.requireNonNull(_executorService);
 
 		this.eaExecutionContext = _eaExecutionContext;
 		this.eaConfigurationSync = _eaConfigurationSync;
@@ -48,7 +49,7 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 	@Override
 	public List<T> evaluate(final long generation, final List<Genotype> population) {
 		Validate.isTrue(generation >= 0);
-		Validate.notNull(population);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 
 		final Fitness<T> fitness = eaConfigurationSync.fitness();
