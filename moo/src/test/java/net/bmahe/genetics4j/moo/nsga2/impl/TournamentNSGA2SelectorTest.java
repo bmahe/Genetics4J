@@ -63,7 +63,7 @@ public class TournamentNSGA2SelectorTest {
 
 		final TournamentNSGA2Selector<Integer> nsga2Selector = new TournamentNSGA2Selector<>(random, nsga2Selection);
 		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(null, 4, Collections.emptyList(), Collections.emptyList()));
+				() -> nsga2Selector.select(null, 0L, 4, Collections.emptyList(), Collections.emptyList()));
 	}
 
 	@Test
@@ -73,7 +73,7 @@ public class TournamentNSGA2SelectorTest {
 
 		final TournamentNSGA2Selector<Integer> nsga2Selector = new TournamentNSGA2Selector<>(random, nsga2Selection);
 		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 4, null, Collections.emptyList()));
+				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, null, Collections.emptyList()));
 	}
 
 	@Test
@@ -83,7 +83,7 @@ public class TournamentNSGA2SelectorTest {
 
 		final TournamentNSGA2Selector<Integer> nsga2Selector = new TournamentNSGA2Selector<>(random, nsga2Selection);
 		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 4, Collections.emptyList(), null));
+				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, Collections.emptyList(), null));
 	}
 
 	@Test
@@ -94,7 +94,7 @@ public class TournamentNSGA2SelectorTest {
 		final TournamentNSGA2Selector<Integer> nsga2Selector = new TournamentNSGA2Selector<>(random, nsga2Selection);
 		assertThrows(IllegalArgumentException.class,
 				() -> nsga2Selector
-						.select(mock(EAConfiguration.class), 0, Collections.emptyList(), Collections.emptyList()));
+						.select(mock(EAConfiguration.class), 0L, 0, Collections.emptyList(), Collections.emptyList()));
 	}
 
 	@Test
@@ -104,7 +104,7 @@ public class TournamentNSGA2SelectorTest {
 
 		final TournamentNSGA2Selector<Integer> nsga2Selector = new TournamentNSGA2Selector<>(random, nsga2Selection);
 		assertThrows(IllegalArgumentException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 1, Collections.emptyList(), List.of(4)));
+				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 1, Collections.emptyList(), List.of(4)));
 	}
 
 	@Test
@@ -130,12 +130,13 @@ public class TournamentNSGA2SelectorTest {
 				new FitnessVector<>(2, 1));
 
 		final Population<FitnessVector<Integer>> selectedTopOne = nsga2Selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 3, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
 		assertNotNull(selectedTopOne);
 		assertEquals(3, selectedTopOne.size());
 
 		final Population<FitnessVector<Integer>> selectedTopFromNotSoGreat = nsga2Selector.select(
 				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				0L,
 				2,
 				List.of(population.get(2), population.get(3)),
 				List.of(fitnessScore.get(2), fitnessScore.get(3)));

@@ -114,7 +114,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 						Comparator.comparingDouble(Individual<Double>::fitness)
 								.reversed()));
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
@@ -122,7 +122,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertEquals(population.get(0), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected2);
 		assertEquals(2, selected2.size());
@@ -174,7 +174,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 						0.5,
 						Comparator.comparingDouble(Individual::fitness),
 						Comparator.comparingDouble(Individual::fitness)));
-		final Population<Double> selected = selector.select(eaConfiguration, 2, population, fitnessScore);
+		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
@@ -182,7 +182,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertEquals(population.get(0), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected2);
 		assertEquals(2, selected2.size());

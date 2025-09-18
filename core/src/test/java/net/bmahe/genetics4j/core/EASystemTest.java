@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
-import java.util.function.Function;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,6 +17,7 @@ import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.EAExecutionContexts;
 import net.bmahe.genetics4j.core.spec.EvolutionResult;
+import net.bmahe.genetics4j.core.spec.PostEvaluationProcessor;
 import net.bmahe.genetics4j.core.spec.chromosome.BitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
@@ -289,7 +289,7 @@ public class EASystemTest {
 	@DisplayName("evolve() should work with post-evaluation processor")
 	void testEvolveWithPostEvaluationProcessor() {
 		// Create a post-evaluation processor that doubles fitness values
-		Function<Population<Integer>, Population<Integer>> postProcessor = population -> {
+		final PostEvaluationProcessor<Integer> postProcessor = (generation, population) -> {
 			List<Genotype> genotypes = population.getAllGenotypes();
 			List<Integer> doubleFitness = population.getAllFitnesses()
 					.stream()

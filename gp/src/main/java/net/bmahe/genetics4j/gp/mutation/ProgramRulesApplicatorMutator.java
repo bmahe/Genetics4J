@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.apache.commons.lang3.Validate;
@@ -28,16 +29,16 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 	private final AbstractEAConfiguration eaConfiguration;
 
 	public ProgramRulesApplicatorMutator(final List<Rule> _rules, final AbstractEAConfiguration _eaConfiguration) {
-		Validate.notNull(_rules);
+		Objects.requireNonNull(_rules);
 		Validate.isTrue(_rules.isEmpty() == false);
-		Validate.notNull(_eaConfiguration);
+		Objects.requireNonNull(_eaConfiguration);
 
 		this.rules = _rules;
 		this.eaConfiguration = _eaConfiguration;
 	}
 
 	protected TreeNode<Operation<?>> duplicateAndApplyRule(final Program program, final TreeNode<Operation<?>> root) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 
 		logger.trace("A - {}", TreeNodeUtils.toStringTreeNode(root));
 
@@ -64,10 +65,13 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 
 			logger.trace("B - {}", TreeNodeUtils.toStringTreeNode(localRoot));
 
-			final Optional<Rule> applicableRule = rules.stream().filter((rule) -> rule.test(localRoot)).findFirst();
+			final Optional<Rule> applicableRule = rules.stream()
+					.filter((rule) -> rule.test(localRoot))
+					.findFirst();
 			final Optional<TreeNode<Operation<?>>> newRootOpt = applicableRule.map(x -> x.apply(program, localRoot));
 
-			done = newRootOpt.map(newRoot -> TreeNodeUtils.areSame(newRoot, localRoot)).orElse(true);
+			done = newRootOpt.map(newRoot -> TreeNodeUtils.areSame(newRoot, localRoot))
+					.orElse(true);
 
 			if (newRootOpt.isPresent()) {
 				currentRoot = newRootOpt.get();
@@ -78,8 +82,8 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 	}
 
 	@Override
-	public Genotype mutate(final Genotype original) {
-		Validate.notNull(original);
+	public Genotype mutate(final long generation, final Genotype original) {
+		Objects.requireNonNull(original);
 
 		logger.trace("Mutating genotype: {}", original);
 
@@ -95,7 +99,8 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass()
+								.getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;

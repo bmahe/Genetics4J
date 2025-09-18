@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.postevaluationprocess;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -11,9 +12,10 @@ import org.immutables.value.Value;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.Individual;
 import net.bmahe.genetics4j.core.Population;
+import net.bmahe.genetics4j.core.spec.PostEvaluationProcessor;
 
 @Value.Immutable
-public abstract class FitnessSharing<T extends Comparable<T>> implements Function<Population<T>, Population<T>> {
+public abstract class FitnessSharing<T extends Comparable<T>> implements PostEvaluationProcessor<T> {
 
 	@Value.Parameter
 	public abstract BiFunction<Genotype, Genotype, Double> distance();
@@ -25,8 +27,9 @@ public abstract class FitnessSharing<T extends Comparable<T>> implements Functio
 	public abstract BiFunction<Individual<T>, Double, T> scaleFitness();
 
 	@Override
-	public Population<T> apply(final Population<T> population) {
-		Validate.notNull(population);
+	public Population<T> apply(final long generation, final Population<T> population) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(population);
 
 		if (population.isEmpty()) {
 			return population;

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.evaluation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
@@ -28,8 +29,8 @@ public class FitnessEvaluatorBulkAsync<T extends Comparable<T>> implements Fitne
 
 	public FitnessEvaluatorBulkAsync(final EAConfigurationBulkAsync<T> _eaConfigurationBulkAsync,
 			final ExecutorService _executorService) {
-		Validate.notNull(_eaConfigurationBulkAsync);
-		Validate.notNull(_executorService);
+		Objects.requireNonNull(_eaConfigurationBulkAsync);
+		Objects.requireNonNull(_executorService);
 
 		this.eaConfigurationBulkAsync = _eaConfigurationBulkAsync;
 		this.executorService = _executorService;
@@ -38,7 +39,7 @@ public class FitnessEvaluatorBulkAsync<T extends Comparable<T>> implements Fitne
 	@Override
 	public List<T> evaluate(final long generation, final List<Genotype> genotypes) {
 		Validate.isTrue(generation >= 0);
-		Validate.notNull(genotypes);
+		Objects.requireNonNull(genotypes);
 		Validate.isTrue(genotypes.size() > 0);
 
 		final FitnessBulkAsync<T> fitnessBulkAsync = eaConfigurationBulkAsync.fitness();

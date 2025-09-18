@@ -44,18 +44,21 @@ public class NodeReplacementMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
 		// 0% chance of mutation
-		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper, random,
-				mockEaConfiguration, 0.0);
+		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper,
+				random,
+				mockEaConfiguration,
+				0.0);
 
 		final Genotype genotype = new Genotype(new TreeChromosome<Operation<?>>(root));
-		final Genotype notMutatedGenotype = nodeReplacementMutator.mutate(genotype);
+		final Genotype notMutatedGenotype = nodeReplacementMutator.mutate(0, genotype);
 		assertNotNull(notMutatedGenotype);
 		assertEquals(genotype, notMutatedGenotype);
 	}
@@ -91,20 +94,24 @@ public class NodeReplacementMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
-		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper, random,
-				mockEaConfiguration, 1.0);
+		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper,
+				random,
+				mockEaConfiguration,
+				1.0);
 
 		final List<OperationFactory> piReplacementCandidates = nodeReplacementMutator.findReplacementCandidates(program,
 				PINode);
 		logger.info("PI replacement candidates: {}", piReplacementCandidates);
 		assertNotNull(piReplacementCandidates);
-		assertEquals(program.terminal().size(), piReplacementCandidates.size());
+		assertEquals(program.terminal()
+				.size(), piReplacementCandidates.size());
 
 		final List<OperationFactory> strToDoubleReplacementCandidates = nodeReplacementMutator
 				.findReplacementCandidates(program, nodeStrToDouble);
@@ -144,20 +151,27 @@ public class NodeReplacementMutatorTest {
 		root.addChild(PINode);
 
 		final TreeNode<Operation<?>> cosNode = new TreeNode<Operation<?>>(Functions.COS.build(inputSpec));
-		cosNode.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		cosNode.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(cosNode);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
-		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper, random,
-				mockEaConfiguration, 1.0);
+		final NodeReplacementMutator nodeReplacementMutator = new NodeReplacementMutator(programHelper,
+				random,
+				mockEaConfiguration,
+				1.0);
 
 		final TreeNode<Operation<?>> duplicateAndCut = nodeReplacementMutator
 				.duplicateAndReplaceNode(program, root, 2, 0);
 		assertNotNull(duplicateAndCut);
-		assertEquals(2, duplicateAndCut.getChildren().size());
-		assertEquals(PINode.getData(), duplicateAndCut.getChild(0).getData());
+		assertEquals(2,
+				duplicateAndCut.getChildren()
+						.size());
+		assertEquals(PINode.getData(),
+				duplicateAndCut.getChild(0)
+						.getData());
 		assertTrue(duplicateAndCut.getDepth() <= program.maxDepth());
 	}
 }

@@ -19,7 +19,7 @@ public class FitnessSharingTest {
 	@Test
 	public void simple() {
 
-		final FitnessSharing fitnessSharing = FitnessSharing.ofStandard((g1, g2) -> {
+		final FitnessSharing<Double> fitnessSharing = FitnessSharing.ofStandard((g1, g2) -> {
 			final IntChromosome c1 = g1.getChromosome(0, IntChromosome.class);
 			final IntChromosome c2 = g2.getChromosome(0, IntChromosome.class);
 
@@ -37,7 +37,7 @@ public class FitnessSharingTest {
 
 		logger.info("Population: {}", population);
 
-		final Population<Double> population2 = fitnessSharing.apply(population);
+		final Population<Double> population2 = fitnessSharing.apply(0, population);
 		assertNotNull(population2);
 		assertEquals(population.size(), population2.size());
 

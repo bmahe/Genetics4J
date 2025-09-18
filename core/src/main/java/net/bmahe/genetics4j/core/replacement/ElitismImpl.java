@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.replacement;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
@@ -21,9 +22,9 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 
 	public ElitismImpl(final Elitism _elistismSpec, final Selector<T> _offspringSelector,
 			final Selector<T> _survivorSelector) {
-		Validate.notNull(_elistismSpec);
-		Validate.notNull(_offspringSelector);
-		Validate.notNull(_survivorSelector);
+		Objects.requireNonNull(_elistismSpec);
+		Objects.requireNonNull(_offspringSelector);
+		Objects.requireNonNull(_survivorSelector);
 
 		this.elitismSpec = _elistismSpec;
 		this.offspringSelector = _offspringSelector;
@@ -31,16 +32,17 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 	}
 
 	@Override
-	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-			final List<Genotype> population, final List<T> populationScores, final List<Genotype> offsprings,
-			final List<T> offspringScores) {
-		Validate.notNull(eaConfiguration);
+	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final int numIndividuals, final List<Genotype> population, final List<T> populationScores,
+			final List<Genotype> offsprings, final List<T> offspringScores) {
+		Objects.requireNonNull(eaConfiguration);
+		Validate.isTrue(generation >= 0);
 		Validate.isTrue(numIndividuals > 0);
-		Validate.notNull(population);
-		Validate.notNull(populationScores);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(populationScores);
 		Validate.isTrue(population.size() == populationScores.size());
-		Validate.notNull(offsprings);
-		Validate.notNull(offspringScores);
+		Objects.requireNonNull(offsprings);
+		Objects.requireNonNull(offspringScores);
 		Validate.isTrue(offsprings.size() == offspringScores.size());
 		Validate.isTrue(elitismSpec.atLeastNumOffsprings() + elitismSpec.atLeastNumSurvivors() <= numIndividuals);
 
@@ -69,12 +71,12 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 
 		logger.info("Selecting {} offsprings", adjustedOffspringNeeded);
 		final Population<T> selectedOffspring = offspringSelector
-				.select(eaConfiguration, adjustedOffspringNeeded, offsprings, offspringScores);
+				.select(eaConfiguration, generation, adjustedOffspringNeeded, offsprings, offspringScores);
 		selected.addAll(selectedOffspring);
 
 		logger.info("Selecting {} survivors", adjustedSurvivorNeeded);
 		final Population<T> selectedSurvivors = survivorSelector
-				.select(eaConfiguration, adjustedSurvivorNeeded, population, populationScores);
+				.select(eaConfiguration, generation, adjustedSurvivorNeeded, population, populationScores);
 		selected.addAll(selectedSurvivors);
 
 		return selected;

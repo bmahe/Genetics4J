@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.core.util;
 
 import java.util.Comparator;
-
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 import net.bmahe.genetics4j.core.Individual;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
@@ -14,7 +13,7 @@ public class IndividualUtils {
 
 	public static <T extends Comparable<T>> Comparator<Individual<T>> fitnessBasedComparator(
 			final AbstractEAConfiguration<T> eaConfiguration) {
-		Validate.notNull(eaConfiguration);
+		Objects.requireNonNull(eaConfiguration);
 
 		final Comparator<Individual<T>> individualComparator = Comparator.comparing(Individual<T>::fitness);
 

@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.selection;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 
@@ -26,9 +27,9 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 
 	private List<Individual<T>> pickRandomCandidates(final RandomGenerator randomGenerator,
 			final List<Genotype> population, final List<T> fitnessScore, final int numCandidates) {
-		Validate.notNull(randomGenerator);
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(randomGenerator);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(fitnessScore.size() > 0);
 		Validate.isTrue(numCandidates > 0);
 
@@ -41,7 +42,7 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 
 	private Individual<T> runTournament(final Tournament<T> tournament, final List<Genotype> population,
 			final List<T> fitnessScore, final List<Individual<T>> candidates) {
-		Validate.notNull(tournament);
+		Objects.requireNonNull(tournament);
 
 		final Comparator<Individual<T>> comparator = tournament.comparator();
 
@@ -52,9 +53,9 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 
 	private Individual<T> runTournament(final RandomGenerator randomGenerator, final List<Tournament<T>> tournaments,
 			final List<Genotype> population, final List<T> fitnessScore, final int tournamentIndex) {
-		Validate.notNull(tournaments);
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(tournaments);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(tournamentIndex < tournaments.size());
 		Validate.isTrue(tournamentIndex >= 0);
 
@@ -82,14 +83,14 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 	}
 
 	public MultiTournamentsSelectionPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		return selectionPolicy instanceof MultiTournaments;
 	}
 
@@ -98,17 +99,17 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(MultiTournaments.class, selectionPolicy);
 
 		return new Selector<T>() {
 
 			@Override
-			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-					final List<Genotype> population, final List<T> fitnessScore) {
-				Validate.notNull(eaConfiguration);
-				Validate.notNull(population);
-				Validate.notNull(fitnessScore);
+			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+					final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
+				Objects.requireNonNull(eaConfiguration);
+				Objects.requireNonNull(population);
+				Objects.requireNonNull(fitnessScore);
 				Validate.isTrue(numIndividuals > 0);
 				Validate.isTrue(population.size() == fitnessScore.size());
 

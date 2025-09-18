@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -29,9 +30,9 @@ public class ProgramRandomMutateMutator implements Mutator {
 
 	public ProgramRandomMutateMutator(final ProgramGenerator _programGenerator, final RandomGenerator _randomGenerator,
 			final AbstractEAConfiguration _eaConfiguration, final double _populationMutationProbability) {
-		Validate.notNull(_programGenerator);
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_eaConfiguration);
+		Objects.requireNonNull(_programGenerator);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_eaConfiguration);
 		Validate.inclusiveBetween(0.0, 1.0, _populationMutationProbability);
 
 		this.programGenerator = _programGenerator;
@@ -42,8 +43,8 @@ public class ProgramRandomMutateMutator implements Mutator {
 
 	protected TreeNode<Operation<?>> duplicateAndMutate(final Program program, final TreeNode<Operation<?>> root,
 			final int cutPoint, final int nodeIndex, final int currentDepth) {
-		Validate.notNull(program);
-		Validate.notNull(root);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(root);
 		Validate.isTrue(cutPoint >= 0);
 
 		final Operation<?> rootData = root.getData();
@@ -76,8 +77,9 @@ public class ProgramRandomMutateMutator implements Mutator {
 	}
 
 	@Override
-	public Genotype mutate(final Genotype originalGenotype) {
-		Validate.notNull(originalGenotype);
+	public Genotype mutate(final long generation, final Genotype originalGenotype) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(originalGenotype);
 
 		if (randomGenerator.nextDouble() >= populationMutationProbability) {
 			return originalGenotype;
@@ -97,7 +99,8 @@ public class ProgramRandomMutateMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass()
+								.getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -115,7 +118,8 @@ public class ProgramRandomMutateMutator implements Mutator {
 				newChromosomes[chromosomeIndex] = newTreeChromosome;
 			} else {
 				final TreeNode<Operation<Object>> newRoot = programGenerator.generate(programTreeChromosomeSpec.program(),
-						programTreeChromosomeSpec.program().maxDepth());
+						programTreeChromosomeSpec.program()
+								.maxDepth());
 				final TreeChromosome<Operation<Object>> newTreeChromosome = new TreeChromosome<>(newRoot);
 
 				newChromosomes[chromosomeIndex] = newTreeChromosome;

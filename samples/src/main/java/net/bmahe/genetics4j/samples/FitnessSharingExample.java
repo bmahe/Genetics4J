@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.BitSet;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
@@ -12,7 +13,6 @@ import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -61,7 +61,7 @@ public class FitnessSharingExample {
 	}
 
 	public static int toPhenotype(final Genotype genotype) {
-		Validate.notNull(genotype);
+		Objects.requireNonNull(genotype);
 
 		final BitChromosome bitChromosome = genotype.getChromosome(0, BitChromosome.class);
 		final BitSet individualBitSet = bitChromosome.getBitSet();

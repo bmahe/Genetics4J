@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 
@@ -40,8 +41,8 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if genotypes or fitnesses are null, or if their sizes don't match
 	 */
 	public Population(final List<Genotype> _genotype, final List<T> _fitnesses) {
-		Validate.notNull(_genotype);
-		Validate.notNull(_fitnesses);
+		Objects.requireNonNull(_genotype);
+		Objects.requireNonNull(_fitnesses);
 		Validate.isTrue(_genotype.size() == _fitnesses.size(),
 				"Size of genotype (%d) does not match size of fitnesses (%d)",
 				_genotype.size(),
@@ -59,8 +60,8 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if genotype or fitness is null
 	 */
 	public void add(final Genotype genotype, final T fitness) {
-		Validate.notNull(genotype);
-		Validate.notNull(fitness);
+		Objects.requireNonNull(genotype);
+		Objects.requireNonNull(fitness);
 
 		genotypes.add(genotype);
 		fitnesses.add(fitness);
@@ -73,7 +74,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if individual is null
 	 */
 	public void add(final Individual<T> individual) {
-		Validate.notNull(individual);
+		Objects.requireNonNull(individual);
 
 		genotypes.add(individual.genotype());
 		fitnesses.add(individual.fitness());
@@ -86,7 +87,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if population is null
 	 */
 	public void addAll(final Population<T> population) {
-		Validate.notNull(population);
+		Objects.requireNonNull(population);
 
 		this.genotypes.addAll(population.getAllGenotypes());
 		this.fitnesses.addAll(population.getAllFitnesses());
@@ -230,7 +231,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if individuals list is null
 	 */
 	public static <U extends Comparable<U>> Population<U> of(final List<Individual<U>> individuals) {
-		Validate.notNull(individuals);
+		Objects.requireNonNull(individuals);
 
 		final List<Genotype> genotypes = individuals.stream()
 				.map(Individual::genotype)

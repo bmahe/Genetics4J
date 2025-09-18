@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 
@@ -16,8 +17,8 @@ public class PartialMutationPolicyHandler<T extends Comparable<T>> implements Mu
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		if (mutationPolicy instanceof PartialMutation == false) {
 			return false;
@@ -33,10 +34,10 @@ public class PartialMutationPolicyHandler<T extends Comparable<T>> implements Mu
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(PartialMutation.class, mutationPolicy);
 
 		final PartialMutation partialMutation = (PartialMutation) mutationPolicy;
@@ -51,11 +52,12 @@ public class PartialMutationPolicyHandler<T extends Comparable<T>> implements Mu
 		return new Mutator() {
 
 			@Override
-			public Genotype mutate(final Genotype original) {
-				Validate.notNull(original);
+			public Genotype mutate(final long generation, final Genotype original) {
+				Validate.isTrue(generation >= 0);
+				Objects.requireNonNull(original);
 
 				final Chromosome[] chromosomes = Arrays.copyOf(original.getChromosomes(), original.getChromosomes().length);
-				final Genotype mutated = childMutator.mutate(original);
+				final Genotype mutated = childMutator.mutate(generation, original);
 
 				chromosomes[mutatedChromosomeIndex] = mutated.getChromosome(mutatedChromosomeIndex);
 

@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.moo.nsga2.impl;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Function;
@@ -26,17 +27,18 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 	private final NSGA2Selection<T> nsga2Selection;
 
 	public NSGA2Selector(final NSGA2Selection<T> _nsga2Selection) {
-		Validate.notNull(_nsga2Selection);
+		Objects.requireNonNull(_nsga2Selection);
 
 		this.nsga2Selection = _nsga2Selection;
 	}
 
 	@Override
-	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final int numIndividuals,
-			final List<Genotype> population, final List<T> fitnessScore) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(population);
-		Validate.notNull(fitnessScore);
+	public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final int numIndividuals, final List<Genotype> population, final List<T> fitnessScore) {
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitnessScore);
+		Validate.isTrue(generation >= 0);
 		Validate.isTrue(numIndividuals > 0);
 		Validate.isTrue(population.size() == fitnessScore.size());
 

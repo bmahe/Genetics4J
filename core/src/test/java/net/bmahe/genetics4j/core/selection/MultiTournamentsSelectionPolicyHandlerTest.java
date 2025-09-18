@@ -111,7 +111,7 @@ public class MultiTournamentsSelectionPolicyHandlerTest {
 								Comparator.comparing(Individual<Double>::fitness)
 										.reversed())));
 		final Population<Double> selected = selector
-				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 2, population, fitnessScore);
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(2, selected.size());

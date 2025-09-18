@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -30,10 +31,10 @@ public class TrimTreeMutator implements Mutator {
 
 	public TrimTreeMutator(final ProgramGenerator _programGenerator, final RandomGenerator _randomGenerator,
 			final AbstractEAConfiguration _eaConfiguration, final TrimTree _trimTree) {
-		Validate.notNull(_programGenerator);
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_eaConfiguration);
-		Validate.notNull(_trimTree);
+		Objects.requireNonNull(_programGenerator);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_eaConfiguration);
+		Objects.requireNonNull(_trimTree);
 
 		this.programGenerator = _programGenerator;
 		this.randomGenerator = _randomGenerator;
@@ -43,8 +44,8 @@ public class TrimTreeMutator implements Mutator {
 
 	protected TreeNode<Operation<?>> duplicateAndMutate(final Program program, final TreeNode<Operation<?>> root,
 			final int maxDepth, final int currentDepth) {
-		Validate.notNull(program);
-		Validate.notNull(root);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(root);
 
 		final Operation<?> rootData = root.getData();
 
@@ -68,15 +69,17 @@ public class TrimTreeMutator implements Mutator {
 	}
 
 	private int maxDepthValue(final Program program, final TrimTree trimTree) {
-		Validate.notNull(program);
-		Validate.notNull(trimTree);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(trimTree);
 
-		return trimTree.maxDepth().orElseGet(() -> program.maxDepth());
+		return trimTree.maxDepth()
+				.orElseGet(() -> program.maxDepth());
 	}
 
 	@Override
-	public Genotype mutate(final Genotype originalGenotype) {
-		Validate.notNull(originalGenotype);
+	public Genotype mutate(final long generation, final Genotype originalGenotype) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(originalGenotype);
 
 		logger.trace("Mutating genotype {}", originalGenotype);
 
@@ -92,7 +95,8 @@ public class TrimTreeMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass()
+								.getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -102,7 +106,8 @@ public class TrimTreeMutator implements Mutator {
 
 			final int maxDepthValue = maxDepthValue(program, trimTree);
 
-			if (treeChromosome.getRoot().getDepth() > maxDepthValue) {
+			if (treeChromosome.getRoot()
+					.getDepth() > maxDepthValue) {
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
 				final TreeNode<Operation<?>> newRoot = duplicateAndMutate(program, root, maxDepthValue, 0);
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);

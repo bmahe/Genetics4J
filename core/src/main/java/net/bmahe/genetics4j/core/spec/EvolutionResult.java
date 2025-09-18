@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.spec;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
@@ -31,8 +32,8 @@ public abstract class EvolutionResult<T extends Comparable<T>> {
 		final List<Genotype> population = population();
 		final List<T> fitness = fitness();
 
-		Validate.notNull(population);
-		Validate.notNull(fitness);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitness);
 		Validate.isTrue(population.size() == fitness.size());
 		Validate.isTrue(population.size() > 0);
 

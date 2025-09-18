@@ -1,6 +1,6 @@
 package net.bmahe.genetics4j.core.spec;
 
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 import net.bmahe.genetics4j.core.selection.RouletteWheelSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder;
@@ -30,7 +30,7 @@ public class EAExecutionContexts {
 	 * @return Enriched EAExecutionContext builder
 	 */
 	public static <T extends Number & Comparable<T>> Builder<T> enrichForScalarFitness(final Builder<T> builder) {
-		Validate.notNull(builder);
+		Objects.requireNonNull(builder);
 
 		builder.addSelectionPolicyHandlerFactories(
 				gsd -> new RouletteWheelSelectionPolicyHandler<T>(gsd.randomGenerator()));

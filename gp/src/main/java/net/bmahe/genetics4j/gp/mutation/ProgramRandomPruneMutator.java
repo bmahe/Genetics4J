@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -27,9 +28,9 @@ public class ProgramRandomPruneMutator implements Mutator {
 
 	public ProgramRandomPruneMutator(final ProgramHelper _programHelper, final RandomGenerator _randomGenerator,
 			final AbstractEAConfiguration _eaConfiguration, final double populationMutationProbability) {
-		Validate.notNull(_programHelper);
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_eaConfiguration);
+		Objects.requireNonNull(_programHelper);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_eaConfiguration);
 		Validate.inclusiveBetween(0.0, 1.0, populationMutationProbability);
 
 		this.programHelper = _programHelper;
@@ -40,7 +41,7 @@ public class ProgramRandomPruneMutator implements Mutator {
 
 	protected TreeNode<Operation<?>> duplicateAndCut(final Program program, final TreeNode<Operation<?>> root,
 			final int cutPoint, final int nodeIndex) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 		Validate.isTrue(cutPoint >= 0);
 
 		final Operation<?> rootData = root.getData();
@@ -69,8 +70,9 @@ public class ProgramRandomPruneMutator implements Mutator {
 	}
 
 	@Override
-	public Genotype mutate(final Genotype original) {
-		Validate.notNull(original);
+	public Genotype mutate(final long generation, final Genotype original) {
+		Validate.isTrue(generation >= 0);
+		Objects.requireNonNull(original);
 
 		if (randomGenerator.nextDouble() < populationMutationProbability == false) {
 			return original;
@@ -88,7 +90,8 @@ public class ProgramRandomPruneMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass()
+								.getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;

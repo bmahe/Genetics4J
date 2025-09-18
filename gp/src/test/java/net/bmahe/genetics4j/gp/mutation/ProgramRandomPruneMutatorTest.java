@@ -41,18 +41,21 @@ public class ProgramRandomPruneMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
 		// 0% chance of mutation
-		final ProgramRandomPruneMutator programRandomPruneMutator = new ProgramRandomPruneMutator(programHelper, random,
-				mockEaConfiguration, 0.0);
+		final ProgramRandomPruneMutator programRandomPruneMutator = new ProgramRandomPruneMutator(programHelper,
+				random,
+				mockEaConfiguration,
+				0.0);
 
 		final Genotype genotype = new Genotype(new TreeChromosome<Operation<?>>(root));
-		final Genotype notMutatedGenotype = programRandomPruneMutator.mutate(genotype);
+		final Genotype notMutatedGenotype = programRandomPruneMutator.mutate(0, genotype);
 		assertNotNull(notMutatedGenotype);
 		assertEquals(genotype, notMutatedGenotype);
 	}
@@ -88,20 +91,29 @@ public class ProgramRandomPruneMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
+				.build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
-		final ProgramRandomPruneMutator programRandomPruneMutator = new ProgramRandomPruneMutator(programHelper, random,
-				mockEaConfiguration, 1.0);
+		final ProgramRandomPruneMutator programRandomPruneMutator = new ProgramRandomPruneMutator(programHelper,
+				random,
+				mockEaConfiguration,
+				1.0);
 
 		final TreeNode<Operation<?>> duplicateAndCut = programRandomPruneMutator.duplicateAndCut(program, root, 2, 0);
 		assertNotNull(duplicateAndCut);
-		assertEquals(2, duplicateAndCut.getChildren().size());
-		assertEquals(PINode.getData(), duplicateAndCut.getChild(0).getData());
-		assertNotEquals(nodeStrToDouble.getData(), duplicateAndCut.getChild(1).getData());
+		assertEquals(2,
+				duplicateAndCut.getChildren()
+						.size());
+		assertEquals(PINode.getData(),
+				duplicateAndCut.getChild(0)
+						.getData());
+		assertNotEquals(nodeStrToDouble.getData(),
+				duplicateAndCut.getChild(1)
+						.getData());
 		assertTrue(duplicateAndCut.getDepth() <= program.maxDepth());
 	}
 }

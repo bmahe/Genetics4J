@@ -222,7 +222,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				eaConfiguration);
 
 		final Genotype genotype = new Genotype(new TreeChromosome<Operation<?>>(root));
-		final Genotype mutated = programRulesApplicatorMutator.mutate(genotype);
+		final Genotype mutated = programRulesApplicatorMutator.mutate(0, genotype);
 		assertNotNull(mutated);
 
 		final TreeChromosome<Operation<?>> mutatedChromosome = mutated.getChromosome(0, TreeChromosome.class);
@@ -290,7 +290,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				eaConfiguration);
 
 		final Genotype genotype = new Genotype(new TreeChromosome<Operation<?>>(root));
-		final Genotype mutated = programRulesApplicatorMutator.mutate(genotype);
+		final Genotype mutated = programRulesApplicatorMutator.mutate(0, genotype);
 		assertNotNull(mutated);
 
 		final TreeChromosome<Operation<?>> mutatedChromosome = mutated.getChromosome(0, TreeChromosome.class);
