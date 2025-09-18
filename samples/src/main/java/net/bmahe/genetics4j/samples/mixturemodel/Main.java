@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.cli.CommandLine;
@@ -71,7 +72,7 @@ public class Main {
 
 	public static Genotype toGenotype(final int maxPossibleDistributions,
 			final MixtureMultivariateNormalDistribution mixtureMultivariateNormalDistribution) {
-		Validate.notNull(mixtureMultivariateNormalDistribution);
+		Objects.requireNonNull(mixtureMultivariateNormalDistribution);
 
 		final float[] values = new float[maxPossibleDistributions * DISTRIBUTION_NUM_PARAMETERS];
 
