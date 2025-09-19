@@ -29,9 +29,27 @@ public abstract class SwapMutation implements MutationPolicy {
 	 *                                      attribute
 	 * @param numSwap                       The value for the {@code numSwap}
 	 *                                      attribute
+	 * @param isNumSwapFixed                Whether the number of swap is fixed or
+	 *                                      taken randomly between 1 and
+	 *                                      {@code numSwap}
 	 * @return An immutable SwapMutation instance
 	 */
 	public static SwapMutation of(double populationMutationProbability, int numSwap, boolean isNumSwapFixed) {
 		return ImmutableSwapMutation.of(populationMutationProbability, numSwap, isNumSwapFixed);
 	}
+
+	/**
+	 * Construct a new immutable {@code SwapMutation} instance.
+	 *
+	 * @param populationMutationProbability The value for the
+	 *                                      {@code populationMutationProbability}
+	 *                                      attribute
+	 * @param numSwap                       The value for the {@code numSwap}
+	 *                                      attribute
+	 * @return An immutable SwapMutation instance
+	 */
+	public static SwapMutation ofFixedNumSwap(double populationMutationProbability, int numSwap) {
+		return ImmutableSwapMutation.of(populationMutationProbability, numSwap, true);
+	}
+
 }
