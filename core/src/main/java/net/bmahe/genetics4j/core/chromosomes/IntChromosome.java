@@ -146,6 +146,44 @@ public class IntChromosome implements Chromosome {
 		return values;
 	}
 
+	/**
+	 * Calculates and returns the sum of all integer values in this chromosome.
+	 *
+	 * <p>
+	 * This method performs arithmetic addition of all alleles in the chromosome.
+	 * The result may overflow if the sum exceeds the range of a 32-bit integer.
+	 *
+	 * @return the sum of all integer values in this chromosome
+	 */
+	public int sum() {
+		int sum = 0;
+		for (int i = 0; i < size; i++) {
+			sum += values[i];
+		}
+
+		return sum;
+	}
+
+	/**
+	 * Counts and returns the number of non-zero integer values in this chromosome.
+	 *
+	 * <p>
+	 * This method iterates through all alleles and counts those that are not equal
+	 * to zero.
+	 *
+	 * @return the count of non-zero integer values in this chromosome (0 to
+	 *         chromosome size)
+	 */
+	public int countNonZeros() {
+		int numNonZeros = 0;
+		for (int i = 0; i < size; i++) {
+			if (values[i] != 0) {
+				numNonZeros++;
+			}
+		}
+		return numNonZeros;
+	}
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
