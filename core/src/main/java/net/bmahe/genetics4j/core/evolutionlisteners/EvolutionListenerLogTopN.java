@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.evolutionlisteners;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
@@ -20,7 +21,7 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 
 	public EvolutionListenerLogTopN(final Logger _logger, final int _topN, final int _skipN,
 			final Comparator<T> _comparator, final Function<Genotype, String> _prettyPrinter) {
-		Validate.notNull(_logger);
+		Objects.requireNonNull(_logger);
 		Validate.isTrue(_topN > 0);
 		Validate.isTrue(_skipN >= 0);
 
@@ -45,11 +46,11 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 		logger.info("Top {} individuals at generation {}", topN, generation);
 		IntStream.range(0, fitness.size())
 				.boxed()
-				.sorted((a, b) -> comparator.reversed().compare(fitness.get(a), fitness.get(b)))
+				.sorted((a, b) -> comparator.reversed()
+						.compare(fitness.get(a), fitness.get(b)))
 				.limit(topN)
-				.forEach((index) -> logger.info("  Fitness: {} -> {}",
-						fitness.get(index),
-						this.prettyPrinter.apply(population.get(index))));
+				.forEach((index) -> logger
+						.info("  Fitness: {} -> {}", fitness.get(index), this.prettyPrinter.apply(population.get(index))));
 
 	}
 }

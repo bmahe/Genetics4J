@@ -59,14 +59,16 @@ import net.bmahe.genetics4j.core.Genotype;
  * 
  * <p>The framework provides several built-in listener implementations:
  * <ul>
- * <li>{@link EvolutionListenerLogTopN}: Logs top N individuals each generation</li>
- * <li>{@link SimpleEvolutionListener}: Basic console output for development</li>
+ * <li>{@link DefaultEvolutionListener}: Zero-dependency console output for any fitness type</li>
+ * <li>{@link EvolutionListenerLogTopN}: Logs top N individuals each generation using Log4j</li>
+ * <li>{@link SimpleEvolutionListener}: Basic console output for numeric fitness types using Log4j</li>
  * <li>CSV loggers in the extras module for data export</li>
  * </ul>
  * 
  * @param <T> the type of fitness values being used in the evolutionary algorithm
  * @see net.bmahe.genetics4j.core.EASystem
  * @see EvolutionListeners
+ * @see DefaultEvolutionListener
  * @see EvolutionListenerLogTopN
  * @see SimpleEvolutionListener
  */
