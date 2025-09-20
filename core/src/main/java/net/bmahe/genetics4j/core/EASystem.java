@@ -399,6 +399,7 @@ public class EASystem<T extends Comparable<T>> {
 		final List<EvolutionListener<T>> evolutionListeners = eaExecutionContext.evolutionListeners();
 
 		fitnessEvaluator.preEvaluation();
+		evolutionListeners.forEach(evolutionListener -> evolutionListener.preEvaluation(eaConfiguration));
 
 		long generation = 0;
 		final List<Genotype> genotypes = initializePopulation();
@@ -466,6 +467,7 @@ public class EASystem<T extends Comparable<T>> {
 		// time
 		for (final EvolutionListener<T> evolutionListener : evolutionListeners) {
 			evolutionListener.onEvolution(generation, population.getAllGenotypes(), population.getAllFitnesses(), true);
+			evolutionListener.postEvaluation(eaConfiguration);
 		}
 
 		fitnessEvaluator.postEvaluation();
@@ -505,7 +507,10 @@ public class EASystem<T extends Comparable<T>> {
 		Objects.requireNonNull(genotypes);
 		Validate.isTrue(genotypes.size() > 0);
 
+		final List<EvolutionListener<T>> evolutionListeners = eaExecutionContext.evolutionListeners();
+
 		fitnessEvaluator.preEvaluation();
+		evolutionListeners.forEach(evolutionListener -> evolutionListener.preEvaluation(eaConfiguration));
 		final var fitness = evaluate(generation, genotypes);
 
 		final var population = Population.of(genotypes, fitness);
@@ -513,6 +518,7 @@ public class EASystem<T extends Comparable<T>> {
 			evolutionListener.onEvolution(generation, population.getAllGenotypes(), population.getAllFitnesses(), true);
 		}
 
+		evolutionListeners.forEach(evolutionListener -> evolutionListener.postEvaluation(eaConfiguration));
 		fitnessEvaluator.postEvaluation();
 
 		return fitness;

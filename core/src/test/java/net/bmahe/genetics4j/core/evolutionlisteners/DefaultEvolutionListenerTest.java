@@ -2,6 +2,8 @@ package net.bmahe.genetics4j.core.evolutionlisteners;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -18,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
+import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
 public class DefaultEvolutionListenerTest {
 
@@ -51,6 +54,13 @@ public class DefaultEvolutionListenerTest {
 		return new Genotype(chromosome);
 	}
 
+	@SuppressWarnings("unchecked")
+	private <T extends Comparable<T>> void setupMockConfig(DefaultEvolutionListener<T> listener) {
+		AbstractEAConfiguration<T> mockConfig = mock(AbstractEAConfiguration.class);
+		when(mockConfig.fitnessComparator()).thenReturn((Comparator<T>) Comparator.naturalOrder());
+		listener.preEvaluation(mockConfig);
+	}
+
 	@Test
 	public void testConstructorValidation() {
 		assertThrows(IllegalArgumentException.class, () -> new DefaultEvolutionListener<Double>(-1));
@@ -66,6 +76,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testBasicFunctionality() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -86,6 +97,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testTopNFunctionality() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2);
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -110,6 +122,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testGenerationSkipping() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, 2);
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
 		List<Double> fitness = Arrays.asList(3.5);
@@ -142,6 +155,7 @@ public class DefaultEvolutionListenerTest {
 	public void testCustomPrettyPrinter() {
 		Function<Genotype, String> prettyPrinter = genotype -> "Custom: " + genotype.toString();
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, prettyPrinter);
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
 		List<Double> fitness = Arrays.asList(3.5);
@@ -157,6 +171,7 @@ public class DefaultEvolutionListenerTest {
 		// Reverse comparator for minimum fitness instead of maximum
 		Comparator<Double> reverseComparator = Comparator.reverseOrder();
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, 0, reverseComparator, null);
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -173,8 +188,57 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
+	public void testPreEvaluationNullValidation() {
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		assertThrows(NullPointerException.class, () -> listener.preEvaluation(null));
+	}
+
+	@Test
+	public void testOnEvolutionWithoutPreEvaluation() {
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
+		List<Double> fitness = Arrays.asList(3.5);
+
+		// Should throw when preEvaluation was not called
+		assertThrows(NullPointerException.class,
+				() -> listener.onEvolution(0, population, fitness, false));
+	}
+
+	@Test
+	public void testThreadNameInOutput() {
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
+
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
+		List<Double> fitness = Arrays.asList(3.5);
+
+		listener.onEvolution(0, population, fitness, false);
+
+		String output = getCapturedOutput();
+		String currentThreadName = Thread.currentThread().getName();
+		assert output.contains("[" + currentThreadName + "]");
+	}
+
+	@Test
+	public void testTimestampInOutput() {
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
+
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
+		List<Double> fitness = Arrays.asList(3.5);
+
+		listener.onEvolution(0, population, fitness, false);
+
+		String output = getCapturedOutput();
+		// Should contain a timestamp in ISO format (year-month-day pattern)
+		assert output.contains("-") && output.contains("T") && output.contains(":");
+	}
+
+	@Test
 	public void testStringFitnessType() {
 		DefaultEvolutionListener<String> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -193,6 +257,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testEmptyPopulation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
 
 		List<Genotype> population = Collections.emptyList();
 		List<Double> fitness = Collections.emptyList();
@@ -208,6 +273,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testCompletionStatus() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
 		List<Double> fitness = Arrays.asList(3.5);
@@ -246,6 +312,7 @@ public class DefaultEvolutionListenerTest {
 	@Test
 	public void testTopNLargerThanPopulation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(10); // topN = 10
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -283,6 +350,7 @@ public class DefaultEvolutionListenerTest {
 		}
 
 		DefaultEvolutionListener<CustomFitness> listener = new DefaultEvolutionListener<>();
+		setupMockConfig(listener);
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
@@ -298,5 +366,51 @@ public class DefaultEvolutionListenerTest {
 		String output = getCapturedOutput();
 		assert output.contains("Generation 0");
 		assert output.contains("CustomFitness{10}"); // Higher value should be best
+	}
+
+	@Test
+	@SuppressWarnings("unchecked")
+	public void testPreEvaluationConfiguresComparator() {
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
+
+		// Mock EA configuration
+		AbstractEAConfiguration<Double> mockConfig = mock(AbstractEAConfiguration.class);
+		Comparator<Double> mockComparator = Comparator.naturalOrder();
+		when(mockConfig.fitnessComparator()).thenReturn(mockComparator);
+
+		// Call preEvaluation
+		assertDoesNotThrow(() -> listener.preEvaluation(mockConfig));
+
+		// Test that the listener works after preEvaluation
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
+		List<Double> fitness = Arrays.asList(3.5);
+
+		assertDoesNotThrow(() -> listener.onEvolution(0, population, fitness, false));
+
+		String output = getCapturedOutput();
+		assert output.contains("Generation 0");
+		assert output.contains("Fitness: 3.5");
+	}
+
+	@Test
+	public void testWithAllConstructorParameters() {
+		Comparator<Double> customComparator = Double::compareTo;
+		Function<Genotype, String> customPrinter = genotype -> "CUSTOM_" + genotype.toString();
+
+		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2, 1, customComparator, customPrinter);
+		setupMockConfig(listener);
+
+		List<Genotype> population = Arrays.asList(
+				createTestGenotype("101"),
+				createTestGenotype("010")
+		);
+		List<Double> fitness = Arrays.asList(3.5, 1.2);
+
+		listener.onEvolution(0, population, fitness, false);
+
+		String output = getCapturedOutput();
+		assert output.contains("Generation 0");
+		assert output.contains("Top 2 individuals:");
+		assert output.contains("CUSTOM_");
 	}
 }
