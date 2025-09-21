@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
@@ -251,33 +252,39 @@ public class EASystem<T extends Comparable<T>> {
 		Objects.requireNonNull(parents);
 		Objects.requireNonNull(genotypeCombinator);
 
-		final List<Genotype> children = new ArrayList<>();
-		int parentIndex = 0;
-		while (parentIndex + 1 < parents.size()) {
-			final Genotype firstParent = parents.getGenotype(parentIndex);
-			final T firstParentFitness = parents.getFitness(parentIndex);
+		final List<Genotype> children = IntStream.range(0, parents.size() / 2)
+				.parallel()
+				.boxed()
+				.flatMap(baseIndex -> {
+					final int firstParentIndex = baseIndex * 2;
+					final Genotype firstParent = parents.getGenotype(firstParentIndex);
+					final T firstParentFitness = parents.getFitness(firstParentIndex);
 
-			final Genotype secondParent = parents.getGenotype(parentIndex + 1);
-			final T secondParentFitness = parents.getFitness(parentIndex + 1);
+					final int secondParentIndex = firstParentIndex + 1;
+					final Genotype secondParent = parents.getGenotype(secondParentIndex);
+					final T secondParentFitness = parents.getFitness(secondParentIndex);
 
-			final List<List<Chromosome>> chromosomes = new ArrayList<>();
-			for (int chromosomeIndex = 0; chromosomeIndex < eaConfiguration.numChromosomes(); chromosomeIndex++) {
+					final List<List<Chromosome>> chromosomes = new ArrayList<>();
+					for (int chromosomeIndex = 0; chromosomeIndex < eaConfiguration.numChromosomes(); chromosomeIndex++) {
 
-				final Chromosome firstChromosome = firstParent.getChromosome(chromosomeIndex);
-				final Chromosome secondChromosome = secondParent.getChromosome(chromosomeIndex);
+						final Chromosome firstChromosome = firstParent.getChromosome(chromosomeIndex);
+						final Chromosome secondChromosome = secondParent.getChromosome(chromosomeIndex);
 
-				final List<Chromosome> combinedChromosomes = chromosomeCombinators.get(chromosomeIndex)
-						.combine(eaConfiguration, firstChromosome, firstParentFitness, secondChromosome, secondParentFitness);
+						final List<Chromosome> combinedChromosomes = chromosomeCombinators.get(chromosomeIndex)
+								.combine(eaConfiguration,
+										firstChromosome,
+										firstParentFitness,
+										secondChromosome,
+										secondParentFitness);
 
-				chromosomes.add(combinedChromosomes);
-				logger.trace("Combining {} with {} ---> {}", firstChromosome, secondChromosome, combinedChromosomes);
-			}
+						chromosomes.add(combinedChromosomes);
+						logger.trace("Combining {} with {} ---> {}", firstChromosome, secondChromosome, combinedChromosomes);
+					}
 
-			final List<Genotype> offsprings = genotypeCombinator.combine(eaConfiguration, chromosomes);
-
-			children.addAll(offsprings);
-			parentIndex += 2;
-		}
+					final List<Genotype> offsprings = genotypeCombinator.combine(eaConfiguration, chromosomes);
+					return offsprings.stream();
+				})
+				.toList();
 
 		return children;
 	}
@@ -307,7 +314,7 @@ public class EASystem<T extends Comparable<T>> {
 		logger.trace("Selected parents: {}", selectedParents);
 		Validate.isTrue(selectedParents.size() % 2 == 0);
 
-		logger.info("Combining parents into offsprings");
+		logger.info("Combining {} parents into offsprings", selectedParents.size());
 		final List<Genotype> offsprings = combineParents(selectedParents, genotypeCombinator);
 
 		return offsprings;
