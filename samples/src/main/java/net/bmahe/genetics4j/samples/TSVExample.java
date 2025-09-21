@@ -5,11 +5,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import net.bmahe.genetics4j.core.EASystem;
 import net.bmahe.genetics4j.core.EASystemFactory;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
+import net.bmahe.genetics4j.core.evolutionlisteners.EvolutionListeners;
 import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.EAConfiguration.Builder;
 import net.bmahe.genetics4j.core.spec.EAExecutionContext;
@@ -29,6 +33,8 @@ import net.bmahe.genetics4j.core.termination.Terminations;
 
 public class TSVExample {
 
+	public static final Logger logger = LogManager.getLogger(TSVExample.class);
+
 	public static double distance(final Position pos1, final Position pos2) {
 		final double xs = (pos2.x - pos1.x) * (pos2.x - pos1.x);
 		final double ys = (pos2.y - pos1.y) * (pos2.y - pos1.y);
@@ -37,14 +43,14 @@ public class TSVExample {
 	}
 
 	public static void main(String[] args) {
-		System.out.println("XXXXXXXXXXXX " + Arrays.deepToString(args));
+		logger.trace("Input data: {}", Arrays.deepToString(args));
 
 		final TSPLIBParser tsplibParser = new TSPLIBParser();
 		TSPLIBProblem tsplibProblem = null;
 		try {
 			tsplibProblem = tsplibParser.parse(args[0]);
 		} catch (IOException e) {
-			e.printStackTrace();
+			logger.error("Could not parse {}", args[0], e);
 			System.exit(-1);
 		}
 
@@ -57,9 +63,9 @@ public class TSVExample {
 		final Builder<Double> eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
 		eaConfigurationBuilder.chromosomeSpecs(IntChromosomeSpec.of(numCities, 0, numCities))
 				.parentSelectionPolicy(
-						MultiSelections.of(RouletteWheel.build(), Tournament.of(15)))
+						MultiSelections.of(RouletteWheel.build(), Tournament.of(5)))
 				.combinationPolicy(MultiCombinations.of(OrderCrossover.build(), EdgeRecombinationCrossover.build()))
-				.mutationPolicies(MultiMutations.of(SwapMutation.of(0.05, 80, false)))
+				.mutationPolicies(MultiMutations.of(SwapMutation.of(0.05, (int) (numCities*0.20), false)))
 				.optimization(Optimization.MINIMIZE)
 				.fitness((genoType) -> {
 					final IntChromosome intChromosome = genoType.getChromosome(0, IntChromosome.class);
@@ -78,7 +84,7 @@ public class TSVExample {
 
 					return cost;
 				})
-				.termination(Terminations.ofMaxGeneration(200_000))
+				.termination(Terminations.ofStableFitness(100))
 				.genotypeGenerator(() -> {
 					final int[] values = random.ints(0, numCities).distinct().limit(numCities).toArray();
 
@@ -89,7 +95,11 @@ public class TSVExample {
 		final EAConfiguration<Double> eaConfiguration = eaConfigurationBuilder.build();
 
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
-				.populationSize(100)
+				.populationSize(500)
+				.addEvolutionListeners(EvolutionListeners.ofLogTopN(logger,
+						5,
+						genotype -> genotype.toString()
+								.substring(0, 200)))
 				.build();
 
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
