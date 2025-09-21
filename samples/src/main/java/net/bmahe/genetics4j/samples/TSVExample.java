@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Logger;
 
 import net.bmahe.genetics4j.core.EASystem;
 import net.bmahe.genetics4j.core.EASystemFactory;
+import net.bmahe.genetics4j.core.Fitness;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
@@ -67,8 +68,7 @@ public class TSVExample {
 				.combinationPolicy(MultiCombinations.of(OrderCrossover.build(), EdgeRecombinationCrossover.build()))
 				.mutationPolicies(MultiMutations.of(SwapMutation.of(0.05, (int) (numCities*0.20), false)))
 				.optimization(Optimization.MINIMIZE)
-				.fitness((genoType) -> {
-					final IntChromosome intChromosome = genoType.getChromosome(0, IntChromosome.class);
+				.fitness(Fitness.forChromosome(0, (IntChromosome intChromosome) -> {
 
 					final Position firstCity = cities.get(intChromosome.getAllele(0));
 					final Position lastCity = cities.get(intChromosome.getAllele(intChromosome.getNumAlleles() - 1));
@@ -83,7 +83,7 @@ public class TSVExample {
 					}
 
 					return cost;
-				})
+				}))
 				.termination(Terminations.ofStableFitness(100))
 				.genotypeGenerator(() -> {
 					final int[] values = random.ints(0, numCities).distinct().limit(numCities).toArray();
@@ -96,10 +96,8 @@ public class TSVExample {
 
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(500)
-				.addEvolutionListeners(EvolutionListeners.ofLogTopN(logger,
-						5,
-						genotype -> genotype.toString()
-								.substring(0, 200)))
+				.addEvolutionListeners(
+						EvolutionListeners.ofLogTopN(logger, 5, genotype -> genotype.toString().substring(0, 200)))
 				.build();
 
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
