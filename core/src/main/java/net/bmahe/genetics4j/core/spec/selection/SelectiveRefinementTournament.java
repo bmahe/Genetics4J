@@ -1,13 +1,11 @@
 package net.bmahe.genetics4j.core.spec.selection;
 
 import java.util.Comparator;
-import java.util.function.Function;
 
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Individual;
-import net.bmahe.genetics4j.core.spec.Optimization;
 
 /**
  * Selective Refinement Tournament selection strategy that enhances traditional
