@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
+import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
 
 public class IntChromosomeFactoryTest {
 
@@ -47,7 +48,7 @@ public class IntChromosomeFactoryTest {
 		final IntChromosomeFactory intChromosomeFactory = new IntChromosomeFactory(random);
 
 		final int intChromosomeSize = 5;
-		final ImmutableIntChromosomeSpec intChromosomeSpec = ImmutableIntChromosomeSpec.of(intChromosomeSize, 0, 10);
+		final IntChromosomeSpec intChromosomeSpec = IntChromosomeSpec.of(intChromosomeSize, 0, 10);
 
 		final IntChromosome intChromosome = intChromosomeFactory.generate(intChromosomeSpec);
 		assertEquals(intChromosomeSize, intChromosome.getNumAlleles());

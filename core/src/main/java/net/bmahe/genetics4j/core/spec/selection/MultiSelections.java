@@ -2,8 +2,8 @@ package net.bmahe.genetics4j.core.spec.selection;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
-import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 @Value.Immutable
@@ -14,7 +14,7 @@ public abstract class MultiSelections implements SelectionPolicy {
 
 	@Value.Check
 	protected void check() {
-		Validate.notNull(selectionPolicies());
+		Objects.requireNonNull(selectionPolicies());
 	}
 
 	public static MultiSelections of(final List<SelectionPolicy> selectionPolicies) {

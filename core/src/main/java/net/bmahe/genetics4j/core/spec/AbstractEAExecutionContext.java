@@ -51,6 +51,7 @@ import net.bmahe.genetics4j.core.selection.ProportionalTournamentSelectionPolicy
 import net.bmahe.genetics4j.core.selection.RandomSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.selection.SelectAllPolicyHandler;
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
+import net.bmahe.genetics4j.core.selection.SelectiveRefinementTournamentPolicyHandler;
 import net.bmahe.genetics4j.core.selection.TournamentSelectionPolicyHandler;
 
 /**
@@ -114,7 +115,8 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				new ProportionalTournamentSelectionPolicyHandler<T>(randomGenerator()),
 				new MultiTournamentsSelectionPolicyHandler<T>(randomGenerator()),
 				new MultiSelectionsPolicyHandler<T>(),
-				new SelectAllPolicyHandler<T>());
+				new SelectAllPolicyHandler<T>(),
+				new SelectiveRefinementTournamentPolicyHandler<T>(randomGenerator()));
 	}
 
 	public abstract List<SelectionPolicyHandlerFactory<T>> selectionPolicyHandlerFactories();

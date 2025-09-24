@@ -6,7 +6,6 @@ import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Individual;
 
-@Value.Style(overshadowImplementation = true)
 @Value.Immutable
 public abstract class Tournament<T extends Comparable<T>> implements SelectionPolicy {
 
@@ -21,10 +20,7 @@ public abstract class Tournament<T extends Comparable<T>> implements SelectionPo
 	/*
 	 * TODO: Enabling this makes immutables create non-compilable code
 	 * 
-	 * @Value.Check
-	 * protected void check() {
-	 * Validate.isTrue(numCandidates() > 0);
-	 * }
+	 * @Value.Check protected void check() { Validate.isTrue(numCandidates() > 0); }
 	 */
 
 	public static class Builder<T extends Comparable<T>> extends ImmutableTournament.Builder<T> {
