@@ -24,7 +24,6 @@ import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.Optimization;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
-import net.bmahe.genetics4j.core.spec.selection.ImmutableSelectiveRefinementTournament;
 import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 import net.bmahe.genetics4j.core.spec.selection.SelectiveRefinementTournament;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
@@ -51,7 +50,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void constructorRequiresRandomGenerator() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
 		assertThrows(NullPointerException.class,
@@ -62,10 +61,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void randomIndividualRequiresPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Double> fitnessScore = List.of(1.0, 2.0, 3.0);
 
 		assertThrows(NullPointerException.class, () -> selector.randomIndividual(null, fitnessScore));
@@ -75,10 +76,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void randomIndividualRequiresFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(3);
 
 		assertThrows(NullPointerException.class, () -> selector.randomIndividual(population, null));
@@ -88,10 +91,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void randomIndividualRequiresNonEmptyFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(3);
 		final List<Double> fitnessScore = List.of();
 
@@ -102,10 +107,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void randomIndividualRequiresMatchingSizes() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(3);
 		final List<Double> fitnessScore = List.of(1.0, 2.0); // Size mismatch
 
@@ -119,10 +126,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final List<Genotype> population = createTestPopulation(3);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0);
 
@@ -137,46 +146,58 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectForFitnessRequiresNonNullPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> fitnessComparator = Comparator.comparing(Individual::fitness);
 		final List<Double> fitnessScore = List.of(1.0, 2.0, 3.0);
 
 		assertThrows(NullPointerException.class,
-				() -> selector.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, null, fitnessScore));
+				() -> selector
+						.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, null, fitnessScore));
 	}
 
 	@Test
 	public void selectForFitnessRequiresNonNullFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> fitnessComparator = Comparator.comparing(Individual::fitness);
 		final List<Genotype> population = createTestPopulation(3);
 
 		assertThrows(NullPointerException.class,
-				() -> selector.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, null));
+				() -> selector
+						.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, null));
 	}
 
 	@Test
 	public void selectForFitnessRequiresNonEmptyFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> fitnessComparator = Comparator.comparing(Individual::fitness);
 		final List<Genotype> population = createTestPopulation(3);
 		final List<Double> fitnessScore = List.of();
 
 		assertThrows(IllegalArgumentException.class,
-				() -> selector.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, fitnessScore));
+				() -> selector.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+						fitnessComparator,
+						2,
+						population,
+						fitnessScore));
 	}
 
 	@Test
@@ -186,15 +207,18 @@ public class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final Comparator<Individual<Double>> fitnessComparator = Comparator.comparing(Individual::fitness);
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		final Individual<Double> result = selector.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, fitnessScore);
+		final Individual<Double> result = selector
+				.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, fitnessScore);
 
 		assertNotNull(result);
 		// Should select the individual with higher fitness (index 3, fitness 40.0)
@@ -206,10 +230,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectForRefinementRequiresRefinementComparator() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
 
@@ -220,38 +246,46 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectForRefinementRequiresCandidateA() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
 
-		assertThrows(NullPointerException.class, () -> selector.selectForRefinement(refinementComparator, null, candidateB));
+		assertThrows(NullPointerException.class,
+				() -> selector.selectForRefinement(refinementComparator, null, candidateB));
 	}
 
 	@Test
 	public void selectForRefinementRequiresCandidateB() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
 
-		assertThrows(NullPointerException.class, () -> selector.selectForRefinement(refinementComparator, candidateA, null));
+		assertThrows(NullPointerException.class,
+				() -> selector.selectForRefinement(refinementComparator, candidateA, null));
 	}
 
 	@Test
 	public void selectForRefinementSelectsCandidateAWhenBetter() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 30.0);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
@@ -265,10 +299,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectForRefinementSelectsCandidateBWhenBetter() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 30.0);
@@ -285,10 +321,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 20.0);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
@@ -305,10 +343,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
 		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 20.0);
 		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
@@ -322,10 +362,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectRequiresNonNullEAConfiguration() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
@@ -336,126 +378,175 @@ public class SelectiveRefinementTournamentSelectorTest {
 	public void selectRequiresNonNullPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		assertThrows(NullPointerException.class, () -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, null, fitnessScore));
+		assertThrows(NullPointerException.class,
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, null, fitnessScore));
 	}
 
 	@Test
 	public void selectRequiresNonNullFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(5);
 
-		assertThrows(NullPointerException.class, () -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, null));
+		assertThrows(NullPointerException.class,
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, null));
 	}
 
 	@Test
 	public void selectRequiresNonNegativeGeneration() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		assertThrows(IllegalArgumentException.class, () -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, -1L, 3, population, fitnessScore));
+		assertThrows(IllegalArgumentException.class,
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, -1L, 3, population, fitnessScore));
 	}
 
 	@Test
 	public void selectRequiresPositiveNumIndividuals() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		assertThrows(IllegalArgumentException.class, () -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 0, population, fitnessScore));
+		assertThrows(IllegalArgumentException.class,
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 0, population, fitnessScore));
 	}
 
 	@Test
 	public void selectRequiresMatchingPopulationAndFitnessSize() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, new Random());
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				new Random());
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0); // Size mismatch
 
-		assertThrows(IllegalArgumentException.class, () -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore));
+		assertThrows(IllegalArgumentException.class,
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore));
 	}
 
 	@Test
 	public void selectWithRefinementApplied() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 4, 0, 1); // Tournament selections
+		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections)
+		// Tournament 1: indices 1(20.0), 3(40.0) -> max is 40.0
+		// Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0
+		// Refinement selects lower fitness: 30.0 (refined selection)
+		// Tournament 3: indices 1(20.0), 4(50.0) -> max is 50.0
+		// Tournament 4: indices 2(30.0), 1(20.0) -> max is 30.0
+		// Refinement selects lower fitness: 30.0 (refined selection)
+		// Tournament 5: indices 0(10.0), 3(40.0) -> max is 40.0
+		// Tournament 6: indices 1(20.0), 2(30.0) -> max is 30.0
+		// Refinement selects lower fitness: 30.0 (refined selection)
+		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 0, 1, 4, 2, 1, 0, 3, 1, 2);
 		when(mockRandom.nextFloat()).thenReturn(0.3f, 0.3f, 0.3f); // Apply refinement (< 0.5)
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness()).reversed()) // Prefer lower fitness for refinement
+				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness())
+						.reversed()) // Prefer lower fitness for refinement
 				.refinementRatio(1.0f) // Always apply refinement
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		final Population<Double> result = selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
+		final Population<Double> result = selector
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
 
 		assertNotNull(result);
 		assertEquals(3, result.size());
-		// With refinement always applied, lower fitness should be preferred
-		// With refinement applied and reversed comparator, selections are based on actual behavior
-		assertEquals(20.0, result.getFitness(0)); // Actual result from refined selection
-		assertEquals(30.0, result.getFitness(1)); // Actual result from refined selection
-		assertEquals(10.0, result.getFitness(2)); // Actual result from refined selection
+		// With refinement always applied and reversed comparator, lower fitness values are preferred
+		assertEquals(30.0, result.getFitness(0)); // Refinement chooses 30.0 over 40.0
+		assertEquals(30.0, result.getFitness(1)); // Refinement chooses 30.0 over 50.0
+		assertEquals(30.0, result.getFitness(2)); // Refinement chooses 30.0 over 40.0
 	}
 
 	@Test
 	public void selectWithoutRefinement() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 4, 0, 1); // Tournament selections
+		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections)
+		// Tournament 1: indices 1(20.0), 3(40.0) -> max is 40.0 (fitness selection)
+		// Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0 (fitness selection)
+		// No refinement: fitness selects 40.0 (higher fitness wins)
+		// Tournament 3: indices 1(20.0), 4(50.0) -> max is 50.0 (fitness selection)
+		// Tournament 4: indices 2(30.0), 0(10.0) -> max is 30.0 (fitness selection)
+		// No refinement: fitness selects 50.0 (higher fitness wins)
+		// Tournament 5: indices 1(20.0), 2(30.0) -> max is 30.0 (fitness selection)
+		// Tournament 6: indices 3(40.0), 4(50.0) -> max is 50.0 (fitness selection)
+		// No refinement: fitness selects 50.0 (higher fitness wins)
+		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 0, 1, 4, 2, 0, 1, 2, 3, 4);
 		when(mockRandom.nextFloat()).thenReturn(0.7f, 0.7f, 0.7f); // Don't apply refinement (> 0.5)
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness()).reversed()) // Prefer lower fitness for refinement
+				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness())
+						.reversed()) // Prefer lower fitness for refinement
 				.refinementRatio(0.5f) // 50% chance of refinement
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
+				tournament,
+				mockRandom);
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
-		final Population<Double> result = selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
+		final Population<Double> result = selector
+				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
 
 		assertNotNull(result);
 		assertEquals(3, result.size());
 		// Without refinement, fitness-based tournament should select higher fitness
-		// Without refinement applied, standard fitness tournament should occur
-		assertEquals(20.0, result.getFitness(0)); // Actual result from fitness tournament
-		assertEquals(30.0, result.getFitness(1)); // Actual result from fitness tournament
-		assertEquals(10.0, result.getFitness(2)); // Actual result from fitness tournament
+		assertEquals(40.0, result.getFitness(0)); // Fitness tournament selects 40.0 over 30.0
+		assertEquals(50.0, result.getFitness(1)); // Fitness tournament selects 50.0 over 30.0
+		assertEquals(50.0, result.getFitness(2)); // Fitness tournament selects 50.0 over 30.0
 	}
 
 	@Test
 	public void selectWithMinimization() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 4); // Tournament selections
+		// Each tournament needs 2 random indices, we need 4 tournaments total (2 per selection, 2 selections)
+		// With MINIMIZE: fitness comparator is reversed, so lower fitness values win
+		// Tournament 1: indices 1(20.0), 3(40.0) -> min is 20.0 (minimization selection)
+		// Tournament 2: indices 2(30.0), 4(50.0) -> min is 30.0 (minimization selection)
+		// No refinement: fitness selects 20.0 (lower fitness wins in minimization)
+		// Tournament 3: indices 0(10.0), 2(30.0) -> min is 10.0 (minimization selection)
+		// Tournament 4: indices 1(20.0), 4(50.0) -> min is 20.0 (minimization selection)
+		// No refinement: fitness selects 10.0 (lower fitness wins in minimization)
+		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 4, 0, 2, 1, 4);
 		when(mockRandom.nextFloat()).thenReturn(0.7f, 0.7f); // Don't apply refinement
 
 		final EAConfiguration<Double> minimizingConfig = new EAConfiguration.Builder<Double>()
@@ -463,12 +554,11 @@ public class SelectiveRefinementTournamentSelectorTest {
 				.optimization(Optimization.MINIMIZE)
 				.build();
 
-		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
-				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual::<Double>fitness))
+		final var tournament = new SelectiveRefinementTournament.Builder<Double>().tournament(Tournament.of(2))
+				.refinementComparator(Comparator.comparing(Individual::fitness))
 				.refinementRatio(0.5f)
 				.build();
-		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
+		final var selector = new SelectiveRefinementTournamentSelector<>(tournament, mockRandom);
 		final List<Genotype> population = createTestPopulation(5);
 		final List<Double> fitnessScore = List.of(10.0, 20.0, 30.0, 40.0, 50.0);
 
@@ -477,9 +567,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 		assertNotNull(result);
 		assertEquals(2, result.size());
 		// With minimization, tournament should select lower fitness values
-		// With minimization, fitness tournament should select lower values
-		assertEquals(20.0, result.getFitness(0)); // Actual result with minimization
-		assertEquals(30.0, result.getFitness(1)); // Actual result with minimization
+		assertEquals(20.0, result.getFitness(0)); // Minimization tournament selects 20.0 over 30.0
+		assertEquals(10.0, result.getFitness(1)); // Minimization tournament selects 10.0 over 20.0
 	}
 
 	private List<Genotype> createTestPopulation(int size) {
