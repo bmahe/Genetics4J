@@ -129,10 +129,10 @@ We should observe better fitness over time as well as a containment of the popul
 
 ==== Double Tournaments
 
-Double Tournaments add some additional pressure to the selection process by combining two tournaments, one after the other:
+Double Tournament is a selection operator specific to genetic programming that adds a parsimony-based tournament to control bloat. This means we have two tournaments:
 
-* One tournament based on fitness
-* One tournament based on program size
+* One tournament based on fitness that will always execute
+* One final tournament based on program size that is applied based on a probability. Otherwise the final candidate is selected randomly
 
 The order of the tournaments didn't seem to matter by the authors of that method. However they did find that even using a program size tournament of 2 was too much pressure for the evolution process. To reduce that pressure, they made it probabilistic.
 
@@ -167,6 +167,43 @@ Here are some plots of an execution:
 image::bloat_issues_SymbolicRegressionWithDoubleTournament-frontier.png[Best Individuals over time]
 
 image::bloat_issues_SymbolicRegressionWithDoubleTournament-population_size.png[Population size over time]
+
+We should observe better fitness over time as well as a containment of the population size.
+
+
+==== Selective Refinement Tournaments
+
+Selective Refinement Tournament is a generation of the Double Tournament. This keeps the concept of having two tournaments, and simplifies how to define the probability where the second tournament applies.
+
+Since this method is very close to the Double Tournament, we should expect similar results
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/symbolicregression/SymbolicRegressionWithSRT.java[tags=compute_fitness]
+----
+
+The definition of the Selective Refinement Tournament is also straightforward:
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/symbolicregression/SymbolicRegressionWithSRT.java[tags=srt_tournament]
+----
+
+
+Here is the configuration we use:
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/symbolicregression/SymbolicRegressionWithSRT.java[tags=ea_config]
+----
+
+<1> We only use a program chromosome
+<2> We need to override the default replacement strategy to make use of our double tournament
+<3> We do want to minize the fitness as it means less errors from the individuals
+
+Here are some plots of an execution:
+
+image::bloat_issues_SymbolicRegressionWithSRT-frontier.png[Best Individuals over time]
+
+image::bloat_issues_SymbolicRegressionWithSRT-population_size.png[Population size over time]
 
 We should observe better fitness over time as well as a containment of the population size.
 
