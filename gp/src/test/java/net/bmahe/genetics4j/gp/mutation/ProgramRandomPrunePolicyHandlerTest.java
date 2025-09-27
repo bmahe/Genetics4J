@@ -46,7 +46,8 @@ public class ProgramRandomPrunePolicyHandlerTest {
 		final ProgramRandomPrune mutationPolicy = ProgramRandomPrune.of(0.12);
 
 		final ProgramRandomPrunePolicyHandler programRandomPrunePolicyHandler = new ProgramRandomPrunePolicyHandler(
-				random, programHelper);
+				random,
+				programHelper);
 
 		assertThrows(NullPointerException.class, () -> programRandomPrunePolicyHandler.canHandle(null, mutationPolicy));
 	}
@@ -57,7 +58,8 @@ public class ProgramRandomPrunePolicyHandlerTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		final ProgramRandomPrunePolicyHandler programRandomPrunePolicyHandler = new ProgramRandomPrunePolicyHandler(
-				random, programHelper);
+				random,
+				programHelper);
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 		assertThrows(NullPointerException.class,
@@ -71,7 +73,8 @@ public class ProgramRandomPrunePolicyHandlerTest {
 
 		final ProgramRandomPrune mutationPolicy = ProgramRandomPrune.of(0.12);
 		final ProgramRandomPrunePolicyHandler programRandomPrunePolicyHandler = new ProgramRandomPrunePolicyHandler(
-				random, programHelper);
+				random,
+				programHelper);
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 
@@ -87,7 +90,8 @@ public class ProgramRandomPrunePolicyHandlerTest {
 
 		final ProgramRandomPrune mutationPolicy = ProgramRandomPrune.of(0.12);
 		final ProgramRandomPrunePolicyHandler programRandomPrunePolicyHandler = new ProgramRandomPrunePolicyHandler(
-				random, programHelper);
+				random,
+				programHelper);
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 		final EAExecutionContext mockEaExecutionContext = mock(EAExecutionContext.class);

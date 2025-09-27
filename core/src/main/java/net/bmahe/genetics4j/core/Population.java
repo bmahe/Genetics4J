@@ -13,8 +13,8 @@ import org.apache.commons.lang3.Validate;
  * <p>A population is a collection of {@link Individual}s, each consisting of a genotype and its associated fitness.
  * This class provides methods to manage, access, and iterate over the individuals in the population.
  * 
- * <p>Populations are mutable and support adding individuals, either individually or in bulk from other populations.
- * The class maintains parallel lists of genotypes and fitnesses for efficient access.
+ * <p>Populations are mutable and support adding individuals, either individually or in bulk from other populations. The
+ * class maintains parallel lists of genotypes and fitnesses for efficient access.
  * 
  * @param <T> the type of the fitness values, must be comparable for selection operations
  * @see Individual
@@ -36,7 +36,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	/**
 	 * Creates a population with the specified genotypes and fitnesses.
 	 * 
-	 * @param _genotype the list of genotypes for the population
+	 * @param _genotype  the list of genotypes for the population
 	 * @param _fitnesses the list of fitness values corresponding to the genotypes
 	 * @throws IllegalArgumentException if genotypes or fitnesses are null, or if their sizes don't match
 	 */
@@ -56,7 +56,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * Adds an individual to the population by specifying its genotype and fitness separately.
 	 * 
 	 * @param genotype the genotype of the individual to add
-	 * @param fitness the fitness value of the individual to add
+	 * @param fitness  the fitness value of the individual to add
 	 * @throws IllegalArgumentException if genotype or fitness is null
 	 */
 	public void add(final Genotype genotype, final T fitness) {
@@ -212,8 +212,8 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	/**
 	 * Creates a new population with the specified genotypes and fitnesses.
 	 * 
-	 * @param <U> the type of the fitness values
-	 * @param _genotype the list of genotypes for the population
+	 * @param <U>        the type of the fitness values
+	 * @param _genotype  the list of genotypes for the population
 	 * @param _fitnesses the list of fitness values corresponding to the genotypes
 	 * @return a new population containing the specified genotypes and fitnesses
 	 * @throws IllegalArgumentException if genotypes or fitnesses are null, or if their sizes don't match
@@ -225,7 +225,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	/**
 	 * Creates a new population from a list of individuals.
 	 * 
-	 * @param <U> the type of the fitness values
+	 * @param <U>         the type of the fitness values
 	 * @param individuals the list of individuals to include in the population
 	 * @return a new population containing the specified individuals
 	 * @throws IllegalArgumentException if individuals list is null

@@ -9,20 +9,13 @@ import org.apache.commons.lang3.Validate;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 
 /**
- * Represents a genotype in an evolutionary algorithm, which is a collection of
- * chromosomes.
+ * Represents a genotype in an evolutionary algorithm, which is a collection of chromosomes.
  * 
- * <p>
- * A genotype encapsulates the complete genetic representation of an individual
- * solution,
- * consisting of one or more chromosomes that together define the individual's
- * characteristics.
- * Each chromosome may represent different aspects or components of the solution
- * space.
+ * <p>A genotype encapsulates the complete genetic representation of an individual solution, consisting of one or more
+ * chromosomes that together define the individual's characteristics. Each chromosome may represent different aspects or
+ * components of the solution space.
  * 
- * <p>
- * Genotypes are immutable once created and provide type-safe access to their
- * constituent chromosomes.
+ * <p>Genotypes are immutable once created and provide type-safe access to their constituent chromosomes.
  * 
  * @see Chromosome
  * @see Individual
@@ -82,8 +75,7 @@ public class Genotype {
 	 * 
 	 * @param index the index of the chromosome to retrieve (0-based)
 	 * @return the chromosome at the specified index
-	 * @throws IllegalArgumentException if index is negative or greater than or
-	 *                                  equal to the number of chromosomes
+	 * @throws IllegalArgumentException if index is negative or greater than or equal to the number of chromosomes
 	 */
 	public Chromosome getChromosome(final int index) {
 		Validate.isTrue(index >= 0);
@@ -100,8 +92,7 @@ public class Genotype {
 	 * @param clazz the class to cast the chromosome to
 	 * @return the chromosome at the specified index, cast to the specified type
 	 * @throws IllegalArgumentException if index is invalid or clazz is null
-	 * @throws ClassCastException       if the chromosome cannot be cast to the
-	 *                                  specified type
+	 * @throws ClassCastException       if the chromosome cannot be cast to the specified type
 	 */
 	public <T extends Chromosome> T getChromosome(final int index, Class<T> clazz) {
 		Validate.isTrue(index >= 0);

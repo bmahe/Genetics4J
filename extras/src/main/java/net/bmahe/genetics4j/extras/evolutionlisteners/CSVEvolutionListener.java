@@ -55,8 +55,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	}
 
 	/**
-	 * Whether or not the CSV writer has auto flush enabled. Defaults to
-	 * {@value #DEFAULT_AUTO_FLUSH}
+	 * Whether or not the CSV writer has auto flush enabled. Defaults to {@value #DEFAULT_AUTO_FLUSH}
 	 *
 	 * @return
 	 */
@@ -66,8 +65,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	}
 
 	/**
-	 * User defined function to provide some additional information when computing
-	 * the value to write. Defaults to null
+	 * User defined function to provide some additional information when computing the value to write. Defaults to null
 	 *
 	 * @return
 	 */
@@ -77,8 +75,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	}
 
 	/**
-	 * How many generations to skip between each writes. Defaults to writing every
-	 * generations
+	 * How many generations to skip between each writes. Defaults to writing every generations
 	 *
 	 * @return
 	 */
@@ -88,8 +85,8 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	}
 
 	/**
-	 * Users can supply an optional set of filters to control which individuals get
-	 * written and in which order. Default to have no impact.
+	 * Users can supply an optional set of filters to control which individuals get written and in which order. Default
+	 * to have no impact.
 	 *
 	 * @return
 	 */
@@ -107,8 +104,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	public abstract String filename();
 
 	/**
-	 * List of Column Extractors. They specify how and what to write from each
-	 * individual at a given generation
+	 * List of Column Extractors. They specify how and what to write from each individual at a given generation
 	 *
 	 * @return
 	 */
@@ -217,7 +213,8 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 		csvEvolutionListenerBuilder.filename(filename)
 				.evolutionContextSupplier(evolutionContextSupplier)
 				.addAllColumnExtractors(columnExtractors)
-				.filter(stream -> stream.sorted((a, b) -> comparator.reversed().compare(a.fitness(), b.fitness()))
+				.filter(stream -> stream.sorted((a, b) -> comparator.reversed()
+						.compare(a.fitness(), b.fitness()))
 						.limit(topN));
 
 		return csvEvolutionListenerBuilder.build();
@@ -231,7 +228,8 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 		csvEvolutionListenerBuilder.filename(filename)
 				.evolutionContextSupplier(evolutionContextSupplier)
 				.addAllColumnExtractors(columnExtractors)
-				.filter(stream -> stream.sorted(Comparator.comparing(EvolutionStep::fitness)).limit(topN));
+				.filter(stream -> stream.sorted(Comparator.comparing(EvolutionStep::fitness))
+						.limit(topN));
 
 		return csvEvolutionListenerBuilder.build();
 	}

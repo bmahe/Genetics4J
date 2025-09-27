@@ -17,13 +17,11 @@ import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 
 /**
- * Wrapper around {@link net.bmahe.genetics4j.core.Fitness} for computing the
- * fitness of a population
- * <p>
- * In order to leverage multi-core systems and speed up computations, the
- * population will be split according to the number of partitions defined in
- * {@link net.bmahe.genetics4j.core.EASystemnet.bmahe.genetics4j.core.spec.EAExecutionContext#numberOfPartitions()}
- * and processed concurrently
+ * Wrapper around {@link net.bmahe.genetics4j.core.Fitness} for computing the fitness of a population
+ * <p>In order to leverage multi-core systems and speed up computations, the population will be split according to the
+ * number of partitions defined in
+ * {@link net.bmahe.genetics4j.core.EASystemnet.bmahe.genetics4j.core.spec.EAExecutionContext#numberOfPartitions()} and
+ * processed concurrently
  * 
  * @param <T>
  */

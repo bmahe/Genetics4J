@@ -51,7 +51,10 @@ public abstract class DoubleChromosomeSpec implements ChromosomeSpec {
 
 		final var doubleChromosomeSpecBuilder = new ImmutableDoubleChromosomeSpec.Builder();
 
-		doubleChromosomeSpecBuilder.size(size).minValue(minValue).maxValue(maxValue).distribution(distribution);
+		doubleChromosomeSpecBuilder.size(size)
+				.minValue(minValue)
+				.maxValue(maxValue)
+				.distribution(distribution);
 
 		return doubleChromosomeSpecBuilder.build();
 	}

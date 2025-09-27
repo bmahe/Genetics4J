@@ -3,7 +3,8 @@ package net.bmahe.genetics4j.gpu.opencl.model;
 import org.immutables.value.Value;
 
 /**
- * Represents kernel-specific execution characteristics and resource requirements for an OpenCL kernel on a specific device.
+ * Represents kernel-specific execution characteristics and resource requirements for an OpenCL kernel on a specific
+ * device.
  * 
  * <p>KernelInfo encapsulates the device-specific compilation and execution characteristics of an OpenCL kernel,
  * providing essential information for optimal work group configuration and resource allocation in GPU-accelerated
@@ -13,7 +14,8 @@ import org.immutables.value.Value;
  * <ul>
  * <li><strong>Work group constraints</strong>: Maximum and preferred work group sizes for efficient execution</li>
  * <li><strong>Memory usage</strong>: Local and private memory requirements per work-item</li>
- * <li><strong>Performance optimization</strong>: Preferred work group size multiples for optimal resource utilization</li>
+ * <li><strong>Performance optimization</strong>: Preferred work group size multiples for optimal resource
+ * utilization</li>
  * <li><strong>Resource validation</strong>: Constraints for validating kernel launch parameters</li>
  * </ul>
  * 
@@ -26,6 +28,7 @@ import org.immutables.value.Value;
  * </ul>
  * 
  * <p>Common usage patterns for kernel configuration:
+ * 
  * <pre>{@code
  * // Query kernel information after compilation
  * KernelInfo kernelInfo = kernelInfoReader.read(deviceId, kernel, "fitness_evaluation");
@@ -43,8 +46,15 @@ import org.immutables.value.Value;
  * long totalPrivateMem = kernelInfo.privateMemSize() * populationSize;
  * 
  * // Configure kernel execution with validated parameters
- * clEnqueueNDRangeKernel(commandQueue, kernel, 1, null, 
- *     new long[]{populationSize}, new long[]{optimalWorkGroupSize}, 0, null, null);
+ * clEnqueueNDRangeKernel(commandQueue,
+ * 		kernel,
+ * 		1,
+ * 		null,
+ * 		new long[] { populationSize },
+ * 		new long[] { optimalWorkGroupSize },
+ * 		0,
+ * 		null,
+ * 		null);
  * }</pre>
  * 
  * <p>Performance optimization workflow:
@@ -89,9 +99,9 @@ public interface KernelInfo {
 	/**
 	 * Returns the maximum work group size that can be used when executing this kernel on the device.
 	 * 
-	 * <p>This value represents the maximum number of work-items that can be in a work group when
-	 * executing this specific kernel on the target device. It may be smaller than the device's
-	 * general maximum work group size due to kernel-specific resource requirements.
+	 * <p>This value represents the maximum number of work-items that can be in a work group when executing this specific
+	 * kernel on the target device. It may be smaller than the device's general maximum work group size due to
+	 * kernel-specific resource requirements.
 	 * 
 	 * @return the maximum work group size for this kernel
 	 */
@@ -100,9 +110,8 @@ public interface KernelInfo {
 	/**
 	 * Returns the preferred work group size multiple for optimal kernel execution performance.
 	 * 
-	 * <p>For optimal performance, the work group size should be a multiple of this value.
-	 * This represents the native vector width or wavefront size of the device and helps
-	 * achieve better resource utilization and memory coalescing.
+	 * <p>For optimal performance, the work group size should be a multiple of this value. This represents the native
+	 * vector width or wavefront size of the device and helps achieve better resource utilization and memory coalescing.
 	 * 
 	 * @return the preferred work group size multiple for performance optimization
 	 */
@@ -111,10 +120,9 @@ public interface KernelInfo {
 	/**
 	 * Returns the amount of local memory in bytes used by this kernel.
 	 * 
-	 * <p>Local memory is shared among all work-items in a work group and includes both
-	 * statically allocated local variables and dynamically allocated local memory passed
-	 * as kernel arguments. This value is used to validate that the total local memory
-	 * usage doesn't exceed the device's local memory capacity.
+	 * <p>Local memory is shared among all work-items in a work group and includes both statically allocated local
+	 * variables and dynamically allocated local memory passed as kernel arguments. This value is used to validate that
+	 * the total local memory usage doesn't exceed the device's local memory capacity.
 	 * 
 	 * @return the local memory usage in bytes per work group
 	 */
@@ -123,9 +131,9 @@ public interface KernelInfo {
 	/**
 	 * Returns the minimum amount of private memory in bytes used by each work-item.
 	 * 
-	 * <p>Private memory is individual to each work-item and includes local variables,
-	 * function call stacks, and other per-work-item data. This value helps estimate
-	 * the total memory footprint when launching kernels with large work group sizes.
+	 * <p>Private memory is individual to each work-item and includes local variables, function call stacks, and other
+	 * per-work-item data. This value helps estimate the total memory footprint when launching kernels with large work
+	 * group sizes.
 	 * 
 	 * @return the private memory usage in bytes per work-item
 	 */

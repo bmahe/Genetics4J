@@ -6,10 +6,9 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
 /**
  * Interface for handling parent comparison strategies during NEAT genetic crossover.
  * 
- * <p>ParentComparisonHandler defines the contract for comparing two parent chromosomes
- * to determine which should be considered "chosen" (typically the fitter parent) and
- * which should be considered "other" (typically the less fit parent) for inheritance
- * decisions during NEAT crossover operations.
+ * <p>ParentComparisonHandler defines the contract for comparing two parent chromosomes to determine which should be
+ * considered "chosen" (typically the fitter parent) and which should be considered "other" (typically the less fit
+ * parent) for inheritance decisions during NEAT crossover operations.
  * 
  * <p>Purpose in NEAT crossover:
  * <ul>
@@ -28,29 +27,29 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
  * </ul>
  * 
  * <p>Common implementation patterns:
+ * 
  * <pre>{@code
  * // Simple fitness-based comparison handler
  * public class FitnessComparisonHandler implements ParentComparisonHandler {
- *     
- *     public boolean canHandle(ParentComparisonPolicy policy) {
- *         return policy instanceof FitnessComparison;
- *     }
- *     
- *     public ChosenOtherChromosome compare(ParentComparisonPolicy policy, 
- *             NeatChromosome first, NeatChromosome second, int fitnessComparison) {
- *         if (fitnessComparison >= 0) {
- *             return new ChosenOtherChromosome(first, second);  // First is fitter
- *         } else {
- *             return new ChosenOtherChromosome(second, first); // Second is fitter
- *         }
- *     }
+ * 
+ * 	public boolean canHandle(ParentComparisonPolicy policy) {
+ * 		return policy instanceof FitnessComparison;
+ * 	}
+ * 
+ * 	public ChosenOtherChromosome compare(ParentComparisonPolicy policy, NeatChromosome first, NeatChromosome second,
+ * 			int fitnessComparison) {
+ * 		if (fitnessComparison >= 0) {
+ * 			return new ChosenOtherChromosome(first, second); // First is fitter
+ * 		} else {
+ * 			return new ChosenOtherChromosome(second, first); // Second is fitter
+ * 		}
+ * 	}
  * }
  * 
  * // Usage in crossover
  * ParentComparisonHandler handler = new FitnessComparisonHandler();
- * ChosenOtherChromosome result = handler.compare(
- *     policy, parent1, parent2, fitnessComparator.compare(fitness1, fitness2)
- * );
+ * ChosenOtherChromosome result = handler
+ * 		.compare(policy, parent1, parent2, fitnessComparator.compare(fitness1, fitness2));
  * NeatChromosome chosenParent = result.chosen();
  * NeatChromosome otherParent = result.other();
  * }</pre>
@@ -81,9 +80,8 @@ public interface ParentComparisonHandler {
 	/**
 	 * Determines whether this handler can process the given parent comparison policy.
 	 * 
-	 * <p>This method allows the handler registry to determine which handler is appropriate
-	 * for a given comparison policy type, enabling polymorphic behavior in the crossover
-	 * process.
+	 * <p>This method allows the handler registry to determine which handler is appropriate for a given comparison policy
+	 * type, enabling polymorphic behavior in the crossover process.
 	 * 
 	 * @param parentComparisonPolicy the comparison policy to check
 	 * @return true if this handler can process the policy, false otherwise
@@ -93,17 +91,18 @@ public interface ParentComparisonHandler {
 	/**
 	 * Compares two parent chromosomes and determines which should be chosen for preferred inheritance.
 	 * 
-	 * <p>This method analyzes the two parent chromosomes and their relative fitness to determine
-	 * which parent should be considered "chosen" (typically the fitter parent) and which should
-	 * be "other" for the purposes of biased gene inheritance during crossover.
+	 * <p>This method analyzes the two parent chromosomes and their relative fitness to determine which parent should be
+	 * considered "chosen" (typically the fitter parent) and which should be "other" for the purposes of biased gene
+	 * inheritance during crossover.
 	 * 
-	 * <p>The fitness comparison parameter provides the result of comparing the parents' fitness
-	 * values: positive if first is fitter, negative if second is fitter, zero if equal.
+	 * <p>The fitness comparison parameter provides the result of comparing the parents' fitness values: positive if
+	 * first is fitter, negative if second is fitter, zero if equal.
 	 * 
 	 * @param parentComparisonPolicy the comparison policy defining the comparison strategy
-	 * @param first the first parent chromosome
-	 * @param second the second parent chromosome
-	 * @param fitnessComparison result of fitness comparison (positive: first fitter, negative: second fitter, zero: equal)
+	 * @param first                  the first parent chromosome
+	 * @param second                 the second parent chromosome
+	 * @param fitnessComparison      result of fitness comparison (positive: first fitter, negative: second fitter, zero:
+	 *                               equal)
 	 * @return ChosenOtherChromosome containing the chosen parent and other parent
 	 */
 	ChosenOtherChromosome compare(final ParentComparisonPolicy parentComparisonPolicy, final NeatChromosome first,

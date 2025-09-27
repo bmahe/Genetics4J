@@ -15,39 +15,24 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 /**
  * Evolution listener that logs the top N individuals from each generation.
  *
- * <p>
- * This listener provides detailed logging of the best-performing individuals
- * during evolution,
- * allowing for real-time monitoring of algorithm progress and population
- * quality. It supports
- * configurable logging frequency, custom fitness comparators, and
- * pretty-printing of genotypes.
+ * <p>This listener provides detailed logging of the best-performing individuals during evolution, allowing for
+ * real-time monitoring of algorithm progress and population quality. It supports configurable logging frequency, custom
+ * fitness comparators, and pretty-printing of genotypes.
  *
- * <p>
- * Key features:
+ * <p>Key features:
  * <ul>
- * <li><strong>Top-N logging</strong>: Configurable number of best individuals
- * to log per generation</li>
- * <li><strong>Skip functionality</strong>: Optional generation skipping to
- * reduce log volume</li>
- * <li><strong>Custom comparators</strong>: Override default fitness comparison
- * logic</li>
- * <li><strong>Pretty printing</strong>: Customizable genotype display
- * formatting</li>
- * <li><strong>Automatic sorting</strong>: Uses EA configuration's fitness
- * comparator when none provided</li>
+ * <li><strong>Top-N logging</strong>: Configurable number of best individuals to log per generation</li>
+ * <li><strong>Skip functionality</strong>: Optional generation skipping to reduce log volume</li>
+ * <li><strong>Custom comparators</strong>: Override default fitness comparison logic</li>
+ * <li><strong>Pretty printing</strong>: Customizable genotype display formatting</li>
+ * <li><strong>Automatic sorting</strong>: Uses EA configuration's fitness comparator when none provided</li>
  * </ul>
  *
- * <p>
- * The listener automatically adapts to the fitness comparison strategy defined
- * in the EA
- * configuration during the {@code preEvaluation} phase. If a custom comparator
- * is provided
- * during construction, it will be used instead of the configuration's
- * comparator.
+ * <p>The listener automatically adapts to the fitness comparison strategy defined in the EA configuration during the
+ * {@code preEvaluation} phase. If a custom comparator is provided during construction, it will be used instead of the
+ * configuration's comparator.
  *
- * <p>
- * Usage examples:
+ * <p>Usage examples:
  *
  * <pre>{@code
  * // Basic usage - log top 5 individuals every generation
@@ -66,11 +51,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * EvolutionListener<Double> minLogger = new EvolutionListenerLogTopN<>(logger, 5, 0, minimizer, null);
  * }</pre>
  *
- * <p>
- * Thread safety: This listener is thread-safe and can be used in parallel
- * evolution contexts.
- * The logger instance should be thread-safe (Log4j loggers are thread-safe by
- * default).
+ * <p>Thread safety: This listener is thread-safe and can be used in parallel evolution contexts. The logger instance
+ * should be thread-safe (Log4j loggers are thread-safe by default).
  *
  * @param <T> the type of fitness values, must be Comparable
  * @see EvolutionListener
@@ -92,14 +74,11 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	 * Constructs a new EvolutionListenerLogTopN with full configuration options.
 	 *
 	 * @param _logger         the Log4j logger instance to use for output
-	 * @param _topN           the number of top individuals to log each generation
-	 *                        (must be > 0)
-	 * @param _skipN          the number of generations to skip between logging (0 =
-	 *                        log every generation, must be >= 0)
-	 * @param _userComparator custom fitness comparator for sorting individuals, or
-	 *                        null to use EA configuration's comparator
-	 * @param _prettyPrinter  function to format genotype display, or null to use
-	 *                        default toString()
+	 * @param _topN           the number of top individuals to log each generation (must be > 0)
+	 * @param _skipN          the number of generations to skip between logging (0 = log every generation, must be >= 0)
+	 * @param _userComparator custom fitness comparator for sorting individuals, or null to use EA configuration's
+	 *                        comparator
+	 * @param _prettyPrinter  function to format genotype display, or null to use default toString()
 	 * @throws NullPointerException     if _logger is null
 	 * @throws IllegalArgumentException if _topN <= 0 or _skipN < 0
 	 */
@@ -117,19 +96,14 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	}
 
 	/**
-	 * Constructs a new EvolutionListenerLogTopN with default formatting and
-	 * comparison.
+	 * Constructs a new EvolutionListenerLogTopN with default formatting and comparison.
 	 *
-	 * <p>
-	 * This convenience constructor uses the EA configuration's fitness comparator
-	 * and
-	 * default toString() formatting for genotypes.
+	 * <p>This convenience constructor uses the EA configuration's fitness comparator and default toString() formatting
+	 * for genotypes.
 	 *
 	 * @param _logger the Log4j logger instance to use for output
-	 * @param _topN   the number of top individuals to log each generation (must be
-	 *                > 0)
-	 * @param _skipN  the number of generations to skip between logging (0 = log
-	 *                every generation, must be >= 0)
+	 * @param _topN   the number of top individuals to log each generation (must be > 0)
+	 * @param _skipN  the number of generations to skip between logging (0 = log every generation, must be >= 0)
 	 * @throws NullPointerException     if _logger is null
 	 * @throws IllegalArgumentException if _topN <= 0 or _skipN < 0
 	 */
@@ -138,25 +112,16 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	}
 
 	/**
-	 * Initializes the listener with EA configuration and sets up the fitness
-	 * comparator.
+	 * Initializes the listener with EA configuration and sets up the fitness comparator.
 	 *
-	 * <p>
-	 * This method is called before evolution begins to provide access to the EA
-	 * configuration.
-	 * The listener uses this information to determine the appropriate fitness
-	 * comparison strategy.
-	 * If a custom comparator was provided during construction, it takes precedence
-	 * over the
-	 * configuration's comparator.
+	 * <p>This method is called before evolution begins to provide access to the EA configuration. The listener uses this
+	 * information to determine the appropriate fitness comparison strategy. If a custom comparator was provided during
+	 * construction, it takes precedence over the configuration's comparator.
 	 *
-	 * <p>
-	 * The resulting comparator is reversed to ensure that the "best" individuals
-	 * (highest fitness
-	 * according to the comparator) are sorted first in the top-N listing.
+	 * <p>The resulting comparator is reversed to ensure that the "best" individuals (highest fitness according to the
+	 * comparator) are sorted first in the top-N listing.
 	 *
-	 * @param eaConfiguration the EA configuration containing fitness comparison
-	 *                        logic
+	 * @param eaConfiguration the EA configuration containing fitness comparison logic
 	 * @throws NullPointerException if eaConfiguration is null
 	 */
 	@Override
@@ -171,21 +136,13 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	/**
 	 * Logs the top N individuals for the current generation.
 	 *
-	 * <p>
-	 * This method is called after each generation to log the best-performing
-	 * individuals.
-	 * The behavior is controlled by the skipN parameter - if skipN > 0, logging
-	 * only occurs
-	 * when the generation number is divisible by skipN.
+	 * <p>This method is called after each generation to log the best-performing individuals. The behavior is controlled
+	 * by the skipN parameter - if skipN > 0, logging only occurs when the generation number is divisible by skipN.
 	 *
-	 * <p>
-	 * The method sorts all individuals by fitness using the configured comparator
-	 * and logs
-	 * the top N results with their fitness values and formatted genotype
-	 * representations.
+	 * <p>The method sorts all individuals by fitness using the configured comparator and logs the top N results with
+	 * their fitness values and formatted genotype representations.
 	 *
-	 * <p>
-	 * Output format:
+	 * <p>Output format:
 	 * 
 	 * <pre>
 	 * Top {N} individuals at generation {generation}
@@ -197,8 +154,7 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	 * @param generation the current generation number (0-based)
 	 * @param population the list of genotypes in the current generation
 	 * @param fitness    the list of fitness values corresponding to each genotype
-	 * @param isDone     whether the evolution has completed (not used by this
-	 *                   implementation)
+	 * @param isDone     whether the evolution has completed (not used by this implementation)
 	 * @throws IllegalStateException if preEvaluation has not been called
 	 */
 	@Override

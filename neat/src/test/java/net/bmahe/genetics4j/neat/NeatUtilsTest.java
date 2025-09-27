@@ -54,12 +54,7 @@ public class NeatUtilsTest {
 	@Test
 	public void computeForwardLinks() {
 
-		//
-		// 0 ----|
-		// ______3 -----> 4 ----> 2
-		// 1 ----|
-		//
-		//
+		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
 		List<Connection> connections = List.of(Connection.of(0, 3, 0.2f, true, 0),
 				Connection.of(3, 4, -0.2f, true, 0),
@@ -135,12 +130,7 @@ public class NeatUtilsTest {
 	@Test
 	public void computeBackwardLinks() {
 
-		//
-		// 0 ----|
-		// ______3 -----> 4 ----> 2
-		// 1 ----|
-		//
-		//
+		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
 		List<Connection> connections = List.of(Connection.of(0, 3, 0.2f, true, 0),
 				Connection.of(3, 4, -0.2f, true, 0),
@@ -216,12 +206,7 @@ public class NeatUtilsTest {
 	@Test
 	public void computeBackwardConnections() {
 
-		//
-		// 0 ----|
-		// ______3 -----> 4 ----> 2
-		// 1 ----|
-		//
-		//
+		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
 		List<Connection> connections = List.of(Connection.of(0, 3, 0.2f, true, 0),
 				Connection.of(3, 4, -0.2f, true, 0),
@@ -277,17 +262,7 @@ public class NeatUtilsTest {
 	@Test
 	public void computeDeadNodes() {
 
-		//
-		// _______-----> 9 ----> 10
-		// _______|
-		// 0 ----|
-		// ______|
-		// ______3 -----> 4 ----> 2
-		// 1 ----|
-		//
-		// 5 ----> 6
-		// <----
-		//
+		// _______-----> 9 ----> 10 _______| 0 ----| ______| ______3 -----> 4 ----> 2 1 ----| 5 ----> 6 <----
 
 		List<Connection> connections = List.of(Connection.of(0, 3, 0.2f, true, 0),
 				Connection.of(3, 4, -0.2f, true, 0),

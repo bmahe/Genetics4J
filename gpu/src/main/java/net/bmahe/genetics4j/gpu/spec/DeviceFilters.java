@@ -10,11 +10,12 @@ import net.bmahe.genetics4j.gpu.opencl.model.Device;
 import net.bmahe.genetics4j.gpu.opencl.model.DeviceType;
 
 /**
- * Utility class providing predicate-based filters for selecting OpenCL devices in GPU-accelerated evolutionary algorithms.
+ * Utility class providing predicate-based filters for selecting OpenCL devices in GPU-accelerated evolutionary
+ * algorithms.
  * 
- * <p>DeviceFilters offers a fluent API for creating device selection criteria based on device characteristics
- * such as type, capabilities, and performance metrics. These filters are used to automatically select
- * appropriate OpenCL devices for GPU-accelerated evolutionary algorithm execution.
+ * <p>DeviceFilters offers a fluent API for creating device selection criteria based on device characteristics such as
+ * type, capabilities, and performance metrics. These filters are used to automatically select appropriate OpenCL
+ * devices for GPU-accelerated evolutionary algorithm execution.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -25,6 +26,7 @@ import net.bmahe.genetics4j.gpu.opencl.model.DeviceType;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Select GPU devices only
  * Predicate<Device> gpuFilter = DeviceFilters.ofGPU();
@@ -33,22 +35,18 @@ import net.bmahe.genetics4j.gpu.opencl.model.DeviceType;
  * Predicate<Device> cpuFilter = DeviceFilters.ofCPU();
  * 
  * // Select GPU or accelerator devices
- * Predicate<Device> computeFilter = DeviceFilters.or(
- *     DeviceFilters.ofGPU(),
- *     DeviceFilters.ofType(DeviceType.ACCELERATOR)
- * );
+ * Predicate<Device> computeFilter = DeviceFilters.or(DeviceFilters.ofGPU(),
+ * 		DeviceFilters.ofType(DeviceType.ACCELERATOR));
  * 
  * // Select high-performance GPU devices
- * Predicate<Device> highPerformanceGPU = DeviceFilters.and(
- *     DeviceFilters.ofGPU(),
- *     device -> device.maxComputeUnits() >= 8,
- *     device -> device.maxWorkGroupSize() >= 256
- * );
+ * Predicate<Device> highPerformanceGPU = DeviceFilters.and(DeviceFilters.ofGPU(),
+ * 		device -> device.maxComputeUnits() >= 8,
+ * 		device -> device.maxWorkGroupSize() >= 256);
  * 
  * // Apply filter to device selection
  * GPUEAExecutionContext context = GPUEAExecutionContext.builder()
- *     .deviceFilters(gpuFilter)
- *     .build();
+ * 		.deviceFilters(gpuFilter)
+ * 		.build();
  * }</pre>
  * 
  * <p>Device selection workflow:

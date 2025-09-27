@@ -62,7 +62,9 @@ public class DoubleChromosomeCreepMutationHandler implements ChromosomeMutationH
 			newValues[alleleFlipIndex] = minValue;
 		}
 
-		return new DoubleChromosome(doubleChromosome.getSize(), doubleChromosome.getMinValue(),
-				doubleChromosome.getMaxValue(), newValues);
+		return new DoubleChromosome(doubleChromosome.getSize(),
+				doubleChromosome.getMinValue(),
+				doubleChromosome.getMaxValue(),
+				newValues);
 	}
 }

@@ -46,7 +46,9 @@ public class IntChromosomeRandomMutationHandler implements ChromosomeMutationHan
 		newValues[alleleFlipIndex] = randomGenerator.nextInt(intChromosome.getMaxValue() - intChromosome.getMinValue())
 				+ intChromosome.getMinValue();
 
-		return new IntChromosome(intChromosome.getSize(), intChromosome.getMinValue(), intChromosome.getMaxValue(),
+		return new IntChromosome(intChromosome.getSize(),
+				intChromosome.getMinValue(),
+				intChromosome.getMaxValue(),
 				newValues);
 	}
 }

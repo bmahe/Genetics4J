@@ -14,8 +14,7 @@ import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.spec.EAConfigurationBulkAsync;
 
 /**
- * Wrapper around {@link net.bmahe.genetics4j.core.FitnessBulkAsync} for
- * computing the fitness of a population
+ * Wrapper around {@link net.bmahe.genetics4j.core.FitnessBulkAsync} for computing the fitness of a population
  *
  * @param <T>
  */

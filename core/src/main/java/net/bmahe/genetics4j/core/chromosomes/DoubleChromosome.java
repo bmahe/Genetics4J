@@ -6,11 +6,12 @@ import java.util.Objects;
 import org.apache.commons.lang3.Validate;
 
 /**
- * A chromosome implementation that represents genetic information as an array of double-precision floating-point values.
+ * A chromosome implementation that represents genetic information as an array of double-precision floating-point
+ * values.
  * 
- * <p>DoubleChromosome is ideal for continuous optimization problems where solutions can be encoded as
- * real-valued vectors. This chromosome type provides high precision for numerical optimization tasks
- * and is commonly used in function optimization, neural network weight evolution, and parameter tuning.
+ * <p>DoubleChromosome is ideal for continuous optimization problems where solutions can be encoded as real-valued
+ * vectors. This chromosome type provides high precision for numerical optimization tasks and is commonly used in
+ * function optimization, neural network weight evolution, and parameter tuning.
  * 
  * <p>This chromosome type is particularly suitable for:
  * <ul>
@@ -62,13 +63,12 @@ public class DoubleChromosome implements Chromosome {
 	/**
 	 * Creates a new double chromosome with the specified parameters and values.
 	 * 
-	 * @param _size the number of double values in this chromosome
+	 * @param _size     the number of double values in this chromosome
 	 * @param _minValue the minimum allowed value for any double in this chromosome
 	 * @param _maxValue the maximum allowed value for any double in this chromosome
-	 * @param _values the array of double values for this chromosome
-	 * @throws IllegalArgumentException if size is not positive, if minValue > maxValue,
-	 *                                  if values array is null, or if the array length
-	 *                                  doesn't match the specified size
+	 * @param _values   the array of double values for this chromosome
+	 * @throws IllegalArgumentException if size is not positive, if minValue > maxValue, if values array is null, or if
+	 *                                  the array length doesn't match the specified size
 	 */
 	public DoubleChromosome(final int _size, final double _minValue, final double _maxValue, final double[] _values) {
 		Validate.isTrue(_size > 0);
@@ -130,8 +130,7 @@ public class DoubleChromosome implements Chromosome {
 	/**
 	 * Returns a copy of the double values in this chromosome.
 	 * 
-	 * <p>The returned array is a defensive copy; modifications to it will not
-	 * affect this chromosome.
+	 * <p>The returned array is a defensive copy; modifications to it will not affect this chromosome.
 	 * 
 	 * @return a copy of the double values array
 	 */

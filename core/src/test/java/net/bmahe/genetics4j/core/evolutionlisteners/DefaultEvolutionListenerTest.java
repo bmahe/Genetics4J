@@ -78,11 +78,8 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010"),
-				createTestGenotype("111")
-		);
+		List<Genotype> population = Arrays
+				.asList(createTestGenotype("101"), createTestGenotype("010"), createTestGenotype("111"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8);
 
 		listener.onEvolution(0, population, fitness, false);
@@ -99,12 +96,10 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2);
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"),
 				createTestGenotype("010"),
 				createTestGenotype("111"),
-				createTestGenotype("000")
-		);
+				createTestGenotype("000"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8, 0.5);
 
 		listener.onEvolution(5, population, fitness, false);
@@ -173,11 +168,8 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, 0, reverseComparator, null);
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010"),
-				createTestGenotype("111")
-		);
+		List<Genotype> population = Arrays
+				.asList(createTestGenotype("101"), createTestGenotype("010"), createTestGenotype("111"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8);
 
 		listener.onEvolution(0, population, fitness, false);
@@ -201,8 +193,7 @@ public class DefaultEvolutionListenerTest {
 		List<Double> fitness = Arrays.asList(3.5);
 
 		// Should throw when preEvaluation was not called
-		assertThrows(NullPointerException.class,
-				() -> listener.onEvolution(0, population, fitness, false));
+		assertThrows(NullPointerException.class, () -> listener.onEvolution(0, population, fitness, false));
 	}
 
 	@Test
@@ -216,7 +207,8 @@ public class DefaultEvolutionListenerTest {
 		listener.onEvolution(0, population, fitness, false);
 
 		String output = getCapturedOutput();
-		String currentThreadName = Thread.currentThread().getName();
+		String currentThreadName = Thread.currentThread()
+				.getName();
 		assert output.contains("[" + currentThreadName + "]");
 	}
 
@@ -240,10 +232,7 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<String> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010")
-		);
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010"));
 		List<String> fitness = Arrays.asList("good", "excellent");
 
 		listener.onEvolution(0, population, fitness, false);
@@ -303,10 +292,8 @@ public class DefaultEvolutionListenerTest {
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
 		List<Double> fitness = Arrays.asList(3.5);
 
-		assertThrows(NullPointerException.class,
-				() -> listener.onEvolution(0, null, fitness, false));
-		assertThrows(NullPointerException.class,
-				() -> listener.onEvolution(0, population, null, false));
+		assertThrows(NullPointerException.class, () -> listener.onEvolution(0, null, fitness, false));
+		assertThrows(NullPointerException.class, () -> listener.onEvolution(0, population, null, false));
 	}
 
 	@Test
@@ -314,10 +301,8 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(10); // topN = 10
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010")
-		); // population size = 2
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010")); // population
+																																			// size = 2
 		List<Double> fitness = Arrays.asList(3.5, 1.2);
 
 		listener.onEvolution(0, population, fitness, false);
@@ -352,14 +337,8 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<CustomFitness> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010")
-		);
-		List<CustomFitness> fitness = Arrays.asList(
-				new CustomFitness(10),
-				new CustomFitness(5)
-		);
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010"));
+		List<CustomFitness> fitness = Arrays.asList(new CustomFitness(10), new CustomFitness(5));
 
 		listener.onEvolution(0, population, fitness, false);
 
@@ -400,10 +379,7 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2, 1, customComparator, customPrinter);
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(
-				createTestGenotype("101"),
-				createTestGenotype("010")
-		);
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2);
 
 		listener.onEvolution(0, population, fitness, false);

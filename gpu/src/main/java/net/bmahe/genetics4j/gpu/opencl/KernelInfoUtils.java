@@ -10,9 +10,9 @@ import org.jocl.cl_kernel;
 /**
  * Utility class providing convenient methods for querying OpenCL kernel work group information.
  * 
- * <p>KernelInfoUtils encapsulates the low-level OpenCL API calls required for retrieving kernel-specific
- * execution characteristics on target devices. This information is essential for optimizing kernel
- * launch parameters and ensuring efficient resource utilization in GPU-accelerated evolutionary algorithms.
+ * <p>KernelInfoUtils encapsulates the low-level OpenCL API calls required for retrieving kernel-specific execution
+ * characteristics on target devices. This information is essential for optimizing kernel launch parameters and ensuring
+ * efficient resource utilization in GPU-accelerated evolutionary algorithms.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -23,20 +23,18 @@ import org.jocl.cl_kernel;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Query kernel work group characteristics
- * long maxWorkGroupSize = KernelInfoUtils.getKernelWorkGroupInfoLong(
- *     deviceId, kernel, CL.CL_KERNEL_WORK_GROUP_SIZE);
+ * long maxWorkGroupSize = KernelInfoUtils.getKernelWorkGroupInfoLong(deviceId, kernel, CL.CL_KERNEL_WORK_GROUP_SIZE);
  * 
- * long preferredMultiple = KernelInfoUtils.getKernelWorkGroupInfoLong(
- *     deviceId, kernel, CL.CL_KERNEL_PREFERRED_WORK_GROUP_SIZE_MULTIPLE);
+ * long preferredMultiple = KernelInfoUtils
+ * 		.getKernelWorkGroupInfoLong(deviceId, kernel, CL.CL_KERNEL_PREFERRED_WORK_GROUP_SIZE_MULTIPLE);
  * 
  * // Query memory requirements
- * long localMemSize = KernelInfoUtils.getKernelWorkGroupInfoLong(
- *     deviceId, kernel, CL.CL_KERNEL_LOCAL_MEM_SIZE);
+ * long localMemSize = KernelInfoUtils.getKernelWorkGroupInfoLong(deviceId, kernel, CL.CL_KERNEL_LOCAL_MEM_SIZE);
  * 
- * long privateMemSize = KernelInfoUtils.getKernelWorkGroupInfoLong(
- *     deviceId, kernel, CL.CL_KERNEL_PRIVATE_MEM_SIZE);
+ * long privateMemSize = KernelInfoUtils.getKernelWorkGroupInfoLong(deviceId, kernel, CL.CL_KERNEL_PRIVATE_MEM_SIZE);
  * 
  * // Optimize work group size based on kernel characteristics
  * long optimalWorkGroupSize = (maxWorkGroupSize / preferredMultiple) * preferredMultiple;
@@ -70,12 +68,12 @@ public class KernelInfoUtils {
 	/**
 	 * Queries and returns a long value for kernel work group information on the specified device.
 	 * 
-	 * <p>This method retrieves kernel-specific execution characteristics that vary by device,
-	 * such as maximum work group size, preferred work group size multiples, and memory usage
-	 * requirements. This information is essential for optimizing kernel launch parameters.
+	 * <p>This method retrieves kernel-specific execution characteristics that vary by device, such as maximum work group
+	 * size, preferred work group size multiples, and memory usage requirements. This information is essential for
+	 * optimizing kernel launch parameters.
 	 * 
-	 * @param deviceId the OpenCL device to query
-	 * @param kernel the compiled OpenCL kernel
+	 * @param deviceId  the OpenCL device to query
+	 * @param kernel    the compiled OpenCL kernel
 	 * @param parameter the OpenCL parameter constant (e.g., CL_KERNEL_WORK_GROUP_SIZE, CL_KERNEL_LOCAL_MEM_SIZE)
 	 * @return the long value of the requested kernel work group property
 	 * @throws IllegalArgumentException if deviceId or kernel is null

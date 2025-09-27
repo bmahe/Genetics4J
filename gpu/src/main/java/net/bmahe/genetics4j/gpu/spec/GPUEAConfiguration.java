@@ -12,9 +12,9 @@ import net.bmahe.genetics4j.gpu.spec.fitness.OpenCLFitness;
 /**
  * GPU-specific evolutionary algorithm configuration that extends the core EA framework with OpenCL capabilities.
  * 
- * <p>GPUEAConfiguration extends {@link AbstractEAConfiguration} to include GPU-specific settings required
- * for OpenCL-based fitness evaluation. This configuration combines traditional EA parameters (selection,
- * mutation, crossover) with GPU-specific components like OpenCL programs and specialized fitness functions.
+ * <p>GPUEAConfiguration extends {@link AbstractEAConfiguration} to include GPU-specific settings required for
+ * OpenCL-based fitness evaluation. This configuration combines traditional EA parameters (selection, mutation,
+ * crossover) with GPU-specific components like OpenCL programs and specialized fitness functions.
  * 
  * <p>Key GPU-specific additions:
  * <ul>
@@ -32,28 +32,31 @@ import net.bmahe.genetics4j.gpu.spec.fitness.OpenCLFitness;
  * </ol>
  * 
  * <p>Example configuration:
+ * 
  * <pre>{@code
  * // Define OpenCL program with kernel source
  * Program optimizationKernels = Program.ofResource("/kernels/tsp_fitness.cl")
- *     .withBuildOption("-DCITY_COUNT=100")
- *     .withBuildOption("-DLOCAL_SIZE=256");
+ * 		.withBuildOption("-DCITY_COUNT=100")
+ * 		.withBuildOption("-DLOCAL_SIZE=256");
  * 
  * // Create GPU-specific fitness function
  * OpenCLFitness<Double> gpuFitness = new TSPGPUFitness();
  * 
  * // Build complete GPU EA configuration
  * GPUEAConfiguration<Double> config = GPUEAConfiguration.<Double>builder()
- *     // Core EA components
- *     .chromosomeSpecs(intPermutationSpec)
- *     .parentSelectionPolicy(Tournament.of(3))
- *     .combinationPolicy(OrderCrossover.build())
- *     .mutationPolicies(SwapMutation.of(0.1))
- *     .replacementStrategy(Elitism.builder().offspringRatio(0.8).build())
- *     
- *     // GPU-specific components
- *     .program(optimizationKernels)
- *     .fitness(gpuFitness)
- *     .build();
+ * 		// Core EA components
+ * 		.chromosomeSpecs(intPermutationSpec)
+ * 		.parentSelectionPolicy(Tournament.of(3))
+ * 		.combinationPolicy(OrderCrossover.build())
+ * 		.mutationPolicies(SwapMutation.of(0.1))
+ * 		.replacementStrategy(Elitism.builder()
+ * 				.offspringRatio(0.8)
+ * 				.build())
+ * 
+ * 		// GPU-specific components
+ * 		.program(optimizationKernels)
+ * 		.fitness(gpuFitness)
+ * 		.build();
  * }</pre>
  * 
  * <p>OpenCL integration benefits:
@@ -91,9 +94,9 @@ public abstract class GPUEAConfiguration<T extends Comparable<T>> extends Abstra
 	/**
 	 * Returns the OpenCL program specification containing kernel source code and build options.
 	 * 
-	 * <p>The program defines the OpenCL kernels that will be compiled and executed on GPU devices
-	 * for fitness evaluation. This includes source code, build flags, and kernel definitions
-	 * required for the evolutionary algorithm execution.
+	 * <p>The program defines the OpenCL kernels that will be compiled and executed on GPU devices for fitness
+	 * evaluation. This includes source code, build flags, and kernel definitions required for the evolutionary algorithm
+	 * execution.
 	 * 
 	 * @return the OpenCL program specification for kernel compilation
 	 */
@@ -102,9 +105,8 @@ public abstract class GPUEAConfiguration<T extends Comparable<T>> extends Abstra
 	/**
 	 * Returns the GPU-specific fitness function that implements evaluation using OpenCL.
 	 * 
-	 * <p>The fitness function encapsulates the logic for evaluating individual solutions
-	 * using GPU acceleration. It coordinates data transfer, kernel execution, and result
-	 * extraction for efficient parallel fitness computation.
+	 * <p>The fitness function encapsulates the logic for evaluating individual solutions using GPU acceleration. It
+	 * coordinates data transfer, kernel execution, and result extraction for efficient parallel fitness computation.
 	 * 
 	 * @return the OpenCL fitness function for GPU-accelerated evaluation
 	 */
@@ -124,8 +126,8 @@ public abstract class GPUEAConfiguration<T extends Comparable<T>> extends Abstra
 	/**
 	 * Creates a new builder for constructing GPU EA configurations.
 	 * 
-	 * <p>The builder provides a fluent interface for specifying both core EA components
-	 * and GPU-specific settings. Type safety is ensured through generic parameterization.
+	 * <p>The builder provides a fluent interface for specifying both core EA components and GPU-specific settings. Type
+	 * safety is ensured through generic parameterization.
 	 * 
 	 * @param <U> the type of fitness values for the EA configuration
 	 * @return a new builder instance for creating GPU EA configurations

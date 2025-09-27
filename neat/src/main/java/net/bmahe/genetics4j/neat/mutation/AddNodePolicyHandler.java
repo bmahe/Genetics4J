@@ -19,9 +19,9 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
 /**
  * Mutation policy handler for NEAT (NeuroEvolution of Augmenting Topologies) add-node mutations.
  * 
- * <p>AddNodePolicyHandler manages the structural mutation that adds new hidden nodes to NEAT neural
- * networks by splitting existing connections. This is one of the most important structural mutations
- * in NEAT as it enables the evolution of increasingly complex network topologies.
+ * <p>AddNodePolicyHandler manages the structural mutation that adds new hidden nodes to NEAT neural networks by
+ * splitting existing connections. This is one of the most important structural mutations in NEAT as it enables the
+ * evolution of increasingly complex network topologies.
  * 
  * <p>Add-node mutation process:
  * <ol>
@@ -50,9 +50,10 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create add-node mutation policy
- * AddNode addNodePolicy = AddNode.of(0.05);  // 5% mutation rate
+ * AddNode addNodePolicy = AddNode.of(0.05); // 5% mutation rate
  * 
  * // Create policy handler
  * RandomGenerator randomGen = RandomGenerator.getDefault();
@@ -62,14 +63,10 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
  * boolean canHandle = handler.canHandle(resolver, addNodePolicy);
  * 
  * // Create mutator for the policy
- * Mutator mutator = handler.createMutator(
- *     executionContext, configuration, resolver, addNodePolicy
- * );
+ * Mutator mutator = handler.createMutator(executionContext, configuration, resolver, addNodePolicy);
  * 
  * // Apply mutation to population
- * List<Individual<Double>> mutatedPopulation = mutator.mutate(
- *     configuration, population
- * );
+ * List<Individual<Double>> mutatedPopulation = mutator.mutate(configuration, population);
  * }</pre>
  * 
  * <p>Integration with NEAT algorithm:
@@ -109,8 +106,8 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	/**
 	 * Constructs a new add-node policy handler with the specified random generator.
 	 * 
-	 * <p>The random generator is used for stochastic decisions during mutation application,
-	 * including selection of individuals to mutate and selection of connections to split.
+	 * <p>The random generator is used for stochastic decisions during mutation application, including selection of
+	 * individuals to mutate and selection of connections to split.
 	 * 
 	 * @param _randomGenerator random number generator for stochastic mutation operations
 	 * @throws IllegalArgumentException if randomGenerator is null
@@ -124,11 +121,11 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	/**
 	 * Determines whether this handler can process the given mutation policy.
 	 * 
-	 * <p>This handler specifically processes AddNode mutation policies, which configure
-	 * the parameters for adding new hidden nodes to NEAT neural networks.
+	 * <p>This handler specifically processes AddNode mutation policies, which configure the parameters for adding new
+	 * hidden nodes to NEAT neural networks.
 	 * 
 	 * @param mutationPolicyHandlerResolver resolver for nested mutation policies
-	 * @param mutationPolicy the mutation policy to check
+	 * @param mutationPolicy                the mutation policy to check
 	 * @return true if the policy is an AddNode instance, false otherwise
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -144,9 +141,8 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	/**
 	 * Creates a concrete mutator for add-node mutations.
 	 * 
-	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes
-	 * and creates a generic mutator that applies add-node mutations according to the
-	 * specified policy parameters.
+	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes and creates a generic
+	 * mutator that applies add-node mutations according to the specified policy parameters.
 	 * 
 	 * <p>Mutator creation process:
 	 * <ol>
@@ -156,10 +152,10 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	 * <li>Return configured mutator ready for population application</li>
 	 * </ol>
 	 * 
-	 * @param eaExecutionContext execution context containing NEAT-specific components
-	 * @param eaConfiguration evolutionary algorithm configuration
+	 * @param eaExecutionContext            execution context containing NEAT-specific components
+	 * @param eaConfiguration               evolutionary algorithm configuration
 	 * @param mutationPolicyHandlerResolver resolver for chromosome mutation handlers
-	 * @param mutationPolicy the add-node mutation policy
+	 * @param mutationPolicy                the add-node mutation policy
 	 * @return a configured mutator for applying add-node mutations
 	 * @throws IllegalArgumentException if any parameter is null
 	 */

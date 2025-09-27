@@ -13,7 +13,9 @@ public class InputSpecTest {
 		assertNotNull(inputSpec);
 		assertNotNull(inputSpec.types());
 
-		assertEquals(2, inputSpec.types().size());
+		assertEquals(2,
+				inputSpec.types()
+						.size());
 		assertEquals(2, inputSpec.inputSize());
 	}
 }

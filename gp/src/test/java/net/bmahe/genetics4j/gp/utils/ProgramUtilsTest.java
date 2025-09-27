@@ -39,13 +39,17 @@ public class ProgramUtilsTest {
 		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
 			final List<Class> types = inputSpec.types();
 
-			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx).isAssignableFrom(clazz) == false) {
+			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx)
+					.isAssignableFrom(clazz) == false) {
 				throw new IllegalArgumentException("No input with type " + clazz + " found");
 			}
 
 			final net.bmahe.genetics4j.gp.math.ImmutableInputOperation.Builder<T> operationBuilder = ImmutableInputOperation
 					.builder();
-			operationBuilder.name("Input").prettyName("Input[" + inputIdx + "]").returnedType(clazz).index(inputIdx);
+			operationBuilder.name("Input")
+					.prettyName("Input[" + inputIdx + "]")
+					.returnedType(clazz)
+					.index(inputIdx);
 
 			return operationBuilder.build();
 		});

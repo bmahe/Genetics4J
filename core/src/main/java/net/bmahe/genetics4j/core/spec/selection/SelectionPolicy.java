@@ -3,9 +3,9 @@ package net.bmahe.genetics4j.core.spec.selection;
 /**
  * Marker interface for selection policy specifications in evolutionary algorithms.
  * 
- * <p>SelectionPolicy defines the contract for specifying selection strategies and their parameters.
- * Selection policies determine how individuals are chosen from the population for reproduction,
- * directly influencing the evolutionary pressure and convergence characteristics of the algorithm.
+ * <p>SelectionPolicy defines the contract for specifying selection strategies and their parameters. Selection policies
+ * determine how individuals are chosen from the population for reproduction, directly influencing the evolutionary
+ * pressure and convergence characteristics of the algorithm.
  * 
  * <p>Selection policies are used by:
  * <ul>
@@ -51,6 +51,7 @@ package net.bmahe.genetics4j.core.spec.selection;
  * </ul>
  * 
  * <p>Example usage in genetic algorithm configuration:
+ * 
  * <pre>{@code
  * // Tournament selection with moderate pressure
  * SelectionPolicy tournament = Tournament.of(3);

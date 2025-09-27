@@ -46,7 +46,9 @@ public class DoubleChromosomeFactory implements ChromosomeFactory<DoubleChromoso
 			values[i] = generator.get();
 		}
 
-		return new DoubleChromosome(doubleChromosomeSpec.size(), doubleChromosomeSpec.minValue(),
-				doubleChromosomeSpec.maxValue(), values);
+		return new DoubleChromosome(doubleChromosomeSpec.size(),
+				doubleChromosomeSpec.minValue(),
+				doubleChromosomeSpec.maxValue(),
+				values);
 	}
 }

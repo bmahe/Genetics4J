@@ -6,9 +6,9 @@ import org.immutables.value.Value;
 /**
  * Specification for integer array chromosomes in evolutionary algorithms.
  * 
- * <p>IntChromosomeSpec defines the blueprint for creating chromosomes that represent solutions
- * as arrays of integer values. This is one of the most commonly used chromosome types, suitable
- * for discrete optimization problems, permutation problems, and integer programming.
+ * <p>IntChromosomeSpec defines the blueprint for creating chromosomes that represent solutions as arrays of integer
+ * values. This is one of the most commonly used chromosome types, suitable for discrete optimization problems,
+ * permutation problems, and integer programming.
  * 
  * <p>The specification includes:
  * <ul>
@@ -26,11 +26,12 @@ import org.immutables.value.Value;
  * <li><strong>Resource allocation</strong>: Assignment problems, load balancing</li>
  * </ul>
  * 
- * <p>The integer values in the chromosome are constrained to the specified range [minValue, maxValue],
- * inclusive on both ends. The genetic operators (crossover and mutation) respect these constraints
- * and ensure that offspring remain within valid bounds.
+ * <p>The integer values in the chromosome are constrained to the specified range [minValue, maxValue], inclusive on
+ * both ends. The genetic operators (crossover and mutation) respect these constraints and ensure that offspring remain
+ * within valid bounds.
  * 
  * <p>Example usage:
+ * 
  * <pre>{@code
  * // Create specification for 10 integers in range [0, 100]
  * IntChromosomeSpec spec = IntChromosomeSpec.of(10, 0, 100);
@@ -40,9 +41,9 @@ import org.immutables.value.Value;
  * 
  * // Use in EA configuration
  * EAConfiguration<Double> config = EAConfigurationBuilder.<Double>builder()
- *     .chromosomeSpecs(spec)
- *     .parentSelectionPolicy(Tournament.of(3))
- *     .build();
+ * 		.chromosomeSpecs(spec)
+ * 		.parentSelectionPolicy(Tournament.of(3))
+ * 		.build();
  * }</pre>
  * 
  * @see net.bmahe.genetics4j.core.chromosomes.IntChromosome
@@ -88,7 +89,7 @@ public abstract class IntChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Creates a new integer chromosome specification with the given parameters.
 	 * 
-	 * @param size the number of integer values in the chromosome, must be positive
+	 * @param size     the number of integer values in the chromosome, must be positive
 	 * @param minValue the minimum value (inclusive) for each integer in the chromosome
 	 * @param maxValue the maximum value (inclusive) for each integer in the chromosome
 	 * @return a new IntChromosomeSpec instance with the specified parameters

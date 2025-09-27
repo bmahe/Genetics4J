@@ -67,7 +67,11 @@ public class IntChromosomeRandomMutationHandlerTest {
 		final IntChromosomeRandomMutationHandler randomMutationHandler = new IntChromosomeRandomMutationHandler(random);
 
 		final int numInts = 5;
-		final IntChromosome intChromosome = new IntChromosome(numInts, 0, 100, IntStream.range(0, numInts).toArray());
+		final IntChromosome intChromosome = new IntChromosome(numInts,
+				0,
+				100,
+				IntStream.range(0, numInts)
+						.toArray());
 		final IntChromosome mutatedIntChromosome = randomMutationHandler.mutate(ImmutableRandomMutation.of(0.1),
 				intChromosome);
 

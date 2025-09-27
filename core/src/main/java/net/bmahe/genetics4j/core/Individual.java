@@ -32,9 +32,9 @@ public interface Individual<T extends Comparable<T>> {
 	/**
 	 * Creates a new individual with the specified genotype and fitness.
 	 * 
-	 * @param <U> the type of the fitness value
+	 * @param <U>      the type of the fitness value
 	 * @param genotype the genetic representation of the individual
-	 * @param fitness the evaluated fitness value of the individual
+	 * @param fitness  the evaluated fitness value of the individual
 	 * @return a new Individual instance with the given genotype and fitness
 	 */
 	static <U extends Comparable<U>> Individual<U> of(final Genotype genotype, final U fitness) {

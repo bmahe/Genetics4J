@@ -7,9 +7,7 @@ import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 /**
  * Generational Replacement strategy
- * <p>
- * This strategy only retain the best offsprings to compose the next generation
- * of a population
+ * <p>This strategy only retain the best offsprings to compose the next generation of a population
  *
  */
 @Value.Immutable

@@ -13,10 +13,10 @@ import net.bmahe.genetics4j.neat.NeatUtils;
 /**
  * Selection policy for NEAT (NeuroEvolution of Augmenting Topologies) species-based selection.
  * 
- * <p>NeatSelection implements the species-based selection mechanism that is fundamental to NEAT's
- * ability to maintain population diversity and protect structural innovations. It organizes the
- * population into species based on genetic compatibility, applies fitness sharing within species,
- * and manages reproduction allocation to prevent dominant topologies from eliminating exploration.
+ * <p>NeatSelection implements the species-based selection mechanism that is fundamental to NEAT's ability to maintain
+ * population diversity and protect structural innovations. It organizes the population into species based on genetic
+ * compatibility, applies fitness sharing within species, and manages reproduction allocation to prevent dominant
+ * topologies from eliminating exploration.
  * 
  * <p>Key features:
  * <ul>
@@ -45,28 +45,28 @@ import net.bmahe.genetics4j.neat.NeatUtils;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Default NEAT selection with standard parameters
  * NeatSelection<Double> defaultSelection = NeatSelection.ofDefault();
  * 
  * // Custom compatibility threshold
- * BiPredicate<Individual<Double>, Individual<Double>> compatibilityPredicate = 
- *     (i1, i2) -> NeatUtils.compatibilityDistance(
- *         i1.genotype(), i2.genotype(), 0, 2, 2, 1.0f
- *     ) < 3.0;  // Higher threshold = fewer, larger species
+ * BiPredicate<Individual<Double>, Individual<Double>> compatibilityPredicate = (i1,
+ * 		i2) -> NeatUtils.compatibilityDistance(i1.genotype(), i2.genotype(), 0, 2, 2, 1.0f) < 3.0; // Higher threshold
+ * 																																	// = fewer, larger
+ * 																																	// species
  * 
  * NeatSelection<Double> customSelection = NeatSelection.<Double>builder()
- *     .perSpeciesKeepRatio(0.8f)  // Keep top 80% of each species
- *     .minSpeciesSize(3)  // Minimum 3 individuals per species
- *     .speciesPredicate(compatibilityPredicate)
- *     .speciesSelection(Tournament.of(5))  // Tournament size 5 within species
- *     .build();
+ * 		.perSpeciesKeepRatio(0.8f) // Keep top 80% of each species
+ * 		.minSpeciesSize(3) // Minimum 3 individuals per species
+ * 		.speciesPredicate(compatibilityPredicate)
+ * 		.speciesSelection(Tournament.of(5)) // Tournament size 5 within species
+ * 		.build();
  * 
  * // Aggressive diversity preservation
- * NeatSelection<Double> diverseSelection = NeatSelection.of(
- *     0.95f,  // Keep 95% of each species
- *     compatibilityPredicate,
- *     new ProportionalSelection()  // Proportional selection within species
+ * NeatSelection<Double> diverseSelection = NeatSelection.of(0.95f, // Keep 95% of each species
+ * 		compatibilityPredicate,
+ * 		new ProportionalSelection() // Proportional selection within species
  * );
  * }</pre>
  * 
@@ -114,10 +114,9 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Returns the proportion of each species to preserve for reproduction.
 	 * 
-	 * <p>This ratio determines what fraction of each species will be retained
-	 * after fitness-based culling. Higher values preserve more diversity within
-	 * species but may slow convergence, while lower values increase selection
-	 * pressure but may lose beneficial genetic variations.
+	 * <p>This ratio determines what fraction of each species will be retained after fitness-based culling. Higher values
+	 * preserve more diversity within species but may slow convergence, while lower values increase selection pressure
+	 * but may lose beneficial genetic variations.
 	 * 
 	 * <p>Typical values:
 	 * <ul>
@@ -137,10 +136,9 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Returns the minimum number of individuals required to maintain a species.
 	 * 
-	 * <p>Species with fewer members than this threshold will be eliminated to
-	 * prevent resource waste on non-viable populations. This helps focus
-	 * evolutionary resources on species with sufficient genetic diversity
-	 * to explore their local fitness landscape effectively.
+	 * <p>Species with fewer members than this threshold will be eliminated to prevent resource waste on non-viable
+	 * populations. This helps focus evolutionary resources on species with sufficient genetic diversity to explore their
+	 * local fitness landscape effectively.
 	 * 
 	 * <p>Typical values:
 	 * <ul>
@@ -160,9 +158,8 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Returns the predicate used to determine species membership.
 	 * 
-	 * <p>This bi-predicate takes two individuals and returns true if they should
-	 * belong to the same species based on their genetic compatibility. Typically
-	 * implemented using NEAT compatibility distance with a threshold value.
+	 * <p>This bi-predicate takes two individuals and returns true if they should belong to the same species based on
+	 * their genetic compatibility. Typically implemented using NEAT compatibility distance with a threshold value.
 	 * 
 	 * <p>Common implementations:
 	 * <ul>
@@ -179,9 +176,8 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Returns the selection policy used within each species.
 	 * 
-	 * <p>After individuals are organized into species, this policy determines
-	 * how parents are selected within each species for reproduction. Common
-	 * choices include tournament selection, proportional selection, or rank-based
+	 * <p>After individuals are organized into species, this policy determines how parents are selected within each
+	 * species for reproduction. Common choices include tournament selection, proportional selection, or rank-based
 	 * selection.
 	 * 
 	 * <p>Selection policy considerations:
@@ -212,10 +208,10 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Creates a NEAT selection policy with custom keep ratio and specified parameters.
 	 * 
-	 * @param <U> the fitness value type
+	 * @param <U>                 the fitness value type
 	 * @param perSpeciesKeepRatio proportion of each species to preserve (0.0 < ratio <= 1.0)
-	 * @param speciesPredicate predicate for determining species membership
-	 * @param speciesSelection selection policy for within-species parent selection
+	 * @param speciesPredicate    predicate for determining species membership
+	 * @param speciesSelection    selection policy for within-species parent selection
 	 * @return a new NEAT selection policy with the specified parameters
 	 */
 	public static <U extends Comparable<U>> NeatSelection<U> of(final float perSpeciesKeepRatio,
@@ -229,7 +225,7 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	/**
 	 * Creates a NEAT selection policy with default keep ratio and specified parameters.
 	 * 
-	 * @param <U> the fitness value type
+	 * @param <U>              the fitness value type
 	 * @param speciesPredicate predicate for determining species membership
 	 * @param speciesSelection selection policy for within-species parent selection
 	 * @return a new NEAT selection policy with default keep ratio (0.9)

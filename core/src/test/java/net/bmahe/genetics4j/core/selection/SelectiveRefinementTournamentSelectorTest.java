@@ -460,16 +460,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	@Test
 	public void selectWithRefinementApplied() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections)
-		// Tournament 1: indices 1(20.0), 3(40.0) -> max is 40.0
-		// Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0
-		// Refinement selects lower fitness: 30.0 (refined selection)
-		// Tournament 3: indices 1(20.0), 4(50.0) -> max is 50.0
-		// Tournament 4: indices 2(30.0), 1(20.0) -> max is 30.0
-		// Refinement selects lower fitness: 30.0 (refined selection)
-		// Tournament 5: indices 0(10.0), 3(40.0) -> max is 40.0
-		// Tournament 6: indices 1(20.0), 2(30.0) -> max is 30.0
-		// Refinement selects lower fitness: 30.0 (refined selection)
+		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections) Tournament
+		// 1: indices 1(20.0), 3(40.0) -> max is 40.0 Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0 Refinement
+		// selects lower fitness: 30.0 (refined selection) Tournament 3: indices 1(20.0), 4(50.0) -> max is 50.0
+		// Tournament 4: indices 2(30.0), 1(20.0) -> max is 30.0 Refinement selects lower fitness: 30.0 (refined
+		// selection) Tournament 5: indices 0(10.0), 3(40.0) -> max is 40.0 Tournament 6: indices 1(20.0), 2(30.0) -> max
+		// is 30.0 Refinement selects lower fitness: 30.0 (refined selection)
 		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 0, 1, 4, 2, 1, 0, 3, 1, 2);
 		when(mockRandom.nextFloat()).thenReturn(0.3f, 0.3f, 0.3f); // Apply refinement (< 0.5)
 
@@ -499,16 +495,13 @@ public class SelectiveRefinementTournamentSelectorTest {
 	@Test
 	public void selectWithoutRefinement() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections)
-		// Tournament 1: indices 1(20.0), 3(40.0) -> max is 40.0 (fitness selection)
-		// Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0 (fitness selection)
-		// No refinement: fitness selects 40.0 (higher fitness wins)
-		// Tournament 3: indices 1(20.0), 4(50.0) -> max is 50.0 (fitness selection)
-		// Tournament 4: indices 2(30.0), 0(10.0) -> max is 30.0 (fitness selection)
-		// No refinement: fitness selects 50.0 (higher fitness wins)
-		// Tournament 5: indices 1(20.0), 2(30.0) -> max is 30.0 (fitness selection)
-		// Tournament 6: indices 3(40.0), 4(50.0) -> max is 50.0 (fitness selection)
-		// No refinement: fitness selects 50.0 (higher fitness wins)
+		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections) Tournament
+		// 1: indices 1(20.0), 3(40.0) -> max is 40.0 (fitness selection) Tournament 2: indices 2(30.0), 0(10.0) -> max is
+		// 30.0 (fitness selection) No refinement: fitness selects 40.0 (higher fitness wins) Tournament 3: indices
+		// 1(20.0), 4(50.0) -> max is 50.0 (fitness selection) Tournament 4: indices 2(30.0), 0(10.0) -> max is 30.0
+		// (fitness selection) No refinement: fitness selects 50.0 (higher fitness wins) Tournament 5: indices 1(20.0),
+		// 2(30.0) -> max is 30.0 (fitness selection) Tournament 6: indices 3(40.0), 4(50.0) -> max is 50.0 (fitness
+		// selection) No refinement: fitness selects 50.0 (higher fitness wins)
 		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 0, 1, 4, 2, 0, 1, 2, 3, 4);
 		when(mockRandom.nextFloat()).thenReturn(0.7f, 0.7f, 0.7f); // Don't apply refinement (> 0.5)
 
@@ -538,14 +531,12 @@ public class SelectiveRefinementTournamentSelectorTest {
 	@Test
 	public void selectWithMinimization() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
-		// Each tournament needs 2 random indices, we need 4 tournaments total (2 per selection, 2 selections)
-		// With MINIMIZE: fitness comparator is reversed, so lower fitness values win
-		// Tournament 1: indices 1(20.0), 3(40.0) -> min is 20.0 (minimization selection)
-		// Tournament 2: indices 2(30.0), 4(50.0) -> min is 30.0 (minimization selection)
-		// No refinement: fitness selects 20.0 (lower fitness wins in minimization)
-		// Tournament 3: indices 0(10.0), 2(30.0) -> min is 10.0 (minimization selection)
-		// Tournament 4: indices 1(20.0), 4(50.0) -> min is 20.0 (minimization selection)
-		// No refinement: fitness selects 10.0 (lower fitness wins in minimization)
+		// Each tournament needs 2 random indices, we need 4 tournaments total (2 per selection, 2 selections) With
+		// MINIMIZE: fitness comparator is reversed, so lower fitness values win Tournament 1: indices 1(20.0), 3(40.0) ->
+		// min is 20.0 (minimization selection) Tournament 2: indices 2(30.0), 4(50.0) -> min is 30.0 (minimization
+		// selection) No refinement: fitness selects 20.0 (lower fitness wins in minimization) Tournament 3: indices
+		// 0(10.0), 2(30.0) -> min is 10.0 (minimization selection) Tournament 4: indices 1(20.0), 4(50.0) -> min is 20.0
+		// (minimization selection) No refinement: fitness selects 10.0 (lower fitness wins in minimization)
 		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3, 2, 4, 0, 2, 1, 4);
 		when(mockRandom.nextFloat()).thenReturn(0.7f, 0.7f); // Don't apply refinement
 

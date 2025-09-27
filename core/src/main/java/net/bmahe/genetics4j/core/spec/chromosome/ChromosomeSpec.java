@@ -3,9 +3,9 @@ package net.bmahe.genetics4j.core.spec.chromosome;
 /**
  * Marker interface for chromosome specifications in evolutionary algorithms.
  * 
- * <p>ChromosomeSpec defines the contract for specifying the structure, constraints, and properties
- * of chromosomes used in genetic algorithms. Implementations provide the blueprint for creating
- * chromosome instances with specific characteristics such as size, value ranges, and data types.
+ * <p>ChromosomeSpec defines the contract for specifying the structure, constraints, and properties of chromosomes used
+ * in genetic algorithms. Implementations provide the blueprint for creating chromosome instances with specific
+ * characteristics such as size, value ranges, and data types.
  * 
  * <p>Chromosome specifications are used by:
  * <ul>
@@ -32,6 +32,7 @@ package net.bmahe.genetics4j.core.spec.chromosome;
  * </ul>
  * 
  * <p>Example usage in genetic algorithm configuration:
+ * 
  * <pre>{@code
  * // Create a specification for 100-bit binary chromosome
  * ChromosomeSpec bitSpec = BitChromosomeSpec.of(100);

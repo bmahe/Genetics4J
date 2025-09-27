@@ -5,10 +5,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Generates unique identifiers for NEAT (NeuroEvolution of Augmenting Topologies) species.
  * 
- * <p>SpeciesIdGenerator provides thread-safe generation of unique species identifiers used
- * to distinguish between different species in the NEAT population. Each species receives
- * a unique ID that remains constant throughout its lifecycle, enabling species tracking
- * across generations and proper species management.
+ * <p>SpeciesIdGenerator provides thread-safe generation of unique species identifiers used to distinguish between
+ * different species in the NEAT population. Each species receives a unique ID that remains constant throughout its
+ * lifecycle, enabling species tracking across generations and proper species management.
  * 
  * <p>Key characteristics:
  * <ul>
@@ -27,6 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Default species ID generator (starts from 0)
  * SpeciesIdGenerator generator = new SpeciesIdGenerator();
@@ -35,9 +35,9 @@ import java.util.concurrent.atomic.AtomicInteger;
  * SpeciesIdGenerator customGenerator = new SpeciesIdGenerator(1000);
  * 
  * // Generate unique species IDs
- * int speciesId1 = generator.computeNewId();  // Returns 0
- * int speciesId2 = generator.computeNewId();  // Returns 1
- * int speciesId3 = generator.computeNewId();  // Returns 2
+ * int speciesId1 = generator.computeNewId(); // Returns 0
+ * int speciesId2 = generator.computeNewId(); // Returns 1
+ * int speciesId3 = generator.computeNewId(); // Returns 2
  * 
  * // Create species with generated IDs
  * Species<Double> species1 = new Species<>(speciesId1, ancestors1);
@@ -86,8 +86,8 @@ public class SpeciesIdGenerator {
 	/**
 	 * Constructs a new species ID generator with the specified initial value.
 	 * 
-	 * <p>The initial value determines the first ID that will be generated.
-	 * Subsequent IDs will be incremented sequentially from this starting point.
+	 * <p>The initial value determines the first ID that will be generated. Subsequent IDs will be incremented
+	 * sequentially from this starting point.
 	 * 
 	 * @param initialValue the first ID value to generate
 	 */
@@ -105,10 +105,9 @@ public class SpeciesIdGenerator {
 	/**
 	 * Generates and returns a new unique species ID.
 	 * 
-	 * <p>This method atomically increments the internal counter and returns
-	 * the previous value, ensuring that each call produces a unique identifier.
-	 * The operation is thread-safe and can be called concurrently from multiple
-	 * threads without risk of duplicate IDs.
+	 * <p>This method atomically increments the internal counter and returns the previous value, ensuring that each call
+	 * produces a unique identifier. The operation is thread-safe and can be called concurrently from multiple threads
+	 * without risk of duplicate IDs.
 	 * 
 	 * @return a unique species identifier
 	 */

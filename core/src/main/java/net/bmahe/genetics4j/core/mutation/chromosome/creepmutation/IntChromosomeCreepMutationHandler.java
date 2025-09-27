@@ -62,7 +62,9 @@ public class IntChromosomeCreepMutationHandler implements ChromosomeMutationHand
 			newValues[alleleFlipIndex] = minValue;
 		}
 
-		return new IntChromosome(intChromosome.getSize(), intChromosome.getMinValue(), intChromosome.getMaxValue(),
+		return new IntChromosome(intChromosome.getSize(),
+				intChromosome.getMinValue(),
+				intChromosome.getMaxValue(),
 				newValues);
 	}
 }

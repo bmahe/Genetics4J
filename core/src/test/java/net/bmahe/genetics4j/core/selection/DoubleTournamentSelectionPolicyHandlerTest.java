@@ -73,9 +73,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 0); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -117,9 +115,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 2); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -166,9 +162,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 0); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);

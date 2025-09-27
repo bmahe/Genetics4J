@@ -6,50 +6,31 @@ import java.util.Objects;
 import org.apache.commons.lang3.Validate;
 
 /**
- * A chromosome implementation that represents genetic information as an array
- * of integer values.
+ * A chromosome implementation that represents genetic information as an array of integer values.
  * 
- * <p>
- * IntChromosome is widely used for discrete optimization problems where
- * solutions can be
- * encoded as sequences of integer values within specified ranges. Each position
- * in the array
- * represents a gene, and the integer value at that position represents the
- * allele.
+ * <p>IntChromosome is widely used for discrete optimization problems where solutions can be encoded as sequences of
+ * integer values within specified ranges. Each position in the array represents a gene, and the integer value at that
+ * position represents the allele.
  * 
- * <p>
- * This chromosome type is particularly suitable for:
+ * <p>This chromosome type is particularly suitable for:
  * <ul>
- * <li><strong>Combinatorial optimization</strong>: Problems with discrete
- * decision variables</li>
- * <li><strong>Parameter optimization</strong>: Integer hyperparameters,
- * configuration settings</li>
- * <li><strong>Permutation encoding</strong>: When combined with appropriate
- * operators</li>
- * <li><strong>Resource allocation</strong>: Assignment and scheduling
- * problems</li>
+ * <li><strong>Combinatorial optimization</strong>: Problems with discrete decision variables</li>
+ * <li><strong>Parameter optimization</strong>: Integer hyperparameters, configuration settings</li>
+ * <li><strong>Permutation encoding</strong>: When combined with appropriate operators</li>
+ * <li><strong>Resource allocation</strong>: Assignment and scheduling problems</li>
  * <li><strong>Graph problems</strong>: Node labeling, path encoding</li>
  * </ul>
  * 
- * <p>
- * Key features:
+ * <p>Key features:
  * <ul>
- * <li><strong>Bounded values</strong>: All integers are constrained to
- * [minValue, maxValue]</li>
- * <li><strong>Fixed length</strong>: Chromosome size is determined at creation
- * time</li>
- * <li><strong>Immutable</strong>: Values cannot be changed after
- * construction</li>
- * <li><strong>Type-safe</strong>: Compile-time guarantees for integer
- * operations</li>
+ * <li><strong>Bounded values</strong>: All integers are constrained to [minValue, maxValue]</li>
+ * <li><strong>Fixed length</strong>: Chromosome size is determined at creation time</li>
+ * <li><strong>Immutable</strong>: Values cannot be changed after construction</li>
+ * <li><strong>Type-safe</strong>: Compile-time guarantees for integer operations</li>
  * </ul>
  * 
- * <p>
- * The chromosome maintains bounds information which is used by genetic
- * operators
- * to ensure that crossover and mutation operations produce valid offspring
- * within
- * the specified constraints.
+ * <p>The chromosome maintains bounds information which is used by genetic operators to ensure that crossover and
+ * mutation operations produce valid offspring within the specified constraints.
  * 
  * @see Chromosome
  * @see net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec
@@ -69,11 +50,8 @@ public class IntChromosome implements Chromosome {
 	 * @param _minValue the minimum allowed value for any integer in this chromosome
 	 * @param _maxValue the maximum allowed value for any integer in this chromosome
 	 * @param _values   the array of integer values for this chromosome
-	 * @throws IllegalArgumentException if size is not positive, if minValue >
-	 *                                  maxValue,
-	 *                                  if values array is null, or if the array
-	 *                                  length
-	 *                                  doesn't match the specified size
+	 * @throws IllegalArgumentException if size is not positive, if minValue > maxValue, if values array is null, or if
+	 *                                  the array length doesn't match the specified size
 	 */
 	public IntChromosome(final int _size, final int _minValue, final int _maxValue, final int[] _values) {
 		Validate.isTrue(_size > 0);
@@ -97,8 +75,7 @@ public class IntChromosome implements Chromosome {
 	 * 
 	 * @param index the index of the allele to retrieve (0-based)
 	 * @return the integer value at the specified position
-	 * @throws IllegalArgumentException if index is negative or greater than or
-	 *                                  equal to the chromosome size
+	 * @throws IllegalArgumentException if index is negative or greater than or equal to the chromosome size
 	 */
 	public int getAllele(final int index) {
 		Validate.inclusiveBetween(0, size - 1, index);
@@ -136,9 +113,7 @@ public class IntChromosome implements Chromosome {
 	/**
 	 * Returns a copy of the integer values in this chromosome.
 	 * 
-	 * <p>
-	 * The returned array is a defensive copy; modifications to it will not
-	 * affect this chromosome.
+	 * <p>The returned array is a defensive copy; modifications to it will not affect this chromosome.
 	 * 
 	 * @return a copy of the integer values array
 	 */
@@ -149,9 +124,8 @@ public class IntChromosome implements Chromosome {
 	/**
 	 * Calculates and returns the sum of all integer values in this chromosome.
 	 *
-	 * <p>
-	 * This method performs arithmetic addition of all alleles in the chromosome.
-	 * The result may overflow if the sum exceeds the range of a 32-bit integer.
+	 * <p>This method performs arithmetic addition of all alleles in the chromosome. The result may overflow if the sum
+	 * exceeds the range of a 32-bit integer.
 	 *
 	 * @return the sum of all integer values in this chromosome
 	 */
@@ -167,12 +141,9 @@ public class IntChromosome implements Chromosome {
 	/**
 	 * Counts and returns the number of non-zero integer values in this chromosome.
 	 *
-	 * <p>
-	 * This method iterates through all alleles and counts those that are not equal
-	 * to zero.
+	 * <p>This method iterates through all alleles and counts those that are not equal to zero.
 	 *
-	 * @return the count of non-zero integer values in this chromosome (0 to
-	 *         chromosome size)
+	 * @return the count of non-zero integer values in this chromosome (0 to chromosome size)
 	 */
 	public int countNonZeros() {
 		int numNonZeros = 0;

@@ -58,7 +58,9 @@ public class DoubleChromosomeSwapMutationHandler implements ChromosomeMutationHa
 			newValues[value2Index] = value1;
 		}
 
-		return new DoubleChromosome(doubleChromosome.getSize(), doubleChromosome.getMinValue(),
-				doubleChromosome.getMaxValue(), newValues);
+		return new DoubleChromosome(doubleChromosome.getSize(),
+				doubleChromosome.getMinValue(),
+				doubleChromosome.getMaxValue(),
+				newValues);
 	}
 }

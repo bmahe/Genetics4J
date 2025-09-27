@@ -16,9 +16,9 @@ import net.bmahe.genetics4j.gpu.spec.fitness.cldata.CLData;
 /**
  * Utility class for extracting computation results from OpenCL device memory after GPU kernel execution.
  * 
- * <p>ResultExtractor provides type-safe methods for retrieving different data types from OpenCL memory buffers
- * that contain the results of GPU-accelerated fitness evaluation. This class handles the device-to-host data
- * transfer and type conversion necessary to make GPU computation results available to the evolutionary algorithm.
+ * <p>ResultExtractor provides type-safe methods for retrieving different data types from OpenCL memory buffers that
+ * contain the results of GPU-accelerated fitness evaluation. This class handles the device-to-host data transfer and
+ * type conversion necessary to make GPU computation results available to the evolutionary algorithm.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -29,6 +29,7 @@ import net.bmahe.genetics4j.gpu.spec.fitness.cldata.CLData;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Extract fitness values as float array
  * float[] fitnessValues = resultExtractor.extractFloatArray(context, 0);
@@ -44,9 +45,9 @@ import net.bmahe.genetics4j.gpu.spec.fitness.cldata.CLData;
  * 
  * // Use extracted results in fitness evaluation
  * List<Double> fitness = IntStream.range(0, fitnessValues.length)
- *     .mapToDouble(i -> (double) fitnessValues[i])
- *     .boxed()
- *     .collect(Collectors.toList());
+ * 		.mapToDouble(i -> (double) fitnessValues[i])
+ * 		.boxed()
+ * 		.collect(Collectors.toList());
  * }</pre>
  * 
  * <p>Data extraction workflow:
@@ -86,11 +87,11 @@ public class ResultExtractor {
 	/**
 	 * Extracts CLData for the specified device and kernel argument index.
 	 * 
-	 * @param device the OpenCL device to extract data from
+	 * @param device        the OpenCL device to extract data from
 	 * @param argumentIndex the kernel argument index for the data
 	 * @return the CLData object containing the result data
-	 * @throws IllegalArgumentException if device is null, argumentIndex is negative,
-	 *         device not found, or argument index not found
+	 * @throws IllegalArgumentException if device is null, argumentIndex is negative, device not found, or argument index
+	 *                                  not found
 	 */
 	protected CLData extractClData(final Device device, final int argumentIndex) {
 		Validate.notNull(device);
@@ -123,16 +124,15 @@ public class ResultExtractor {
 	/**
 	 * Extracts image data from OpenCL device memory as a byte array.
 	 * 
-	 * <p>This method reads an OpenCL image object from device memory and converts it to a byte array
-	 * suitable for host processing. The image dimensions and channel information must be provided
-	 * to properly interpret the image data.
+	 * <p>This method reads an OpenCL image object from device memory and converts it to a byte array suitable for host
+	 * processing. The image dimensions and channel information must be provided to properly interpret the image data.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context
-	 * @param argumentIndex the kernel argument index containing the image data
-	 * @param width the image width in pixels
-	 * @param height the image height in pixels
-	 * @param numChannels the number of color channels (e.g., 3 for RGB, 4 for RGBA)
-	 * @param channelSize the size of each channel in bytes
+	 * @param argumentIndex          the kernel argument index containing the image data
+	 * @param width                  the image width in pixels
+	 * @param height                 the image height in pixels
+	 * @param numChannels            the number of color channels (e.g., 3 for RGB, 4 for RGBA)
+	 * @param channelSize            the size of each channel in bytes
 	 * @return byte array containing the image data
 	 * @throws IllegalArgumentException if any parameter is invalid
 	 */
@@ -168,11 +168,11 @@ public class ResultExtractor {
 	/**
 	 * Extracts floating-point data from OpenCL device memory as a float array.
 	 * 
-	 * <p>This method reads floating-point data from device memory and transfers it to host memory.
-	 * The data type is validated to ensure it contains floating-point values before extraction.
+	 * <p>This method reads floating-point data from device memory and transfers it to host memory. The data type is
+	 * validated to ensure it contains floating-point values before extraction.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context
-	 * @param argumentIndex the kernel argument index containing the float data
+	 * @param argumentIndex          the kernel argument index containing the float data
 	 * @return float array containing the extracted data
 	 * @throws IllegalArgumentException if the data is not of type float
 	 */
@@ -203,11 +203,11 @@ public class ResultExtractor {
 	/**
 	 * Extracts integer data from OpenCL device memory as an int array.
 	 * 
-	 * <p>This method reads integer data from device memory and transfers it to host memory.
-	 * The data type is validated to ensure it contains integer values before extraction.
+	 * <p>This method reads integer data from device memory and transfers it to host memory. The data type is validated
+	 * to ensure it contains integer values before extraction.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context
-	 * @param argumentIndex the kernel argument index containing the integer data
+	 * @param argumentIndex          the kernel argument index containing the integer data
 	 * @return int array containing the extracted data
 	 * @throws IllegalArgumentException if the data is not of type int
 	 */
@@ -238,11 +238,11 @@ public class ResultExtractor {
 	/**
 	 * Extracts long integer data from OpenCL device memory as a long array.
 	 * 
-	 * <p>This method reads long integer data from device memory and transfers it to host memory.
-	 * The data type is validated to ensure it contains long integer values before extraction.
+	 * <p>This method reads long integer data from device memory and transfers it to host memory. The data type is
+	 * validated to ensure it contains long integer values before extraction.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context
-	 * @param argumentIndex the kernel argument index containing the long integer data
+	 * @param argumentIndex          the kernel argument index containing the long integer data
 	 * @return long array containing the extracted data
 	 * @throws IllegalArgumentException if the data is not of type long
 	 */

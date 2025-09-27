@@ -44,13 +44,14 @@ import net.bmahe.genetics4j.gpu.spec.Program;
 /**
  * GPU-accelerated fitness evaluator that leverages OpenCL for high-performance evolutionary algorithm execution.
  * 
- * <p>GPUFitnessEvaluator implements the core {@link FitnessEvaluator} interface to provide GPU acceleration
- * for fitness computation in evolutionary algorithms. This evaluator manages the complete OpenCL lifecycle,
- * from device discovery and kernel compilation to memory management and resource cleanup.
+ * <p>GPUFitnessEvaluator implements the core {@link FitnessEvaluator} interface to provide GPU acceleration for fitness
+ * computation in evolutionary algorithms. This evaluator manages the complete OpenCL lifecycle, from device discovery
+ * and kernel compilation to memory management and resource cleanup.
  * 
  * <p>Key responsibilities include:
  * <ul>
- * <li><strong>OpenCL initialization</strong>: Platform and device discovery, context creation, and kernel compilation</li>
+ * <li><strong>OpenCL initialization</strong>: Platform and device discovery, context creation, and kernel
+ * compilation</li>
  * <li><strong>Resource management</strong>: Managing OpenCL contexts, command queues, programs, and kernels</li>
  * <li><strong>Population partitioning</strong>: Distributing work across multiple OpenCL devices</li>
  * <li><strong>Asynchronous execution</strong>: Coordinating concurrent GPU operations with CPU-side logic</li>
@@ -59,7 +60,8 @@ import net.bmahe.genetics4j.gpu.spec.Program;
  * 
  * <p>Architecture overview:
  * <ol>
- * <li><strong>Initialization ({@link #preEvaluation})</strong>: Discover platforms/devices, compile kernels, create contexts</li>
+ * <li><strong>Initialization ({@link #preEvaluation})</strong>: Discover platforms/devices, compile kernels, create
+ * contexts</li>
  * <li><strong>Evaluation ({@link #evaluate})</strong>: Partition population, execute fitness computation on GPU</li>
  * <li><strong>Cleanup ({@link #postEvaluation})</strong>: Release all OpenCL resources and contexts</li>
  * </ol>
@@ -81,21 +83,22 @@ import net.bmahe.genetics4j.gpu.spec.Program;
  * </ul>
  * 
  * <p>Example usage in GPU EA system:
+ * 
  * <pre>{@code
  * // GPU configuration with OpenCL kernel
  * Program fitnessProgram = Program.ofResource("/kernels/optimization.cl");
  * GPUEAConfiguration<Double> config = GPUEAConfigurationBuilder.<Double>builder()
- *     .program(fitnessProgram)
- *     .fitness(new MyGPUFitness())
- *     // ... other EA configuration
- *     .build();
+ * 		.program(fitnessProgram)
+ * 		.fitness(new MyGPUFitness())
+ * 		// ... other EA configuration
+ * 		.build();
  * 
  * // Execution context with device preferences
  * GPUEAExecutionContext<Double> context = GPUEAExecutionContextBuilder.<Double>builder()
- *     .populationSize(2000)
- *     .deviceFilter(device -> device.type() == DeviceType.GPU)
- *     .platformFilter(platform -> platform.profile() == PlatformProfile.FULL_PROFILE)
- *     .build();
+ * 		.populationSize(2000)
+ * 		.deviceFilter(device -> device.type() == DeviceType.GPU)
+ * 		.platformFilter(platform -> platform.profile() == PlatformProfile.FULL_PROFILE)
+ * 		.build();
  * 
  * // Evaluator handles all OpenCL lifecycle automatically
  * GPUFitnessEvaluator<Double> evaluator = new GPUFitnessEvaluator<>(context, config, executorService);
@@ -145,16 +148,15 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	/**
 	 * Constructs a GPU fitness evaluator with the specified configuration and execution context.
 	 * 
-	 * <p>Initializes the evaluator with GPU-specific configuration and execution parameters.
-	 * The evaluator will use the provided executor service for coordinating asynchronous
-	 * operations between CPU and GPU components.
+	 * <p>Initializes the evaluator with GPU-specific configuration and execution parameters. The evaluator will use the
+	 * provided executor service for coordinating asynchronous operations between CPU and GPU components.
 	 * 
-	 * <p>The constructor performs minimal initialization - the actual OpenCL setup occurs
-	 * during {@link #preEvaluation()} to follow the fitness evaluator lifecycle pattern.
+	 * <p>The constructor performs minimal initialization - the actual OpenCL setup occurs during
+	 * {@link #preEvaluation()} to follow the fitness evaluator lifecycle pattern.
 	 * 
 	 * @param _gpuEAExecutionContext the GPU execution context with device filters and population settings
-	 * @param _gpuEAConfiguration the GPU EA configuration with OpenCL program and fitness function
-	 * @param _executorService the executor service for managing asynchronous operations
+	 * @param _gpuEAConfiguration    the GPU EA configuration with OpenCL program and fitness function
+	 * @param _executorService       the executor service for managing asynchronous operations
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
 	public GPUFitnessEvaluator(final GPUEAExecutionContext<T> _gpuEAExecutionContext,
@@ -221,12 +223,11 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	 * <li>Validates that at least one device is available</li>
 	 * </ul>
 	 * 
-	 * <p>The method creates separate OpenCL contexts for each selected device to enable
-	 * concurrent execution and optimal resource utilization. Each context includes
-	 * compiled programs and kernel objects ready for fitness evaluation.
+	 * <p>The method creates separate OpenCL contexts for each selected device to enable concurrent execution and optimal
+	 * resource utilization. Each context includes compiled programs and kernel objects ready for fitness evaluation.
 	 * 
 	 * @throws IllegalStateException if no compatible devices are found
-	 * @throws RuntimeException if OpenCL initialization, program compilation, or kernel creation fails
+	 * @throws RuntimeException      if OpenCL initialization, program compilation, or kernel creation fails
 	 */
 	@Override
 	public void preEvaluation() {
@@ -358,9 +359,8 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	/**
 	 * Evaluates fitness for a population of genotypes using GPU acceleration.
 	 * 
-	 * <p>This method implements the core fitness evaluation logic by distributing the population
-	 * across available OpenCL devices and executing fitness computation concurrently. The
-	 * evaluation process follows these steps:
+	 * <p>This method implements the core fitness evaluation logic by distributing the population across available OpenCL
+	 * devices and executing fitness computation concurrently. The evaluation process follows these steps:
 	 * 
 	 * <ol>
 	 * <li><strong>Population partitioning</strong>: Divides genotypes across available devices</li>
@@ -392,10 +392,10 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	 * </ul>
 	 * 
 	 * @param generation the current generation number for context and logging
-	 * @param genotypes the population of genotypes to evaluate
+	 * @param genotypes  the population of genotypes to evaluate
 	 * @return fitness values corresponding to each genotype in the same order
 	 * @throws IllegalArgumentException if genotypes is null or empty
-	 * @throws RuntimeException if GPU evaluation fails or OpenCL errors occur
+	 * @throws RuntimeException         if GPU evaluation fails or OpenCL errors occur
 	 */
 	@Override
 	public List<T> evaluate(final long generation, final List<Genotype> genotypes) {
@@ -446,9 +446,8 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	/**
 	 * Cleans up OpenCL resources and releases GPU memory after evaluation completion.
 	 * 
-	 * <p>This method performs comprehensive cleanup of all OpenCL resources in the proper order
-	 * to prevent memory leaks and ensure clean shutdown. The cleanup sequence follows OpenCL
-	 * best practices for resource deallocation:
+	 * <p>This method performs comprehensive cleanup of all OpenCL resources in the proper order to prevent memory leaks
+	 * and ensure clean shutdown. The cleanup sequence follows OpenCL best practices for resource deallocation:
 	 * 
 	 * <ol>
 	 * <li><strong>Fitness cleanup</strong>: Calls lifecycle hooks on the fitness function</li>
@@ -467,12 +466,11 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	 * <li>Evaluator returns to a clean state ready for potential reinitialization</li>
 	 * </ul>
 	 * 
-	 * <p>The method coordinates with the configured fitness function to ensure any
-	 * fitness-specific resources (buffers, textures, etc.) are also properly cleaned up
-	 * through the {@code afterAllEvaluations()} lifecycle hooks.
+	 * <p>The method coordinates with the configured fitness function to ensure any fitness-specific resources (buffers,
+	 * textures, etc.) are also properly cleaned up through the {@code afterAllEvaluations()} lifecycle hooks.
 	 * 
-	 * @throws RuntimeException if cleanup operations fail (logged but not propagated to prevent
-	 *                         interference with EA system shutdown)
+	 * @throws RuntimeException if cleanup operations fail (logged but not propagated to prevent interference with EA
+	 *                          system shutdown)
 	 */
 	@Override
 	public void postEvaluation() {

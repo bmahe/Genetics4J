@@ -43,7 +43,9 @@ public class OperationTest {
 		assertNotNull(operation);
 		assertEquals("name", operation.getName());
 		assertEquals("name", operation.getPrettyName());
-		assertEquals(2, operation.acceptedTypes().size());
+		assertEquals(2,
+				operation.acceptedTypes()
+						.size());
 		assertEquals(2, operation.getArity());
 		assertFalse(operation.isTerminal());
 		assertEquals("lapin", operation.apply(new String[] { "LaPin" }, new Object[] {}));

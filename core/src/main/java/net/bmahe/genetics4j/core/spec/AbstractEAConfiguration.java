@@ -24,13 +24,9 @@ import net.bmahe.genetics4j.core.termination.Termination;
 
 /**
  * Evolutionary Algorithm Configuration.
- * <p>
- * This describe the set of strategies to use. They describe the genotype, the
- * different policies for selection, combination as well as mutation, and other
- * relevant parameters
- * <p>
- * Fitness computation is delegated to subclasses to better match the various
- * ways in which they can be computed
+ * <p>This describe the set of strategies to use. They describe the genotype, the different policies for selection,
+ * combination as well as mutation, and other relevant parameters
+ * <p>Fitness computation is delegated to subclasses to better match the various ways in which they can be computed
  * 
  * @param <T> Type of the fitness measurement
  */
@@ -53,8 +49,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 	public abstract List<ChromosomeSpec> chromosomeSpecs();
 
 	/**
-	 * Defines the policy to select the parents. The selected parents will be used
-	 * for generating the new offsprings
+	 * Defines the policy to select the parents. The selected parents will be used for generating the new offsprings
 	 * 
 	 * @return
 	 */
@@ -76,13 +71,11 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 
 	/**
 	 * Defines the replacement strategy
-	 * <p>
-	 * The replacement strategy is what will determine the next population based on
-	 * the generated and mutated offsprings along with the current population
-	 * <p>
-	 * If not specified, the default replacement strategy will be to use Elitism
-	 * with tournament selection of 3 individuals for both offsprings and survivors.
-	 * The default offspring ratio is {@link Elitism#DEFAULT_OFFSPRING_RATIO}
+	 * <p>The replacement strategy is what will determine the next population based on the generated and mutated
+	 * offsprings along with the current population
+	 * <p>If not specified, the default replacement strategy will be to use Elitism with tournament selection of 3
+	 * individuals for both offsprings and survivors. The default offspring ratio is
+	 * {@link Elitism#DEFAULT_OFFSPRING_RATIO}
 	 * 
 	 * @return
 	 */
@@ -99,8 +92,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 
 	/**
 	 * Post-processing of a population after it got evaluated
-	 * <p>
-	 * This gives the opportunity to filter out, repair or rescore individuals
+	 * <p>This gives the opportunity to filter out, repair or rescore individuals
 	 * 
 	 * @return Population to be used by the remaining evolution process
 	 */
@@ -115,8 +107,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 
 	/**
 	 * Defines how to generate individuals
-	 * <p>
-	 * If not specified, the system will rely on the chromosome factories
+	 * <p>If not specified, the system will rely on the chromosome factories
 	 * 
 	 * @return
 	 */
@@ -134,14 +125,11 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 
 	/**
 	 * Defines how to combine the offspring chromosomes generated
-	 * <p>
-	 * Combination of individuals is done on a per chromosome basis. This means some
-	 * parents may generate a different number of children for each chromosome. This
-	 * method will therefore define how to take all these generated chromosomes and
-	 * combine them into offspring individuals
-	 * <p>
-	 * The current default implementation is to generate as many individual as there
-	 * are combinations of generated chromosomes
+	 * <p>Combination of individuals is done on a per chromosome basis. This means some parents may generate a different
+	 * number of children for each chromosome. This method will therefore define how to take all these generated
+	 * chromosomes and combine them into offspring individuals
+	 * <p>The current default implementation is to generate as many individual as there are combinations of generated
+	 * chromosomes
 	 * 
 	 * @return
 	 */
@@ -151,8 +139,8 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 	}
 
 	/**
-	 * Defines how many children will be generated at each iteration. Value must be
-	 * between 0 and 1 (inclusive) and represents a fraction of the population size
+	 * Defines how many children will be generated at each iteration. Value must be between 0 and 1 (inclusive) and
+	 * represents a fraction of the population size
 	 * 
 	 * @return
 	 */
@@ -162,8 +150,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 	}
 
 	/**
-	 * Defines the optimization goal, whether we want to maximize the fitness or
-	 * minimize it
+	 * Defines the optimization goal, whether we want to maximize the fitness or minimize it
 	 * 
 	 * @return
 	 */

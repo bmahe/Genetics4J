@@ -6,9 +6,9 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 /**
  * Factory interface for creating chromosome instances based on specifications.
  * 
- * <p>ChromosomeFactory implements the Factory pattern to decouple chromosome creation from
- * the specific implementation details. Each factory is responsible for creating chromosomes
- * of a specific type (bit, integer, double, etc.) based on the provided specifications.
+ * <p>ChromosomeFactory implements the Factory pattern to decouple chromosome creation from the specific implementation
+ * details. Each factory is responsible for creating chromosomes of a specific type (bit, integer, double, etc.) based
+ * on the provided specifications.
  * 
  * <p>The factory pattern provides several benefits:
  * <ul>
@@ -34,27 +34,30 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
  * <li>{@link FloatChromosomeFactory}: Creates single-precision floating-point chromosomes</li>
  * </ul>
  * 
- * <p>Factory selection is typically handled automatically by {@link ChromosomeFactoryProvider}
- * which maintains a registry of available factories and selects the appropriate one based
- * on the chromosome specification type.
+ * <p>Factory selection is typically handled automatically by {@link ChromosomeFactoryProvider} which maintains a
+ * registry of available factories and selects the appropriate one based on the chromosome specification type.
  * 
  * <p>Example custom factory implementation:
- * <pre>{@code
- * public class CustomChromosomeFactory implements ChromosomeFactory<CustomChromosome> {
- *     
- *     @Override
- *     public boolean canHandle(ChromosomeSpec chromosomeSpec) {
- *         return chromosomeSpec instanceof CustomChromosomeSpec;
- *     }
- *     
- *     @Override
- *     public CustomChromosome generate(ChromosomeSpec chromosomeSpec) {
- *         CustomChromosomeSpec spec = (CustomChromosomeSpec) chromosomeSpec;
- *         // Create chromosome based on specification
- *         return new CustomChromosome(spec.getParameters());
- *     }
+ * 
+ * <pre>
+ * {
+ * 	&#64;code
+ * 	public class CustomChromosomeFactory implements ChromosomeFactory<CustomChromosome> {
+ * 
+ * 		&#64;Override
+ * 		public boolean canHandle(ChromosomeSpec chromosomeSpec) {
+ * 			return chromosomeSpec instanceof CustomChromosomeSpec;
+ * 		}
+ * 
+ * 		@Override
+ * 		public CustomChromosome generate(ChromosomeSpec chromosomeSpec) {
+ * 			CustomChromosomeSpec spec = (CustomChromosomeSpec) chromosomeSpec;
+ * 			// Create chromosome based on specification
+ * 			return new CustomChromosome(spec.getParameters());
+ * 		}
+ * 	}
  * }
- * }</pre>
+ * </pre>
  * 
  * @param <T> the type of chromosome this factory creates
  * @see ChromosomeSpec
@@ -66,9 +69,9 @@ public interface ChromosomeFactory<T extends Chromosome> {
 	/**
 	 * Determines if this factory can create chromosomes for the given specification.
 	 * 
-	 * <p>This method implements the type-checking logic that allows the factory system
-	 * to automatically select the appropriate factory for each chromosome specification.
-	 * Implementations typically check if the specification is of the expected type.
+	 * <p>This method implements the type-checking logic that allows the factory system to automatically select the
+	 * appropriate factory for each chromosome specification. Implementations typically check if the specification is of
+	 * the expected type.
 	 * 
 	 * <p>The method should be:
 	 * <ul>
@@ -78,8 +81,7 @@ public interface ChromosomeFactory<T extends Chromosome> {
 	 * </ul>
 	 * 
 	 * @param chromosomeSpec the chromosome specification to evaluate
-	 * @return {@code true} if this factory can generate chromosomes for the given specification,
-	 *         {@code false} otherwise
+	 * @return {@code true} if this factory can generate chromosomes for the given specification, {@code false} otherwise
 	 * @throws IllegalArgumentException if chromosomeSpec is null (optional, implementation-dependent)
 	 */
 	boolean canHandle(final ChromosomeSpec chromosomeSpec);
@@ -87,9 +89,8 @@ public interface ChromosomeFactory<T extends Chromosome> {
 	/**
 	 * Creates a new chromosome instance based on the provided specification.
 	 * 
-	 * <p>This method implements the core factory logic, creating and initializing a new
-	 * chromosome according to the parameters defined in the specification. The generated
-	 * chromosome should be ready for use in genetic operations.
+	 * <p>This method implements the core factory logic, creating and initializing a new chromosome according to the
+	 * parameters defined in the specification. The generated chromosome should be ready for use in genetic operations.
 	 * 
 	 * <p>The generation process typically involves:
 	 * <ul>
@@ -110,7 +111,7 @@ public interface ChromosomeFactory<T extends Chromosome> {
 	 * @param chromosomeSpec the specification defining the chromosome to create
 	 * @return a newly created chromosome instance conforming to the specification
 	 * @throws IllegalArgumentException if the specification is null, invalid, or not supported by this factory
-	 * @throws RuntimeException if chromosome generation fails due to constraint conflicts or other errors
+	 * @throws RuntimeException         if chromosome generation fails due to constraint conflicts or other errors
 	 */
 	T generate(final ChromosomeSpec chromosomeSpec);
 }

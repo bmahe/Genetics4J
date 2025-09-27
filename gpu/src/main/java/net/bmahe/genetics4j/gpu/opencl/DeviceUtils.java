@@ -13,10 +13,9 @@ import org.jocl.cl_platform_id;
 /**
  * Utility class providing convenient methods for OpenCL device discovery and information queries.
  * 
- * <p>DeviceUtils encapsulates the low-level OpenCL API calls required for device enumeration and
- * property retrieval, providing a higher-level interface for GPU-accelerated evolutionary algorithm
- * implementations. This class handles the OpenCL buffer management and type conversions necessary
- * for interacting with the native OpenCL runtime.
+ * <p>DeviceUtils encapsulates the low-level OpenCL API calls required for device enumeration and property retrieval,
+ * providing a higher-level interface for GPU-accelerated evolutionary algorithm implementations. This class handles the
+ * OpenCL buffer management and type conversions necessary for interacting with the native OpenCL runtime.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -27,6 +26,7 @@ import org.jocl.cl_platform_id;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Enumerate devices on a platform
  * int deviceCount = DeviceUtils.numDevices(platformId);
@@ -39,8 +39,8 @@ import org.jocl.cl_platform_id;
  * 
  * // Query array properties
  * int maxDimensions = DeviceUtils.getDeviceInfoInt(deviceId, CL.CL_DEVICE_MAX_WORK_ITEM_DIMENSIONS);
- * long[] maxWorkItemSizes = DeviceUtils.getDeviceInfoLongArray(deviceId, 
- *     CL.CL_DEVICE_MAX_WORK_ITEM_SIZES, maxDimensions);
+ * long[] maxWorkItemSizes = DeviceUtils
+ * 		.getDeviceInfoLongArray(deviceId, CL.CL_DEVICE_MAX_WORK_ITEM_SIZES, maxDimensions);
  * }</pre>
  * 
  * <p>Device type filtering:
@@ -88,8 +88,8 @@ public class DeviceUtils {
 	/**
 	 * Returns the total number of OpenCL devices available on the platform.
 	 * 
-	 * <p>This is equivalent to calling {@link #numDevices(cl_platform_id, long)} with
-	 * {@code CL_DEVICE_TYPE_ALL} as the device type.
+	 * <p>This is equivalent to calling {@link #numDevices(cl_platform_id, long)} with {@code CL_DEVICE_TYPE_ALL} as the
+	 * device type.
 	 * 
 	 * @param platformId the OpenCL platform to query
 	 * @return the total number of available devices on the platform
@@ -122,8 +122,8 @@ public class DeviceUtils {
 	/**
 	 * Returns a list of all OpenCL device identifiers from the platform.
 	 * 
-	 * <p>This is equivalent to calling {@link #getDeviceIds(cl_platform_id, int, long)} with
-	 * {@code CL_DEVICE_TYPE_ALL} as the device type.
+	 * <p>This is equivalent to calling {@link #getDeviceIds(cl_platform_id, int, long)} with {@code CL_DEVICE_TYPE_ALL}
+	 * as the device type.
 	 * 
 	 * @param platformId the OpenCL platform to query
 	 * @param numDevices the number of devices to retrieve
@@ -137,10 +137,10 @@ public class DeviceUtils {
 	/**
 	 * Queries and returns a string property of the specified OpenCL device.
 	 * 
-	 * <p>This method handles the OpenCL API calls and buffer management required to retrieve
-	 * string properties from devices, such as device name, vendor, or version information.
+	 * <p>This method handles the OpenCL API calls and buffer management required to retrieve string properties from
+	 * devices, such as device name, vendor, or version information.
 	 * 
-	 * @param deviceId the OpenCL device to query
+	 * @param deviceId  the OpenCL device to query
 	 * @param parameter the OpenCL parameter constant (e.g., CL_DEVICE_NAME, CL_DEVICE_VENDOR)
 	 * @return the string value of the requested device property
 	 * @throws IllegalArgumentException if deviceId is null
@@ -160,12 +160,12 @@ public class DeviceUtils {
 	/**
 	 * Queries and returns a long array property of the specified OpenCL device.
 	 * 
-	 * <p>This method is useful for retrieving array properties such as maximum work-item sizes
-	 * per dimension, which require multiple values to fully describe the device capability.
+	 * <p>This method is useful for retrieving array properties such as maximum work-item sizes per dimension, which
+	 * require multiple values to fully describe the device capability.
 	 * 
-	 * @param deviceId the OpenCL device to query
+	 * @param deviceId  the OpenCL device to query
 	 * @param parameter the OpenCL parameter constant (e.g., CL_DEVICE_MAX_WORK_ITEM_SIZES)
-	 * @param size the number of long values to retrieve
+	 * @param size      the number of long values to retrieve
 	 * @return array of long values for the requested device property
 	 * @throws IllegalArgumentException if deviceId is null or size is not positive
 	 */
@@ -182,10 +182,10 @@ public class DeviceUtils {
 	/**
 	 * Queries and returns a single long property of the specified OpenCL device.
 	 * 
-	 * <p>This method is useful for retrieving single long value properties such as maximum
-	 * work group size, global memory size, or local memory size.
+	 * <p>This method is useful for retrieving single long value properties such as maximum work group size, global
+	 * memory size, or local memory size.
 	 * 
-	 * @param deviceId the OpenCL device to query
+	 * @param deviceId  the OpenCL device to query
 	 * @param parameter the OpenCL parameter constant (e.g., CL_DEVICE_MAX_WORK_GROUP_SIZE)
 	 * @return the long value of the requested device property
 	 * @throws IllegalArgumentException if deviceId is null
@@ -201,10 +201,10 @@ public class DeviceUtils {
 	/**
 	 * Queries and returns a single integer property of the specified OpenCL device.
 	 * 
-	 * <p>This method is useful for retrieving integer properties such as maximum compute units,
-	 * maximum clock frequency, or maximum work-item dimensions.
+	 * <p>This method is useful for retrieving integer properties such as maximum compute units, maximum clock frequency,
+	 * or maximum work-item dimensions.
 	 * 
-	 * @param deviceId the OpenCL device to query
+	 * @param deviceId  the OpenCL device to query
 	 * @param parameter the OpenCL parameter constant (e.g., CL_DEVICE_MAX_COMPUTE_UNITS)
 	 * @return the integer value of the requested device property
 	 * @throws IllegalArgumentException if deviceId is null

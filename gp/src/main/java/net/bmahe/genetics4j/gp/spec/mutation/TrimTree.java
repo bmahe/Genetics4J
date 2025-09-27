@@ -9,9 +9,7 @@ import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
 
 /**
  * Ensure no tree will have a greater depth than allowed
- * <p>
- * By default it will use the depth as specified in the Program definition, but
- * that can be overriden
+ * <p>By default it will use the depth as specified in the Program definition, but that can be overriden
  *
  */
 @Value.Immutable
@@ -49,6 +47,7 @@ public interface TrimTree extends MutationPolicy {
 	 * @return
 	 */
 	public static TrimTree build() {
-		return ImmutableTrimTree.builder().build();
+		return ImmutableTrimTree.builder()
+				.build();
 	}
 }

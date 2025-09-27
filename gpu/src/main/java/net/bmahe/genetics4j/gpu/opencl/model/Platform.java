@@ -8,9 +8,9 @@ import org.jocl.cl_platform_id;
 /**
  * Represents an OpenCL platform providing access to compute devices and their capabilities.
  * 
- * <p>Platform encapsulates the information about an OpenCL platform, which is a vendor-specific
- * implementation of the OpenCL specification. Each platform represents a collection of OpenCL
- * devices (CPUs, GPUs, accelerators) provided by a single vendor with consistent runtime behavior.
+ * <p>Platform encapsulates the information about an OpenCL platform, which is a vendor-specific implementation of the
+ * OpenCL specification. Each platform represents a collection of OpenCL devices (CPUs, GPUs, accelerators) provided by
+ * a single vendor with consistent runtime behavior.
  * 
  * <p>Key platform characteristics include:
  * <ul>
@@ -31,30 +31,32 @@ import org.jocl.cl_platform_id;
  * </ul>
  * 
  * <p>Common filtering patterns:
+ * 
  * <pre>{@code
  * // Select platforms with full OpenCL profile support
- * Predicate<Platform> fullProfileFilter = platform -> 
- *     platform.profile() == PlatformProfile.FULL_PROFILE;
+ * Predicate<Platform> fullProfileFilter = platform -> platform.profile() == PlatformProfile.FULL_PROFILE;
  * 
  * // Select platforms from specific vendors
- * Predicate<Platform> vendorFilter = platform -> 
- *     platform.vendor().toLowerCase().contains("nvidia") ||
- *     platform.vendor().toLowerCase().contains("amd");
+ * Predicate<Platform> vendorFilter = platform -> platform.vendor()
+ * 		.toLowerCase()
+ * 		.contains("nvidia")
+ * 		|| platform.vendor()
+ * 				.toLowerCase()
+ * 				.contains("amd");
  * 
  * // Select platforms with minimum OpenCL version
  * Predicate<Platform> versionFilter = platform -> {
- *     String version = platform.version();
- *     return version.contains("2.") || version.contains("3.");
+ * 	String version = platform.version();
+ * 	return version.contains("2.") || version.contains("3.");
  * };
  * 
  * // Select platforms with required extensions
- * Predicate<Platform> extensionFilter = platform ->
- *     platform.extensions().contains("cl_khr_fp64");
+ * Predicate<Platform> extensionFilter = platform -> platform.extensions()
+ * 		.contains("cl_khr_fp64");
  * 
  * // Combine filters for comprehensive platform selection
- * Predicate<Platform> combinedFilter = fullProfileFilter
- *     .and(versionFilter)
- *     .and(platform -> platform.numDevices() > 0);
+ * Predicate<Platform> combinedFilter = fullProfileFilter.and(versionFilter)
+ * 		.and(platform -> platform.numDevices() > 0);
  * }</pre>
  * 
  * <p>Platform discovery workflow:
@@ -138,7 +140,7 @@ public interface Platform {
 	 * @return the count of devices that can be used for computation
 	 */
 	int numDevices();
-	
+
 	/**
 	 * Creates a new builder for constructing Platform instances.
 	 * 

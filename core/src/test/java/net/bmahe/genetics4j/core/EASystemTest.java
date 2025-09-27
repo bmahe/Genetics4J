@@ -328,8 +328,7 @@ public class EASystemTest {
 						.size(),
 				"Population size should be maintained");
 
-		// Since post-processor doubles fitness, values should be even
-		// and potentially higher than original bit count
+		// Since post-processor doubles fitness, values should be even and potentially higher than original bit count
 		assertTrue(result.bestFitness() >= 0 && result.bestFitness() <= 8,
 				"Best fitness should be in expected range after post-processing");
 	}

@@ -19,8 +19,8 @@ import net.bmahe.genetics4j.gp.program.ProgramHelper;
 import net.bmahe.genetics4j.gp.program.RampedHalfAndHalfProgramGenerator;
 
 /**
- * Defines multiple factory and helper methods to create and manage
- * EAExecutionContexts appropriate for Genetic Programming
+ * Defines multiple factory and helper methods to create and manage EAExecutionContexts appropriate for Genetic
+ * Programming
  */
 public class GPEAExecutionContexts {
 
@@ -28,16 +28,13 @@ public class GPEAExecutionContexts {
 	}
 
 	/**
-	 * Create a new EAExecutionContext pre-configured to support Genetic
-	 * Programming.
-	 * <p>
-	 * It adds support for some operators to select, mutate and combine programs.
+	 * Create a new EAExecutionContext pre-configured to support Genetic Programming.
+	 * <p>It adds support for some operators to select, mutate and combine programs.
 	 * 
 	 * @param <T>              Type of the fitness measurement
 	 * @param randomGenerator  Random Generator
 	 * @param programHelper    Instance of ProgramHelper
-	 * @param programGenerator Instance of a program generator which will be used to
-	 *                         generate individuals
+	 * @param programGenerator Instance of a program generator which will be used to generate individuals
 	 * @return A new instance of a EAExecutionContext
 	 */
 	public static <T extends Comparable<T>> Builder<T> forGP(final RandomGenerator randomGenerator,
@@ -68,11 +65,9 @@ public class GPEAExecutionContexts {
 	}
 
 	/**
-	 * Create a new EAExecutionContext pre-configured to support Genetic
-	 * Programming.
-	 * <p>
-	 * It adds support for some operators to select, mutate and combine programs. It
-	 * also configure a default program generation based on ramped hald and half.
+	 * Create a new EAExecutionContext pre-configured to support Genetic Programming.
+	 * <p>It adds support for some operators to select, mutate and combine programs. It also configure a default program
+	 * generation based on ramped hald and half.
 	 * 
 	 * @param <T>             Type of the fitness measurement
 	 * @param randomGenerator Random Generator

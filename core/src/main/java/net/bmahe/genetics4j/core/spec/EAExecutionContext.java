@@ -4,8 +4,7 @@ import org.immutables.value.Value;
 
 /**
  * Evolutionary Algorithm - Execution Context
- * <p>
- * This defines how the Evolutionary Algorithm will be executed.
+ * <p>This defines how the Evolutionary Algorithm will be executed.
  *
  * @param <T> Type of the fitness measurement
  */

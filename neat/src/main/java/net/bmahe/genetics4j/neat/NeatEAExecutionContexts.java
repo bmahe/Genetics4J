@@ -29,10 +29,10 @@ import net.bmahe.genetics4j.neat.selection.NeatSelectionPolicyHandler;
 /**
  * Factory class for creating NEAT (NeuroEvolution of Augmenting Topologies) execution contexts.
  * 
- * <p>NeatEAExecutionContexts provides convenient factory methods for setting up evolutionary algorithm
- * execution contexts with all the necessary NEAT-specific components, including innovation management,
- * species-based selection, structural mutations, and neural network-specific genetic operators.
- * This class serves as the primary entry point for configuring NEAT evolutionary systems.
+ * <p>NeatEAExecutionContexts provides convenient factory methods for setting up evolutionary algorithm execution
+ * contexts with all the necessary NEAT-specific components, including innovation management, species-based selection,
+ * structural mutations, and neural network-specific genetic operators. This class serves as the primary entry point for
+ * configuring NEAT evolutionary systems.
  * 
  * <p>Key NEAT components integrated:
  * <ul>
@@ -52,6 +52,7 @@ import net.bmahe.genetics4j.neat.selection.NeatSelectionPolicyHandler;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Standard NEAT setup with default components
  * EAExecutionContext<Double> context = NeatEAExecutionContexts.<Double>standard().build();
@@ -109,11 +110,11 @@ public class NeatEAExecutionContexts {
 	/**
 	 * Enriches an existing EA execution context builder with standard NEAT components.
 	 * 
-	 * <p>This method configures the builder with default NEAT components including a new innovation
-	 * manager, species ID generator, and connected chromosome factory. All NEAT-specific genetic
-	 * operators, selection mechanisms, and mutation handlers are automatically registered.
+	 * <p>This method configures the builder with default NEAT components including a new innovation manager, species ID
+	 * generator, and connected chromosome factory. All NEAT-specific genetic operators, selection mechanisms, and
+	 * mutation handlers are automatically registered.
 	 * 
-	 * @param <T> the fitness value type
+	 * @param <T>     the fitness value type
 	 * @param builder the execution context builder to enrich with NEAT capabilities
 	 * @return the builder configured with NEAT components
 	 * @throws IllegalArgumentException if builder is null
@@ -136,14 +137,14 @@ public class NeatEAExecutionContexts {
 	/**
 	 * Enriches an EA execution context builder with custom NEAT components.
 	 * 
-	 * <p>This method allows full customization of NEAT components while still configuring all
-	 * necessary genetic operators and handlers. This is useful when you need custom innovation
-	 * tracking, species management, or initial network topology generation.
+	 * <p>This method allows full customization of NEAT components while still configuring all necessary genetic
+	 * operators and handlers. This is useful when you need custom innovation tracking, species management, or initial
+	 * network topology generation.
 	 * 
-	 * @param <T> the fitness value type
-	 * @param builder the execution context builder to enrich
-	 * @param innovationManager custom innovation manager for structural mutation tracking
-	 * @param speciesIdGenerator custom species ID generator for population organization
+	 * @param <T>                       the fitness value type
+	 * @param builder                   the execution context builder to enrich
+	 * @param innovationManager         custom innovation manager for structural mutation tracking
+	 * @param speciesIdGenerator        custom species ID generator for population organization
 	 * @param chromosomeFactoryProvider custom factory provider for initial network generation
 	 * @return the builder configured with custom NEAT components
 	 * @throws IllegalArgumentException if any parameter is null
@@ -182,8 +183,8 @@ public class NeatEAExecutionContexts {
 	/**
 	 * Creates a standard NEAT execution context builder with default configuration.
 	 * 
-	 * <p>This is the most convenient method for setting up a NEAT evolutionary algorithm with
-	 * standard components and configurations. The returned builder is pre-configured with:
+	 * <p>This is the most convenient method for setting up a NEAT evolutionary algorithm with standard components and
+	 * configurations. The returned builder is pre-configured with:
 	 * <ul>
 	 * <li>Scalar fitness evaluation</li>
 	 * <li>Default innovation manager and species ID generator</li>

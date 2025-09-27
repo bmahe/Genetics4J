@@ -11,10 +11,10 @@ import org.apache.commons.lang3.Validate;
 /**
  * Represents a node in a tree structure used for genetic programming and tree-based chromosomes.
  * 
- * <p>TreeNode provides a flexible, generic tree data structure that forms the foundation for
- * tree-based genetic programming operations. Each node contains data of a specified type and
- * can have zero or more child nodes, enabling the representation of complex hierarchical
- * structures such as mathematical expressions, decision trees, or program syntax trees.
+ * <p>TreeNode provides a flexible, generic tree data structure that forms the foundation for tree-based genetic
+ * programming operations. Each node contains data of a specified type and can have zero or more child nodes, enabling
+ * the representation of complex hierarchical structures such as mathematical expressions, decision trees, or program
+ * syntax trees.
  * 
  * <p>Key features include:
  * <ul>
@@ -41,6 +41,7 @@ import org.apache.commons.lang3.Validate;
  * </ul>
  * 
  * <p>Example usage in genetic programming:
+ * 
  * <pre>{@code
  * // Creating a simple mathematical expression: (x + 2) * 3
  * TreeNode<String> multiply = new TreeNode<>("*");
@@ -55,17 +56,12 @@ import org.apache.commons.lang3.Validate;
  * multiply.addChild(three);
  * 
  * // Tree metrics
- * int treeSize = multiply.getSize();   // Total nodes in tree
+ * int treeSize = multiply.getSize(); // Total nodes in tree
  * int treeDepth = multiply.getDepth(); // Maximum depth from root
  * 
  * // Factory method for creating nodes with children
- * TreeNode<String> expression = TreeNode.of("*", List.of(
- *     TreeNode.of("+", List.of(
- *         new TreeNode<>("x"),
- *         new TreeNode<>("2")
- *     )),
- *     new TreeNode<>("3")
- * ));
+ * TreeNode<String> expression = TreeNode.of("*",
+ * 		List.of(TreeNode.of("+", List.of(new TreeNode<>("x"), new TreeNode<>("2"))), new TreeNode<>("3")));
  * }</pre>
  * 
  * <p>Integration with genetic operations:
@@ -97,8 +93,8 @@ public class TreeNode<T> {
 	/**
 	 * Constructs a new tree node with the specified data and no children.
 	 * 
-	 * <p>Creates a leaf node that can later have children added to it. The data
-	 * provided becomes the payload for this node and cannot be changed after construction.
+	 * <p>Creates a leaf node that can later have children added to it. The data provided becomes the payload for this
+	 * node and cannot be changed after construction.
 	 * 
 	 * @param _data the data to store in this node
 	 * @throws IllegalArgumentException if data is null
@@ -122,8 +118,8 @@ public class TreeNode<T> {
 	/**
 	 * Returns the list of direct children of this node.
 	 * 
-	 * <p>The returned list is the actual internal list used by this node.
-	 * Modifications to the returned list will affect this node's structure.
+	 * <p>The returned list is the actual internal list used by this node. Modifications to the returned list will affect
+	 * this node's structure.
 	 * 
 	 * @return the mutable list of child nodes
 	 */
@@ -136,7 +132,7 @@ public class TreeNode<T> {
 	 * 
 	 * @param childIndex the index of the child to retrieve (0-based)
 	 * @return the child node at the specified index
-	 * @throws IllegalArgumentException if childIndex is negative
+	 * @throws IllegalArgumentException  if childIndex is negative
 	 * @throws IndexOutOfBoundsException if childIndex is >= number of children
 	 */
 	public TreeNode<T> getChild(final int childIndex) {
@@ -148,12 +144,12 @@ public class TreeNode<T> {
 	/**
 	 * Replaces the child node at the specified index with a new node.
 	 * 
-	 * <p>This operation modifies the tree structure by replacing an existing
-	 * child with a new subtree rooted at the provided node.
+	 * <p>This operation modifies the tree structure by replacing an existing child with a new subtree rooted at the
+	 * provided node.
 	 * 
 	 * @param childIndex the index of the child to replace (0-based)
-	 * @param childData the new child node to set at the specified index
-	 * @throws IllegalArgumentException if childIndex is negative
+	 * @param childData  the new child node to set at the specified index
+	 * @throws IllegalArgumentException  if childIndex is negative
 	 * @throws IndexOutOfBoundsException if childIndex is >= number of children
 	 */
 	public void setChild(final int childIndex, final TreeNode<T> childData) {
@@ -165,8 +161,8 @@ public class TreeNode<T> {
 	/**
 	 * Adds a new child node to this node.
 	 * 
-	 * <p>The new child is appended to the end of the children list.
-	 * This operation increases the arity of this node by one.
+	 * <p>The new child is appended to the end of the children list. This operation increases the arity of this node by
+	 * one.
 	 * 
 	 * @param childData the child node to add
 	 * @throws IllegalArgumentException if childData is null
@@ -180,8 +176,8 @@ public class TreeNode<T> {
 	/**
 	 * Adds multiple child nodes to this node.
 	 * 
-	 * <p>All nodes in the provided collection are appended to the children list
-	 * in the order they appear in the collection.
+	 * <p>All nodes in the provided collection are appended to the children list in the order they appear in the
+	 * collection.
 	 * 
 	 * @param childrenNodes the collection of child nodes to add
 	 * @throws IllegalArgumentException if childrenNodes is null or empty
@@ -196,26 +192,30 @@ public class TreeNode<T> {
 	/**
 	 * Returns the total number of nodes in the subtree rooted at this node.
 	 * 
-	 * <p>This method recursively counts all nodes in the subtree, including
-	 * this node and all its descendants. The size is useful for analyzing
-	 * tree complexity and implementing size-based genetic operations.
+	 * <p>This method recursively counts all nodes in the subtree, including this node and all its descendants. The size
+	 * is useful for analyzing tree complexity and implementing size-based genetic operations.
 	 * 
 	 * @return the total number of nodes in this subtree (always >= 1)
 	 */
 	public int getSize() {
-		return 1 + children.stream().map(TreeNode::getSize).collect(Collectors.summingInt(x -> x));
+		return 1 + children.stream()
+				.map(TreeNode::getSize)
+				.collect(Collectors.summingInt(x -> x));
 	}
 
 	/**
 	 * Returns the maximum depth of the subtree rooted at this node.
 	 * 
-	 * <p>The depth is defined as the length of the longest path from this node
-	 * to any leaf node in the subtree. A leaf node has depth 1.
+	 * <p>The depth is defined as the length of the longest path from this node to any leaf node in the subtree. A leaf
+	 * node has depth 1.
 	 * 
 	 * @return the maximum depth of this subtree (always >= 1)
 	 */
 	public int getDepth() {
-		return 1 + children.stream().map(TreeNode::getDepth).max(Comparator.naturalOrder()).orElse(0);
+		return 1 + children.stream()
+				.map(TreeNode::getDepth)
+				.max(Comparator.naturalOrder())
+				.orElse(0);
 	}
 
 	@Override
@@ -258,12 +258,11 @@ public class TreeNode<T> {
 	/**
 	 * Creates a new tree node with the specified data and children.
 	 * 
-	 * <p>This factory method provides a convenient way to construct trees
-	 * with a specific structure in a single operation. All provided children
-	 * are added to the new node.
+	 * <p>This factory method provides a convenient way to construct trees with a specific structure in a single
+	 * operation. All provided children are added to the new node.
 	 * 
-	 * @param <U> the type of data stored in the nodes
-	 * @param data the data to store in the root node
+	 * @param <U>      the type of data stored in the nodes
+	 * @param data     the data to store in the root node
 	 * @param children the collection of child nodes to add
 	 * @return a new tree node with the specified data and children
 	 * @throws IllegalArgumentException if data is null, children is null, or children is empty

@@ -7,9 +7,9 @@ import org.jocl.cl_mem;
 /**
  * Container representing data stored in OpenCL device memory for GPU-accelerated evolutionary algorithm processing.
  * 
- * <p>CLData encapsulates the information needed to reference and manage data that has been allocated and stored
- * on an OpenCL device (GPU). This includes the OpenCL memory object, the data type, and the number of elements,
- * providing a type-safe way to work with GPU memory buffers in evolutionary algorithm fitness evaluation.
+ * <p>CLData encapsulates the information needed to reference and manage data that has been allocated and stored on an
+ * OpenCL device (GPU). This includes the OpenCL memory object, the data type, and the number of elements, providing a
+ * type-safe way to work with GPU memory buffers in evolutionary algorithm fitness evaluation.
  * 
  * <p>Key characteristics:
  * <ul>
@@ -20,6 +20,7 @@ import org.jocl.cl_mem;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create CLData for population chromosomes
  * CLData populationData = CLData.of(chromosomeBuffer, CL.CL_FLOAT, populationSize * chromosomeLength);
@@ -77,8 +78,8 @@ public interface CLData {
 	/**
 	 * Returns the OpenCL data type of the elements stored in the memory buffer.
 	 * 
-	 * <p>Common OpenCL types include CL_FLOAT, CL_DOUBLE, CL_INT, and CL_CHAR.
-	 * This information is used for proper kernel parameter binding and type checking.
+	 * <p>Common OpenCL types include CL_FLOAT, CL_DOUBLE, CL_INT, and CL_CHAR. This information is used for proper
+	 * kernel parameter binding and type checking.
 	 * 
 	 * @return the OpenCL data type constant (e.g., CL_FLOAT, CL_DOUBLE)
 	 */
@@ -88,9 +89,8 @@ public interface CLData {
 	/**
 	 * Returns the number of elements stored in the OpenCL memory buffer.
 	 * 
-	 * <p>This represents the count of individual data elements (not bytes) contained
-	 * in the memory object. For example, a buffer containing 1000 floating-point values
-	 * would have a size of 1000, regardless of the actual byte size.
+	 * <p>This represents the count of individual data elements (not bytes) contained in the memory object. For example,
+	 * a buffer containing 1000 floating-point values would have a size of 1000, regardless of the actual byte size.
 	 * 
 	 * @return the number of elements in the memory buffer
 	 */
@@ -100,9 +100,9 @@ public interface CLData {
 	/**
 	 * Creates a new CLData instance with the specified OpenCL memory object, data type, and size.
 	 * 
-	 * @param clMem the OpenCL memory object containing the device data
+	 * @param clMem  the OpenCL memory object containing the device data
 	 * @param clType the OpenCL data type constant (e.g., CL_FLOAT, CL_DOUBLE)
-	 * @param size the number of elements in the memory buffer
+	 * @param size   the number of elements in the memory buffer
 	 * @return a new CLData instance
 	 * @throws IllegalArgumentException if clMem is null, clType is not positive, or size is not positive
 	 */

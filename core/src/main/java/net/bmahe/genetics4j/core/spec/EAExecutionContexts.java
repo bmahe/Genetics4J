@@ -6,8 +6,7 @@ import net.bmahe.genetics4j.core.selection.RouletteWheelSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder;
 
 /**
- * Defines multiple factory and helper methods to create and manage
- * EAExecutionContexts
+ * Defines multiple factory and helper methods to create and manage EAExecutionContexts
  */
 public class EAExecutionContexts {
 
@@ -19,11 +18,8 @@ public class EAExecutionContexts {
 	}
 
 	/**
-	 * Enrich an EAExecutionContext builder based on the knowledge of the fitness
-	 * function returning a scalar value.
-	 * <p>
-	 * This will enrich it with additional implementations for selecting, combining
-	 * and mutating individuals.
+	 * Enrich an EAExecutionContext builder based on the knowledge of the fitness function returning a scalar value.
+	 * <p>This will enrich it with additional implementations for selecting, combining and mutating individuals.
 	 * 
 	 * @param <T>     Type of the fitness measurement
 	 * @param builder
@@ -38,11 +34,8 @@ public class EAExecutionContexts {
 	}
 
 	/**
-	 * Create an EAExecutionContext builder based on the knowledge of the fitness
-	 * function returning a scalar value.
-	 * <p>
-	 * This will enrich it with additional implementations for selecting, combining
-	 * and mutating individuals.
+	 * Create an EAExecutionContext builder based on the knowledge of the fitness function returning a scalar value.
+	 * <p>This will enrich it with additional implementations for selecting, combining and mutating individuals.
 	 * 
 	 * @param <T>
 	 * @return

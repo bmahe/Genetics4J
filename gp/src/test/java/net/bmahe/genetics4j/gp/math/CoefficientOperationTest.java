@@ -35,8 +35,12 @@ public class CoefficientOperationTest {
 		assertEquals(NAME, coefficientOperation.getName());
 		assertEquals(Long.class, coefficientOperation.returnedType());
 		assertNotNull(coefficientOperation.acceptedTypes());
-		assertEquals(0, coefficientOperation.acceptedTypes().size());
+		assertEquals(0,
+				coefficientOperation.acceptedTypes()
+						.size());
 		assertNotNull(coefficientOperation.compute());
-		assertEquals(VALUE, coefficientOperation.compute().apply(null, null));
+		assertEquals(VALUE,
+				coefficientOperation.compute()
+						.apply(null, null));
 	}
 }

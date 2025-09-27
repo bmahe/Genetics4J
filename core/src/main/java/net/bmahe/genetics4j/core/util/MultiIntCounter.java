@@ -63,8 +63,7 @@ public class MultiIntCounter {
 	 * 
 	 * @param indices
 	 * @param maxIndices
-	 * @return true if indices was successfully updates; false if there are no new
-	 *         cases
+	 * @return true if indices was successfully updates; false if there are no new cases
 	 */
 	public int[] next() {
 

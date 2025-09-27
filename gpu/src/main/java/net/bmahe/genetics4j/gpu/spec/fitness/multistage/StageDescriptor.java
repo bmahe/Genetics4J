@@ -52,16 +52,16 @@ public interface StageDescriptor {
 	Map<Integer, ResultAllocator> resultAllocators();
 
 	/**
-	 * Association of the kernel argument used for a result of the previous stage to
-	 * the kernel argument for this execution
+	 * Association of the kernel argument used for a result of the previous stage to the kernel argument for this
+	 * execution
 	 * 
 	 * @return
 	 */
 	Map<Integer, Integer> reusePreviousResultAsArguments();
 
 	/**
-	 * Association of the size of the data from the result of the previous stage to
-	 * the kernel argument for this execution
+	 * Association of the size of the data from the result of the previous stage to the kernel argument for this
+	 * execution
 	 * 
 	 * @return
 	 */

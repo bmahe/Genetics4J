@@ -14,7 +14,9 @@ import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.CombinationPolicy;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointArithmetic;
 
-public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>> implements ChromosomeCombinatorHandler<T> {
+public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>>
+		implements ChromosomeCombinatorHandler<T>
+{
 
 	private final RandomGenerator randomGenerator;
 

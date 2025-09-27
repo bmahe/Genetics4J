@@ -29,10 +29,10 @@ import net.bmahe.genetics4j.gpu.spec.fitness.multistage.StageDescriptor;
 /**
  * GPU-accelerated fitness evaluator that executes multiple sequential OpenCL kernels for complex fitness computation.
  * 
- * <p>MultiStageFitness provides a framework for implementing fitness evaluation that requires multiple sequential
- * GPU kernel executions, where each stage can use results from previous stages as input. This is ideal for complex
- * fitness functions that require multiple computational phases, such as neural network training, multi-objective
- * optimization, or hierarchical problem decomposition.
+ * <p>MultiStageFitness provides a framework for implementing fitness evaluation that requires multiple sequential GPU
+ * kernel executions, where each stage can use results from previous stages as input. This is ideal for complex fitness
+ * functions that require multiple computational phases, such as neural network training, multi-objective optimization,
+ * or hierarchical problem decomposition.
  * 
  * <p>Key features:
  * <ul>
@@ -52,29 +52,30 @@ import net.bmahe.genetics4j.gpu.spec.fitness.multistage.StageDescriptor;
  * </ul>
  * 
  * <p>Typical usage pattern:
+ * 
  * <pre>{@code
  * // Define multi-stage descriptor with sequential kernels
  * MultiStageDescriptor descriptor = MultiStageDescriptor.builder()
- *     .addStaticDataLoader("parameters", parametersLoader)
- *     .addStage(StageDescriptor.builder()
- *         .kernelName("preprocessing")
- *         .addDataLoader(0, inputDataLoader)
- *         .addResultAllocator(1, preprocessedResultAllocator)
- *         .build())
- *     .addStage(StageDescriptor.builder()
- *         .kernelName("fitness_evaluation")
- *         .reusePreviousResultAsArgument(1, 0)  // Use previous result as input
- *         .addResultAllocator(1, fitnessResultAllocator)
- *         .build())
- *     .build();
+ * 		.addStaticDataLoader("parameters", parametersLoader)
+ * 		.addStage(StageDescriptor.builder()
+ * 				.kernelName("preprocessing")
+ * 				.addDataLoader(0, inputDataLoader)
+ * 				.addResultAllocator(1, preprocessedResultAllocator)
+ * 				.build())
+ * 		.addStage(StageDescriptor.builder()
+ * 				.kernelName("fitness_evaluation")
+ * 				.reusePreviousResultAsArgument(1, 0) // Use previous result as input
+ * 				.addResultAllocator(1, fitnessResultAllocator)
+ * 				.build())
+ * 		.build();
  * 
  * // Define fitness extraction from final stage results
  * FitnessExtractor<Double> extractor = (context, kernelCtx, executor, generation, genotypes, results) -> {
- *     float[] fitnessValues = results.extractFloatArray(context, 1);
- *     return Arrays.stream(fitnessValues)
- *         .mapToDouble(f -> (double) f)
- *         .boxed()
- *         .collect(Collectors.toList());
+ * 	float[] fitnessValues = results.extractFloatArray(context, 1);
+ * 	return Arrays.stream(fitnessValues)
+ * 			.mapToDouble(f -> (double) f)
+ * 			.boxed()
+ * 			.collect(Collectors.toList());
  * };
  * 
  * // Create multi-stage fitness evaluator
@@ -298,7 +299,7 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 	 * Constructs a MultiStageFitness with the specified stage descriptor and fitness extractor.
 	 * 
 	 * @param _multiStageDescriptor configuration for multi-stage kernel execution and data management
-	 * @param _fitnessExtractor function to extract fitness values from final stage results
+	 * @param _fitnessExtractor     function to extract fitness values from final stage results
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
 	public MultiStageFitness(final MultiStageDescriptor _multiStageDescriptor,
@@ -547,9 +548,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 	/**
 	 * Creates a new MultiStageFitness instance with the specified configuration.
 	 * 
-	 * @param <U> the fitness value type
+	 * @param <U>                  the fitness value type
 	 * @param multiStageDescriptor configuration for multi-stage kernel execution and data management
-	 * @param fitnessExtractor function to extract fitness values from final stage results
+	 * @param fitnessExtractor     function to extract fitness values from final stage results
 	 * @return a new MultiStageFitness instance
 	 * @throws IllegalArgumentException if any parameter is null
 	 */

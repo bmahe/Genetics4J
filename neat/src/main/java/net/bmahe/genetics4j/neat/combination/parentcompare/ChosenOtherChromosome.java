@@ -5,10 +5,9 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 /**
  * Represents the result of parent comparison during NEAT genetic crossover.
  * 
- * <p>ChosenOtherChromosome is a simple record that encapsulates the result of comparing two
- * parent chromosomes for NEAT crossover operations. It designates which parent should be
- * considered "chosen" (typically the fitter parent) and which should be "other" for the
- * purposes of biased gene inheritance.
+ * <p>ChosenOtherChromosome is a simple record that encapsulates the result of comparing two parent chromosomes for NEAT
+ * crossover operations. It designates which parent should be considered "chosen" (typically the fitter parent) and
+ * which should be "other" for the purposes of biased gene inheritance.
  * 
  * <p>Usage in NEAT crossover:
  * <ul>
@@ -27,11 +26,10 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Result of parent comparison
- * ChosenOtherChromosome comparison = parentHandler.compare(
- *     policy, parent1, parent2, fitnessComparison
- * );
+ * ChosenOtherChromosome comparison = parentHandler.compare(policy, parent1, parent2, fitnessComparison);
  * 
  * // Extract parents for crossover
  * NeatChromosome chosenParent = comparison.chosen();
@@ -39,11 +37,13 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * 
  * // Use in gene inheritance decisions
  * if (fitnessComparison != 0 || random.nextDouble() < inheritanceThreshold) {
- *     // Inherit from chosen parent
- *     inheritGene(chosenParent.getConnections().get(index));
+ * 	// Inherit from chosen parent
+ * 	inheritGene(chosenParent.getConnections()
+ * 			.get(index));
  * } else {
- *     // Inherit from other parent
- *     inheritGene(otherParent.getConnections().get(index));
+ * 	// Inherit from other parent
+ * 	inheritGene(otherParent.getConnections()
+ * 			.get(index));
  * }
  * 
  * // Access parent properties
@@ -70,7 +70,7 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * </ul>
  * 
  * @param chosen the chromosome designated as "chosen" (typically fitter) for preferred inheritance
- * @param other the chromosome designated as "other" (typically less fit) for secondary inheritance
+ * @param other  the chromosome designated as "other" (typically less fit) for secondary inheritance
  * @see ParentComparisonHandler
  * @see net.bmahe.genetics4j.neat.combination.NeatChromosomeCombinator
  * @see NeatChromosome

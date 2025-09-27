@@ -1,6 +1,5 @@
 package net.bmahe.genetics4j.gp.utils;
 
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -37,39 +36,29 @@ public class TreeNodeUtilsTest {
 
 		assertEquals(true,
 				TreeNodeUtils.areSame(
-						TreeNode.of("A",
-								List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
 						TreeNode.of("A",
 								List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C")))));
 
 		assertEquals(false,
 				TreeNodeUtils.areSame(
-						TreeNode.of("A",
-								List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-						TreeNode.of("A",
-								List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
 
 		assertEquals(false,
 				TreeNodeUtils.areSame(
-						TreeNode.of("A",
-								List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
 						TreeNode.of("A",
 								List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("cat")))));
 
 		assertEquals(false,
-				TreeNodeUtils
-						.areSame(
-								TreeNode.of("A",
-										List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))),
-												new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+						TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
 		assertEquals(false,
-				TreeNodeUtils
-						.areSame(
-								TreeNode.of("A",
-										List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))),
-												new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+						TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
 
 	}
 
@@ -99,21 +88,23 @@ public class TreeNodeUtilsTest {
 								List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
 										new TreeNode<>(Terminals.E.build(inputSpec))))));
 
-		assertTrue(0 > TreeNodeUtils.compare(
-				TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
-						List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
-								new TreeNode<>(Terminals.E.build(inputSpec)))),
-				TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
-						List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
-								new TreeNode<>(Terminals.PI.build(inputSpec))))));
+		assertTrue(
+				0 > TreeNodeUtils.compare(
+						TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
+								List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
+										new TreeNode<>(Terminals.E.build(inputSpec)))),
+						TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
+								List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
+										new TreeNode<>(Terminals.PI.build(inputSpec))))));
 
-		assertTrue(0 > TreeNodeUtils.compare(
-				TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
-						List.of(new TreeNode<>(Terminals.E.build(inputSpec)),
-								new TreeNode<>(Terminals.PI.build(inputSpec)))),
-				TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
-						List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
-								new TreeNode<>(Terminals.E.build(inputSpec))))));
+		assertTrue(
+				0 > TreeNodeUtils.compare(
+						TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
+								List.of(new TreeNode<>(Terminals.E.build(inputSpec)),
+										new TreeNode<>(Terminals.PI.build(inputSpec)))),
+						TreeNode.<Operation<Double>>of(Functions.ADD.build(inputSpec),
+								List.of(new TreeNode<>(Terminals.PI.build(inputSpec)),
+										new TreeNode<>(Terminals.E.build(inputSpec))))));
 	}
 
 }

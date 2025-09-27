@@ -8,9 +8,7 @@ import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 /**
  * Delete N Last
- * <p>
- * This replacement strategy deletes the N weakest individuals and replace them
- * with the best offsprings
+ * <p>This replacement strategy deletes the N weakest individuals and replace them with the best offsprings
  * 
  */
 @Value.Immutable
@@ -50,6 +48,8 @@ public interface DeleteNLast extends ReplacementStrategy {
 	}
 
 	static DeleteNLast of(final double weakRatio, final SelectionPolicy selectionPolicy) {
-		return builder().weakRatio(weakRatio).offspringSelectionPolicy(selectionPolicy).build();
+		return builder().weakRatio(weakRatio)
+				.offspringSelectionPolicy(selectionPolicy)
+				.build();
 	}
 }

@@ -185,15 +185,13 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 		final Map<Integer, Map<Integer, Integer>> selectedDistancesIndex = new HashMap<>();
 
 		/**
-		 * The goal here is two fold:
-		 * - Build selectedDistances, which is a map of individual index -> ordered list
-		 * of nearest neighbors, with only the individuals from selectedIndex. This will
-		 * prevent the unnecessary processing of ignored individuals
+		 * The goal here is two fold: - Build selectedDistances, which is a map of individual index -> ordered list of
+		 * nearest neighbors, with only the individuals from selectedIndex. This will prevent the unnecessary processing
+		 * of ignored individuals
 		 * 
-		 * - Build an inverted index selectedDistancesIndex so that we know where to
-		 * delete entries in selectedDistances whenever an individual has been removed
-		 * The index is in the form: individual -> key in selectedDistance -> Which
-		 * position in the nearest neighbors
+		 * - Build an inverted index selectedDistancesIndex so that we know where to delete entries in selectedDistances
+		 * whenever an individual has been removed The index is in the form: individual -> key in selectedDistance ->
+		 * Which position in the nearest neighbors
 		 */
 		for (final int index : selectedIndex) {
 
@@ -256,8 +254,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 			}
 
 			/**
-			 * We cannot just remove it. We have to set the entry to 'null' as to not mess
-			 * up the positions recorded in selectedDistancesIndex.
+			 * We cannot just remove it. We have to set the entry to 'null' as to not mess up the positions recorded in
+			 * selectedDistancesIndex.
 			 */
 			final Map<Integer, Integer> reverseIndex = selectedDistancesIndex.get(minIndex);
 			for (Entry<Integer, Integer> entry : reverseIndex.entrySet()) {

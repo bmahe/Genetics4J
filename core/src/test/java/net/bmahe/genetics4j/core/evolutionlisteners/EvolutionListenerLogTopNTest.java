@@ -52,18 +52,14 @@ public class EvolutionListenerLogTopNTest {
 	@Test
 	public void testConstructorValidation() {
 		// Test null logger
-		assertThrows(NullPointerException.class,
-			() -> new EvolutionListenerLogTopN<Double>(null, 5, 0));
+		assertThrows(NullPointerException.class, () -> new EvolutionListenerLogTopN<Double>(null, 5, 0));
 
 		// Test invalid topN
-		assertThrows(IllegalArgumentException.class,
-			() -> new EvolutionListenerLogTopN<Double>(mockLogger, 0, 0));
-		assertThrows(IllegalArgumentException.class,
-			() -> new EvolutionListenerLogTopN<Double>(mockLogger, -1, 0));
+		assertThrows(IllegalArgumentException.class, () -> new EvolutionListenerLogTopN<Double>(mockLogger, 0, 0));
+		assertThrows(IllegalArgumentException.class, () -> new EvolutionListenerLogTopN<Double>(mockLogger, -1, 0));
 
 		// Test invalid skipN
-		assertThrows(IllegalArgumentException.class,
-			() -> new EvolutionListenerLogTopN<Double>(mockLogger, 5, -1));
+		assertThrows(IllegalArgumentException.class, () -> new EvolutionListenerLogTopN<Double>(mockLogger, 5, -1));
 
 		// Test valid constructions
 		assertDoesNotThrow(() -> new EvolutionListenerLogTopN<Double>(mockLogger, 1, 0));
@@ -99,8 +95,7 @@ public class EvolutionListenerLogTopNTest {
 		List<Double> fitness = Arrays.asList(3.5);
 
 		// Should throw when preEvaluation was not called
-		assertThrows(NullPointerException.class,
-			() -> listener.onEvolution(0, population, fitness, false));
+		assertThrows(NullPointerException.class, () -> listener.onEvolution(0, population, fitness, false));
 	}
 
 	@Test
@@ -108,12 +103,10 @@ public class EvolutionListenerLogTopNTest {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0);
 		listener.preEvaluation(mockConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"),
-			createTestGenotype("010"),
-			createTestGenotype("111"),
-			createTestGenotype("000")
-		);
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"),
+				createTestGenotype("010"),
+				createTestGenotype("111"),
+				createTestGenotype("000"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8, 0.5);
 
 		listener.onEvolution(5, population, fitness, false);
@@ -132,8 +125,10 @@ public class EvolutionListenerLogTopNTest {
 		List<Object> arg2Values = arg2Captor.getAllValues();
 
 		// First call is the header, subsequent calls are individuals
-		assert arg1Values.get(1).equals(4.8); // Best fitness
-		assert arg1Values.get(2).equals(3.5); // Second best fitness
+		assert arg1Values.get(1)
+				.equals(4.8); // Best fitness
+		assert arg1Values.get(2)
+				.equals(3.5); // Second best fitness
 	}
 
 	@Test
@@ -170,14 +165,12 @@ public class EvolutionListenerLogTopNTest {
 	public void testCustomComparator() {
 		// Use reverse comparator for minimization
 		Comparator<Double> minComparator = Double::compare;
-		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(
-			mockLogger, 2, 0, minComparator, null);
+		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0, minComparator, null);
 		listener.preEvaluation(mockConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"), // fitness 3.5
-			createTestGenotype("010"), // fitness 1.2
-			createTestGenotype("111")  // fitness 4.8
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), // fitness 3.5
+				createTestGenotype("010"), // fitness 1.2
+				createTestGenotype("111") // fitness 4.8
 		);
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8);
 
@@ -188,17 +181,18 @@ public class EvolutionListenerLogTopNTest {
 		verify(mockLogger, times(3)).info(anyString(), arg1Captor.capture(), any());
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
-		// With minimization comparator, smallest values should be "best"
-		// But the comparator is reversed in the implementation, so largest should still be first
-		assert arg1Values.get(1).equals(4.8); // Still highest first due to .reversed()
-		assert arg1Values.get(2).equals(3.5); // Second highest
+		// With minimization comparator, smallest values should be "best" But the comparator is reversed in the
+		// implementation, so largest should still be first
+		assert arg1Values.get(1)
+				.equals(4.8); // Still highest first due to .reversed()
+		assert arg1Values.get(2)
+				.equals(3.5); // Second highest
 	}
 
 	@Test
 	public void testCustomPrettyPrinter() {
 		Function<Genotype, String> customPrinter = genotype -> "PRETTY_" + genotype.toString();
-		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(
-			mockLogger, 1, 0, null, customPrinter);
+		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 1, 0, null, customPrinter);
 		listener.preEvaluation(mockConfig);
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
@@ -210,7 +204,8 @@ public class EvolutionListenerLogTopNTest {
 		ArgumentCaptor<Object> arg2Captor = ArgumentCaptor.forClass(Object.class);
 		verify(mockLogger, times(2)).info(anyString(), any(), arg2Captor.capture());
 
-		String formattedGenotype = (String) arg2Captor.getAllValues().get(1);
+		String formattedGenotype = (String) arg2Captor.getAllValues()
+				.get(1);
 		assert formattedGenotype.startsWith("PRETTY_");
 	}
 
@@ -228,7 +223,8 @@ public class EvolutionListenerLogTopNTest {
 		ArgumentCaptor<Object> arg2Captor = ArgumentCaptor.forClass(Object.class);
 		verify(mockLogger, times(2)).info(anyString(), any(), arg2Captor.capture());
 
-		String formattedGenotype = (String) arg2Captor.getAllValues().get(1);
+		String formattedGenotype = (String) arg2Captor.getAllValues()
+				.get(1);
 		// Should be the default toString output
 		assert formattedGenotype.contains("Genotype");
 	}
@@ -238,10 +234,8 @@ public class EvolutionListenerLogTopNTest {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 10, 0); // topN = 10
 		listener.preEvaluation(mockConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"),
-			createTestGenotype("010")
-		); // population size = 2
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010")); // population
+																																			// size = 2
 		List<Double> fitness = Arrays.asList(3.5, 1.2);
 
 		listener.onEvolution(0, population, fitness, false);
@@ -254,8 +248,10 @@ public class EvolutionListenerLogTopNTest {
 		verify(mockLogger, times(3)).info(anyString(), arg1Captor.capture(), any());
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
-		assert arg1Values.get(1).equals(3.5); // Best fitness
-		assert arg1Values.get(2).equals(1.2); // Second fitness
+		assert arg1Values.get(1)
+				.equals(3.5); // Best fitness
+		assert arg1Values.get(2)
+				.equals(1.2); // Second fitness
 	}
 
 	@Test
@@ -289,7 +285,8 @@ public class EvolutionListenerLogTopNTest {
 		verify(mockLogger, times(2)).info(anyString(), arg1Captor.capture(), any());
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
-		assert arg1Values.get(1).equals(3.5);
+		assert arg1Values.get(1)
+				.equals(3.5);
 	}
 
 	@Test
@@ -302,11 +299,8 @@ public class EvolutionListenerLogTopNTest {
 
 		listener.preEvaluation(stringConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"),
-			createTestGenotype("010"),
-			createTestGenotype("111")
-		);
+		List<Genotype> population = Arrays
+				.asList(createTestGenotype("101"), createTestGenotype("010"), createTestGenotype("111"));
 		List<String> fitness = Arrays.asList("good", "bad", "excellent");
 
 		listener.onEvolution(0, population, fitness, false);
@@ -319,8 +313,10 @@ public class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Alphabetically: "good" > "excellent" > "bad" (reversed for "best first")
-		assert arg1Values.get(1).equals("good"); // Best alphabetically
-		assert arg1Values.get(2).equals("excellent"); // Second best
+		assert arg1Values.get(1)
+				.equals("good"); // Best alphabetically
+		assert arg1Values.get(2)
+				.equals("excellent"); // Second best
 	}
 
 	@Test
@@ -352,16 +348,9 @@ public class EvolutionListenerLogTopNTest {
 
 		listener.preEvaluation(customConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"),
-			createTestGenotype("010"),
-			createTestGenotype("111")
-		);
-		List<CustomFitness> fitness = Arrays.asList(
-			new CustomFitness(10),
-			new CustomFitness(5),
-			new CustomFitness(15)
-		);
+		List<Genotype> population = Arrays
+				.asList(createTestGenotype("101"), createTestGenotype("010"), createTestGenotype("111"));
+		List<CustomFitness> fitness = Arrays.asList(new CustomFitness(10), new CustomFitness(5), new CustomFitness(15));
 
 		listener.onEvolution(0, population, fitness, false);
 
@@ -373,8 +362,12 @@ public class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Should be ordered by value: 15 > 10 (top 2)
-		assert arg1Values.get(1).toString().equals("CF{15}");
-		assert arg1Values.get(2).toString().equals("CF{10}");
+		assert arg1Values.get(1)
+				.toString()
+				.equals("CF{15}");
+		assert arg1Values.get(2)
+				.toString()
+				.equals("CF{10}");
 	}
 
 	@Test
@@ -443,25 +436,25 @@ public class EvolutionListenerLogTopNTest {
 		Comparator<Double> configComparator = Comparator.reverseOrder();
 		when(mockConfig.fitnessComparator()).thenReturn(configComparator);
 
-		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(
-			mockLogger, 2, 0, null, null); // null user comparator
+		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0, null, null); // null
+																																						// user
+																																						// comparator
 		listener.preEvaluation(mockConfig);
 
-		List<Genotype> population = Arrays.asList(
-			createTestGenotype("101"),
-			createTestGenotype("010")
-		);
+		List<Genotype> population = Arrays.asList(createTestGenotype("101"), createTestGenotype("010"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2);
 
 		listener.onEvolution(0, population, fitness, false);
 
-		// The EA config comparator is reverse order, but it gets reversed again in the listener
-		// So we should still see higher values first
+		// The EA config comparator is reverse order, but it gets reversed again in the listener So we should still see
+		// higher values first
 		ArgumentCaptor<Object> arg1Captor = ArgumentCaptor.forClass(Object.class);
 		verify(mockLogger, times(3)).info(anyString(), arg1Captor.capture(), any());
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
-		assert arg1Values.get(1).equals(1.2); // Should be lowest first due to double reversal
-		assert arg1Values.get(2).equals(3.5);
+		assert arg1Values.get(1)
+				.equals(1.2); // Should be lowest first due to double reversal
+		assert arg1Values.get(2)
+				.equals(3.5);
 	}
 }

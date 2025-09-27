@@ -8,9 +8,9 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 /**
  * Specification for NEAT (NeuroEvolution of Augmenting Topologies) neural network chromosomes.
  * 
- * <p>NeatChromosomeSpec defines the structural parameters and constraints for creating NEAT neural network
- * chromosomes. This specification is used by chromosome factories to generate initial network topologies
- * and by genetic operators to understand network boundaries and weight constraints.
+ * <p>NeatChromosomeSpec defines the structural parameters and constraints for creating NEAT neural network chromosomes.
+ * This specification is used by chromosome factories to generate initial network topologies and by genetic operators to
+ * understand network boundaries and weight constraints.
  * 
  * <p>Key parameters:
  * <ul>
@@ -29,30 +29,27 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Simple XOR problem specification
- * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(
- *     2,      // 2 inputs (A, B)
- *     1,      // 1 output (A XOR B)
- *     -1.0f,  // minimum weight
- *     1.0f    // maximum weight
+ * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(2, // 2 inputs (A, B)
+ * 		1, // 1 output (A XOR B)
+ * 		-1.0f, // minimum weight
+ * 		1.0f // maximum weight
  * );
  * 
  * // Complex classification problem
- * NeatChromosomeSpec classificationSpec = NeatChromosomeSpec.of(
- *     784,    // 28x28 pixel inputs
- *     10,     // 10 class outputs
- *     -2.0f,  // wider weight range
- *     2.0f
- * );
+ * NeatChromosomeSpec classificationSpec = NeatChromosomeSpec.of(784, // 28x28 pixel inputs
+ * 		10, // 10 class outputs
+ * 		-2.0f, // wider weight range
+ * 		2.0f);
  * 
  * // Builder pattern for complex construction
- * NeatChromosomeSpec spec = new NeatChromosomeSpec.Builder()
- *     .numInputs(5)
- *     .numOutputs(3)
- *     .minWeightValue(-1.5f)
- *     .maxWeightValue(1.5f)
- *     .build();
+ * NeatChromosomeSpec spec = new NeatChromosomeSpec.Builder().numInputs(5)
+ * 		.numOutputs(3)
+ * 		.minWeightValue(-1.5f)
+ * 		.maxWeightValue(1.5f)
+ * 		.build();
  * }</pre>
  * 
  * <p>Integration with NEAT ecosystem:
@@ -98,9 +95,8 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Returns the number of input nodes for the neural network.
 	 * 
-	 * <p>Input nodes receive external data and form the first layer of the network.
-	 * They are assigned indices 0 through numInputs-1 and do not apply activation
-	 * functions to their values.
+	 * <p>Input nodes receive external data and form the first layer of the network. They are assigned indices 0 through
+	 * numInputs-1 and do not apply activation functions to their values.
 	 * 
 	 * @return the number of input nodes (must be positive)
 	 */
@@ -110,9 +106,8 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Returns the number of output nodes for the neural network.
 	 * 
-	 * <p>Output nodes produce the final results of network computation and form the
-	 * last layer of the network. They are assigned indices numInputs through
-	 * numInputs+numOutputs-1 and apply activation functions to their weighted sums.
+	 * <p>Output nodes produce the final results of network computation and form the last layer of the network. They are
+	 * assigned indices numInputs through numInputs+numOutputs-1 and apply activation functions to their weighted sums.
 	 * 
 	 * @return the number of output nodes (must be positive)
 	 */
@@ -122,9 +117,8 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Returns the minimum allowed connection weight value.
 	 * 
-	 * <p>This constraint is used by genetic operators to bound weight mutations
-	 * and ensure network stability. New connections and weight perturbations
-	 * should respect this lower bound.
+	 * <p>This constraint is used by genetic operators to bound weight mutations and ensure network stability. New
+	 * connections and weight perturbations should respect this lower bound.
 	 * 
 	 * @return the minimum connection weight value
 	 */
@@ -134,9 +128,8 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Returns the maximum allowed connection weight value.
 	 * 
-	 * <p>This constraint is used by genetic operators to bound weight mutations
-	 * and ensure network stability. New connections and weight perturbations
-	 * should respect this upper bound.
+	 * <p>This constraint is used by genetic operators to bound weight mutations and ensure network stability. New
+	 * connections and weight perturbations should respect this upper bound.
 	 * 
 	 * @return the maximum connection weight value
 	 */
@@ -155,12 +148,11 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 	/**
 	 * Creates a new NEAT chromosome specification with the given parameters.
 	 * 
-	 * <p>This is a convenience factory method for creating chromosome specifications
-	 * with all required parameters. The specification will be validated to ensure
-	 * positive input and output counts.
+	 * <p>This is a convenience factory method for creating chromosome specifications with all required parameters. The
+	 * specification will be validated to ensure positive input and output counts.
 	 * 
-	 * @param numInputs number of input nodes (must be positive)
-	 * @param numOutputs number of output nodes (must be positive)
+	 * @param numInputs      number of input nodes (must be positive)
+	 * @param numOutputs     number of output nodes (must be positive)
 	 * @param minWeightValue minimum allowed connection weight
 	 * @param maxWeightValue maximum allowed connection weight
 	 * @return a new chromosome specification with the specified parameters

@@ -18,12 +18,7 @@ public class FeedForwardNetworkTest {
 	@Test
 	public void simple() {
 
-		//
-		// 0 ----|
-		// ______3 -----> 4 ----> 2
-		// 1 ----|
-		//
-		//
+		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
 		final var neatChromosome = new NeatChromosome(2,
 				1,

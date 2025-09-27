@@ -38,7 +38,9 @@ public class IntChromosomeFactory implements ChromosomeFactory<IntChromosome> {
 					+ randomGenerator.nextInt(intChromosomeSpec.maxValue() - intChromosomeSpec.minValue());
 		}
 
-		return new IntChromosome(intChromosomeSpec.size(), intChromosomeSpec.minValue(), intChromosomeSpec.maxValue(),
+		return new IntChromosome(intChromosomeSpec.size(),
+				intChromosomeSpec.minValue(),
+				intChromosomeSpec.maxValue(),
 				values);
 	}
 

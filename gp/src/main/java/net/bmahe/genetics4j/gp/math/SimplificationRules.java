@@ -309,8 +309,7 @@ public class SimplificationRules {
 
 	@SuppressWarnings("unchecked")
 	final public static Rule MULTIPLY_INPUT_WITH_EXP_SAME_INPUT_COEFF = ImmutableRule.of((t) -> {
-		// ex: MULT( EXP( INPUT[0], 3), INPUT[0])
-		// ==> EXP( INPUT[0], 4)
+		// ex: MULT( EXP( INPUT[0], 3), INPUT[0]) ==> EXP( INPUT[0], 4)
 
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
