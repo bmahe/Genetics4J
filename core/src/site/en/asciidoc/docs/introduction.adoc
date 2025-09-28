@@ -139,7 +139,7 @@ The goal of a link:../apidocs/net/bmahe/genetics4j/core/spec/selection/Selection
 
 The current set of available selection policies are:
 
-* link:../apidocs/net/bmahe/genetics4j/core/spec/selection/DoubleTournament.html[DoubleTournament] - It implements a double tournament as specified in the paper _Fighting Bloat With Nonparametric Parsimony Pressure_ <<fbwnpp>>. It is used in _Genetic Programming_ to control bloat by combining tournaments based on fitness with tournaments based on parsimony.
+* link:../../gp/apidocs/net/bmahe/genetics4j/gp/spec/selection/DoubleTournament.html[DoubleTournament] - It implements a double tournament as specified in the paper _Fighting Bloat With Nonparametric Parsimony Pressure_ <<fbwnpp>>. It is used in _Genetic Programming_ to control bloat by combining tournaments based on fitness with tournaments based on parsimony.
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/MultiSelections.html[MultiSelections] - This is a wrapper for combining multiple selection policies. The set of individuals to select will be equally spread across each selection policy
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/MultiTournaments.html[MultiTournaments] - This operator enables to chain multiple link:../apidocs/net/bmahe/genetics4j/core/spec/selection/Tournament.html[Tournament]s
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/ProportionalTournament.html[ProportionalTournament] - It implements a proportional tournament as specified in the paper _Fighting Bloat With Nonparametric Parsimony Pressure_ <<fbwnpp>>. It is used in _Genetic Programming_ to control bloat by combining tournaments based on fitness with tournaments based on parsimony.
