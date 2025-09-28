@@ -146,6 +146,7 @@ The current set of available selection policies are:
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/RandomSelection.html[RandomSelection] - Randomly select individuals with a uniform distribution
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/RouletteWheel.html[RouletteWheel] - Also called _Fitness Proportionate Selection_ where the probability of selection of an individual is proportionate to its fitness
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/SelectAll.html[SelectAll] - Pass through and will select whatever individuals it can fit in
+* link:../apidocs/net/bmahe/genetics4j/core/spec/selection/SelectiveRefinementTournament.html[SelectiveRefinementTournament] - This combines a tournament selection with a secondary refinement step using a custom comparator that only applies a specific percentage of the time
 * link:../apidocs/net/bmahe/genetics4j/core/spec/selection/Tournament.html[Tournament] - It implements _k-tournament_ selection where _k_ invidivuals are picked from the population and the fittest one is selected. Selection pressure will vary bases on the value of _k_
 
 
