@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>net.bmahe.genetics4j</groupId>
@@ -345,15 +347,12 @@
 								<coderay-css>style</coderay-css>
 								<icons>font</icons>
 								<project-recommended-version>${project.recommended.version}</project-recommended-version>
-								<!--
-									See https://maven.apache.org/whatsnewinmaven4.html#Declaring_the_root_directory_and_directory_properties
-									Revisit when Apache Maven 4.0 is released
-
-									This is due to a bug in Apache Maven Site/Doxia that get hung up in the first module it executes and renders variables like 
-									${basedir} invalid as they will always return the first module's values
-
-									So either Apache Maven 4.0 gets released or that reuse bug in Apache Maven Site/Doxia gets fixed 
-								-->
+								<!-- See https://maven.apache.org/whatsnewinmaven4.html#Declaring_the_root_directory_and_directory_properties 
+									Revisit when Apache Maven 4.0 is released This is due to a bug in Apache 
+									Maven Site/Doxia that get hung up in the first module it executes and renders 
+									variables like ${basedir} invalid as they will always return the first module's 
+									values So either Apache Maven 4.0 gets released or that reuse bug in Apache 
+									Maven Site/Doxia gets fixed -->
 								<root-basedir>${maven.multiModuleProjectDirectory}</root-basedir>
 							</attributes>
 							<requires>
@@ -440,6 +439,35 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-source-plugin</artifactId>
+			</plugin>
+
+			<plugin>
+				<groupId>eu.somatik.serviceloader-maven-plugin</groupId>
+				<artifactId>serviceloader-maven-plugin</artifactId>
+				<!--Needs and empty configuration or else it crashes :( -->
+				<configuration>
+					<services>
+					</services>
+				</configuration>
+				<executions>
+					<!-- Default services a module can export-->
+					<execution>
+						<id>serviceloader-general</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<services>
+								<param>net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandlerFactory</param>
+								<param>net.bmahe.genetics4j.core.spec.ChromosomeCombinatorHandlerFactory</param>
+								<param>net.bmahe.genetics4j.core.spec.MutationPolicyHandlerFactory</param>
+								<param>net.bmahe.genetics4j.core.spec.ReplacementStrategyHandlerFactory</param>
+								<param>net.bmahe.genetics4j.core.spec.SelectionPolicyHandlerFactory</param>
+							</services>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 
 			<plugin>

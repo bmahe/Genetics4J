@@ -1,4 +1,4 @@
-package net.bmahe.genetics4j.core.selection;
+package net.bmahe.genetics4j.gp.selection;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,11 +14,12 @@ import org.apache.logging.log4j.Logger;
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.Individual;
 import net.bmahe.genetics4j.core.Population;
+import net.bmahe.genetics4j.core.selection.Selector;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
-import net.bmahe.genetics4j.core.spec.selection.DoubleTournament;
 import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.util.IndividualUtils;
+import net.bmahe.genetics4j.gp.spec.selection.DoubleTournament;
 
 public class DoubleTournamentSelector<T extends Comparable<T>> implements Selector<T> {
 	final static public Logger logger = LogManager.getLogger(DoubleTournamentSelector.class);

@@ -1,4 +1,4 @@
-package net.bmahe.genetics4j.core.spec.selection;
+package net.bmahe.genetics4j.gp.spec.selection;
 
 import java.util.Comparator;
 
@@ -6,6 +6,8 @@ import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Individual;
+import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
+import net.bmahe.genetics4j.core.spec.selection.Tournament;
 
 /**
  * Double tournament selection strategy that combines fitness-based and parsimony-based selection to control bloat in

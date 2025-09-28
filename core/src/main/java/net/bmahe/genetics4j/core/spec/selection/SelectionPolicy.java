@@ -20,7 +20,6 @@ package net.bmahe.genetics4j.core.spec.selection;
  * <li>{@link Tournament}: Tournament selection with configurable tournament size</li>
  * <li>{@link RouletteWheel}: Fitness-proportionate selection (roulette wheel)</li>
  * <li>{@link RandomSelection}: Uniform random selection without fitness bias</li>
- * <li>{@link DoubleTournament}: Two-stage tournament for multi-objective optimization</li>
  * <li>{@link ProportionalTournament}: Tournament with proportional selection pressure</li>
  * <li>{@link MultiSelections}: Combination of multiple selection strategies</li>
  * <li>{@link SelectAll}: Selects all individuals (useful for specific algorithms)</li>
@@ -59,23 +58,14 @@ package net.bmahe.genetics4j.core.spec.selection;
  * // Roulette wheel for fitness-proportionate selection
  * SelectionPolicy roulette = RouletteWheel.build();
  * 
- * // Multi-objective selection with double tournament
- * SelectionPolicy doubleTournament = DoubleTournament.of(
- *     firstCriteria: 3,
- *     secondCriteria: 2
- * );
- * 
  * // Combined selection strategies
- * SelectionPolicy multiSelection = MultiSelections.of(
- *     Tuple.of(0.7, tournament),
- *     Tuple.of(0.3, roulette)
- * );
+ * SelectionPolicy multiSelection = MultiSelections.of(Tuple.of(0.7, tournament), Tuple.of(0.3, roulette));
  * 
  * // Use in EA configuration
  * EAConfiguration<Double> config = EAConfigurationBuilder.<Double>builder()
- *     .chromosomeSpecs(chromosomeSpec)
- *     .parentSelectionPolicy(tournament)
- *     .build();
+ * 		.chromosomeSpecs(chromosomeSpec)
+ * 		.parentSelectionPolicy(tournament)
+ * 		.build();
  * }</pre>
  * 
  * @see net.bmahe.genetics4j.core.selection.Selector
@@ -83,7 +73,6 @@ package net.bmahe.genetics4j.core.spec.selection;
  * @see Tournament
  * @see RouletteWheel
  * @see RandomSelection
- * @see DoubleTournament
  * @see ProportionalTournament
  * @see MultiSelections
  */
