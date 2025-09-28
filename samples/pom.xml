@@ -680,7 +680,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.so-5.csv}	--destination=${mixturemodel.data.so-5.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.so-5.csv} --destination=${mixturemodel.data.so-5.png.dest} </commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -812,7 +812,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.2.csv}	--destination=${mixturemodel.data.moo.gpu.2.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.2.csv} --destination=${mixturemodel.data.moo.gpu.2.png.dest} </commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
