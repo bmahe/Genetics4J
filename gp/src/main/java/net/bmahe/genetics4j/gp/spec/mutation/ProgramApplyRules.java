@@ -11,7 +11,7 @@ public interface ProgramApplyRules extends MutationPolicy {
 
 	@Value.Parameter
 	List<Rule> rules();
-	
+
 	public static ProgramApplyRules of(final List<Rule> rules) {
 		return ImmutableProgramApplyRules.of(rules);
 	}

@@ -3,13 +3,14 @@ package net.bmahe.genetics4j.core.evolutionlisteners;
 import java.util.List;
 
 import net.bmahe.genetics4j.core.Genotype;
+import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
 /**
  * Functional interface for monitoring and responding to evolution progress during genetic algorithm execution.
  * 
- * <p>EvolutionListener provides a callback mechanism that allows external components to observe the
- * evolutionary process as it unfolds. Listeners are notified after each generation with complete
- * information about the current population state, enabling real-time monitoring, logging, and analysis.
+ * <p>EvolutionListener provides a callback mechanism that allows external components to observe the evolutionary
+ * process as it unfolds. Listeners are notified after each generation with complete information about the current
+ * population state, enabling real-time monitoring, logging, and analysis.
  * 
  * <p>Evolution listeners are commonly used for:
  * <ul>
@@ -38,19 +39,25 @@ import net.bmahe.genetics4j.core.Genotype;
  * </ul>
  * 
  * <p>Example implementations:
+ * 
  * <pre>{@code
  * // Simple fitness tracker
  * EvolutionListener<Double> fitnessTracker = (generation, population, fitness, isDone) -> {
- *     double bestFitness = fitness.stream().max(Double::compare).orElse(0.0);
- *     double avgFitness = fitness.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
- *     System.out.printf("Generation %d: Best=%.3f, Avg=%.3f%n", generation, bestFitness, avgFitness);
+ * 	double bestFitness = fitness.stream()
+ * 			.max(Double::compare)
+ * 			.orElse(0.0);
+ * 	double avgFitness = fitness.stream()
+ * 			.mapToDouble(Double::doubleValue)
+ * 			.average()
+ * 			.orElse(0.0);
+ * 	System.out.printf("Generation %d: Best=%.3f, Avg=%.3f%n", generation, bestFitness, avgFitness);
  * };
  * 
  * // CSV logging listener
  * EvolutionListener<Double> csvLogger = (generation, population, fitness, isDone) -> {
- *     if (generation % 10 == 0) { // Log every 10 generations
- *         logToCSV(generation, fitness);
- *     }
+ * 	if (generation % 10 == 0) { // Log every 10 generations
+ * 		logToCSV(generation, fitness);
+ * 	}
  * };
  * 
  * // Convergence monitor
@@ -59,26 +66,34 @@ import net.bmahe.genetics4j.core.Genotype;
  * 
  * <p>The framework provides several built-in listener implementations:
  * <ul>
- * <li>{@link EvolutionListenerLogTopN}: Logs top N individuals each generation</li>
- * <li>{@link SimpleEvolutionListener}: Basic console output for development</li>
+ * <li>{@link DefaultEvolutionListener}: Zero-dependency console output for any fitness type</li>
+ * <li>{@link EvolutionListenerLogTopN}: Logs top N individuals each generation using Log4j</li>
+ * <li>{@link SimpleEvolutionListener}: Basic console output for numeric fitness types using Log4j</li>
  * <li>CSV loggers in the extras module for data export</li>
  * </ul>
  * 
  * @param <T> the type of fitness values being used in the evolutionary algorithm
  * @see net.bmahe.genetics4j.core.EASystem
  * @see EvolutionListeners
+ * @see DefaultEvolutionListener
  * @see EvolutionListenerLogTopN
  * @see SimpleEvolutionListener
  */
 @FunctionalInterface
-public interface EvolutionListener<T> {
+public interface EvolutionListener<T extends Comparable<T>> {
+
+	default void preEvaluation(AbstractEAConfiguration<T> eaConfiguration) {
+	}
+
+	default void postEvaluation(AbstractEAConfiguration<T> eaConfiguration) {
+	}
 
 	/**
 	 * Called after each generation to notify about evolution progress.
 	 * 
-	 * <p>This method is invoked by the evolutionary algorithm after each generation has been
-	 * completed, providing access to the current population state and fitness values. The
-	 * implementation can use this information for monitoring, logging, or adaptive control.
+	 * <p>This method is invoked by the evolutionary algorithm after each generation has been completed, providing access
+	 * to the current population state and fitness values. The implementation can use this information for monitoring,
+	 * logging, or adaptive control.
 	 * 
 	 * <p>The method is called with:
 	 * <ul>
@@ -98,8 +113,8 @@ public interface EvolutionListener<T> {
 	 * 
 	 * @param generation the current generation number (0-based)
 	 * @param population the list of genotypes in the current generation
-	 * @param fitness the list of fitness values corresponding to each genotype
-	 * @param isDone {@code true} if the evolution has completed, {@code false} otherwise
+	 * @param fitness    the list of fitness values corresponding to each genotype
+	 * @param isDone     {@code true} if the evolution has completed, {@code false} otherwise
 	 * @throws RuntimeException if the listener encounters an error that should halt evolution
 	 */
 	void onEvolution(final long generation, final List<Genotype> population, final List<T> fitness,

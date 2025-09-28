@@ -10,10 +10,8 @@ import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
 
 /**
  * Evolutionary Algorithm Configuration.
- * <p>
- * This describe the set of strategies to use. They describe the genotype, the
- * different policies for selection, combination as well as mutation, and other
- * relevant parameters such as how to determine the fitness of a given
+ * <p>This describe the set of strategies to use. They describe the genotype, the different policies for selection,
+ * combination as well as mutation, and other relevant parameters such as how to determine the fitness of a given
  * individual.
  * 
  * @param <T> Type of the fitness measurement

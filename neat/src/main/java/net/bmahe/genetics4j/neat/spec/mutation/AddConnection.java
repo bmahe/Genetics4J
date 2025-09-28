@@ -19,9 +19,7 @@ public abstract class AddConnection implements MutationPolicy {
 	/**
 	 * Construct a new immutable {@code AddNodeMutation} instance.
 	 *
-	 * @param populationMutationProbability The value for the
-	 *                                      {@code populationMutationProbability}
-	 *                                      attribute
+	 * @param populationMutationProbability The value for the {@code populationMutationProbability} attribute
 	 * @return An immutable AddNodeMutation instance
 	 */
 	public static AddConnection of(final double populationMutationProbability) {

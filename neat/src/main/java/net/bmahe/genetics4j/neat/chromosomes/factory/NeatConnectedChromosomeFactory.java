@@ -16,9 +16,9 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 /**
  * Factory for creating fully-connected initial NEAT (NeuroEvolution of Augmenting Topologies) chromosomes.
  * 
- * <p>NeatConnectedChromosomeFactory generates initial neural network chromosomes with direct connections
- * between all input and output nodes. This provides a minimal starting topology that ensures all inputs
- * can influence all outputs, creating a foundation for structural evolution through the NEAT algorithm.
+ * <p>NeatConnectedChromosomeFactory generates initial neural network chromosomes with direct connections between all
+ * input and output nodes. This provides a minimal starting topology that ensures all inputs can influence all outputs,
+ * creating a foundation for structural evolution through the NEAT algorithm.
  * 
  * <p>Generated network characteristics:
  * <ul>
@@ -37,20 +37,18 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create factory with innovation manager
  * RandomGenerator randomGen = RandomGenerator.getDefault();
  * InnovationManager innovationManager = new InnovationManager();
- * NeatConnectedChromosomeFactory factory = new NeatConnectedChromosomeFactory(
- *     randomGen, innovationManager
- * );
+ * NeatConnectedChromosomeFactory factory = new NeatConnectedChromosomeFactory(randomGen, innovationManager);
  * 
  * // Define network specification
- * NeatChromosomeSpec spec = NeatChromosomeSpec.of(
- *     3,      // 3 input nodes
- *     2,      // 2 output nodes  
- *     -1.0f,  // minimum weight
- *     1.0f    // maximum weight
+ * NeatChromosomeSpec spec = NeatChromosomeSpec.of(3, // 3 input nodes
+ * 		2, // 2 output nodes
+ * 		-1.0f, // minimum weight
+ * 		1.0f // maximum weight
  * );
  * 
  * // Generate initial chromosome
@@ -105,11 +103,11 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	/**
 	 * Constructs a new connected chromosome factory with the specified components.
 	 * 
-	 * <p>The random generator is used for weight initialization, providing behavioral
-	 * diversity in the initial population. The innovation manager ensures consistent
-	 * innovation number assignment across all generated chromosomes.
+	 * <p>The random generator is used for weight initialization, providing behavioral diversity in the initial
+	 * population. The innovation manager ensures consistent innovation number assignment across all generated
+	 * chromosomes.
 	 * 
-	 * @param _randomGenerator random number generator for weight initialization
+	 * @param _randomGenerator   random number generator for weight initialization
 	 * @param _innovationManager innovation manager for tracking structural innovations
 	 * @throws IllegalArgumentException if randomGenerator or innovationManager is null
 	 */
@@ -125,8 +123,8 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	/**
 	 * Determines whether this factory can generate chromosomes for the given specification.
 	 * 
-	 * <p>This factory specifically handles NeatChromosomeSpec specifications, which define
-	 * the input/output structure and weight bounds for NEAT neural networks.
+	 * <p>This factory specifically handles NeatChromosomeSpec specifications, which define the input/output structure
+	 * and weight bounds for NEAT neural networks.
 	 * 
 	 * @param chromosomeSpec the chromosome specification to check
 	 * @return true if chromosomeSpec is a NeatChromosomeSpec, false otherwise
@@ -142,10 +140,9 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	/**
 	 * Generates a fully-connected NEAT chromosome based on the given specification.
 	 * 
-	 * <p>This method creates a neural network chromosome with direct connections between
-	 * all input and output nodes. Each connection is initialized with a random weight
-	 * within the specified bounds and assigned a unique innovation number for genetic
-	 * tracking.
+	 * <p>This method creates a neural network chromosome with direct connections between all input and output nodes.
+	 * Each connection is initialized with a random weight within the specified bounds and assigned a unique innovation
+	 * number for genetic tracking.
 	 * 
 	 * <p>Generation process:
 	 * <ol>

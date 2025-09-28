@@ -58,8 +58,10 @@ public class IntChromosomeSwapMutationHandler implements ChromosomeMutationHandl
 			newValues[value2Index] = value1;
 		}
 
-		final IntChromosome newIntChromosome = new IntChromosome(intChromosome.getSize(), intChromosome.getMinValue(),
-				intChromosome.getMaxValue(), newValues);
+		final IntChromosome newIntChromosome = new IntChromosome(intChromosome.getSize(),
+				intChromosome.getMinValue(),
+				intChromosome.getMaxValue(),
+				newValues);
 
 		return newIntChromosome;
 	}

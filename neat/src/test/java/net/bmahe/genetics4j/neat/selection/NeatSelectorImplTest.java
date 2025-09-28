@@ -165,8 +165,7 @@ public class NeatSelectorImplTest {
 		final Comparator<Individual<Integer>> individualComparator = Comparator.comparing(Individual::fitness);
 
 		/**
-		 * Species are based on the hundreds in the fitness
-		 * <br/>
+		 * Species are based on the hundreds in the fitness <br/>
 		 * ex: all the 00X individuals are in the same species
 		 */
 		final List<Individual<Integer>> individuals = List.of(Individual.of(createGenotype(0), 0),
@@ -246,8 +245,7 @@ public class NeatSelectorImplTest {
 		assertThrows(NullPointerException.class, () -> neatSelectorImpl.eliminateLowestPerformers(eaConfiguration, null));
 
 		/**
-		 * Validate that there is nothing to eliminate from an empty population of
-		 * species
+		 * Validate that there is nothing to eliminate from an empty population of species
 		 */
 		final List<Species<Integer>> emptyBestPerformers = neatSelectorImpl.eliminateLowestPerformers(eaConfiguration,
 				List.of());
@@ -261,8 +259,8 @@ public class NeatSelectorImplTest {
 		final Genotype genotype = new Genotype(emptyNeatChromosome);
 
 		/**
-		 * Create a species with less than the minimum guaranteed number of survivors.
-		 * We will expect no individual being removed
+		 * Create a species with less than the minimum guaranteed number of survivors. We will expect no individual being
+		 * removed
 		 */
 		species.get(0)
 				.addAllMembers(List.of(Individual.of(genotype, 0), Individual.of(genotype, 1)));

@@ -6,10 +6,10 @@ import org.immutables.value.Value;
 /**
  * Represents a neural network connection in the NEAT (NeuroEvolution of Augmenting Topologies) algorithm.
  * 
- * <p>A Connection is a fundamental building block of NEAT neural networks, representing a weighted link
- * between two nodes. Each connection carries essential information for network topology, genetic operations,
- * and evolutionary tracking through innovation numbers. Connections can be enabled or disabled, allowing
- * for dynamic network topology exploration during evolution.
+ * <p>A Connection is a fundamental building block of NEAT neural networks, representing a weighted link between two
+ * nodes. Each connection carries essential information for network topology, genetic operations, and evolutionary
+ * tracking through innovation numbers. Connections can be enabled or disabled, allowing for dynamic network topology
+ * exploration during evolution.
  * 
  * <p>Key properties:
  * <ul>
@@ -36,30 +36,30 @@ import org.immutables.value.Value;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create a new connection
- * Connection connection = Connection.of(
- *     0,      // from node index
- *     3,      // to node index  
- *     0.75f,  // connection weight
- *     true,   // enabled state
- *     42      // innovation number
+ * Connection connection = Connection.of(0, // from node index
+ * 		3, // to node index
+ * 		0.75f, // connection weight
+ * 		true, // enabled state
+ * 		42 // innovation number
  * );
  * 
  * // Builder pattern for complex construction
  * Connection connection = Connection.builder()
- *     .fromNodeIndex(1)
- *     .toNodeIndex(4)
- *     .weight(-0.5f)
- *     .isEnabled(false)
- *     .innovation(15)
- *     .build();
+ * 		.fromNodeIndex(1)
+ * 		.toNodeIndex(4)
+ * 		.weight(-0.5f)
+ * 		.isEnabled(false)
+ * 		.innovation(15)
+ * 		.build();
  * 
  * // Copy with modifications
  * Connection modifiedConnection = Connection.builder()
- *     .from(connection)
- *     .weight(connection.weight() + 0.1f)
- *     .build();
+ * 		.from(connection)
+ * 		.weight(connection.weight() + 0.1f)
+ * 		.build();
  * }</pre>
  * 
  * <p>Innovation number significance:
@@ -113,9 +113,8 @@ public interface Connection {
 	/**
 	 * Returns the weight of this connection.
 	 * 
-	 * <p>The weight determines the strength and polarity of signal transmission through
-	 * this connection. Positive weights amplify signals, negative weights invert them,
-	 * and zero weights effectively disable signal transmission.
+	 * <p>The weight determines the strength and polarity of signal transmission through this connection. Positive
+	 * weights amplify signals, negative weights invert them, and zero weights effectively disable signal transmission.
 	 * 
 	 * @return the connection weight
 	 */
@@ -125,9 +124,8 @@ public interface Connection {
 	/**
 	 * Returns whether this connection is enabled.
 	 * 
-	 * <p>Enabled connections participate in network computation and signal propagation.
-	 * Disabled connections are preserved in the genome but do not affect network output,
-	 * allowing for topology exploration without gene loss.
+	 * <p>Enabled connections participate in network computation and signal propagation. Disabled connections are
+	 * preserved in the genome but do not affect network output, allowing for topology exploration without gene loss.
 	 * 
 	 * @return true if the connection is enabled, false otherwise
 	 */
@@ -137,9 +135,9 @@ public interface Connection {
 	/**
 	 * Returns the innovation number for this connection.
 	 * 
-	 * <p>Innovation numbers are unique identifiers that track the historical order of
-	 * structural mutations in the NEAT algorithm. They enable proper gene alignment
-	 * during crossover and are used to calculate compatibility distance for speciation.
+	 * <p>Innovation numbers are unique identifiers that track the historical order of structural mutations in the NEAT
+	 * algorithm. They enable proper gene alignment during crossover and are used to calculate compatibility distance for
+	 * speciation.
 	 * 
 	 * @return the innovation number (non-negative)
 	 */
@@ -163,10 +161,10 @@ public interface Connection {
 	/**
 	 * Creates a new connection with the specified parameters.
 	 * 
-	 * @param from the source node index
-	 * @param to the target node index
-	 * @param weight the connection weight
-	 * @param isEnabled whether the connection is enabled
+	 * @param from       the source node index
+	 * @param to         the target node index
+	 * @param weight     the connection weight
+	 * @param isEnabled  whether the connection is enabled
 	 * @param innovation the innovation number
 	 * @return a new connection instance
 	 * @throws IllegalArgumentException if node indices or innovation number are negative

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
@@ -35,10 +37,14 @@
 		<SymbolicRegressionWithConstantParsimonyPressure.filename.csv.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithConstantParsimonyPressure.csv</SymbolicRegressionWithConstantParsimonyPressure.filename.csv.dest>
 		<SymbolicRegressionWithConstantParsimonyPressure.filename.frontier.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithConstantParsimonyPressure-frontier.png</SymbolicRegressionWithConstantParsimonyPressure.filename.frontier.png.dest>
 		<SymbolicRegressionWithConstantParsimonyPressure.filename.population_size.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithConstantParsimonyPressure-population_size.png</SymbolicRegressionWithConstantParsimonyPressure.filename.population_size.png.dest>
-		
+
 		<SymbolicRegressionWithDoubleTournament.filename.csv.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithDoubleTournament.csv</SymbolicRegressionWithDoubleTournament.filename.csv.dest>
 		<SymbolicRegressionWithDoubleTournament.filename.frontier.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithDoubleTournament-frontier.png</SymbolicRegressionWithDoubleTournament.filename.frontier.png.dest>
 		<SymbolicRegressionWithDoubleTournament.filename.population_size.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithDoubleTournament-population_size.png</SymbolicRegressionWithDoubleTournament.filename.population_size.png.dest>
+
+		<SymbolicRegressionWithSRT.filename.csv.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithSRT.csv</SymbolicRegressionWithSRT.filename.csv.dest>
+		<SymbolicRegressionWithSRT.filename.frontier.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithSRT-frontier.png</SymbolicRegressionWithSRT.filename.frontier.png.dest>
+		<SymbolicRegressionWithSRT.filename.population_size.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithSRT-population_size.png</SymbolicRegressionWithSRT.filename.population_size.png.dest>
 
 		<SymbolicRegressionWithProportionalTournament.filename.csv.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithProportionalTournament.csv</SymbolicRegressionWithProportionalTournament.filename.csv.dest>
 		<SymbolicRegressionWithProportionalTournament.filename.frontier.png.dest>${base.site.build.directory}/docs/bloat_issues_SymbolicRegressionWithProportionalTournament-frontier.png</SymbolicRegressionWithProportionalTournament.filename.frontier.png.dest>
@@ -388,6 +394,45 @@
 						</configuration>
 					</execution>
 
+					<!-- Selective Refinement Tournament -->
+					<execution>
+						<id>example-SymbolicRegressionWithSRT-process</id>
+						<goals>
+							<goal>java</goal>
+						</goals>
+						<phase>pre-site</phase>
+						<configuration>
+							<mainClass>net.bmahe.genetics4j.samples.symbolicregression.SymbolicRegressionWithSRT</mainClass>
+							<arguments>
+								<argument>--csv-dest=${SymbolicRegressionWithSRT.filename.csv.dest}</argument>
+							</arguments>
+							<cleanupDaemonThreads>false</cleanupDaemonThreads>
+						</configuration>
+					</execution>
+					<execution>
+						<id>example-SymbolicRegressionWithSRT-frontier-plot</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<phase>pre-site</phase>
+						<configuration>
+							<executable>gnuplot</executable>
+							<!-- arguments doesn't work. commandlineArgs works somehow -->
+							<commandlineArgs>-e "filename='${SymbolicRegressionWithSRT.filename.csv.dest}'" -e "plot_title='Best Individuals over time - Selective Refinement Tournament'" -e "output_filename='${SymbolicRegressionWithSRT.filename.frontier.png.dest}'" ${project.build.outputDirectory}/bloat_issue_frontier.gnuplot</commandlineArgs>
+						</configuration>
+					</execution>
+					<execution>
+						<id>example-SymbolicRegressionWithSRT-size-plot</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<phase>pre-site</phase>
+						<configuration>
+							<executable>gnuplot</executable>
+							<!-- arguments doesn't work. commandlineArgs works somehow -->
+							<commandlineArgs>-e "filename='${SymbolicRegressionWithSRT.filename.csv.dest}'" -e "plot_title='Population Size over time - Selective Refinement Tournament'" -e "output_filename='${SymbolicRegressionWithSRT.filename.population_size.png.dest}'" ${project.build.outputDirectory}/bloat_issue_population_size.gnuplot</commandlineArgs>
+						</configuration>
+					</execution>
 
 					<!-- Proportional Tournament -->
 					<execution>
@@ -428,7 +473,7 @@
 							<commandlineArgs>-e "filename='${SymbolicRegressionWithProportionalTournament.filename.csv.dest}'" -e "plot_title='Population Size over time - Proportional Tournament'" -e "output_filename='${SymbolicRegressionWithProportionalTournament.filename.population_size.png.dest}'" ${project.build.outputDirectory}/bloat_issue_population_size.gnuplot</commandlineArgs>
 						</configuration>
 					</execution>
-					
+
 					<!-- MOO - NSGA2 -->
 					<execution>
 						<id>example-SymbolicRegressionWithMOONSGA2-process</id>
@@ -468,7 +513,7 @@
 							<commandlineArgs>-e "filename='${SymbolicRegressionWithMOONSGA2.filename.csv.dest}'" -e "plot_title='Population Size over time - MOO NSGA2'" -e "output_filename='${SymbolicRegressionWithMOONSGA2.filename.population_size.png.dest}'" ${project.build.outputDirectory}/bloat_issue_population_size.gnuplot</commandlineArgs>
 						</configuration>
 					</execution>
-					
+
 					<!-- MOO - SPEA2 -->
 					<execution>
 						<id>example-SymbolicRegressionWithMOOSPEA2-process</id>
@@ -561,7 +606,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga.csv  --destination=${base.site.build.directory}/docs/clustering-result-ga.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga.csv --destination=${base.site.build.directory}/docs/clustering-result-ga.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -573,7 +618,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga-with-sse.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga-with-sse.csv  --destination=${base.site.build.directory}/docs/clustering-result-ga-with-sse.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga-with-sse.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga-with-sse.csv --destination=${base.site.build.directory}/docs/clustering-result-ga-with-sse.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -585,7 +630,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-kmeans.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-kmeans.csv  --destination=${base.site.build.directory}/docs/clustering-result-kmeans.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-kmeans.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-kmeans.csv --destination=${base.site.build.directory}/docs/clustering-result-kmeans.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -597,11 +642,11 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-original.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-original.csv  --destination=${base.site.build.directory}/docs/clustering-result-original.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-original.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-original.csv --destination=${base.site.build.directory}/docs/clustering-result-original.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
 						</configuration>
 					</execution>
 
-					<!-- Mixture model-->
+					<!-- Mixture model -->
 					<execution>
 						<id>example-MixtureModel-original-data-plot</id>
 						<goals>
@@ -647,7 +692,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.so-cpu.csv} --name "Single Objective Method" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.so-cpu.dest}  --quantile=0.99</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.so-cpu.csv} --name "Single Objective Method" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.so-cpu.dest} --quantile=0.99</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -659,7 +704,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.so-cpu.csv} --name "Single Objective Method" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.so-cpu-s100.dest}  --quantile=0.99 --start_index=100</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.so-cpu.csv} --name "Single Objective Method" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.so-cpu-s100.dest} --quantile=0.99 --start_index=100</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -731,7 +776,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-cpu.csv} --name "Multi Objective Optimization - CPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-cpu.dest}  --quantile=0.99</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-cpu.csv} --name "Multi Objective Optimization - CPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-cpu.dest} --quantile=0.99</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -743,7 +788,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-cpu.csv} --name "Multi Objective Optimization - CPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-cpu-s100.dest}  --quantile=0.99 --start_index=100</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-cpu.csv} --name "Multi Objective Optimization - CPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-cpu-s100.dest} --quantile=0.99 --start_index=100</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -815,7 +860,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu.csv} --name "Multi Objective Optimization - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-gpu.dest}  --quantile=0.99</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu.csv} --name "Multi Objective Optimization - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-gpu.dest} --quantile=0.99</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -827,7 +872,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu.csv} --name "Multi Objective Optimization - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-gpu-s100.dest}  --quantile=0.99 --start_index=200</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu.csv} --name "Multi Objective Optimization - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-gpu-s100.dest} --quantile=0.99 --start_index=200</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -839,7 +884,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu-with-seed.csv} --name "Multi Objective Optimization with seed - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-gpu-with-seed.dest}  --quantile=0.99</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu-with-seed.csv} --name "Multi Objective Optimization with seed - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-gpu-with-seed.dest} --quantile=0.99</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -851,7 +896,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_multi_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu-with-seed.csv} --name "Multi Objective Optimization with seed - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math"  -d ${mixturemodel.data.fitness.moo-gpu-with-seed-s100.dest}  --quantile=0.99 --start_index=5</commandlineArgs>
+							<commandlineArgs>-e ${mixturemodel.data.fitness.moo-gpu-with-seed.csv} --name "Multi Objective Optimization with seed - GPU" -e ${mixturemodel.data.fitness.commons-math.csv} --name "Apache Commons Math" -d ${mixturemodel.data.fitness.moo-gpu-with-seed-s100.dest} --quantile=0.99 --start_index=5</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>

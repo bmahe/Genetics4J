@@ -32,24 +32,37 @@ Genetics4j is a cutting-edge, high-performance Java 21 library that brings the p
 ```
 
 ```java
+import net.bmahe.genetics4j.core.chromosomes.*;
+import net.bmahe.genetics4j.core.evolutionlisteners.*;
+import net.bmahe.genetics4j.core.spec.selection.*;
+import net.bmahe.genetics4j.core.spec.mutation.*;
+import net.bmahe.genetics4j.core.spec.chromosome.*;
+import net.bmahe.genetics4j.core.spec.combination.*;
+import net.bmahe.genetics4j.core.spec.*;
+import net.bmahe.genetics4j.core.termination.*;
+import net.bmahe.genetics4j.core.*;
+
 var chromosomeSpec = IntChromosomeSpec.of(20, 0, 20);
-var fitnessEvaluator = new MyFitnessEvaluator();
+Fitness<Integer> fitnessEvaluator = (genotype) -> {
+	final var intChromosome = genotype.getChromosome(0, IntChromosome.class);
+	return intChromosome.sum();
+};
 
 // Describe the problem
-var config = EAConfigurationBuilder.<Integer>builder()
+var config = new EAConfiguration.Builder<Integer>()
     .chromosomeSpecs(chromosomeSpec)
     .parentSelectionPolicy(Tournament.of(3))
-    .combinationPolicy(OrderCrossover.build())
-    .mutationPolicy(SwapMutation.of(0.1))
-    .fitnessEvaluator(fitnessEvaluator)
-	.termination(Terminations.ofStableFitness(20))
+    .combinationPolicy(MultiPointCrossover.of(2))
+    .mutationPolicies(SwapMutation.ofFixedNumSwap(0.1, 2))
+    .fitness(fitnessEvaluator)
+        .termination(Terminations.ofStableFitness(10))
     .build();
 
 // Describe how we will support the execution
-var executionContext = ExecutionContexts.<Integer>standard()
-				.populationSize(100)
-				.addEvolutionListeners(EvolutionListeners.ofLogTopN(logger, 3))
-				.build();
+var executionContext = EAExecutionContexts.<Integer>standard()
+                                .populationSize(100)
+                                .addEvolutionListeners(EvolutionListeners.ofDefault())
+                                .build();
 
 var eaSystem = EASystemFactory.from(config, executionContext);
 var result = eaSystem.evolve();

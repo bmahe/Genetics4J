@@ -13,13 +13,14 @@ import net.bmahe.genetics4j.gpu.opencl.OpenCLExecutionContext;
 /**
  * Abstract base class for implementing OpenCL-based fitness evaluation in GPU-accelerated evolutionary algorithms.
  * 
- * <p>OpenCLFitness provides the framework for evaluating population fitness using OpenCL kernels executed
- * on GPU devices. This class defines the lifecycle and coordination patterns needed for efficient GPU-based
- * fitness computation, including resource management, data transfer, and kernel execution orchestration.
+ * <p>OpenCLFitness provides the framework for evaluating population fitness using OpenCL kernels executed on GPU
+ * devices. This class defines the lifecycle and coordination patterns needed for efficient GPU-based fitness
+ * computation, including resource management, data transfer, and kernel execution orchestration.
  * 
  * <p>The fitness evaluation lifecycle consists of several phases:
  * <ol>
- * <li><strong>Global initialization</strong>: One-time setup before any evaluations ({@link #beforeAllEvaluations})</li>
+ * <li><strong>Global initialization</strong>: One-time setup before any evaluations
+ * ({@link #beforeAllEvaluations})</li>
  * <li><strong>Per-device initialization</strong>: Setup for each OpenCL device context</li>
  * <li><strong>Generation setup</strong>: Preparation before each generation evaluation</li>
  * <li><strong>Computation</strong>: Actual fitness evaluation using OpenCL kernels</li>
@@ -38,48 +39,53 @@ import net.bmahe.genetics4j.gpu.opencl.OpenCLExecutionContext;
  * </ul>
  * 
  * <p>Common implementation patterns:
- * <pre>{@code
- * public class MyGPUFitness extends OpenCLFitness<Double> {
- *     
- *     private CLData inputBuffer;
- *     private CLData outputBuffer;
- *     
- *     @Override
- *     public void beforeAllEvaluations(OpenCLExecutionContext context, ExecutorService executor) {
- *         // Allocate GPU memory buffers that persist across generations
- *         int maxPopulationSize = getMaxPopulationSize();
- *         inputBuffer = CLData.allocateFloat(context, maxPopulationSize * chromosomeSize);
- *         outputBuffer = CLData.allocateFloat(context, maxPopulationSize);
- *     }
- *     
- *     @Override
- *     public CompletableFuture<List<Double>> compute(OpenCLExecutionContext context, 
- *             ExecutorService executor, long generation, List<Genotype> genotypes) {
- *         
- *         return CompletableFuture.supplyAsync(() -> {
- *             // Transfer genotype data to GPU
- *             transferGenotypesToGPU(context, genotypes, inputBuffer);
- *             
- *             // Execute fitness evaluation kernel
- *             executeKernel(context, "fitness_kernel", genotypes.size());
- *             
- *             // Retrieve results from GPU
- *             return extractFitnessValues(context, outputBuffer, genotypes.size());
- *         }, executor);
- *     }
- *     
- *     @Override
- *     public void afterAllEvaluations(OpenCLExecutionContext context, ExecutorService executor) {
- *         // Clean up GPU memory
- *         inputBuffer.release();
- *         outputBuffer.release();
- *     }
+ * 
+ * <pre>
+ * {
+ * 	&#64;code
+ * 	public class MyGPUFitness extends OpenCLFitness<Double> {
+ * 
+ * 		private CLData inputBuffer;
+ * 		private CLData outputBuffer;
+ * 
+ * 		&#64;Override
+ * 		public void beforeAllEvaluations(OpenCLExecutionContext context, ExecutorService executor) {
+ * 			// Allocate GPU memory buffers that persist across generations
+ * 			int maxPopulationSize = getMaxPopulationSize();
+ * 			inputBuffer = CLData.allocateFloat(context, maxPopulationSize * chromosomeSize);
+ * 			outputBuffer = CLData.allocateFloat(context, maxPopulationSize);
+ * 		}
+ * 
+ * 		&#64;Override
+ * 		public CompletableFuture<List<Double>> compute(OpenCLExecutionContext context, ExecutorService executor,
+ * 				long generation, List<Genotype> genotypes) {
+ * 
+ * 			return CompletableFuture.supplyAsync(() -> {
+ * 				// Transfer genotype data to GPU
+ * 				transferGenotypesToGPU(context, genotypes, inputBuffer);
+ * 
+ * 				// Execute fitness evaluation kernel
+ * 				executeKernel(context, "fitness_kernel", genotypes.size());
+ * 
+ * 				// Retrieve results from GPU
+ * 				return extractFitnessValues(context, outputBuffer, genotypes.size());
+ * 			}, executor);
+ * 		}
+ * 
+ * 		@Override
+ * 		public void afterAllEvaluations(OpenCLExecutionContext context, ExecutorService executor) {
+ * 			// Clean up GPU memory
+ * 			inputBuffer.release();
+ * 			outputBuffer.release();
+ * 		}
+ * 	}
  * }
- * }</pre>
+ * </pre>
  * 
  * <p>Performance optimization strategies:
  * <ul>
- * <li><strong>Memory reuse</strong>: Allocate buffers once in {@link #beforeAllEvaluations} and reuse across generations</li>
+ * <li><strong>Memory reuse</strong>: Allocate buffers once in {@link #beforeAllEvaluations} and reuse across
+ * generations</li>
  * <li><strong>Asynchronous execution</strong>: Use CompletableFuture for non-blocking GPU operations</li>
  * <li><strong>Batch processing</strong>: Process entire populations in single kernel launches</li>
  * <li><strong>Memory coalescing</strong>: Organize data layouts for optimal GPU memory access patterns</li>
@@ -113,9 +119,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Global initialization hook called once before any fitness evaluations begin.
 	 * 
-	 * <p>This method is called once at the beginning of the evolutionary algorithm execution,
-	 * before any OpenCL contexts are created or evaluations are performed. Use this method
-	 * for global initialization that applies to all devices and generations.
+	 * <p>This method is called once at the beginning of the evolutionary algorithm execution, before any OpenCL contexts
+	 * are created or evaluations are performed. Use this method for global initialization that applies to all devices
+	 * and generations.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -135,9 +141,8 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Per-device initialization hook called for each OpenCL execution context.
 	 * 
-	 * <p>This method is called once for each OpenCL device that will be used for fitness
-	 * evaluation. It allows device-specific initialization such as memory allocation,
-	 * buffer creation, and device-specific resource setup.
+	 * <p>This method is called once for each OpenCL device that will be used for fitness evaluation. It allows
+	 * device-specific initialization such as memory allocation, buffer creation, and device-specific resource setup.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -151,7 +156,7 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * {@link #afterAllEvaluations(OpenCLExecutionContext, ExecutorService)} method.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context for a specific device
-	 * @param executorService the executor service for asynchronous operations
+	 * @param executorService        the executor service for asynchronous operations
 	 * @see #afterAllEvaluations(OpenCLExecutionContext, ExecutorService)
 	 */
 	public void beforeAllEvaluations(final OpenCLExecutionContext openCLExecutionContext,
@@ -161,9 +166,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Global preparation hook called before each generation evaluation.
 	 * 
-	 * <p>This method is called before fitness evaluation of each generation, providing
-	 * an opportunity for global preparation that applies across all devices. It receives
-	 * the generation number and complete population for context.
+	 * <p>This method is called before fitness evaluation of each generation, providing an opportunity for global
+	 * preparation that applies across all devices. It receives the generation number and complete population for
+	 * context.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -174,7 +179,7 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * </ul>
 	 * 
 	 * @param generation the current generation number (0-based)
-	 * @param genotypes the complete population to be evaluated
+	 * @param genotypes  the complete population to be evaluated
 	 * @see #beforeEvaluation(OpenCLExecutionContext, ExecutorService, long, List)
 	 */
 	public void beforeEvaluation(final long generation, final List<Genotype> genotypes) {
@@ -183,9 +188,8 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Per-device preparation hook called before each device partition evaluation.
 	 * 
-	 * <p>This method is called for each device before evaluating its assigned partition
-	 * of the population. It provides access to the device context and the specific
-	 * genotypes that will be evaluated on this device.
+	 * <p>This method is called for each device before evaluating its assigned partition of the population. It provides
+	 * access to the device context and the specific genotypes that will be evaluated on this device.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -196,9 +200,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * </ul>
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context for this device
-	 * @param executorService the executor service for asynchronous operations
-	 * @param generation the current generation number (0-based)
-	 * @param genotypes the partition of genotypes to be evaluated on this device
+	 * @param executorService        the executor service for asynchronous operations
+	 * @param generation             the current generation number (0-based)
+	 * @param genotypes              the partition of genotypes to be evaluated on this device
 	 * @see #afterEvaluation(OpenCLExecutionContext, ExecutorService, long, List)
 	 */
 	public void beforeEvaluation(final OpenCLExecutionContext openCLExecutionContext,
@@ -208,9 +212,8 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Performs the actual fitness computation using OpenCL kernels on the GPU.
 	 * 
-	 * <p>This is the core method that implements GPU-based fitness evaluation. It receives
-	 * a partition of the population and must return corresponding fitness values using
-	 * OpenCL kernel execution on the specified device.
+	 * <p>This is the core method that implements GPU-based fitness evaluation. It receives a partition of the population
+	 * and must return corresponding fitness values using OpenCL kernel execution on the specified device.
 	 * 
 	 * <p>Implementation requirements:
 	 * <ul>
@@ -230,9 +233,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * </ol>
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context providing device access
-	 * @param executorService the executor service for asynchronous operations
-	 * @param generation the current generation number for context
-	 * @param genotypes the genotypes to evaluate on this device
+	 * @param executorService        the executor service for asynchronous operations
+	 * @param generation             the current generation number for context
+	 * @param genotypes              the genotypes to evaluate on this device
 	 * @return a CompletableFuture that will complete with fitness values for each genotype
 	 * @throws RuntimeException if GPU evaluation fails or setup errors occur
 	 */
@@ -242,8 +245,8 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Per-device cleanup hook called after each device partition evaluation.
 	 * 
-	 * <p>This method is called for each device after its partition evaluation completes,
-	 * providing an opportunity for device-specific cleanup and resource management.
+	 * <p>This method is called for each device after its partition evaluation completes, providing an opportunity for
+	 * device-specific cleanup and resource management.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -254,9 +257,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * </ul>
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context for this device
-	 * @param executorService the executor service for asynchronous operations
-	 * @param generation the current generation number (0-based)
-	 * @param genotypes the partition of genotypes that were evaluated on this device
+	 * @param executorService        the executor service for asynchronous operations
+	 * @param generation             the current generation number (0-based)
+	 * @param genotypes              the partition of genotypes that were evaluated on this device
 	 * @see #beforeEvaluation(OpenCLExecutionContext, ExecutorService, long, List)
 	 */
 	public void afterEvaluation(final OpenCLExecutionContext openCLExecutionContext,
@@ -266,9 +269,8 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Global cleanup hook called after each generation evaluation.
 	 * 
-	 * <p>This method is called after fitness evaluation of each generation completes
-	 * across all devices, providing an opportunity for global cleanup and statistics
-	 * collection that applies to the entire population.
+	 * <p>This method is called after fitness evaluation of each generation completes across all devices, providing an
+	 * opportunity for global cleanup and statistics collection that applies to the entire population.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -279,7 +281,7 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * </ul>
 	 * 
 	 * @param generation the current generation number (0-based)
-	 * @param genotypes the complete population that was evaluated
+	 * @param genotypes  the complete population that was evaluated
 	 * @see #beforeEvaluation(long, List)
 	 */
 	public void afterEvaluation(final long generation, final List<Genotype> genotypes) {
@@ -288,9 +290,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Per-device cleanup hook called for each OpenCL execution context at the end.
 	 * 
-	 * <p>This method is called once for each OpenCL device when fitness evaluation
-	 * is complete, providing an opportunity to clean up device-specific resources
-	 * that were allocated in {@link #beforeAllEvaluations(OpenCLExecutionContext, ExecutorService)}.
+	 * <p>This method is called once for each OpenCL device when fitness evaluation is complete, providing an opportunity
+	 * to clean up device-specific resources that were allocated in
+	 * {@link #beforeAllEvaluations(OpenCLExecutionContext, ExecutorService)}.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>
@@ -300,11 +302,11 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	 * <li>Ensure no GPU memory leaks occur</li>
 	 * </ul>
 	 * 
-	 * <p>This method should ensure proper cleanup even if exceptions occurred during
-	 * evaluation, as it may be the only opportunity to prevent resource leaks.
+	 * <p>This method should ensure proper cleanup even if exceptions occurred during evaluation, as it may be the only
+	 * opportunity to prevent resource leaks.
 	 * 
 	 * @param openCLExecutionContext the OpenCL execution context for this device
-	 * @param executorService the executor service for asynchronous operations
+	 * @param executorService        the executor service for asynchronous operations
 	 * @see #beforeAllEvaluations(OpenCLExecutionContext, ExecutorService)
 	 */
 	public void afterAllEvaluations(final OpenCLExecutionContext openCLExecutionContext,
@@ -314,9 +316,9 @@ public abstract class OpenCLFitness<T extends Comparable<T>> {
 	/**
 	 * Global cleanup hook called once after all fitness evaluations complete.
 	 * 
-	 * <p>This method is called once at the end of the evolutionary algorithm execution,
-	 * after all OpenCL contexts have been cleaned up and all evaluations are complete.
-	 * Use this method for final global cleanup and resource deallocation.
+	 * <p>This method is called once at the end of the evolutionary algorithm execution, after all OpenCL contexts have
+	 * been cleaned up and all evaluations are complete. Use this method for final global cleanup and resource
+	 * deallocation.
 	 * 
 	 * <p>Typical use cases:
 	 * <ul>

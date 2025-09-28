@@ -70,7 +70,9 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 		final int numInts = 5;
 		final double minValue = -10.0;
 		final double maxValue = 10.0;
-		final double[] values = IntStream.range(0, numInts).asDoubleStream().toArray();
+		final double[] values = IntStream.range(0, numInts)
+				.asDoubleStream()
+				.toArray();
 		final var chromosome = new DoubleChromosome(numInts, minValue, maxValue, values);
 		final var mutatedChromosome = randomMutationHandler.mutate(RandomMutation.of(0.1), chromosome);
 

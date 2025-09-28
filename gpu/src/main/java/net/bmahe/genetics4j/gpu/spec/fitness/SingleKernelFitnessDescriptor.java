@@ -12,9 +12,8 @@ import net.bmahe.genetics4j.gpu.spec.fitness.kernelcontext.KernelExecutionContex
 
 /**
  * Describes all the necessary information to execute an OpenCL kernel
- * <p>
- * As we may execute across multiple GPUs, may of these are computed at runtime
- * and may vary from GPU to GPU as their specs may differ
+ * <p>As we may execute across multiple GPUs, may of these are computed at runtime and may vary from GPU to GPU as their
+ * specs may differ
  */
 @Value.Immutable
 public interface SingleKernelFitnessDescriptor {

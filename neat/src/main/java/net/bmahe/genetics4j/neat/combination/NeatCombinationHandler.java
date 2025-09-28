@@ -19,10 +19,10 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
 /**
  * Chromosome combinator handler for NEAT (NeuroEvolution of Augmenting Topologies) genetic crossover.
  * 
- * <p>NeatCombinationHandler manages the genetic recombination process for NEAT neural networks,
- * implementing innovation-number-based gene alignment and parent comparison strategies. This handler
- * resolves NEAT-specific combination policies into concrete chromosome combinators that understand
- * neural network topology and can perform meaningful genetic crossover between different network structures.
+ * <p>NeatCombinationHandler manages the genetic recombination process for NEAT neural networks, implementing
+ * innovation-number-based gene alignment and parent comparison strategies. This handler resolves NEAT-specific
+ * combination policies into concrete chromosome combinators that understand neural network topology and can perform
+ * meaningful genetic crossover between different network structures.
  * 
  * <p>Key responsibilities:
  * <ul>
@@ -49,6 +49,7 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create NEAT combination handler
  * RandomGenerator randomGen = RandomGenerator.getDefault();
@@ -56,8 +57,8 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
  * 
  * // Check if handler can process combination policy
  * NeatCombination policy = NeatCombination.builder()
- *     .parentComparisonPolicy(new FitnessComparison())
- *     .build();
+ * 		.parentComparisonPolicy(new FitnessComparison())
+ * 		.build();
  * NeatChromosomeSpec spec = NeatChromosomeSpec.of(3, 2, -1.0f, 1.0f);
  * 
  * boolean canHandle = handler.canHandle(resolver, policy, spec);
@@ -104,9 +105,9 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	/**
 	 * Constructs a new NEAT combination handler with the specified random generator.
 	 * 
-	 * <p>The random generator is used for stochastic decisions during genetic crossover,
-	 * such as choosing which parent contributes genes when multiple options are available.
-	 * A parent comparison handler locator is automatically created to manage comparison strategies.
+	 * <p>The random generator is used for stochastic decisions during genetic crossover, such as choosing which parent
+	 * contributes genes when multiple options are available. A parent comparison handler locator is automatically
+	 * created to manage comparison strategies.
 	 * 
 	 * @param _randomGenerator random number generator for stochastic crossover operations
 	 * @throws IllegalArgumentException if randomGenerator is null
@@ -121,12 +122,12 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	/**
 	 * Determines whether this handler can process the given combination policy and chromosome specification.
 	 * 
-	 * <p>This handler specifically processes NeatCombination policies applied to NeatChromosomeSpec
-	 * specifications, ensuring type compatibility for NEAT neural network genetic crossover.
+	 * <p>This handler specifically processes NeatCombination policies applied to NeatChromosomeSpec specifications,
+	 * ensuring type compatibility for NEAT neural network genetic crossover.
 	 * 
 	 * @param chromosomeCombinatorResolver resolver for nested combination policies
-	 * @param combinationPolicy the combination policy to check
-	 * @param chromosome the chromosome specification to check
+	 * @param combinationPolicy            the combination policy to check
+	 * @param chromosome                   the chromosome specification to check
 	 * @return true if policy is NeatCombination and chromosome is NeatChromosomeSpec, false otherwise
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -143,9 +144,9 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	/**
 	 * Resolves a NEAT combination policy into a concrete chromosome combinator.
 	 * 
-	 * <p>This method creates a NeatChromosomeCombinator configured with the appropriate parent
-	 * comparison strategy. The parent comparison policy is resolved using the handler locator
-	 * to determine how genetic inheritance should be managed during crossover.
+	 * <p>This method creates a NeatChromosomeCombinator configured with the appropriate parent comparison strategy. The
+	 * parent comparison policy is resolved using the handler locator to determine how genetic inheritance should be
+	 * managed during crossover.
 	 * 
 	 * <p>Resolution process:
 	 * <ol>
@@ -156,11 +157,11 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	 * </ol>
 	 * 
 	 * @param chromosomeCombinatorResolver resolver for nested combination policies
-	 * @param combinationPolicy the NEAT combination policy to resolve
-	 * @param chromosome the NEAT chromosome specification
+	 * @param combinationPolicy            the NEAT combination policy to resolve
+	 * @param chromosome                   the NEAT chromosome specification
 	 * @return a configured chromosome combinator for NEAT genetic crossover
 	 * @throws IllegalArgumentException if any parameter is null or of wrong type
-	 * @throws IllegalStateException if no parent comparison handler found for the policy
+	 * @throws IllegalStateException    if no parent comparison handler found for the policy
 	 */
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,

@@ -15,13 +15,12 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
 /**
  * Encapsulates a complete OpenCL execution environment for a specific device with compiled kernels and runtime context.
  * 
- * <p>OpenCLExecutionContext represents a fully initialized OpenCL execution environment tied to a specific
- * device and containing all the resources needed for kernel execution. This includes the OpenCL context,
- * command queue, compiled program, and kernel objects, along with associated metadata about platform
- * and device capabilities.
+ * <p>OpenCLExecutionContext represents a fully initialized OpenCL execution environment tied to a specific device and
+ * containing all the resources needed for kernel execution. This includes the OpenCL context, command queue, compiled
+ * program, and kernel objects, along with associated metadata about platform and device capabilities.
  * 
- * <p>The execution context serves as the primary interface between high-level fitness evaluation code
- * and low-level OpenCL operations. It provides access to:
+ * <p>The execution context serves as the primary interface between high-level fitness evaluation code and low-level
+ * OpenCL operations. It provides access to:
  * <ul>
  * <li><strong>Device information</strong>: Platform and device metadata for optimization decisions</li>
  * <li><strong>OpenCL runtime</strong>: Context and command queue for memory and execution management</li>
@@ -31,34 +30,37 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
  * 
  * <p>Context lifecycle and management:
  * <ol>
- * <li><strong>Creation</strong>: Built by {@link net.bmahe.genetics4j.gpu.GPUFitnessEvaluator} during initialization</li>
+ * <li><strong>Creation</strong>: Built by {@link net.bmahe.genetics4j.gpu.GPUFitnessEvaluator} during
+ * initialization</li>
  * <li><strong>Usage</strong>: Passed to fitness functions for kernel execution and memory operations</li>
  * <li><strong>Cleanup</strong>: Resources automatically released by the fitness evaluator</li>
  * </ol>
  * 
  * <p>Key usage patterns in fitness evaluation:
+ * 
  * <pre>{@code
- * public CompletableFuture<List<Double>> compute(OpenCLExecutionContext context, 
- *         ExecutorService executor, long generation, List<Genotype> genotypes) {
- *     
- *     return CompletableFuture.supplyAsync(() -> {
- *         // Access device capabilities for optimization
- *         Device device = context.device();
- *         int maxWorkGroupSize = device.maxWorkGroupSize();
- *         
- *         // Get compiled kernel for execution
- *         cl_kernel fitnessKernel = context.kernels().get("fitness_evaluation");
- *         
- *         // Get kernel execution parameters
- *         KernelInfo kernelInfo = context.kernelInfo("fitness_evaluation");
- *         int preferredWorkGroupSize = kernelInfo.preferredWorkGroupSizeMultiple();
- *         
- *         // Execute kernel with optimal work group configuration
- *         executeKernel(context, fitnessKernel, genotypes.size(), preferredWorkGroupSize);
- *         
- *         // Extract results using the execution context
- *         return extractResults(context, genotypes.size());
- *     }, executor);
+ * public CompletableFuture<List<Double>> compute(OpenCLExecutionContext context, ExecutorService executor,
+ * 		long generation, List<Genotype> genotypes) {
+ * 
+ * 	return CompletableFuture.supplyAsync(() -> {
+ * 		// Access device capabilities for optimization
+ * 		Device device = context.device();
+ * 		int maxWorkGroupSize = device.maxWorkGroupSize();
+ * 
+ * 		// Get compiled kernel for execution
+ * 		cl_kernel fitnessKernel = context.kernels()
+ * 				.get("fitness_evaluation");
+ * 
+ * 		// Get kernel execution parameters
+ * 		KernelInfo kernelInfo = context.kernelInfo("fitness_evaluation");
+ * 		int preferredWorkGroupSize = kernelInfo.preferredWorkGroupSizeMultiple();
+ * 
+ * 		// Execute kernel with optimal work group configuration
+ * 		executeKernel(context, fitnessKernel, genotypes.size(), preferredWorkGroupSize);
+ * 
+ * 		// Extract results using the execution context
+ * 		return extractResults(context, genotypes.size());
+ * 	}, executor);
  * }
  * }</pre>
  * 

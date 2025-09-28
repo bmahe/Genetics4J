@@ -19,10 +19,9 @@ import net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight;
 /**
  * Mutation policy handler for NEAT (NeuroEvolution of Augmenting Topologies) connection weight mutations.
  * 
- * <p>NeatConnectionWeightPolicyHandler manages weight mutations for NEAT neural network connections,
- * which are essential for fine-tuning network behavior and optimizing performance. Weight mutations
- * are typically the most frequent type of mutation in NEAT evolution, applied to existing connections
- * to improve network functionality.
+ * <p>NeatConnectionWeightPolicyHandler manages weight mutations for NEAT neural network connections, which are
+ * essential for fine-tuning network behavior and optimizing performance. Weight mutations are typically the most
+ * frequent type of mutation in NEAT evolution, applied to existing connections to improve network functionality.
  * 
  * <p>Weight mutation strategies:
  * <ul>
@@ -49,26 +48,24 @@ import net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create weight mutation policy
  * NeatConnectionWeight weightPolicy = NeatConnectionWeight.builder()
- *     .populationMutationProbability(0.8)  // 80% of population
- *     .chromosomeMutationProbability(0.9)  // 90% of connections per chromosome
- *     .mutationStandardDeviation(0.1)      // Standard deviation for Gaussian perturbation
- *     .build();
+ * 		.populationMutationProbability(0.8) // 80% of population
+ * 		.chromosomeMutationProbability(0.9) // 90% of connections per chromosome
+ * 		.mutationStandardDeviation(0.1) // Standard deviation for Gaussian perturbation
+ * 		.build();
  * 
  * // Create policy handler
  * RandomGenerator randomGen = RandomGenerator.getDefault();
- * NeatConnectionWeightPolicyHandler<Double> handler = 
- *     new NeatConnectionWeightPolicyHandler<>(randomGen);
+ * NeatConnectionWeightPolicyHandler<Double> handler = new NeatConnectionWeightPolicyHandler<>(randomGen);
  * 
  * // Check if handler can process the policy
  * boolean canHandle = handler.canHandle(resolver, weightPolicy);
  * 
  * // Create mutator for the policy
- * Mutator mutator = handler.createMutator(
- *     executionContext, configuration, resolver, weightPolicy
- * );
+ * Mutator mutator = handler.createMutator(executionContext, configuration, resolver, weightPolicy);
  * }</pre>
  * 
  * <p>Weight mutation effects:
@@ -107,8 +104,8 @@ public class NeatConnectionWeightPolicyHandler<T extends Comparable<T>> implemen
 	/**
 	 * Constructs a new connection weight policy handler with the specified random generator.
 	 * 
-	 * <p>The random generator is used for stochastic decisions during mutation application,
-	 * including selection of individuals to mutate and generation of weight perturbations.
+	 * <p>The random generator is used for stochastic decisions during mutation application, including selection of
+	 * individuals to mutate and generation of weight perturbations.
 	 * 
 	 * @param _randomGenerator random number generator for stochastic mutation operations
 	 * @throws IllegalArgumentException if randomGenerator is null
@@ -122,11 +119,11 @@ public class NeatConnectionWeightPolicyHandler<T extends Comparable<T>> implemen
 	/**
 	 * Determines whether this handler can process the given mutation policy.
 	 * 
-	 * <p>This handler specifically processes NeatConnectionWeight mutation policies, which
-	 * configure the parameters for mutating connection weights in NEAT neural networks.
+	 * <p>This handler specifically processes NeatConnectionWeight mutation policies, which configure the parameters for
+	 * mutating connection weights in NEAT neural networks.
 	 * 
 	 * @param mutationPolicyHandlerResolver resolver for nested mutation policies
-	 * @param mutationPolicy the mutation policy to check
+	 * @param mutationPolicy                the mutation policy to check
 	 * @return true if the policy is a NeatConnectionWeight instance, false otherwise
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -142,9 +139,8 @@ public class NeatConnectionWeightPolicyHandler<T extends Comparable<T>> implemen
 	/**
 	 * Creates a concrete mutator for connection weight mutations.
 	 * 
-	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes
-	 * and creates a generic mutator that applies weight mutations according to the
-	 * specified policy parameters.
+	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes and creates a generic
+	 * mutator that applies weight mutations according to the specified policy parameters.
 	 * 
 	 * <p>Mutator creation process:
 	 * <ol>
@@ -154,10 +150,10 @@ public class NeatConnectionWeightPolicyHandler<T extends Comparable<T>> implemen
 	 * <li>Return configured mutator ready for population application</li>
 	 * </ol>
 	 * 
-	 * @param eaExecutionContext execution context containing NEAT-specific components
-	 * @param eaConfiguration evolutionary algorithm configuration
+	 * @param eaExecutionContext            execution context containing NEAT-specific components
+	 * @param eaConfiguration               evolutionary algorithm configuration
 	 * @param mutationPolicyHandlerResolver resolver for chromosome mutation handlers
-	 * @param mutationPolicy the connection weight mutation policy
+	 * @param mutationPolicy                the connection weight mutation policy
 	 * @return a configured mutator for applying weight mutations
 	 * @throws IllegalArgumentException if any parameter is null
 	 */

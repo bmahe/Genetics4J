@@ -44,19 +44,18 @@ import net.bmahe.genetics4j.core.mutation.chromosome.swapmutation.IntChromosomeS
 import net.bmahe.genetics4j.core.replacement.ElitismReplacementStrategyHandler;
 import net.bmahe.genetics4j.core.replacement.GenerationalReplacementStrategyHandler;
 import net.bmahe.genetics4j.core.replacement.ReplacementStrategyHandler;
-import net.bmahe.genetics4j.core.selection.DoubleTournamentSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.selection.MultiSelectionsPolicyHandler;
 import net.bmahe.genetics4j.core.selection.MultiTournamentsSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.selection.ProportionalTournamentSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.selection.RandomSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.selection.SelectAllPolicyHandler;
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
+import net.bmahe.genetics4j.core.selection.SelectiveRefinementTournamentPolicyHandler;
 import net.bmahe.genetics4j.core.selection.TournamentSelectionPolicyHandler;
 
 /**
  * Evolutionary Algorithm - Execution Context
- * <p>
- * This defines how the Evolutionary Algorithm will be executed.
+ * <p>This defines how the Evolutionary Algorithm will be executed.
  *
  * @param <T> Type of the fitness measurement
  */
@@ -110,11 +109,11 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 	public List<SelectionPolicyHandler<T>> defaultSelectionPolicyHandlers() {
 		return Arrays.asList(new RandomSelectionPolicyHandler<T>(randomGenerator()),
 				new TournamentSelectionPolicyHandler<T>(randomGenerator()),
-				new DoubleTournamentSelectionPolicyHandler<T>(randomGenerator()),
 				new ProportionalTournamentSelectionPolicyHandler<T>(randomGenerator()),
 				new MultiTournamentsSelectionPolicyHandler<T>(randomGenerator()),
 				new MultiSelectionsPolicyHandler<T>(),
-				new SelectAllPolicyHandler<T>());
+				new SelectAllPolicyHandler<T>(),
+				new SelectiveRefinementTournamentPolicyHandler<T>(randomGenerator()));
 	}
 
 	public abstract List<SelectionPolicyHandlerFactory<T>> selectionPolicyHandlerFactories();

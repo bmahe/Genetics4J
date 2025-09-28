@@ -19,9 +19,9 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 /**
  * Virtual thread-based fitness evaluator that creates one virtual thread per individual evaluation.
  *
- * <p>This evaluator leverages Java 21+ virtual threads to provide massive parallelism for fitness
- * evaluation without the overhead of traditional platform threads. Each genotype gets its own
- * virtual thread, making this approach particularly suitable for:
+ * <p>This evaluator leverages Java 21+ virtual threads to provide massive parallelism for fitness evaluation without
+ * the overhead of traditional platform threads. Each genotype gets its own virtual thread, making this approach
+ * particularly suitable for:
  *
  * <ul>
  * <li><strong>I/O-bound fitness functions</strong>: Database queries, web service calls, file operations</li>
@@ -46,8 +46,8 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
  * <li><strong>Scalability</strong>: Can handle millions of concurrent virtual threads</li>
  * </ul>
  *
- * <p>This evaluator automatically creates and manages a virtual thread executor, eliminating
- * the need for explicit thread pool configuration and management.
+ * <p>This evaluator automatically creates and manages a virtual thread executor, eliminating the need for explicit
+ * thread pool configuration and management.
  *
  * @param <T> the type of fitness values produced, must be comparable for selection operations
  * @see FitnessEvaluator

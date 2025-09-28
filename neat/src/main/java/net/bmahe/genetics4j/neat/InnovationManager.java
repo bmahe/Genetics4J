@@ -10,10 +10,10 @@ import org.apache.logging.log4j.Logger;
 /**
  * Manages innovation numbers for the NEAT (NeuroEvolution of Augmenting Topologies) algorithm.
  * 
- * <p>The InnovationManager is a critical component of the NEAT algorithm that tracks structural innovations
- * in neural networks through unique innovation numbers. This system enables NEAT to perform meaningful
- * genetic crossover between neural networks with different topologies while preserving historical information
- * about when specific connections were first added to the population.
+ * <p>The InnovationManager is a critical component of the NEAT algorithm that tracks structural innovations in neural
+ * networks through unique innovation numbers. This system enables NEAT to perform meaningful genetic crossover between
+ * neural networks with different topologies while preserving historical information about when specific connections
+ * were first added to the population.
  * 
  * <p>Key responsibilities:
  * <ul>
@@ -25,7 +25,8 @@ import org.apache.logging.log4j.Logger;
  * 
  * <p>NEAT innovation number system:
  * <ul>
- * <li><strong>Unique identification</strong>: Each unique connection (from-node → to-node) gets one innovation number</li>
+ * <li><strong>Unique identification</strong>: Each unique connection (from-node → to-node) gets one innovation
+ * number</li>
  * <li><strong>Population consistency</strong>: Same connection type across individuals gets same innovation number</li>
  * <li><strong>Temporal ordering</strong>: Innovation numbers reflect the historical order of structural mutations</li>
  * <li><strong>Crossover alignment</strong>: Enables gene alignment during genetic recombination</li>
@@ -41,6 +42,7 @@ import org.apache.logging.log4j.Logger;
  * </ol>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create innovation manager for new evolution run
  * InnovationManager innovationManager = new InnovationManager();
@@ -77,7 +79,8 @@ import org.apache.logging.log4j.Logger;
  * <ul>
  * <li><strong>Structural mutations</strong>: Add-connection mutations use innovation manager</li>
  * <li><strong>Genetic crossover</strong>: Innovation numbers enable gene alignment</li>
- * <li><strong>Compatibility distance</strong>: Innovation numbers used to identify matching, excess, and disjoint genes</li>
+ * <li><strong>Compatibility distance</strong>: Innovation numbers used to identify matching, excess, and disjoint
+ * genes</li>
  * <li><strong>Population management</strong>: Shared innovation manager across entire population</li>
  * </ul>
  * 
@@ -114,13 +117,12 @@ public class InnovationManager {
 	/**
 	 * Computes or retrieves the innovation number for a connection between two nodes.
 	 * 
-	 * <p>If this connection type (from-node → to-node) has been seen before, returns the existing
-	 * innovation number from the cache. Otherwise, generates a new innovation number and caches it
-	 * for future use. This ensures that the same connection type across different individuals in
-	 * the population receives the same innovation number.
+	 * <p>If this connection type (from-node → to-node) has been seen before, returns the existing innovation number from
+	 * the cache. Otherwise, generates a new innovation number and caches it for future use. This ensures that the same
+	 * connection type across different individuals in the population receives the same innovation number.
 	 * 
 	 * @param from the source node index of the connection
-	 * @param to the target node index of the connection
+	 * @param to   the target node index of the connection
 	 * @return the innovation number for this connection type
 	 * @throws IllegalArgumentException if from equals to (self-connections not allowed)
 	 */
@@ -134,10 +136,9 @@ public class InnovationManager {
 	/**
 	 * Resets the innovation cache, clearing all cached connection-to-innovation-number mappings.
 	 * 
-	 * <p>This method should be called between evolution runs or generations to prevent memory
-	 * growth and ensure that innovation number assignment starts fresh. Note that this does
-	 * not reset the current innovation number counter, so new innovations will continue to
-	 * receive unique numbers.
+	 * <p>This method should be called between evolution runs or generations to prevent memory growth and ensure that
+	 * innovation number assignment starts fresh. Note that this does not reset the current innovation number counter, so
+	 * new innovations will continue to receive unique numbers.
 	 */
 	public void resetCache() {
 		logger.trace("Resetting cache with currently {} entries", innovationCache.size());

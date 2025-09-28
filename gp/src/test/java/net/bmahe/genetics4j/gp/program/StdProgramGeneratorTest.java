@@ -106,6 +106,8 @@ public class StdProgramGeneratorTest {
 		final TreeNode<Operation<String>> program = programGenerator.generate(mockProgram, 3, String.class);
 		assertTrue(program.getDepth() <= 3,
 				"Message longer than expected. Depth: " + program.getDepth() + "; Program: " + program);
-		assertEquals(String.class, program.getData().returnedType());
+		assertEquals(String.class,
+				program.getData()
+						.returnedType());
 	}
 }

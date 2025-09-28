@@ -24,13 +24,14 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * Utility class providing core algorithmic operations for the NEAT (NeuroEvolution of Augmenting Topologies) algorithm.
  * 
  * <p>NeatUtils contains essential algorithms and helper methods for implementing NEAT neural network evolution,
- * including network topology analysis, compatibility distance calculation, speciation, and structural operations.
- * These utilities support the NEAT algorithm's key features of topology innovation, structural mutation, and 
- * species-based population organization.
+ * including network topology analysis, compatibility distance calculation, speciation, and structural operations. These
+ * utilities support the NEAT algorithm's key features of topology innovation, structural mutation, and species-based
+ * population organization.
  * 
  * <p>Key functionality areas:
  * <ul>
- * <li><strong>Network topology analysis</strong>: Computing network layers, forward/backward connections, and dead node detection</li>
+ * <li><strong>Network topology analysis</strong>: Computing network layers, forward/backward connections, and dead node
+ * detection</li>
  * <li><strong>Compatibility distance</strong>: Measuring genetic similarity between neural networks for speciation</li>
  * <li><strong>Speciation management</strong>: Organizing populations into species based on genetic similarity</li>
  * <li><strong>Structural analysis</strong>: Analyzing network connectivity patterns and structural properties</li>
@@ -46,7 +47,8 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * 
  * <p>Core NEAT concepts implemented:
  * <ul>
- * <li><strong>Genetic similarity</strong>: Compatibility distance based on excess, disjoint, and weight differences</li>
+ * <li><strong>Genetic similarity</strong>: Compatibility distance based on excess, disjoint, and weight
+ * differences</li>
  * <li><strong>Topological innovation</strong>: Structural changes tracked through innovation numbers</li>
  * <li><strong>Speciation</strong>: Dynamic species formation based on genetic distance thresholds</li>
  * <li><strong>Network evaluation</strong>: Feed-forward evaluation through computed network layers</li>
@@ -71,8 +73,7 @@ public class NeatUtils {
 	}
 
 	/**
-	 * Working backward from the output nodes, we identify the nodes that did not
-	 * get visited as dead nodes
+	 * Working backward from the output nodes, we identify the nodes that did not get visited as dead nodes
 	 * 
 	 * @param connections
 	 * @param forwardConnections
@@ -211,8 +212,8 @@ public class NeatUtils {
 			}
 
 			/**
-			 * We need to ensure that all the nodes pointed at the candidate are either a
-			 * dead node (and we don't care) or is already in the processedSet
+			 * We need to ensure that all the nodes pointed at the candidate are either a dead node (and we don't care) or
+			 * is already in the processedSet
 			 */
 			for (final Integer candidate : layerCandidates) {
 				final var backwardLinks = backwardConnections.getOrDefault(candidate, Set.of());
@@ -285,8 +286,7 @@ public class NeatUtils {
 
 		int excessGenes = 0;
 		/**
-		 * We have consumed all elements from secondConnections and thus have their
-		 * remaining difference as excess genes
+		 * We have consumed all elements from secondConnections and thus have their remaining difference as excess genes
 		 */
 		if (indexFirst < firstConnections.size()) {
 			excessGenes += firstConnections.size() - indexSecond;

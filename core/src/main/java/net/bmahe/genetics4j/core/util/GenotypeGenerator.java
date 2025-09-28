@@ -19,10 +19,9 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 /**
  * Utility class for generating initial populations of genotypes in evolutionary algorithms.
  * 
- * <p>GenotypeGenerator provides the infrastructure for creating random initial populations
- * based on chromosome specifications defined in the EA configuration. It supports both
- * automatic generation using chromosome factories and custom generation through user-provided
- * suppliers, enabling flexible population initialization strategies.
+ * <p>GenotypeGenerator provides the infrastructure for creating random initial populations based on chromosome
+ * specifications defined in the EA configuration. It supports both automatic generation using chromosome factories and
+ * custom generation through user-provided suppliers, enabling flexible population initialization strategies.
  * 
  * <p>The generator operates in two modes:
  * <ul>
@@ -34,7 +33,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * <ul>
  * <li><strong>Population initialization</strong>: Creating diverse initial populations for algorithm startup</li>
  * <li><strong>Factory coordination</strong>: Managing chromosome factories for different chromosome types</li>
- * <li><strong>Configuration compliance</strong>: Ensuring generated genotypes match EA configuration specifications</li>
+ * <li><strong>Configuration compliance</strong>: Ensuring generated genotypes match EA configuration
+ * specifications</li>
  * <li><strong>Logging and monitoring</strong>: Providing visibility into population generation process</li>
  * </ul>
  * 
@@ -47,6 +47,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * </ol>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Standard automatic generation
  * ChromosomeFactoryProvider factoryProvider = new ChromosomeFactoryProvider();
@@ -57,9 +58,9 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * 
  * // With custom generation logic
  * EAConfiguration<Double> configWithCustomGen = EAConfigurationBuilder.<Double>builder()
- *     .chromosomeSpecs(chromosomeSpec)
- *     .genotypeGenerator(() -> createSpecializedGenotype())
- *     .build();
+ * 		.chromosomeSpecs(chromosomeSpec)
+ * 		.genotypeGenerator(() -> createSpecializedGenotype())
+ * 		.build();
  * 
  * GenotypeGenerator<Double> customGenerator = new GenotypeGenerator<>(factoryProvider, configWithCustomGen);
  * List<Genotype> customPopulation = customGenerator.generateGenotypes(50);
@@ -90,12 +91,12 @@ public class GenotypeGenerator<T extends Comparable<T>> {
 	/**
 	 * Constructs a new genotype generator with the specified factory provider and EA configuration.
 	 * 
-	 * <p>The generator will use the provided chromosome factory provider to resolve appropriate
-	 * factories for each chromosome type specified in the configuration. If the configuration
-	 * includes a custom genotype generator, it will be used instead of automatic generation.
+	 * <p>The generator will use the provided chromosome factory provider to resolve appropriate factories for each
+	 * chromosome type specified in the configuration. If the configuration includes a custom genotype generator, it will
+	 * be used instead of automatic generation.
 	 * 
 	 * @param _chromosomeFactoryProvider the provider for chromosome factories
-	 * @param _eaConfiguration the EA configuration containing chromosome specifications
+	 * @param _eaConfiguration           the EA configuration containing chromosome specifications
 	 * @throws NullPointerException if any parameter is null
 	 */
 	public GenotypeGenerator(final ChromosomeFactoryProvider _chromosomeFactoryProvider,
@@ -112,10 +113,9 @@ public class GenotypeGenerator<T extends Comparable<T>> {
 	/**
 	 * Generates a specified number of random genotypes for initial population creation.
 	 * 
-	 * <p>This method creates a diverse initial population by either using a custom genotype
-	 * generator (if specified in the configuration) or by automatically generating individuals
-	 * using chromosome factories. Each generated genotype conforms to the chromosome
-	 * specifications defined in the EA configuration.
+	 * <p>This method creates a diverse initial population by either using a custom genotype generator (if specified in
+	 * the configuration) or by automatically generating individuals using chromosome factories. Each generated genotype
+	 * conforms to the chromosome specifications defined in the EA configuration.
 	 * 
 	 * <p>Generation process:
 	 * <ol>
@@ -128,7 +128,7 @@ public class GenotypeGenerator<T extends Comparable<T>> {
 	 * @param numPopulation the number of genotypes to generate (must be positive)
 	 * @return a list of randomly generated genotypes ready for evolution
 	 * @throws IllegalArgumentException if numPopulation is not positive
-	 * @throws RuntimeException if chromosome factory resolution or generation fails
+	 * @throws RuntimeException         if chromosome factory resolution or generation fails
 	 */
 	public List<Genotype> generateGenotypes(final int numPopulation) {
 		Validate.isTrue(numPopulation > 0);

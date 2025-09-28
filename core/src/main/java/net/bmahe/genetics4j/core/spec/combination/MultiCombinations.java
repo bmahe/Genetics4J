@@ -2,8 +2,8 @@ package net.bmahe.genetics4j.core.spec.combination;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
-import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 @Value.Immutable
@@ -14,7 +14,7 @@ public abstract class MultiCombinations implements CombinationPolicy {
 
 	@Value.Check
 	protected void check() {
-		Validate.notNull(combinationPolicies());
+		Objects.requireNonNull(combinationPolicies());
 	}
 
 	public static MultiCombinations of(final List<CombinationPolicy> combinationPolicies) {

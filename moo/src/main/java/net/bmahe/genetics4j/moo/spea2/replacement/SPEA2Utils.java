@@ -16,8 +16,8 @@ public class SPEA2Utils {
 	private SPEA2Utils() {
 	}
 
-	public static <T extends Comparable<T>> int strength(final Comparator<T> dominance, final int index,
-			final T fitness, final Population<T> population) {
+	public static <T extends Comparable<T>> int strength(final Comparator<T> dominance, final int index, final T fitness,
+			final Population<T> population) {
 		Validate.isTrue(index >= 0);
 		Validate.isTrue(index < population.size());
 
@@ -64,9 +64,8 @@ public class SPEA2Utils {
 		return rawFitness;
 	}
 
-	public static <T extends Comparable<T>> List<Pair<Integer, Double>> kthDistances(
-			final double[][] distanceObjectives, final int index, final T fitness,
-			final Population<T> combinedPopulation) {
+	public static <T extends Comparable<T>> List<Pair<Integer, Double>> kthDistances(final double[][] distanceObjectives,
+			final int index, final T fitness, final Population<T> combinedPopulation) {
 		Validate.notNull(distanceObjectives);
 		Validate.isTrue(index >= 0);
 		Validate.isTrue(index < combinedPopulation.size());

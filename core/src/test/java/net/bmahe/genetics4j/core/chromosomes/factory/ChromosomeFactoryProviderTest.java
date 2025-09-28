@@ -21,9 +21,9 @@ public class ChromosomeFactoryProviderTest {
 
 		final Random random = new Random();
 
-		final Builder builder = ImmutableChromosomeFactoryProvider.builder();
+		final Builder builder = ChromosomeFactoryProvider.builder();
 		builder.randomGenerator(random);
-		final ImmutableChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
+		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
 		assertThrows(NullPointerException.class, () -> chromosomeFactoryProvider.provideChromosomeFactory(null));
 	}
@@ -33,9 +33,9 @@ public class ChromosomeFactoryProviderTest {
 
 		final Random random = new Random();
 
-		final Builder builder = ImmutableChromosomeFactoryProvider.builder();
+		final Builder builder = ChromosomeFactoryProvider.builder();
 		builder.randomGenerator(random);
-		final ImmutableChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
+		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
 		assertThrows(IllegalStateException.class,
 				() -> chromosomeFactoryProvider.provideChromosomeFactory(new ChromosomeSpec() {
@@ -47,9 +47,9 @@ public class ChromosomeFactoryProviderTest {
 
 		final Random random = new Random();
 
-		final Builder builder = ImmutableChromosomeFactoryProvider.builder();
+		final Builder builder = ChromosomeFactoryProvider.builder();
 		builder.randomGenerator(random);
-		final ImmutableChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
+		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
 		final ChromosomeFactory<? extends Chromosome> chromosomeFactory = chromosomeFactoryProvider
 				.provideChromosomeFactory(ImmutableBitChromosomeSpec.of(10));
@@ -62,9 +62,9 @@ public class ChromosomeFactoryProviderTest {
 
 		final Random random = new Random();
 
-		final Builder builder = ImmutableChromosomeFactoryProvider.builder();
+		final Builder builder = ChromosomeFactoryProvider.builder();
 		builder.randomGenerator(random);
-		final ImmutableChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
+		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
 		final ChromosomeFactory<? extends Chromosome> chromosomeFactory = chromosomeFactoryProvider
 				.provideChromosomeFactory(ImmutableIntChromosomeSpec.of(10, 10, 10));
@@ -77,9 +77,9 @@ public class ChromosomeFactoryProviderTest {
 
 		final Random random = new Random();
 
-		final Builder builder = ImmutableChromosomeFactoryProvider.builder();
+		final Builder builder = ChromosomeFactoryProvider.builder();
 		builder.randomGenerator(random);
-		final ImmutableChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
+		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
 		assertTrue(random == chromosomeFactoryProvider.randomGenerator());
 		assertNotNull(chromosomeFactoryProvider.chromosomeFactories());

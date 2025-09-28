@@ -76,8 +76,7 @@ public class DoubleChromosomeMultiPointArithmetic<T extends Comparable<T>> imple
 		}
 
 		/**
-		 * TODO Should the min/max values be extended based on the lowest/highest
-		 * values?
+		 * TODO Should the min/max values be extended based on the lowest/highest values?
 		 */
 		final double minValue = doubleChromosome1.getMinValue();
 		final double maxValue = doubleChromosome2.getMaxValue();

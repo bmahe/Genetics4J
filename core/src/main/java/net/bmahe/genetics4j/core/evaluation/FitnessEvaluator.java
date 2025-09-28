@@ -7,10 +7,9 @@ import net.bmahe.genetics4j.core.Genotype;
 /**
  * Facade interface for abstracting different fitness evaluation strategies in evolutionary algorithms.
  * 
- * <p>FitnessEvaluator provides a unified interface for computing fitness values regardless of the
- * underlying evaluation mechanism. This abstraction allows the evolutionary algorithm to work with
- * various evaluation strategies including synchronous, asynchronous, parallel, and distributed
- * evaluation approaches.
+ * <p>FitnessEvaluator provides a unified interface for computing fitness values regardless of the underlying evaluation
+ * mechanism. This abstraction allows the evolutionary algorithm to work with various evaluation strategies including
+ * synchronous, asynchronous, parallel, and distributed evaluation approaches.
  * 
  * <p>The evaluator supports different execution models:
  * <ul>
@@ -45,6 +44,7 @@ import net.bmahe.genetics4j.core.Genotype;
  * </ul>
  * 
  * <p>Example implementations:
+ * 
  * <pre>{@code
  * // Simple synchronous evaluator
  * FitnessEvaluator<Double> syncEvaluator = (generation, genotypes) -> {
@@ -86,9 +86,8 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	/**
 	 * Called before fitness evaluation begins for a generation.
 	 * 
-	 * <p>This lifecycle method allows implementations to perform setup operations
-	 * such as initializing resources, establishing connections, or preparing
-	 * computational environments before the evaluation process starts.
+	 * <p>This lifecycle method allows implementations to perform setup operations such as initializing resources,
+	 * establishing connections, or preparing computational environments before the evaluation process starts.
 	 * 
 	 * <p>Common setup activities include:
 	 * <ul>
@@ -98,8 +97,8 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	 * <li>Initializing caches or temporary storage</li>
 	 * </ul>
 	 * 
-	 * <p>The default implementation does nothing, making this method optional
-	 * for implementations that don't require setup.
+	 * <p>The default implementation does nothing, making this method optional for implementations that don't require
+	 * setup.
 	 * 
 	 * @throws RuntimeException if setup fails and evaluation cannot proceed
 	 */
@@ -109,9 +108,8 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	/**
 	 * Called after fitness evaluation completes for a generation.
 	 * 
-	 * <p>This lifecycle method allows implementations to perform cleanup operations
-	 * such as releasing resources, closing connections, or persisting results
-	 * after the evaluation process completes.
+	 * <p>This lifecycle method allows implementations to perform cleanup operations such as releasing resources, closing
+	 * connections, or persisting results after the evaluation process completes.
 	 * 
 	 * <p>Common cleanup activities include:
 	 * <ul>
@@ -121,8 +119,8 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	 * <li>Logging performance metrics or statistics</li>
 	 * </ul>
 	 * 
-	 * <p>The default implementation does nothing, making this method optional
-	 * for implementations that don't require cleanup.
+	 * <p>The default implementation does nothing, making this method optional for implementations that don't require
+	 * cleanup.
 	 * 
 	 * @throws RuntimeException if cleanup fails (should not prevent evolution from continuing)
 	 */
@@ -132,9 +130,8 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	/**
 	 * Evaluates the fitness of all genotypes in the given population.
 	 * 
-	 * <p>This is the core method that computes fitness values for an entire population
-	 * of genotypes. The implementation strategy (synchronous, parallel, asynchronous)
-	 * is determined by the specific evaluator implementation.
+	 * <p>This is the core method that computes fitness values for an entire population of genotypes. The implementation
+	 * strategy (synchronous, parallel, asynchronous) is determined by the specific evaluator implementation.
 	 * 
 	 * <p>Requirements:
 	 * <ul>
@@ -153,10 +150,10 @@ public interface FitnessEvaluator<T extends Comparable<T>> {
 	 * </ul>
 	 * 
 	 * @param generation the current generation number (0-based)
-	 * @param genotypes the population of genotypes to evaluate
+	 * @param genotypes  the population of genotypes to evaluate
 	 * @return a list of fitness values corresponding to each genotype
 	 * @throws IllegalArgumentException if genotypes list is null
-	 * @throws RuntimeException if evaluation fails due to computational errors or resource issues
+	 * @throws RuntimeException         if evaluation fails due to computational errors or resource issues
 	 */
 	List<T> evaluate(final long generation, final List<Genotype> genotypes);
 }

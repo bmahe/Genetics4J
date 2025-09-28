@@ -15,7 +15,8 @@ public class RampedHalfAndHalfProgramGenerator implements ProgramGenerator {
 
 	private final ProgramGenerator programGenerator;
 
-	public RampedHalfAndHalfProgramGenerator(final RandomGenerator _randomGenerator, final ProgramHelper _programHelper) {
+	public RampedHalfAndHalfProgramGenerator(final RandomGenerator _randomGenerator,
+			final ProgramHelper _programHelper) {
 		Validate.notNull(_randomGenerator);
 		Validate.notNull(_programHelper);
 
@@ -25,7 +26,8 @@ public class RampedHalfAndHalfProgramGenerator implements ProgramGenerator {
 		final GrowProgramGenerator growProgramGenerator = new GrowProgramGenerator(programHelper);
 		final FullProgramGenerator fullProgramGenerator = new FullProgramGenerator(programHelper);
 
-		this.programGenerator = new MultiProgramGenerator(randomGenerator, List.of(fullProgramGenerator, growProgramGenerator));
+		this.programGenerator = new MultiProgramGenerator(randomGenerator,
+				List.of(fullProgramGenerator, growProgramGenerator));
 	}
 
 	@Override

@@ -69,7 +69,10 @@ public class DoubleChromosomeCreepMutationHandlerTest {
 
 		final int numInts = 5;
 		final double offset = -2.5;
-		final double[] values = IntStream.range(0, numInts).asDoubleStream().map(d -> d + offset).toArray();
+		final double[] values = IntStream.range(0, numInts)
+				.asDoubleStream()
+				.map(d -> d + offset)
+				.toArray();
 		final var chromosome = new DoubleChromosome(numInts, minValue, maxValue, values);
 		final var mutatedChromosome = creepMutationHandler.mutate(CreepMutation.of(0.1, UniformDistribution.build()),
 				chromosome);

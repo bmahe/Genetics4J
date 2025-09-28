@@ -1,4 +1,4 @@
-package net.bmahe.genetics4j.core.selection;
+package net.bmahe.genetics4j.gp.selection;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -20,18 +20,20 @@ import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.Population;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
+import net.bmahe.genetics4j.core.selection.SelectionPolicyHandlerResolver;
+import net.bmahe.genetics4j.core.selection.Selector;
 import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.EAExecutionContexts;
 import net.bmahe.genetics4j.core.spec.Optimization;
 import net.bmahe.genetics4j.core.spec.chromosome.BitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
-import net.bmahe.genetics4j.core.spec.selection.DoubleTournament;
-import net.bmahe.genetics4j.core.spec.selection.ImmutableDoubleTournament;
 import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 import net.bmahe.genetics4j.core.spec.selection.RouletteWheel;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
+import net.bmahe.genetics4j.gp.spec.selection.DoubleTournament;
+import net.bmahe.genetics4j.gp.spec.selection.ImmutableDoubleTournament;
 
 public class DoubleTournamentSelectionPolicyHandlerTest {
 
@@ -73,9 +75,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 0); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -117,9 +117,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 2); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -166,9 +164,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
 		when(random.nextInt(anyInt())).thenReturn(2, 1, 0, 3, 4, 0, 1, 0); // We will select 2 genotypes with each
-		// tournament of
-		// 2
-		// candidates
+		// tournament of 2 candidates
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);

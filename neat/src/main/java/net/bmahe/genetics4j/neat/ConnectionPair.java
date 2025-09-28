@@ -3,10 +3,9 @@ package net.bmahe.genetics4j.neat;
 /**
  * Represents a pair of node indices defining a potential connection in NEAT neural networks.
  * 
- * <p>ConnectionPair is a simple record that encapsulates the source and target node indices
- * for a neural network connection. This immutable data structure is primarily used as a key
- * for innovation number caching in the InnovationManager, enabling efficient lookup and
- * assignment of innovation numbers based on connection topology.
+ * <p>ConnectionPair is a simple record that encapsulates the source and target node indices for a neural network
+ * connection. This immutable data structure is primarily used as a key for innovation number caching in the
+ * InnovationManager, enabling efficient lookup and assignment of innovation numbers based on connection topology.
  * 
  * <p>Key characteristics:
  * <ul>
@@ -25,21 +24,20 @@ package net.bmahe.genetics4j.neat;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create connection pair for innovation tracking
- * ConnectionPair pair = new ConnectionPair(0, 3);  // Input 0 -> Output 3
+ * ConnectionPair pair = new ConnectionPair(0, 3); // Input 0 -> Output 3
  * 
  * // Use as cache key in innovation manager
  * Map<ConnectionPair, Integer> innovationCache = new HashMap<>();
- * int innovationNumber = innovationCache.computeIfAbsent(pair, 
- *     k -> innovationManager.getNextInnovationNumber());
+ * int innovationNumber = innovationCache.computeIfAbsent(pair, k -> innovationManager.getNextInnovationNumber());
  * 
  * // Connection pair represents potential connection topology
- * List<ConnectionPair> possibleConnections = List.of(
- *     new ConnectionPair(0, 2),  // Input 0 -> Output 2
- *     new ConnectionPair(1, 2),  // Input 1 -> Output 2
- *     new ConnectionPair(0, 3),  // Input 0 -> Output 3
- *     new ConnectionPair(1, 3)   // Input 1 -> Output 3
+ * List<ConnectionPair> possibleConnections = List.of(new ConnectionPair(0, 2), // Input 0 -> Output 2
+ * 		new ConnectionPair(1, 2), // Input 1 -> Output 2
+ * 		new ConnectionPair(0, 3), // Input 0 -> Output 3
+ * 		new ConnectionPair(1, 3) // Input 1 -> Output 3
  * );
  * }</pre>
  * 
@@ -68,7 +66,7 @@ package net.bmahe.genetics4j.neat;
  * </ul>
  * 
  * @param from the source node index of the connection
- * @param to the target node index of the connection
+ * @param to   the target node index of the connection
  * @see InnovationManager
  * @see Connection
  * @see net.bmahe.genetics4j.neat.mutation.AddConnectionPolicyHandler

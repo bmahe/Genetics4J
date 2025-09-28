@@ -24,10 +24,9 @@ import net.bmahe.genetics4j.gpu.spec.fitness.kernelcontext.KernelExecutionContex
 /**
  * GPU-accelerated fitness evaluator that executes a single OpenCL kernel for fitness computation.
  * 
- * <p>SingleKernelFitness provides a comprehensive framework for implementing fitness evaluation using
- * a single OpenCL kernel. It manages the complete lifecycle of GPU computation including data loading,
- * kernel execution, and result extraction, making it suitable for most GPU-accelerated evolutionary
- * algorithm scenarios.
+ * <p>SingleKernelFitness provides a comprehensive framework for implementing fitness evaluation using a single OpenCL
+ * kernel. It manages the complete lifecycle of GPU computation including data loading, kernel execution, and result
+ * extraction, making it suitable for most GPU-accelerated evolutionary algorithm scenarios.
  * 
  * <p>Key features:
  * <ul>
@@ -47,23 +46,24 @@ import net.bmahe.genetics4j.gpu.spec.fitness.kernelcontext.KernelExecutionContex
  * </ul>
  * 
  * <p>Typical usage pattern:
+ * 
  * <pre>{@code
  * // Define kernel and data configuration
  * SingleKernelFitnessDescriptor descriptor = SingleKernelFitnessDescriptor.builder()
- *     .kernelName("fitness_evaluation")
- *     .addDataLoader(0, populationDataLoader)
- *     .addStaticDataLoader(1, parametersDataLoader)
- *     .addResultAllocator(2, fitnessResultAllocator)
- *     .kernelExecutionContextComputer(executionContextComputer)
- *     .build();
+ * 		.kernelName("fitness_evaluation")
+ * 		.addDataLoader(0, populationDataLoader)
+ * 		.addStaticDataLoader(1, parametersDataLoader)
+ * 		.addResultAllocator(2, fitnessResultAllocator)
+ * 		.kernelExecutionContextComputer(executionContextComputer)
+ * 		.build();
  * 
  * // Define fitness extraction from GPU results
  * FitnessExtractor<Double> extractor = (context, kernelCtx, executor, generation, genotypes, results) -> {
- *     float[] fitnessValues = results.extractFloatArray(context, 2);
- *     return Arrays.stream(fitnessValues)
- *         .mapToDouble(f -> (double) f)
- *         .boxed()
- *         .collect(Collectors.toList());
+ * 	float[] fitnessValues = results.extractFloatArray(context, 2);
+ * 	return Arrays.stream(fitnessValues)
+ * 			.mapToDouble(f -> (double) f)
+ * 			.boxed()
+ * 			.collect(Collectors.toList());
  * };
  * 
  * // Create single kernel fitness evaluator
@@ -160,7 +160,7 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 	 * Constructs a SingleKernelFitness with the specified kernel descriptor and fitness extractor.
 	 * 
 	 * @param _singleKernelFitnessDescriptor configuration for kernel execution and data management
-	 * @param _fitnessExtractor function to extract fitness values from GPU computation results
+	 * @param _fitnessExtractor              function to extract fitness values from GPU computation results
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
 	public SingleKernelFitness(final SingleKernelFitnessDescriptor _singleKernelFitnessDescriptor,
@@ -368,9 +368,9 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 	/**
 	 * Creates a new SingleKernelFitness instance with the specified configuration.
 	 * 
-	 * @param <U> the fitness value type
+	 * @param <U>                           the fitness value type
 	 * @param singleKernelFitnessDescriptor configuration for kernel execution and data management
-	 * @param fitnessExtractor function to extract fitness values from GPU computation results
+	 * @param fitnessExtractor              function to extract fitness values from GPU computation results
 	 * @return a new SingleKernelFitness instance
 	 * @throws IllegalArgumentException if any parameter is null
 	 */

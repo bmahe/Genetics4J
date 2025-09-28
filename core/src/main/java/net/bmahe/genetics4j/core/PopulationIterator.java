@@ -7,9 +7,9 @@ import org.apache.commons.lang3.Validate;
 /**
  * Iterator implementation for traversing individuals in a population during evolutionary algorithms.
  * 
- * <p>PopulationIterator provides a standard Java Iterator interface for accessing individuals
- * in a {@link Population}, combining genotypes with their corresponding fitness values to create
- * complete {@link Individual} instances during iteration.
+ * <p>PopulationIterator provides a standard Java Iterator interface for accessing individuals in a {@link Population},
+ * combining genotypes with their corresponding fitness values to create complete {@link Individual} instances during
+ * iteration.
  * 
  * <p>This iterator enables convenient traversal patterns such as:
  * <ul>
@@ -19,9 +19,8 @@ import org.apache.commons.lang3.Validate;
  * <li><strong>Collection integration</strong>: Use with Java Collection framework methods</li>
  * </ul>
  * 
- * <p>The iterator maintains internal state to track the current position and constructs
- * {@link Individual} objects on-demand by combining genotypes and fitness values from the
- * underlying population at the same index.
+ * <p>The iterator maintains internal state to track the current position and constructs {@link Individual} objects
+ * on-demand by combining genotypes and fitness values from the underlying population at the same index.
  * 
  * <p>Key characteristics:
  * <ul>
@@ -32,24 +31,25 @@ import org.apache.commons.lang3.Validate;
  * </ul>
  * 
  * <p>Usage patterns:
+ * 
  * <pre>{@code
  * // Enhanced for loop iteration
  * Population<Double> population = getPopulation();
  * for (Individual<Double> individual : population) {
- *     System.out.println("Fitness: " + individual.fitness());
+ * 	System.out.println("Fitness: " + individual.fitness());
  * }
  * 
  * // Stream-based processing
  * population.stream()
- *     .filter(individual -> individual.fitness() > threshold)
- *     .mapToDouble(Individual::fitness)
- *     .average();
+ * 		.filter(individual -> individual.fitness() > threshold)
+ * 		.mapToDouble(Individual::fitness)
+ * 		.average();
  * 
  * // Manual iteration
  * Iterator<Individual<Double>> iterator = population.iterator();
  * while (iterator.hasNext()) {
- *     Individual<Double> individual = iterator.next();
- *     processIndividual(individual);
+ * 	Individual<Double> individual = iterator.next();
+ * 	processIndividual(individual);
  * }
  * }</pre>
  * 
@@ -74,8 +74,8 @@ public class PopulationIterator<T extends Comparable<T>> implements Iterator<Ind
 	/**
 	 * Constructs a new iterator for the specified population.
 	 * 
-	 * <p>Creates an iterator that will traverse all individuals in the given population,
-	 * starting from index 0 and proceeding sequentially through all individuals.
+	 * <p>Creates an iterator that will traverse all individuals in the given population, starting from index 0 and
+	 * proceeding sequentially through all individuals.
 	 * 
 	 * @param _population the population to iterate over
 	 * @throws IllegalArgumentException if the population is null
@@ -89,8 +89,8 @@ public class PopulationIterator<T extends Comparable<T>> implements Iterator<Ind
 	/**
 	 * Returns {@code true} if there are more individuals to iterate over.
 	 * 
-	 * <p>Checks whether the current position is within the bounds of the population.
-	 * This method can be called multiple times without advancing the iterator position.
+	 * <p>Checks whether the current position is within the bounds of the population. This method can be called multiple
+	 * times without advancing the iterator position.
 	 * 
 	 * @return {@code true} if there are more individuals, {@code false} if all have been visited
 	 */
@@ -102,8 +102,8 @@ public class PopulationIterator<T extends Comparable<T>> implements Iterator<Ind
 	/**
 	 * Returns the next individual in the population and advances the iterator position.
 	 * 
-	 * <p>Constructs an {@link Individual} by combining the genotype and fitness value
-	 * at the current position, then advances to the next position for subsequent calls.
+	 * <p>Constructs an {@link Individual} by combining the genotype and fitness value at the current position, then
+	 * advances to the next position for subsequent calls.
 	 * 
 	 * @return the next individual in the iteration sequence
 	 * @throws java.util.NoSuchElementException if there are no more individuals (when {@link #hasNext()} returns false)

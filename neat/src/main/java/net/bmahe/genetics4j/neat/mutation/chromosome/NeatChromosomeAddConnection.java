@@ -20,11 +20,12 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 
 /**
- * Chromosome mutation handler that adds new connections to NEAT (NeuroEvolution of Augmenting Topologies) neural networks.
+ * Chromosome mutation handler that adds new connections to NEAT (NeuroEvolution of Augmenting Topologies) neural
+ * networks.
  * 
- * <p>NeatChromosomeAddConnection implements the add-connection structural mutation for NEAT chromosomes,
- * which increases network connectivity by creating new weighted links between existing nodes. This mutation
- * is essential for NEAT's ability to explore different network topologies and discover optimal connectivity patterns.
+ * <p>NeatChromosomeAddConnection implements the add-connection structural mutation for NEAT chromosomes, which
+ * increases network connectivity by creating new weighted links between existing nodes. This mutation is essential for
+ * NEAT's ability to explore different network topologies and discover optimal connectivity patterns.
  * 
  * <p>Add-connection mutation process:
  * <ol>
@@ -53,6 +54,7 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create add-connection mutation handler
  * RandomGenerator randomGen = RandomGenerator.getDefault();
@@ -112,11 +114,10 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	/**
 	 * Constructs a new add-connection mutation handler with the specified components.
 	 * 
-	 * <p>The random generator is used for node selection and weight initialization.
-	 * The innovation manager provides unique innovation numbers for new connections,
-	 * ensuring consistent tracking across the population.
+	 * <p>The random generator is used for node selection and weight initialization. The innovation manager provides
+	 * unique innovation numbers for new connections, ensuring consistent tracking across the population.
 	 * 
-	 * @param _randomGenerator random number generator for stochastic operations
+	 * @param _randomGenerator   random number generator for stochastic operations
 	 * @param _innovationManager innovation manager for tracking structural changes
 	 * @throws IllegalArgumentException if randomGenerator or innovationManager is null
 	 */
@@ -132,11 +133,11 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	/**
 	 * Determines whether this handler can process the given mutation policy and chromosome specification.
 	 * 
-	 * <p>This handler specifically processes AddConnection mutations applied to NeatChromosomeSpec
-	 * specifications, ensuring type compatibility for NEAT neural network connection addition.
+	 * <p>This handler specifically processes AddConnection mutations applied to NeatChromosomeSpec specifications,
+	 * ensuring type compatibility for NEAT neural network connection addition.
 	 * 
 	 * @param mutationPolicy the mutation policy to check
-	 * @param chromosome the chromosome specification to check
+	 * @param chromosome     the chromosome specification to check
 	 * @return true if policy is AddConnection and chromosome is NeatChromosomeSpec, false otherwise
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -151,9 +152,9 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	/**
 	 * Applies add-connection mutation to a NEAT chromosome.
 	 * 
-	 * <p>This method attempts to add a new connection between two randomly selected nodes
-	 * in the neural network. The mutation may fail if no valid connection can be found
-	 * (e.g., all possible connections already exist or violate network constraints).
+	 * <p>This method attempts to add a new connection between two randomly selected nodes in the neural network. The
+	 * mutation may fail if no valid connection can be found (e.g., all possible connections already exist or violate
+	 * network constraints).
 	 * 
 	 * <p>Mutation algorithm:
 	 * <ol>
@@ -166,7 +167,7 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	 * </ol>
 	 * 
 	 * @param mutationPolicy the add-connection mutation policy
-	 * @param chromosome the NEAT chromosome to mutate
+	 * @param chromosome     the NEAT chromosome to mutate
 	 * @return a new chromosome with potentially one additional connection
 	 * @throws IllegalArgumentException if policy is not AddConnection or chromosome is not NeatChromosome
 	 */

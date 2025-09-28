@@ -17,9 +17,7 @@ public abstract class RandomMutation implements MutationPolicy {
 	/**
 	 * Construct a new immutable {@code RandomMutation} instance.
 	 *
-	 * @param populationMutationProbability The value for the
-	 *                                      {@code populationMutationProbability}
-	 *                                      attribute
+	 * @param populationMutationProbability The value for the {@code populationMutationProbability} attribute
 	 * @return An immutable RandomMutation instance
 	 */
 	public static RandomMutation of(final double populationMutationProbability) {

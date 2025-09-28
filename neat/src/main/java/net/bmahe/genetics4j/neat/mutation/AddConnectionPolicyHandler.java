@@ -19,9 +19,9 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 /**
  * Mutation policy handler for NEAT (NeuroEvolution of Augmenting Topologies) add-connection mutations.
  * 
- * <p>AddConnectionPolicyHandler manages the structural mutation that adds new connections between
- * existing nodes in NEAT neural networks. This is one of the fundamental structural mutations that
- * enables NEAT to explore different network topologies by increasing connectivity complexity.
+ * <p>AddConnectionPolicyHandler manages the structural mutation that adds new connections between existing nodes in
+ * NEAT neural networks. This is one of the fundamental structural mutations that enables NEAT to explore different
+ * network topologies by increasing connectivity complexity.
  * 
  * <p>Add-connection mutation process:
  * <ol>
@@ -49,9 +49,10 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create add-connection mutation policy
- * AddConnection addConnectionPolicy = AddConnection.of(0.1);  // 10% mutation rate
+ * AddConnection addConnectionPolicy = AddConnection.of(0.1); // 10% mutation rate
  * 
  * // Create policy handler
  * RandomGenerator randomGen = RandomGenerator.getDefault();
@@ -61,14 +62,10 @@ import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
  * boolean canHandle = handler.canHandle(resolver, addConnectionPolicy);
  * 
  * // Create mutator for the policy
- * Mutator mutator = handler.createMutator(
- *     executionContext, configuration, resolver, addConnectionPolicy
- * );
+ * Mutator mutator = handler.createMutator(executionContext, configuration, resolver, addConnectionPolicy);
  * 
  * // Apply mutation to population
- * List<Individual<Double>> mutatedPopulation = mutator.mutate(
- *     configuration, population
- * );
+ * List<Individual<Double>> mutatedPopulation = mutator.mutate(configuration, population);
  * }</pre>
  * 
  * <p>Mutation policy configuration:
@@ -108,8 +105,8 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	/**
 	 * Constructs a new add-connection policy handler with the specified random generator.
 	 * 
-	 * <p>The random generator is used for stochastic decisions during mutation application,
-	 * including selection of individuals to mutate and choices within the mutation process.
+	 * <p>The random generator is used for stochastic decisions during mutation application, including selection of
+	 * individuals to mutate and choices within the mutation process.
 	 * 
 	 * @param _randomGenerator random number generator for stochastic mutation operations
 	 * @throws IllegalArgumentException if randomGenerator is null
@@ -123,11 +120,11 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	/**
 	 * Determines whether this handler can process the given mutation policy.
 	 * 
-	 * <p>This handler specifically processes AddConnection mutation policies, which configure
-	 * the parameters for adding new connections to NEAT neural networks.
+	 * <p>This handler specifically processes AddConnection mutation policies, which configure the parameters for adding
+	 * new connections to NEAT neural networks.
 	 * 
 	 * @param mutationPolicyHandlerResolver resolver for nested mutation policies
-	 * @param mutationPolicy the mutation policy to check
+	 * @param mutationPolicy                the mutation policy to check
 	 * @return true if the policy is an AddConnection instance, false otherwise
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -143,9 +140,8 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	/**
 	 * Creates a concrete mutator for add-connection mutations.
 	 * 
-	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes
-	 * and creates a generic mutator that applies add-connection mutations according to the
-	 * specified policy parameters.
+	 * <p>This method resolves the appropriate chromosome mutation handlers for NEAT chromosomes and creates a generic
+	 * mutator that applies add-connection mutations according to the specified policy parameters.
 	 * 
 	 * <p>Mutator creation process:
 	 * <ol>
@@ -155,10 +151,10 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	 * <li>Return configured mutator ready for population application</li>
 	 * </ol>
 	 * 
-	 * @param eaExecutionContext execution context containing NEAT-specific components
-	 * @param eaConfiguration evolutionary algorithm configuration
+	 * @param eaExecutionContext            execution context containing NEAT-specific components
+	 * @param eaConfiguration               evolutionary algorithm configuration
 	 * @param mutationPolicyHandlerResolver resolver for chromosome mutation handlers
-	 * @param mutationPolicy the add-connection mutation policy
+	 * @param mutationPolicy                the add-connection mutation policy
 	 * @return a configured mutator for applying add-connection mutations
 	 * @throws IllegalArgumentException if any parameter is null
 	 */

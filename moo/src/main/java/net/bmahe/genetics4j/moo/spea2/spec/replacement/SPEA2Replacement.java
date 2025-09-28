@@ -25,8 +25,7 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 
 	/**
 	 * Comparator used for deduplication of solution prior to processing
-	 * <p>
-	 * If not specified, it defaults to not do any deduplication
+	 * <p>If not specified, it defaults to not do any deduplication
 	 * 
 	 * @return
 	 */
@@ -37,8 +36,7 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 
 	/**
 	 * Determine the k-nearest distance to compute.
-	 * <p>
-	 * It will default to sqrt(|archive| + |population|)
+	 * <p>It will default to sqrt(|archive| + |population|)
 	 * 
 	 * @return
 	 */
@@ -63,16 +61,14 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 	}
 
 	/**
-	 * Factory method to instantiate a SPEA2Selection when fitness is defined as a
-	 * FitnessVector of a Number
+	 * Factory method to instantiate a SPEA2Selection when fitness is defined as a FitnessVector of a Number
 	 * 
 	 * @param <U>         Type of the fitness measurement
-	 * @param deduplicate Deduplicator comparator. Null value with disable
-	 *                    deduplication
+	 * @param deduplicate Deduplicator comparator. Null value with disable deduplication
 	 * @return A new instance of SPEA2Replacement
 	 */
-	public static <U extends Number & Comparable<U>> SPEA2Replacement<FitnessVector<U>>
-			ofFitnessVector(final Comparator<Genotype> deduplicate) {
+	public static <U extends Number & Comparable<U>> SPEA2Replacement<FitnessVector<U>> ofFitnessVector(
+			final Comparator<Genotype> deduplicate) {
 
 		final var builder = new Builder<FitnessVector<U>>();
 		builder.deduplicate(Optional.ofNullable(deduplicate));
@@ -83,8 +79,10 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 
 			double sum = 0.0;
 			for (int i = 0; i < dimensions; i++) {
-				final double v1 = fv1.get(i).doubleValue();
-				final double v2 = fv2.get(i).doubleValue();
+				final double v1 = fv1.get(i)
+						.doubleValue();
+				final double v2 = fv2.get(i)
+						.doubleValue();
 
 				sum += (v2 - v1) * (v2 - v1);
 			}
@@ -96,8 +94,7 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 	}
 
 	/**
-	 * Factory method to instantiate a SPEA2Selection when fitness is defined as a
-	 * FitnessVector of a Number
+	 * Factory method to instantiate a SPEA2Selection when fitness is defined as a FitnessVector of a Number
 	 * 
 	 * @param <U> Type of the fitness measurement
 	 * @return A new instance of SPEA2Replacement

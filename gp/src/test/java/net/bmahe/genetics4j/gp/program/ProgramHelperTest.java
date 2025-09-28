@@ -194,8 +194,7 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		/**
-		 * There is only one operation factory defined as returning a String. So it must
-		 * pick that one
+		 * There is only one operation factory defined as returning a String. So it must pick that one
 		 */
 		final OperationFactory randomFunction = programHelper.pickRandomFunction(mockProgram, String.class);
 		assertEquals(doubleToStringOperationFactory, randomFunction);
@@ -254,7 +253,8 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram);
-		assertEquals(terminals.iterator().next(), randomTerminal);
+		assertEquals(terminals.iterator()
+				.next(), randomTerminal);
 	}
 
 	@Test
@@ -362,8 +362,7 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		/**
-		 * There is only one operation factory defined as returning a String. So it must
-		 * pick that one
+		 * There is only one operation factory defined as returning a String. So it must pick that one
 		 */
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram, String.class);
 		assertEquals(spaceStringTerminalFactory, randomTerminal);
@@ -373,7 +372,8 @@ public class ProgramHelperTest {
 	public void pickRandomTerminalOrFunciton() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
-		when(mockRandom.nextInt(anyInt())).thenReturn(2).thenReturn(6);
+		when(mockRandom.nextInt(anyInt())).thenReturn(2)
+				.thenReturn(6);
 
 		final Program mockProgram = mock(Program.class);
 
@@ -443,8 +443,7 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		/**
-		 * There is only one operation factory defined as returning a String. So it must
-		 * pick that one
+		 * There is only one operation factory defined as returning a String. So it must pick that one
 		 */
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram, String.class);
 		assertEquals(spaceStringTerminalFactory, randomTerminal);

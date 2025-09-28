@@ -69,7 +69,9 @@ public class IntChromosomeCreepMutationHandlerTest {
 
 		final int numInts = 5;
 		final int offset = -2;
-		final int[] values = IntStream.range(0, numInts).map(d -> d + offset).toArray();
+		final int[] values = IntStream.range(0, numInts)
+				.map(d -> d + offset)
+				.toArray();
 		final var chromosome = new IntChromosome(numInts, minValue, maxValue, values);
 		final var mutatedChromosome = creepMutationHandler.mutate(CreepMutation.of(0.1, UniformDistribution.build()),
 				chromosome);

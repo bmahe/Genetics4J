@@ -9,9 +9,9 @@ import org.immutables.value.Value.Parameter;
 /**
  * Represents an operation (function or terminal) in genetic programming.
  * 
- * <p>An operation defines a computational unit that can be used as a node in genetic programming trees.
- * Operations can be either functions (with arguments) or terminals (without arguments). Each operation
- * has a defined signature including the types it accepts as input and the type it returns.
+ * <p>An operation defines a computational unit that can be used as a node in genetic programming trees. Operations can
+ * be either functions (with arguments) or terminals (without arguments). Each operation has a defined signature
+ * including the types it accepts as input and the type it returns.
  * 
  * <p>Operations are the building blocks of genetic programming expressions and define:
  * <ul>
@@ -47,8 +47,8 @@ public abstract class Operation<T> {
 	/**
 	 * Returns the list of types that this operation accepts as arguments.
 	 * 
-	 * <p>For strongly-typed genetic programming, this defines the type constraints
-	 * for each argument position. The list size determines the operation's arity.
+	 * <p>For strongly-typed genetic programming, this defines the type constraints for each argument position. The list
+	 * size determines the operation's arity.
 	 * 
 	 * @return the list of accepted argument types, empty for terminals
 	 */
@@ -77,8 +77,8 @@ public abstract class Operation<T> {
 	/**
 	 * Returns a human-readable name for this operation.
 	 * 
-	 * <p>By default, this returns the same value as {@link #getName()}, but can be
-	 * overridden to provide more descriptive names for display purposes.
+	 * <p>By default, this returns the same value as {@link #getName()}, but can be overridden to provide more
+	 * descriptive names for display purposes.
 	 * 
 	 * @return the pretty name for display purposes
 	 */
@@ -90,7 +90,7 @@ public abstract class Operation<T> {
 	/**
 	 * Applies this operation to the given input and parameters.
 	 * 
-	 * @param input the input arguments to the operation
+	 * @param input      the input arguments to the operation
 	 * @param parameters additional parameters for the operation
 	 * @return the result of applying this operation
 	 */

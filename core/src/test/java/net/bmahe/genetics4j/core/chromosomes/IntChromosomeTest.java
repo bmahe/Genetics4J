@@ -60,4 +60,81 @@ public class IntChromosomeTest {
 			assertEquals(value, intChromosome1.getValues()[i]);
 		}
 	}
+
+	@Test
+	public void testSum() {
+		final int[] values = { 1, 2, 3, 4, 5 };
+		final IntChromosome chromosome = new IntChromosome(values.length, 0, 10, values);
+
+		assertEquals(15, chromosome.sum());
+	}
+
+	@Test
+	public void testSumWithNegativeValues() {
+		final int[] values = { -5, -2, 3, 4, 0 };
+		final IntChromosome chromosome = new IntChromosome(values.length, -10, 10, values);
+
+		assertEquals(0, chromosome.sum());
+	}
+
+	@Test
+	public void testSumWithAllZeros() {
+		final int[] values = { 0, 0, 0, 0 };
+		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
+
+		assertEquals(0, chromosome.sum());
+	}
+
+	@Test
+	public void testSumSingleElement() {
+		final int[] values = { 42 };
+		final IntChromosome chromosome = new IntChromosome(values.length, 0, 100, values);
+
+		assertEquals(42, chromosome.sum());
+	}
+
+	@Test
+	public void testCountNonZeros() {
+		final int[] values = { 1, 0, 3, 0, 5 };
+		final IntChromosome chromosome = new IntChromosome(values.length, 0, 10, values);
+
+		assertEquals(3, chromosome.countNonZeros());
+	}
+
+	@Test
+	public void testCountNonZerosWithAllZeros() {
+		final int[] values = { 0, 0, 0, 0 };
+		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
+
+		assertEquals(0, chromosome.countNonZeros());
+	}
+
+	@Test
+	public void testCountNonZerosWithNoZeros() {
+		final int[] values = { 1, 2, 3, 4, 5 };
+		final IntChromosome chromosome = new IntChromosome(values.length, 1, 10, values);
+
+		assertEquals(5, chromosome.countNonZeros());
+	}
+
+	@Test
+	public void testCountNonZerosWithNegativeValues() {
+		final int[] values = { -1, 0, -3, 4, 0 };
+		final IntChromosome chromosome = new IntChromosome(values.length, -10, 10, values);
+
+		assertEquals(3, chromosome.countNonZeros());
+	}
+
+	@Test
+	public void testCountNonZerosSingleElement() {
+		final int[] values = { 0 };
+		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
+
+		assertEquals(0, chromosome.countNonZeros());
+
+		final int[] nonZeroValues = { 7 };
+		final IntChromosome nonZeroChromosome = new IntChromosome(nonZeroValues.length, 0, 10, nonZeroValues);
+
+		assertEquals(1, nonZeroChromosome.countNonZeros());
+	}
 }

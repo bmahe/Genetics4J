@@ -19,9 +19,7 @@ public abstract class AddNode implements MutationPolicy {
 	/**
 	 * Construct a new immutable {@code AddNodeMutation} instance.
 	 *
-	 * @param populationMutationProbability The value for the
-	 *                                      {@code populationMutationProbability}
-	 *                                      attribute
+	 * @param populationMutationProbability The value for the {@code populationMutationProbability} attribute
 	 * @return An immutable AddNodeMutation instance
 	 */
 	public static AddNode of(final double populationMutationProbability) {

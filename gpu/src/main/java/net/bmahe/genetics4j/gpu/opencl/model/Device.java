@@ -6,11 +6,12 @@ import org.immutables.value.Value;
 import org.jocl.cl_device_id;
 
 /**
- * Represents an OpenCL compute device with its capabilities and characteristics for GPU-accelerated evolutionary algorithms.
+ * Represents an OpenCL compute device with its capabilities and characteristics for GPU-accelerated evolutionary
+ * algorithms.
  * 
- * <p>Device encapsulates the properties and capabilities of an OpenCL compute device (GPU, CPU, or accelerator)
- * that can be used for fitness evaluation in evolutionary algorithms. This information is essential for
- * device selection, kernel optimization, and workload configuration to achieve optimal performance.
+ * <p>Device encapsulates the properties and capabilities of an OpenCL compute device (GPU, CPU, or accelerator) that
+ * can be used for fitness evaluation in evolutionary algorithms. This information is essential for device selection,
+ * kernel optimization, and workload configuration to achieve optimal performance.
  * 
  * <p>Key device characteristics include:
  * <ul>
@@ -31,30 +32,25 @@ import org.jocl.cl_device_id;
  * </ul>
  * 
  * <p>Common device filtering patterns:
+ * 
  * <pre>{@code
  * // Select GPU devices with sufficient parallel processing capability
- * Predicate<Device> gpuFilter = device -> 
- *     device.deviceType().contains(DeviceType.GPU) &&
- *     device.maxComputeUnits() >= 8;
+ * Predicate<Device> gpuFilter = device -> device.deviceType()
+ * 		.contains(DeviceType.GPU) && device.maxComputeUnits() >= 8;
  * 
  * // Select devices with large work group support for population processing
- * Predicate<Device> workGroupFilter = device ->
- *     device.maxWorkGroupSize() >= 256;
+ * Predicate<Device> workGroupFilter = device -> device.maxWorkGroupSize() >= 256;
  * 
  * // Select devices with high clock frequency for compute-intensive fitness
- * Predicate<Device> performanceFilter = device ->
- *     device.maxClockFrequency() >= 1000; // MHz
+ * Predicate<Device> performanceFilter = device -> device.maxClockFrequency() >= 1000; // MHz
  * 
  * // Select devices that support floating-point vector operations
- * Predicate<Device> vectorFilter = device ->
- *     device.preferredVectorWidthFloat() >= 4;
+ * Predicate<Device> vectorFilter = device -> device.preferredVectorWidthFloat() >= 4;
  * 
  * // Comprehensive filter for evolutionary algorithm suitability
- * Predicate<Device> eaOptimizedFilter = device ->
- *     device.deviceType().contains(DeviceType.GPU) &&
- *     device.maxComputeUnits() >= 4 &&
- *     device.maxWorkGroupSize() >= 128 &&
- *     device.preferredVectorWidthFloat() >= 2;
+ * Predicate<Device> eaOptimizedFilter = device -> device.deviceType()
+ * 		.contains(DeviceType.GPU) && device.maxComputeUnits() >= 4 && device.maxWorkGroupSize() >= 128
+ * 		&& device.preferredVectorWidthFloat() >= 2;
  * }</pre>
  * 
  * <p>Performance optimization using device information:
@@ -157,8 +153,8 @@ public interface Device {
 	/**
 	 * Returns the number of parallel compute units on the device.
 	 * 
-	 * <p>Compute units represent the primary parallel processing elements and directly
-	 * impact the device's ability to execute work groups concurrently.
+	 * <p>Compute units represent the primary parallel processing elements and directly impact the device's ability to
+	 * execute work groups concurrently.
 	 * 
 	 * @return the number of parallel compute units available
 	 */
@@ -174,9 +170,8 @@ public interface Device {
 	/**
 	 * Returns the maximum number of work-items in a work group for kernel execution.
 	 * 
-	 * <p>This limit constrains the local work group size that can be used when
-	 * launching kernels on this device. Larger work groups can improve memory
-	 * locality and reduce synchronization overhead.
+	 * <p>This limit constrains the local work group size that can be used when launching kernels on this device. Larger
+	 * work groups can improve memory locality and reduce synchronization overhead.
 	 * 
 	 * @return the maximum work group size for kernel execution
 	 */
@@ -185,9 +180,8 @@ public interface Device {
 	/**
 	 * Returns the maximum number of work-items in each dimension of a work group.
 	 * 
-	 * <p>The array contains the maximum work-item count for each dimension,
-	 * providing more granular control over work group configuration than
-	 * the overall {@link #maxWorkGroupSize()} limit.
+	 * <p>The array contains the maximum work-item count for each dimension, providing more granular control over work
+	 * group configuration than the overall {@link #maxWorkGroupSize()} limit.
 	 * 
 	 * @return array of maximum work-item counts per dimension
 	 */
@@ -203,9 +197,8 @@ public interface Device {
 	/**
 	 * Returns the preferred vector width for float operations.
 	 * 
-	 * <p>This indicates the optimal vector width for floating-point operations
-	 * on this device, which can be used to optimize numerical computations
-	 * in fitness evaluation kernels.
+	 * <p>This indicates the optimal vector width for floating-point operations on this device, which can be used to
+	 * optimize numerical computations in fitness evaluation kernels.
 	 * 
 	 * @return the preferred vector width for float operations
 	 */

@@ -19,9 +19,7 @@ public abstract class DeleteNode implements MutationPolicy {
 	/**
 	 * Construct a new immutable {@code DeleteNodeMutation} instance.
 	 *
-	 * @param populationMutationProbability The value for the
-	 *                                      {@code populationMutationProbability}
-	 *                                      attribute
+	 * @param populationMutationProbability The value for the {@code populationMutationProbability} attribute
 	 * @return An immutable DeleteNodeMutation instance
 	 */
 	public static DeleteNode of(final double populationMutationProbability) {

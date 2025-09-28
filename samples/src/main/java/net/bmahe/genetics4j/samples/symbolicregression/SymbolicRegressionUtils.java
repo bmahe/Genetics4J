@@ -64,19 +64,20 @@ public class SymbolicRegressionUtils {
 
 		return CSVEvolutionListener.<T, List<Set<Integer>>>of(filename, (generation, population, fitness, isDone) -> {
 			final List<FitnessVector<Double>> fitnessAndSizeVectors = convert2FitnessVector.apply(population, fitness);
-			return ParetoUtils.rankedPopulation(Comparator.<FitnessVector<Double>>reverseOrder(),
-					fitnessAndSizeVectors); // <1>
+			return ParetoUtils.rankedPopulation(Comparator.<FitnessVector<Double>>reverseOrder(), fitnessAndSizeVectors); // <1>
 		},
 				List.of(ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
 						ColumnExtractor.of("score", evolutionStep -> computeScore.apply(evolutionStep)),
 						ColumnExtractor.of("complexity", evolutionStep -> computeComplexity.apply(evolutionStep)),
 						ColumnExtractor.of("rank", evolutionStep -> {
 
-							final List<Set<Integer>> rankedPopulation = evolutionStep.context().get();
+							final List<Set<Integer>> rankedPopulation = evolutionStep.context()
+									.get();
 							Integer rank = null;
 							for (int i = 0; i < 5 && i < rankedPopulation.size() && rank == null; i++) {
 
-								if (rankedPopulation.get(i).contains(evolutionStep.individualIndex())) {
+								if (rankedPopulation.get(i)
+										.contains(evolutionStep.individualIndex())) {
 									rank = i;
 								}
 							}
@@ -110,8 +111,7 @@ public class SymbolicRegressionUtils {
 
 	/**
 	 * Sepcialization for Double
-	 * <p>
-	 * We can't have the same method name as type erasure wouldn't allow it :(
+	 * <p>We can't have the same method name as type erasure wouldn't allow it :(
 	 * 
 	 * @param filename
 	 * @param computeScore
@@ -134,8 +134,7 @@ public class SymbolicRegressionUtils {
 				final int size = chromosome.getSize();
 
 				/**
-				 * Ideally we would re-compute the pure fitness but that would end up too
-				 * expensive
+				 * Ideally we would re-compute the pure fitness but that would end up too expensive
 				 */
 				fvs.add(new FitnessVector<Double>(fitness.get(i), (double) size));
 			}

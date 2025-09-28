@@ -10,9 +10,9 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessCompariso
 /**
  * Configuration policy for NEAT (NeuroEvolution of Augmenting Topologies) genetic crossover operations.
  * 
- * <p>NeatCombination defines how neural network chromosomes should be recombined during genetic crossover,
- * including inheritance biases, gene re-enabling policies, and parent comparison strategies. This policy
- * controls the fundamental genetic operators that shape network topology evolution in NEAT.
+ * <p>NeatCombination defines how neural network chromosomes should be recombined during genetic crossover, including
+ * inheritance biases, gene re-enabling policies, and parent comparison strategies. This policy controls the fundamental
+ * genetic operators that shape network topology evolution in NEAT.
  * 
  * <p>Key crossover parameters:
  * <ul>
@@ -40,27 +40,28 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessCompariso
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Default NEAT crossover configuration
  * NeatCombination defaultPolicy = NeatCombination.build();
  * 
  * // Custom crossover with fitness bias
  * NeatCombination biasedPolicy = NeatCombination.builder()
- *     .inheritanceThresold(0.7)  // 70% bias toward fitter parent
- *     .reenableGeneInheritanceThresold(0.3)  // 30% chance to re-enable genes
- *     .parentComparisonPolicy(FitnessComparison.build())
- *     .build();
+ * 		.inheritanceThresold(0.7) // 70% bias toward fitter parent
+ * 		.reenableGeneInheritanceThresold(0.3) // 30% chance to re-enable genes
+ * 		.parentComparisonPolicy(FitnessComparison.build())
+ * 		.build();
  * 
  * // Unbiased crossover for diversity
  * NeatCombination unbiasedPolicy = NeatCombination.builder()
- *     .inheritanceThresold(0.5)  // No bias toward either parent
- *     .reenableGeneInheritanceThresold(0.1)  // Low re-enabling rate
- *     .build();
+ * 		.inheritanceThresold(0.5) // No bias toward either parent
+ * 		.reenableGeneInheritanceThresold(0.1) // Low re-enabling rate
+ * 		.build();
  * 
  * // Use in EA configuration
  * var combinationSpec = ChromosomeCombinatorSpec.builder()
- *     .combinationPolicy(biasedPolicy)
- *     .build();
+ * 		.combinationPolicy(biasedPolicy)
+ * 		.build();
  * }</pre>
  * 
  * <p>Inheritance threshold effects:
@@ -110,9 +111,9 @@ public interface NeatCombination extends CombinationPolicy {
 	/**
 	 * Returns the inheritance threshold for biasing gene selection toward fitter parents.
 	 * 
-	 * <p>This threshold controls the probability of inheriting genes from the fitter parent
-	 * during crossover. Higher values bias inheritance toward the better performing parent,
-	 * while lower values provide more equal inheritance or even bias toward the less fit parent.
+	 * <p>This threshold controls the probability of inheriting genes from the fitter parent during crossover. Higher
+	 * values bias inheritance toward the better performing parent, while lower values provide more equal inheritance or
+	 * even bias toward the less fit parent.
 	 * 
 	 * <p>Inheritance behavior:
 	 * <ul>
@@ -133,10 +134,9 @@ public interface NeatCombination extends CombinationPolicy {
 	/**
 	 * Returns the threshold for re-enabling disabled genes during crossover.
 	 * 
-	 * <p>When a gene (connection) is disabled in one parent but enabled in the other,
-	 * this threshold determines the probability that the gene will be enabled in the
-	 * offspring. This mechanism prevents permanent loss of potentially useful connections
-	 * and allows rediscovery of structural innovations.
+	 * <p>When a gene (connection) is disabled in one parent but enabled in the other, this threshold determines the
+	 * probability that the gene will be enabled in the offspring. This mechanism prevents permanent loss of potentially
+	 * useful connections and allows rediscovery of structural innovations.
 	 * 
 	 * <p>Re-enabling behavior:
 	 * <ul>
@@ -157,9 +157,9 @@ public interface NeatCombination extends CombinationPolicy {
 	/**
 	 * Returns the policy used to compare parent fitness for inheritance decisions.
 	 * 
-	 * <p>The parent comparison policy determines which parent is considered "fitter"
-	 * for the purposes of biased gene inheritance. This affects how disjoint and excess
-	 * genes are inherited and how the inheritance threshold is applied.
+	 * <p>The parent comparison policy determines which parent is considered "fitter" for the purposes of biased gene
+	 * inheritance. This affects how disjoint and excess genes are inherited and how the inheritance threshold is
+	 * applied.
 	 * 
 	 * <p>Available comparison strategies:
 	 * <ul>

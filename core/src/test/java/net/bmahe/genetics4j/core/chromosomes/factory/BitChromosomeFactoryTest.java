@@ -11,6 +11,7 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
+import net.bmahe.genetics4j.core.spec.chromosome.BitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
 
@@ -45,7 +46,7 @@ public class BitChromosomeFactoryTest {
 		final BitChromosomeFactory bitChromosomeFactory = new BitChromosomeFactory(random);
 
 		final int bitChromosomeSize = 4;
-		final ImmutableBitChromosomeSpec bitChromosomeSpec = ImmutableBitChromosomeSpec.of(bitChromosomeSize);
+		final BitChromosomeSpec bitChromosomeSpec = BitChromosomeSpec.of(bitChromosomeSize);
 
 		final BitChromosome bitChromosome = bitChromosomeFactory.generate(bitChromosomeSpec);
 		assertEquals(bitChromosomeSize, bitChromosome.getNumAlleles());

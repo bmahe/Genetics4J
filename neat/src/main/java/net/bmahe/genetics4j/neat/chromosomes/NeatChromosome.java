@@ -17,10 +17,10 @@ import net.bmahe.genetics4j.neat.Connection;
 /**
  * Represents a neural network chromosome in the NEAT (NeuroEvolution of Augmenting Topologies) algorithm.
  * 
- * <p>NeatChromosome is the core genetic representation in NEAT, encoding a neural network as a collection
- * of connections between nodes. Each chromosome defines a complete neural network topology with input nodes,
- * output nodes, optional hidden nodes, and weighted connections. The chromosome maintains essential
- * parameters for network construction and genetic operations.
+ * <p>NeatChromosome is the core genetic representation in NEAT, encoding a neural network as a collection of
+ * connections between nodes. Each chromosome defines a complete neural network topology with input nodes, output nodes,
+ * optional hidden nodes, and weighted connections. The chromosome maintains essential parameters for network
+ * construction and genetic operations.
  * 
  * <p>Key characteristics:
  * <ul>
@@ -47,20 +47,18 @@ import net.bmahe.genetics4j.neat.Connection;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create a basic NEAT chromosome
- * List<Connection> connections = List.of(
- *     Connection.of(0, 2, 0.5f, true, 0),   // input 0 -> output 0
- *     Connection.of(1, 3, -0.3f, true, 1)   // input 1 -> output 1
+ * List<Connection> connections = List.of(Connection.of(0, 2, 0.5f, true, 0), // input 0 -> output 0
+ * 		Connection.of(1, 3, -0.3f, true, 1) // input 1 -> output 1
  * );
  * 
- * NeatChromosome chromosome = new NeatChromosome(
- *     2,      // number of inputs
- *     2,      // number of outputs  
- *     -1.0f,  // minimum weight
- *     1.0f,   // maximum weight
- *     connections
- * );
+ * NeatChromosome chromosome = new NeatChromosome(2, // number of inputs
+ * 		2, // number of outputs
+ * 		-1.0f, // minimum weight
+ * 		1.0f, // maximum weight
+ * 		connections);
  * 
  * // Access chromosome properties
  * int numAlleles = chromosome.getNumAlleles();
@@ -69,12 +67,10 @@ import net.bmahe.genetics4j.neat.Connection;
  * List<Connection> allConnections = chromosome.getConnections();
  * 
  * // Create feed-forward network for evaluation
- * FeedForwardNetwork network = new FeedForwardNetwork(
- *     chromosome.getInputNodeIndices(),
- *     chromosome.getOutputNodeIndices(),
- *     chromosome.getConnections(),
- *     Activations::sigmoid
- * );
+ * FeedForwardNetwork network = new FeedForwardNetwork(chromosome.getInputNodeIndices(),
+ * 		chromosome.getOutputNodeIndices(),
+ * 		chromosome.getConnections(),
+ * 		Activations::sigmoid);
  * }</pre>
  * 
  * <p>Genetic operations compatibility:
@@ -125,9 +121,9 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Constructs a new NEAT chromosome with the specified network topology and parameters.
 	 * 
-	 * <p>This constructor creates an immutable neural network chromosome by copying and sorting
-	 * the provided connections by their innovation numbers. The sorting ensures efficient
-	 * genetic operations and proper gene alignment during crossover operations.
+	 * <p>This constructor creates an immutable neural network chromosome by copying and sorting the provided connections
+	 * by their innovation numbers. The sorting ensures efficient genetic operations and proper gene alignment during
+	 * crossover operations.
 	 * 
 	 * <p>Network structure validation:
 	 * <ul>
@@ -137,12 +133,13 @@ public class NeatChromosome implements Chromosome {
 	 * <li>Connection endpoints should reference valid nodes (not enforced here)</li>
 	 * </ul>
 	 * 
-	 * @param _numInputs number of input nodes in the network (must be positive)
-	 * @param _numOutputs number of output nodes in the network (must be positive)
+	 * @param _numInputs      number of input nodes in the network (must be positive)
+	 * @param _numOutputs     number of output nodes in the network (must be positive)
 	 * @param _minWeightValue minimum allowed connection weight value
 	 * @param _maxWeightValue maximum allowed connection weight value (must be &gt; minWeightValue)
-	 * @param _connections list of network connections (will be copied and sorted by innovation number)
-	 * @throws IllegalArgumentException if numInputs &lt;= 0, numOutputs &lt;= 0, minWeightValue &gt;= maxWeightValue, or connections is null
+	 * @param _connections    list of network connections (will be copied and sorted by innovation number)
+	 * @throws IllegalArgumentException if numInputs &lt;= 0, numOutputs &lt;= 0, minWeightValue &gt;= maxWeightValue, or
+	 *                                  connections is null
 	 */
 	public NeatChromosome(final int _numInputs, final int _numOutputs, final float _minWeightValue,
 			final float _maxWeightValue, final List<Connection> _connections) {
@@ -171,9 +168,8 @@ public class NeatChromosome implements Chromosome {
 	 * <li>Connections: Each connection (with its weight and state) represents one allele</li>
 	 * </ul>
 	 * 
-	 * <p>Hidden nodes are not counted separately as they are implicit in the connection structure.
-	 * This count is used by the genetic algorithm framework for population statistics and
-	 * compatibility calculations.
+	 * <p>Hidden nodes are not counted separately as they are implicit in the connection structure. This count is used by
+	 * the genetic algorithm framework for population statistics and compatibility calculations.
 	 * 
 	 * @return the total number of alleles in this chromosome
 	 */
@@ -185,9 +181,8 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the number of input nodes in this neural network.
 	 * 
-	 * <p>Input nodes are the entry points for external data into the network. They are
-	 * assigned node indices from 0 to (numInputs - 1) and do not apply activation functions
-	 * to their input values.
+	 * <p>Input nodes are the entry points for external data into the network. They are assigned node indices from 0 to
+	 * (numInputs - 1) and do not apply activation functions to their input values.
 	 * 
 	 * @return the number of input nodes (always positive)
 	 */
@@ -198,9 +193,8 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the number of output nodes in this neural network.
 	 * 
-	 * <p>Output nodes produce the final results of network computation. They are assigned
-	 * node indices from numInputs to (numInputs + numOutputs - 1) and apply activation
-	 * functions to their weighted input sums.
+	 * <p>Output nodes produce the final results of network computation. They are assigned node indices from numInputs to
+	 * (numInputs + numOutputs - 1) and apply activation functions to their weighted input sums.
 	 * 
 	 * @return the number of output nodes (always positive)
 	 */
@@ -211,9 +205,8 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the minimum allowed connection weight value for this network.
 	 * 
-	 * <p>This bound is used by mutation operators to constrain weight perturbations and
-	 * ensure that connection weights remain within reasonable ranges. Weight mutations
-	 * should respect this bound to maintain network stability.
+	 * <p>This bound is used by mutation operators to constrain weight perturbations and ensure that connection weights
+	 * remain within reasonable ranges. Weight mutations should respect this bound to maintain network stability.
 	 * 
 	 * @return the minimum allowed connection weight
 	 */
@@ -224,9 +217,8 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the maximum allowed connection weight value for this network.
 	 * 
-	 * <p>This bound is used by mutation operators to constrain weight perturbations and
-	 * ensure that connection weights remain within reasonable ranges. Weight mutations
-	 * should respect this bound to maintain network stability.
+	 * <p>This bound is used by mutation operators to constrain weight perturbations and ensure that connection weights
+	 * remain within reasonable ranges. Weight mutations should respect this bound to maintain network stability.
 	 * 
 	 * @return the maximum allowed connection weight
 	 */
@@ -237,9 +229,9 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns an immutable list of all connections in this neural network.
 	 * 
-	 * <p>The connections are sorted by innovation number to ensure consistent ordering
-	 * for genetic operations. Each connection defines a weighted link between two nodes
-	 * and includes an enabled/disabled state for topology exploration.
+	 * <p>The connections are sorted by innovation number to ensure consistent ordering for genetic operations. Each
+	 * connection defines a weighted link between two nodes and includes an enabled/disabled state for topology
+	 * exploration.
 	 * 
 	 * <p>Connection properties:
 	 * <ul>
@@ -258,9 +250,9 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the set of input node indices for this neural network.
 	 * 
-	 * <p>Input node indices are deterministically assigned as consecutive integers starting
-	 * from 0. Input nodes receive external data and do not apply activation functions to
-	 * their values. These indices are used for network construction and evaluation.
+	 * <p>Input node indices are deterministically assigned as consecutive integers starting from 0. Input nodes receive
+	 * external data and do not apply activation functions to their values. These indices are used for network
+	 * construction and evaluation.
 	 * 
 	 * <p>Index assignment:
 	 * <ul>
@@ -281,9 +273,8 @@ public class NeatChromosome implements Chromosome {
 	/**
 	 * Returns the set of output node indices for this neural network.
 	 * 
-	 * <p>Output node indices are deterministically assigned as consecutive integers starting
-	 * immediately after the input nodes. Output nodes apply activation functions to their
-	 * weighted input sums and produce the final network results.
+	 * <p>Output node indices are deterministically assigned as consecutive integers starting immediately after the input
+	 * nodes. Output nodes apply activation functions to their weighted input sums and produce the final network results.
 	 * 
 	 * <p>Index assignment:
 	 * <ul>

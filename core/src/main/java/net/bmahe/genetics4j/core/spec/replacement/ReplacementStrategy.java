@@ -3,10 +3,9 @@ package net.bmahe.genetics4j.core.spec.replacement;
 /**
  * Marker interface for replacement strategy specifications in evolutionary algorithms.
  * 
- * <p>ReplacementStrategy defines the contract for specifying how offspring are integrated
- * into the population to form the next generation. Replacement strategies determine which
- * individuals survive from one generation to the next, balancing exploration of new solutions
- * with preservation of good existing solutions.
+ * <p>ReplacementStrategy defines the contract for specifying how offspring are integrated into the population to form
+ * the next generation. Replacement strategies determine which individuals survive from one generation to the next,
+ * balancing exploration of new solutions with preservation of good existing solutions.
  * 
  * <p>Replacement strategies are used by:
  * <ul>
@@ -56,28 +55,29 @@ package net.bmahe.genetics4j.core.spec.replacement;
  * </ul>
  * 
  * <p>Example usage in genetic algorithm configuration:
+ * 
  * <pre>{@code
  * // Generational replacement (all parents replaced)
  * ReplacementStrategy generational = GenerationalReplacement.build();
  * 
  * // Elitist replacement preserving top 10% of individuals
  * ReplacementStrategy elitist = Elitism.builder()
- *     .offspringSelectionPolicy(Tournament.of(3))
- *     .offspringRatio(0.9)  // Replace 90% of population
- *     .build();
+ * 		.offspringSelectionPolicy(Tournament.of(3))
+ * 		.offspringRatio(0.9) // Replace 90% of population
+ * 		.build();
  * 
  * // Delete worst N individuals from combined population
  * ReplacementStrategy deleteNLast = DeleteNLast.builder()
- *     .offspringSelectionPolicy(Tournament.of(2))
- *     .offspringRatio(0.5)  // Generate 50% offspring
- *     .build();
+ * 		.offspringSelectionPolicy(Tournament.of(2))
+ * 		.offspringRatio(0.5) // Generate 50% offspring
+ * 		.build();
  * 
  * // Use in EA configuration
  * EAConfiguration<Double> config = EAConfigurationBuilder.<Double>builder()
- *     .chromosomeSpecs(chromosomeSpec)
- *     .parentSelectionPolicy(Tournament.of(3))
- *     .replacementStrategy(elitist)
- *     .build();
+ * 		.chromosomeSpecs(chromosomeSpec)
+ * 		.parentSelectionPolicy(Tournament.of(3))
+ * 		.replacementStrategy(elitist)
+ * 		.build();
  * }</pre>
  * 
  * <p>Performance implications:

@@ -38,8 +38,8 @@ public class IntChromosomeOrderCrossover<T extends Comparable<T>> implements Chr
 		final int numAlleles = chromosome1.getNumAlleles();
 		final int[] newValues = new int[numAlleles];
 
-		final int random1 = randomGenerator.nextInt(chromosome1.getNumAlleles());
-		final int random2 = randomGenerator.nextInt(chromosome1.getNumAlleles());
+		final int random1 = randomGenerator.nextInt(numAlleles);
+		final int random2 = randomGenerator.nextInt(numAlleles);
 
 		final int rangeStart = Math.min(random1, random2);
 		final int rangeEnd = Math.max(random1, random2);
@@ -63,6 +63,10 @@ public class IntChromosomeOrderCrossover<T extends Comparable<T>> implements Chr
 			} else if (newValueIndex < rangeEnd) {
 				newValues[newValueIndex] = intChromosome1.getAllele(newValueIndex);
 				newValueIndex++;
+			}
+
+			if (chromosome2Idx >= numAlleles) {
+				chromosome2Idx = 0;
 			}
 		}
 

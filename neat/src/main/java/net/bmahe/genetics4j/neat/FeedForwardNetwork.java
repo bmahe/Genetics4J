@@ -14,10 +14,10 @@ import org.apache.logging.log4j.Logger;
 /**
  * Implements a feed-forward neural network for evaluating NEAT (NeuroEvolution of Augmenting Topologies) chromosomes.
  * 
- * <p>FeedForwardNetwork provides a computational engine for executing neural networks evolved by the NEAT algorithm.
- * It takes a network topology defined by connections and nodes, organizes them into computational layers, and
- * provides efficient forward propagation for fitness evaluation. The network supports arbitrary topologies with
- * variable numbers of hidden layers and connections.
+ * <p>FeedForwardNetwork provides a computational engine for executing neural networks evolved by the NEAT algorithm. It
+ * takes a network topology defined by connections and nodes, organizes them into computational layers, and provides
+ * efficient forward propagation for fitness evaluation. The network supports arbitrary topologies with variable numbers
+ * of hidden layers and connections.
  * 
  * <p>Key features:
  * <ul>
@@ -44,6 +44,7 @@ import org.apache.logging.log4j.Logger;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create network from NEAT chromosome
  * NeatChromosome chromosome = // ... obtain from evolution
@@ -116,13 +117,13 @@ public class FeedForwardNetwork {
 	/**
 	 * Constructs a new feed-forward network with the specified topology and activation function.
 	 * 
-	 * <p>The constructor analyzes the network topology, computes evaluation layers using topological
-	 * sorting, and precomputes connection mappings for efficient forward propagation. The network
-	 * is immediately ready for evaluation after construction.
+	 * <p>The constructor analyzes the network topology, computes evaluation layers using topological sorting, and
+	 * precomputes connection mappings for efficient forward propagation. The network is immediately ready for evaluation
+	 * after construction.
 	 * 
-	 * @param _inputNodeIndices set of input node indices
-	 * @param _outputNodeIndices set of output node indices
-	 * @param _connections list of network connections defining the topology
+	 * @param _inputNodeIndices   set of input node indices
+	 * @param _outputNodeIndices  set of output node indices
+	 * @param _connections        list of network connections defining the topology
 	 * @param _activationFunction activation function to apply to hidden and output nodes
 	 * @throws IllegalArgumentException if any parameter is null or empty
 	 */
@@ -145,18 +146,18 @@ public class FeedForwardNetwork {
 	/**
 	 * Computes the network output for the given input values.
 	 * 
-	 * <p>This method performs forward propagation through the network, computing node activations
-	 * layer by layer in topological order. Input values are assigned to input nodes, then each
-	 * subsequent layer is computed by applying weighted sums and activation functions.
+	 * <p>This method performs forward propagation through the network, computing node activations layer by layer in
+	 * topological order. Input values are assigned to input nodes, then each subsequent layer is computed by applying
+	 * weighted sums and activation functions.
 	 * 
 	 * <p>The computation process:
 	 * <ol>
 	 * <li>Input values are assigned to input nodes</li>
 	 * <li>For each layer (starting from first hidden layer):</li>
-	 * <li>  For each node in the layer:</li>
-	 * <li>    Compute weighted sum of inputs from previous layers</li>
-	 * <li>    Apply activation function to the sum</li>
-	 * <li>    Store the result for use in subsequent layers</li>
+	 * <li>For each node in the layer:</li>
+	 * <li>Compute weighted sum of inputs from previous layers</li>
+	 * <li>Apply activation function to the sum</li>
+	 * <li>Store the result for use in subsequent layers</li>
 	 * <li>Extract and return output values from output nodes</li>
 	 * </ol>
 	 * 

@@ -19,9 +19,7 @@ public abstract class SwitchStateMutation implements MutationPolicy {
 	/**
 	 * Construct a new immutable {@code SwitchStateMutation} instance.
 	 *
-	 * @param populationMutationProbability The value for the
-	 *                                      {@code populationMutationProbability}
-	 *                                      attribute
+	 * @param populationMutationProbability The value for the {@code populationMutationProbability} attribute
 	 * @return An immutable SwitchStateMutation instance
 	 */
 	public static SwitchStateMutation of(final double populationMutationProbability) {

@@ -76,7 +76,6 @@ public class FitnessThenSizeComparisonHandlerTest {
 		assertEquals(neatChromosomeA, compareEqualReversed.other());
 		assertEquals(neatChromosomeB, compareEqualReversed.chosen());
 
-		
 		final ChosenOtherChromosome compareMoreThan = fitnessThenSizeComparisonHandler
 				.compare(fitnessThenSizeComparison, neatChromosomeA, neatChromosomeB, 1);
 		assertNotNull(compareMoreThan);

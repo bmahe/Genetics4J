@@ -136,7 +136,8 @@ public class ProgramChromosomeCombinatorTest {
 
 		final ProgramChromosomeCombinator<Integer> programChromosomeCombinator = new ProgramChromosomeCombinator<>(
 				random);
-		final List<Chromosome> combinedChromosomes = programChromosomeCombinator.combine(null, chromosomeA, 1, chromosomeB, 1);
+		final List<Chromosome> combinedChromosomes = programChromosomeCombinator
+				.combine(null, chromosomeA, 1, chromosomeB, 1);
 
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
@@ -166,7 +167,8 @@ public class ProgramChromosomeCombinatorTest {
 
 		final ProgramChromosomeCombinator<Integer> programChromosomeCombinator = new ProgramChromosomeCombinator<>(
 				random);
-		final List<Chromosome> combinedChromosomes = programChromosomeCombinator.combine(null, chromosomeA, 1, chromosomeB, 1);
+		final List<Chromosome> combinedChromosomes = programChromosomeCombinator
+				.combine(null, chromosomeA, 1, chromosomeB, 1);
 
 		assertNotNull(combinedChromosomes);
 		assertTrue(combinedChromosomes.isEmpty());

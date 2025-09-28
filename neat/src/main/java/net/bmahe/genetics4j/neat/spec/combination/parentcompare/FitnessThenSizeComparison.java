@@ -3,8 +3,7 @@ package net.bmahe.genetics4j.neat.spec.combination.parentcompare;
 import org.immutables.value.Value;
 
 /**
- * Comparing parents based on fitness first and then their size in case of equal
- * fitness.
+ * Comparing parents based on fitness first and then their size in case of equal fitness.
  */
 @Value.Immutable
 public interface FitnessThenSizeComparison extends ParentComparisonPolicy {

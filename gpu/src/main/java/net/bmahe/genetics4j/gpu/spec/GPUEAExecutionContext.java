@@ -11,9 +11,9 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
 /**
  * GPU-specific execution context that extends the core EA framework with OpenCL device selection capabilities.
  * 
- * <p>GPUEAExecutionContext extends {@link AbstractEAExecutionContext} to include GPU-specific execution
- * parameters required for OpenCL device discovery and selection. This context combines traditional EA
- * execution settings (population size, termination criteria) with GPU-specific device filtering capabilities.
+ * <p>GPUEAExecutionContext extends {@link AbstractEAExecutionContext} to include GPU-specific execution parameters
+ * required for OpenCL device discovery and selection. This context combines traditional EA execution settings
+ * (population size, termination criteria) with GPU-specific device filtering capabilities.
  * 
  * <p>Key GPU-specific additions:
  * <ul>
@@ -33,36 +33,33 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
  * </ol>
  * 
  * <p>Common filtering patterns:
+ * 
  * <pre>{@code
  * // Select only GPU devices with sufficient memory
  * GPUEAExecutionContext<Double> context = GPUEAExecutionContext.<Double>builder()
- *     .populationSize(2000)
- *     .termination(Generations.of(100))
- *     
- *     // Platform filtering - prefer full OpenCL profiles
- *     .platformFilter(platform -> platform.profile() == PlatformProfile.FULL_PROFILE)
- *     
- *     // Device filtering - GPU devices with at least 2GB memory
- *     .deviceFilter(device -> 
- *         device.type() == DeviceType.GPU && 
- *         device.globalMemSize() >= 2L * 1024 * 1024 * 1024)
- *     
- *     .build();
+ * 		.populationSize(2000)
+ * 		.termination(Generations.of(100))
+ * 
+ * 		// Platform filtering - prefer full OpenCL profiles
+ * 		.platformFilter(platform -> platform.profile() == PlatformProfile.FULL_PROFILE)
+ * 
+ * 		// Device filtering - GPU devices with at least 2GB memory
+ * 		.deviceFilter(device -> device.type() == DeviceType.GPU && device.globalMemSize() >= 2L * 1024 * 1024 * 1024)
+ * 
+ * 		.build();
  * 
  * // Select any available compute device (GPUs or CPUs)
  * GPUEAExecutionContext<Double> flexibleContext = GPUEAExecutionContext.<Double>builder()
- *     .populationSize(1000)
- *     .termination(FitnessTarget.of(0.95))
- *     
- *     // Accept any platform
- *     .platformFilter(platform -> true)
- *     
- *     // Prefer GPUs but accept CPUs as fallback
- *     .deviceFilter(device -> 
- *         device.type() == DeviceType.GPU || 
- *         device.type() == DeviceType.CPU)
- *     
- *     .build();
+ * 		.populationSize(1000)
+ * 		.termination(FitnessTarget.of(0.95))
+ * 
+ * 		// Accept any platform
+ * 		.platformFilter(platform -> true)
+ * 
+ * 		// Prefer GPUs but accept CPUs as fallback
+ * 		.deviceFilter(device -> device.type() == DeviceType.GPU || device.type() == DeviceType.CPU)
+ * 
+ * 		.build();
  * }</pre>
  * 
  * <p>Performance optimization through device selection:
@@ -101,9 +98,8 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	/**
 	 * Returns the predicate used to filter OpenCL platforms during device discovery.
 	 * 
-	 * <p>Platform filtering allows selective use of OpenCL platforms based on vendor,
-	 * version, profile, or other platform characteristics. This enables optimization
-	 * for specific hardware configurations or requirements.
+	 * <p>Platform filtering allows selective use of OpenCL platforms based on vendor, version, profile, or other
+	 * platform characteristics. This enables optimization for specific hardware configurations or requirements.
 	 * 
 	 * <p>Common filtering criteria:
 	 * <ul>
@@ -123,9 +119,8 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	/**
 	 * Returns the predicate used to filter OpenCL devices during device discovery.
 	 * 
-	 * <p>Device filtering enables selection of appropriate compute devices based on
-	 * type, capabilities, memory, and performance characteristics. This allows
-	 * optimization for specific workload requirements and hardware constraints.
+	 * <p>Device filtering enables selection of appropriate compute devices based on type, capabilities, memory, and
+	 * performance characteristics. This allows optimization for specific workload requirements and hardware constraints.
 	 * 
 	 * <p>Common filtering criteria:
 	 * <ul>
@@ -146,9 +141,8 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	/**
 	 * Creates a new builder for constructing GPU EA execution contexts.
 	 * 
-	 * <p>The builder provides a fluent interface for specifying both core EA execution
-	 * parameters and GPU-specific device selection criteria. Type safety is ensured
-	 * through generic parameterization.
+	 * <p>The builder provides a fluent interface for specifying both core EA execution parameters and GPU-specific
+	 * device selection criteria. Type safety is ensured through generic parameterization.
 	 * 
 	 * @param <U> the type of fitness values for the execution context
 	 * @return a new builder instance for creating GPU EA execution contexts

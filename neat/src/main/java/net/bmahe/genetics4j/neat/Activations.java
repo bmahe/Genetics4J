@@ -3,11 +3,12 @@ package net.bmahe.genetics4j.neat;
 import java.util.function.Function;
 
 /**
- * Utility class providing common activation functions for NEAT (NeuroEvolution of Augmenting Topologies) neural networks.
+ * Utility class providing common activation functions for NEAT (NeuroEvolution of Augmenting Topologies) neural
+ * networks.
  * 
- * <p>Activations contains a collection of mathematical functions commonly used as activation functions
- * in neural networks. These functions transform the weighted sum of inputs at each node into the node's
- * output value, introducing non-linearity that enables neural networks to learn complex patterns.
+ * <p>Activations contains a collection of mathematical functions commonly used as activation functions in neural
+ * networks. These functions transform the weighted sum of inputs at each node into the node's output value, introducing
+ * non-linearity that enables neural networks to learn complex patterns.
  * 
  * <p>Available activation functions:
  * <ul>
@@ -27,27 +28,23 @@ import java.util.function.Function;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Use standard sigmoid activation
- * FeedForwardNetwork network = new FeedForwardNetwork(
- *     inputNodes, outputNodes, connections, Activations::sigmoid
- * );
+ * FeedForwardNetwork network = new FeedForwardNetwork(inputNodes, outputNodes, connections, Activations::sigmoid);
  * 
  * // Custom sigmoid with different steepness
  * Function<Double, Double> customSigmoid = Activations.sigmoid(2.0);
- * FeedForwardNetwork steeperNetwork = new FeedForwardNetwork(
- *     inputNodes, outputNodes, connections, customSigmoid
- * );
+ * FeedForwardNetwork steeperNetwork = new FeedForwardNetwork(inputNodes, outputNodes, connections, customSigmoid);
  * 
  * // Hyperbolic tangent for outputs in [-1, 1] range
- * FeedForwardNetwork tanhNetwork = new FeedForwardNetwork(
- *     inputNodes, outputNodes, connections, Activations::tanh
- * );
+ * FeedForwardNetwork tanhNetwork = new FeedForwardNetwork(inputNodes, outputNodes, connections, Activations::tanh);
  * 
  * // Linear activation for regression problems
- * FeedForwardNetwork linearNetwork = new FeedForwardNetwork(
- *     inputNodes, outputNodes, connections, Activations::identity
- * );
+ * FeedForwardNetwork linearNetwork = new FeedForwardNetwork(inputNodes,
+ * 		outputNodes,
+ * 		connections,
+ * 		Activations::identity);
  * 
  * // Float versions for memory efficiency
  * Function<Float, Float> floatSigmoid = Activations.sigmoidFloat;
@@ -140,25 +137,25 @@ public class Activations {
 
 	/** Standard sigmoid activation function for float values (steepness = 1.0). */
 	public static Function<Float, Float> sigmoidFloat = sigmoidFloat(1.0f);
-	
+
 	/** Standard sigmoid activation function for double values (steepness = 1.0). */
 	public static Function<Double, Double> sigmoid = sigmoid(1.0d);
 
 	/** Identity activation function for float values (f(x) = x). */
 	public static Function<Float, Float> identityFloat = linearFloat(1.0f, 0.0f);
-	
+
 	/** Identity activation function for double values (f(x) = x). */
 	public static Function<Double, Double> identity = linear(1.0d, 0.0d);
 
 	/** Hyperbolic tangent activation function for float values. Output range: (-1, 1). */
 	public static Function<Float, Float> tanhFloat = (x) -> (float) Math.tanh(x);
-	
+
 	/** Hyperbolic tangent activation function for double values. Output range: (-1, 1). */
 	public static Function<Double, Double> tanh = (x) -> Math.tanh(x);
 
 	/** Sigmoid activation function with steepness 4.9 as used in the original NEAT paper (float version). */
 	public static Function<Float, Float> neatPaperFloat = sigmoidFloat(4.9f);
-	
+
 	/** Sigmoid activation function with steepness 4.9 as used in the original NEAT paper (double version). */
 	public static Function<Double, Double> neatPaper = sigmoid(4.9f);
 }

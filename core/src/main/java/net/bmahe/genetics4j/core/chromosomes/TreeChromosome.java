@@ -5,9 +5,9 @@ import org.apache.commons.lang3.Validate;
 /**
  * A chromosome implementation that represents genetic information as a tree structure.
  * 
- * <p>TreeChromosome is essential for genetic programming and other evolutionary approaches
- * that require hierarchical or nested representations. The tree structure allows for
- * variable-length solutions and naturally supports recursive data types and operations.
+ * <p>TreeChromosome is essential for genetic programming and other evolutionary approaches that require hierarchical or
+ * nested representations. The tree structure allows for variable-length solutions and naturally supports recursive data
+ * types and operations.
  * 
  * <p>This chromosome type is particularly suitable for:
  * <ul>
@@ -27,10 +27,9 @@ import org.apache.commons.lang3.Validate;
  * <li><strong>Immutable backbone</strong>: Tree structure is fixed after construction</li>
  * </ul>
  * 
- * <p>The chromosome contains a single root node that represents the entire tree structure.
- * The tree size (total number of nodes) is calculated recursively from the root node.
- * For the purpose of the Chromosome interface, this counts as one "allele" since it
- * represents a single cohesive genetic unit.
+ * <p>The chromosome contains a single root node that represents the entire tree structure. The tree size (total number
+ * of nodes) is calculated recursively from the root node. For the purpose of the Chromosome interface, this counts as
+ * one "allele" since it represents a single cohesive genetic unit.
  * 
  * <p>Tree genetic operators typically work by:
  * <ul>
@@ -63,9 +62,8 @@ public class TreeChromosome<T> implements Chromosome {
 	/**
 	 * Returns the number of alleles in this chromosome.
 	 * 
-	 * <p>For tree chromosomes, this always returns 1 since the entire tree
-	 * is considered a single genetic unit (allele). To get the total number
-	 * of nodes in the tree, use {@link #getSize()}.
+	 * <p>For tree chromosomes, this always returns 1 since the entire tree is considered a single genetic unit (allele).
+	 * To get the total number of nodes in the tree, use {@link #getSize()}.
 	 * 
 	 * @return 1, representing the tree as a single allele
 	 */
@@ -86,8 +84,8 @@ public class TreeChromosome<T> implements Chromosome {
 	/**
 	 * Returns the total number of nodes in the tree.
 	 * 
-	 * <p>This method recursively counts all nodes in the tree starting
-	 * from the root node, including internal nodes and leaves.
+	 * <p>This method recursively counts all nodes in the tree starting from the root node, including internal nodes and
+	 * leaves.
 	 * 
 	 * @return the total number of nodes in the tree
 	 */

@@ -8,9 +8,9 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 /**
  * Functional interface for determining when to stop the evolutionary algorithm.
  * 
- * <p>Termination criteria are essential for controlling when an evolutionary algorithm should
- * stop evolving and return its best solutions. The choice of termination criteria significantly
- * affects both the quality of results and computational efficiency.
+ * <p>Termination criteria are essential for controlling when an evolutionary algorithm should stop evolving and return
+ * its best solutions. The choice of termination criteria significantly affects both the quality of results and
+ * computational efficiency.
  * 
  * <p>Termination conditions provide access to various aspects of the evolution state including:
  * <ul>
@@ -44,13 +44,13 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  */
 @FunctionalInterface
 public interface Termination<T extends Comparable<T>> {
-	
+
 	/**
 	 * Determines whether the evolutionary algorithm should terminate.
 	 * 
-	 * <p>This method is called after each generation to check if any termination criteria
-	 * have been satisfied. The implementation should evaluate the current state of evolution
-	 * and return {@code true} if the algorithm should stop, {@code false} otherwise.
+	 * <p>This method is called after each generation to check if any termination criteria have been satisfied. The
+	 * implementation should evaluate the current state of evolution and return {@code true} if the algorithm should
+	 * stop, {@code false} otherwise.
 	 * 
 	 * <p>The method has access to:
 	 * <ul>
@@ -60,18 +60,17 @@ public interface Termination<T extends Comparable<T>> {
 	 * <li>Algorithm configuration and parameters</li>
 	 * </ul>
 	 * 
-	 * <p>Implementations should be efficient as this method is called frequently during evolution.
-	 * Complex termination logic should cache intermediate results when possible.
+	 * <p>Implementations should be efficient as this method is called frequently during evolution. Complex termination
+	 * logic should cache intermediate results when possible.
 	 * 
 	 * @param eaConfiguration the evolutionary algorithm configuration containing parameters
-	 * @param generation the current generation number (0-based)
-	 * @param population the list of genotypes in the current population
-	 * @param fitness the list of fitness values corresponding to each genotype
+	 * @param generation      the current generation number (0-based)
+	 * @param population      the list of genotypes in the current population
+	 * @param fitness         the list of fitness values corresponding to each genotype
 	 * @return {@code true} if the algorithm should terminate, {@code false} to continue evolving
-	 * @throws IllegalArgumentException if any parameter is null or if population and fitness
-	 *                                  lists have different sizes
-	 * @throws RuntimeException if termination evaluation fails due to computational errors
+	 * @throws IllegalArgumentException if any parameter is null or if population and fitness lists have different sizes
+	 * @throws RuntimeException         if termination evaluation fails due to computational errors
 	 */
-	boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation, final List<Genotype> population,
-			final List<T> fitness);
+	boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
+			final List<Genotype> population, final List<T> fitness);
 }

@@ -3,10 +3,10 @@ package net.bmahe.genetics4j.core.spec.mutation;
 /**
  * Marker interface for mutation policy specifications in evolutionary algorithms.
  * 
- * <p>MutationPolicy defines the contract for specifying mutation strategies and their parameters.
- * Mutation policies determine how genetic variation is introduced into the population by making
- * random changes to individual genotypes. Different mutation policies implement various strategies
- * for balancing exploration and exploitation during the evolutionary process.
+ * <p>MutationPolicy defines the contract for specifying mutation strategies and their parameters. Mutation policies
+ * determine how genetic variation is introduced into the population by making random changes to individual genotypes.
+ * Different mutation policies implement various strategies for balancing exploration and exploitation during the
+ * evolutionary process.
  * 
  * <p>Mutation policies are used by:
  * <ul>
@@ -42,6 +42,7 @@ package net.bmahe.genetics4j.core.spec.mutation;
  * </ul>
  * 
  * <p>Example usage in genetic algorithm configuration:
+ * 
  * <pre>{@code
  * // Random mutation with 5% probability per allele
  * MutationPolicy randomMutation = RandomMutation.of(0.05);
@@ -50,16 +51,13 @@ package net.bmahe.genetics4j.core.spec.mutation;
  * MutationPolicy creepMutation = CreepMutation.of(0.1, 1.0);
  * 
  * // Combination of multiple mutation strategies
- * MutationPolicy multiMutation = MultiMutations.of(
- *     Tuple.of(0.7, randomMutation),
- *     Tuple.of(0.3, creepMutation)
- * );
+ * MutationPolicy multiMutation = MultiMutations.of(Tuple.of(0.7, randomMutation), Tuple.of(0.3, creepMutation));
  * 
  * // Use in EA configuration
  * EAConfiguration<Double> config = EAConfigurationBuilder.<Double>builder()
- *     .chromosomeSpecs(chromosomeSpec)
- *     .mutationPolicy(randomMutation)
- *     .build();
+ * 		.chromosomeSpecs(chromosomeSpec)
+ * 		.mutationPolicy(randomMutation)
+ * 		.build();
  * }</pre>
  * 
  * @see net.bmahe.genetics4j.core.mutation.Mutator

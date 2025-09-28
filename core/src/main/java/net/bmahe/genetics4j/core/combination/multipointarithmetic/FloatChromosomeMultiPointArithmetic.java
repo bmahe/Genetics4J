@@ -76,8 +76,7 @@ public class FloatChromosomeMultiPointArithmetic<T extends Comparable<T>> implem
 		}
 
 		/**
-		 * TODO Should the min/max values be extended based on the lowest/highest
-		 * values?
+		 * TODO Should the min/max values be extended based on the lowest/highest values?
 		 */
 		final float minValue = floatChromosome1.getMinValue();
 		final float maxValue = floatChromosome2.getMaxValue();

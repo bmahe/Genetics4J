@@ -12,11 +12,12 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
 import net.bmahe.genetics4j.gpu.opencl.model.PlatformProfile;
 
 /**
- * Utility class providing predicate-based filters for selecting OpenCL platforms in GPU-accelerated evolutionary algorithms.
+ * Utility class providing predicate-based filters for selecting OpenCL platforms in GPU-accelerated evolutionary
+ * algorithms.
  * 
  * <p>PlatformFilters offers a fluent API for creating platform selection criteria based on platform characteristics
- * such as profile type, supported extensions, and vendor capabilities. These filters are used to automatically
- * select appropriate OpenCL platforms before device enumeration and selection.
+ * such as profile type, supported extensions, and vendor capabilities. These filters are used to automatically select
+ * appropriate OpenCL platforms before device enumeration and selection.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -27,6 +28,7 @@ import net.bmahe.genetics4j.gpu.opencl.model.PlatformProfile;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Select platforms with full OpenCL profile
  * Predicate<Platform> fullProfileFilter = PlatformFilters.ofProfile(PlatformProfile.FULL_PROFILE);
@@ -39,15 +41,13 @@ import net.bmahe.genetics4j.gpu.opencl.model.PlatformProfile;
  * Predicate<Platform> extensionFilter = PlatformFilters.ofExtensions(requiredExtensions);
  * 
  * // Combine multiple criteria
- * Predicate<Platform> advancedFilter = PlatformFilters.and(
- *     PlatformFilters.ofProfile(PlatformProfile.FULL_PROFILE),
- *     PlatformFilters.ofExtension("cl_khr_fp64")
- * );
+ * Predicate<Platform> advancedFilter = PlatformFilters.and(PlatformFilters.ofProfile(PlatformProfile.FULL_PROFILE),
+ * 		PlatformFilters.ofExtension("cl_khr_fp64"));
  * 
  * // Apply filter to platform selection
  * GPUEAExecutionContext context = GPUEAExecutionContext.builder()
- *     .platformFilters(fullProfileFilter)
- *     .build();
+ * 		.platformFilters(fullProfileFilter)
+ * 		.build();
  * }</pre>
  * 
  * <p>Platform selection workflow:

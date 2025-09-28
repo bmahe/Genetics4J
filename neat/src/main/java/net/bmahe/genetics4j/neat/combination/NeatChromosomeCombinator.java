@@ -26,9 +26,9 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
 /**
  * Implements genetic crossover for NEAT (NeuroEvolution of Augmenting Topologies) neural network chromosomes.
  * 
- * <p>NeatChromosomeCombinator performs innovation-number-based genetic recombination between two neural
- * network chromosomes, creating offspring that inherit network topology and connection weights from both
- * parents while preserving the historical tracking essential to the NEAT algorithm.
+ * <p>NeatChromosomeCombinator performs innovation-number-based genetic recombination between two neural network
+ * chromosomes, creating offspring that inherit network topology and connection weights from both parents while
+ * preserving the historical tracking essential to the NEAT algorithm.
  * 
  * <p>NEAT crossover algorithm:
  * <ol>
@@ -57,6 +57,7 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Create NEAT chromosome combinator
  * RandomGenerator randomGen = RandomGenerator.getDefault();
@@ -131,9 +132,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	/**
 	 * Checks whether a connection already exists in the links cache.
 	 * 
-	 * <p>The links cache prevents duplicate connections in the offspring by tracking
-	 * all connections that have already been added. This ensures each connection
-	 * appears at most once in the resulting chromosome.
+	 * <p>The links cache prevents duplicate connections in the offspring by tracking all connections that have already
+	 * been added. This ensures each connection appears at most once in the resulting chromosome.
 	 * 
 	 * @param linksCache cache mapping from-node indices to sets of to-node indices
 	 * @param connection connection to check for existence
@@ -155,9 +155,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	/**
 	 * Adds a connection to the links cache to prevent future duplicates.
 	 * 
-	 * <p>This method records that a connection from the specified source to target
-	 * node has been added to the offspring, preventing the same connection from
-	 * being added again during the crossover process.
+	 * <p>This method records that a connection from the specified source to target node has been added to the offspring,
+	 * preventing the same connection from being added again during the crossover process.
 	 * 
 	 * @param linksCache cache mapping from-node indices to sets of to-node indices
 	 * @param connection connection to add to the cache
@@ -177,13 +176,12 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	/**
 	 * Determines whether a disabled gene should be re-enabled during crossover.
 	 * 
-	 * <p>If the chosen parent has a disabled connection but the other parent has the
-	 * same connection enabled, there is a configurable chance to re-enable the
-	 * connection in the offspring. This mechanism prevents permanent loss of
+	 * <p>If the chosen parent has a disabled connection but the other parent has the same connection enabled, there is a
+	 * configurable chance to re-enable the connection in the offspring. This mechanism prevents permanent loss of
 	 * potentially useful connections.
 	 * 
 	 * @param chosenParent the connection selected for inheritance
-	 * @param otherParent the corresponding connection from the other parent
+	 * @param otherParent  the corresponding connection from the other parent
 	 * @return true if the disabled connection should be re-enabled, false otherwise
 	 * @throws IllegalArgumentException if either connection is null
 	 */
@@ -204,12 +202,11 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	/**
 	 * Constructs a new NEAT chromosome combinator with the specified components.
 	 * 
-	 * <p>The combinator uses the random generator for stochastic decisions during crossover,
-	 * the combination policy for inheritance parameters, and the comparison handler for
-	 * determining parent fitness relationships.
+	 * <p>The combinator uses the random generator for stochastic decisions during crossover, the combination policy for
+	 * inheritance parameters, and the comparison handler for determining parent fitness relationships.
 	 * 
-	 * @param _randomGenerator random number generator for stochastic crossover decisions
-	 * @param _neatCombination crossover policy defining inheritance parameters
+	 * @param _randomGenerator         random number generator for stochastic crossover decisions
+	 * @param _neatCombination         crossover policy defining inheritance parameters
 	 * @param _parentComparisonHandler handler for comparing parent fitness and determining inheritance bias
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
@@ -227,10 +224,9 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	/**
 	 * Performs genetic crossover between two NEAT chromosomes to produce offspring.
 	 * 
-	 * <p>This method implements the NEAT crossover algorithm, aligning genes by innovation
-	 * number and applying inheritance rules based on parent fitness and configuration
-	 * parameters. The result is a single offspring chromosome that inherits network
-	 * topology and connection weights from both parents.
+	 * <p>This method implements the NEAT crossover algorithm, aligning genes by innovation number and applying
+	 * inheritance rules based on parent fitness and configuration parameters. The result is a single offspring
+	 * chromosome that inherits network topology and connection weights from both parents.
 	 * 
 	 * <p>Crossover process:
 	 * <ol>
@@ -242,10 +238,10 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	 * <li>Apply gene re-enabling rules for disabled connections</li>
 	 * </ol>
 	 * 
-	 * @param eaConfiguration evolutionary algorithm configuration containing fitness comparator
-	 * @param firstChromosome first parent chromosome (must be NeatChromosome)
-	 * @param firstParentFitness fitness value of first parent
-	 * @param secondChromosome second parent chromosome (must be NeatChromosome)
+	 * @param eaConfiguration     evolutionary algorithm configuration containing fitness comparator
+	 * @param firstChromosome     first parent chromosome (must be NeatChromosome)
+	 * @param firstParentFitness  fitness value of first parent
+	 * @param secondChromosome    second parent chromosome (must be NeatChromosome)
 	 * @param secondParentFitness fitness value of second parent
 	 * @return list containing single offspring chromosome
 	 * @throws IllegalArgumentException if chromosomes are not NeatChromosome instances or any parameter is null
@@ -300,8 +296,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 				if (linksCacheContainsConnection(linksCache, original) == false) {
 
 					/**
-					 * If the chosen gene is disabled but the other one is enabled, then there is a
-					 * chance we will re-enable it
+					 * If the chosen gene is disabled but the other one is enabled, then there is a chance we will re-enable
+					 * it
 					 */
 					final boolean isEnabled = shouldReEnable(original, other) ? true : original.isEnabled();
 
@@ -317,8 +313,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 			} else if (bestConnection.innovation() > worstConnection.innovation()) {
 
 				/**
-				 * If the fitnesses are equal, then we randomly inherit from the parent
-				 * Otherwise, we do not inherit from the lesser gene
+				 * If the fitnesses are equal, then we randomly inherit from the parent Otherwise, we do not inherit from
+				 * the lesser gene
 				 */
 				if (fitnessComparison == 0 && randomGenerator.nextDouble() < 1.0 - inheritanceThresold) {
 					final var original = worstConnection;
@@ -332,8 +328,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 			} else {
 
 				/**
-				 * If the fitnesses are equal, then we randomly inherit from the parent
-				 * Otherwise, we always inherit from the better gene
+				 * If the fitnesses are equal, then we randomly inherit from the parent Otherwise, we always inherit from
+				 * the better gene
 				 */
 
 				if (fitnessComparison != 0 || randomGenerator.nextDouble() < inheritanceThresold) {
@@ -351,8 +347,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 		 */
 		while (indexBest < bestConnections.size()) {
 			/**
-			 * If the fitnesses are equal, then we randomly inherit from the parent
-			 * Otherwise, we always inherit from the better gene
+			 * If the fitnesses are equal, then we randomly inherit from the parent Otherwise, we always inherit from the
+			 * better gene
 			 */
 			if (fitnessComparison != 0 || randomGenerator.nextDouble() < inheritanceThresold) {
 				final var bestConnection = bestConnections.get(indexBest);
@@ -366,10 +362,9 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 		}
 
 		/*
-		 * Case where the worst connection has more genes. It's called excess genes.
-		 * Since we don't inherit when their fitness aren't equal, it means we can skip
-		 * the excess genes from the weaker connections. However we will randomly
-		 * inherit if their fitnesses are equal
+		 * Case where the worst connection has more genes. It's called excess genes. Since we don't inherit when their
+		 * fitness aren't equal, it means we can skip the excess genes from the weaker connections. However we will
+		 * randomly inherit if their fitnesses are equal
 		 */
 		while (fitnessComparison == 0 && indexWorst < worstConnections.size()) {
 			if (randomGenerator.nextDouble() < 1.0 - inheritanceThresold) {

@@ -3,9 +3,9 @@ package net.bmahe.genetics4j.gp;
 /**
  * Factory interface for creating operations in genetic programming.
  * 
- * <p>An OperationFactory provides a way to create {@link Operation} instances with type information
- * and context-dependent parameters. Factories are particularly useful when operations need to be
- * configured based on input specifications or when operations require runtime information.
+ * <p>An OperationFactory provides a way to create {@link Operation} instances with type information and
+ * context-dependent parameters. Factories are particularly useful when operations need to be configured based on input
+ * specifications or when operations require runtime information.
  * 
  * <p>The factory pattern allows for:
  * <ul>
@@ -33,12 +33,12 @@ public interface OperationFactory {
 	/**
 	 * Returns the types that operations created by this factory accept as arguments.
 	 * 
-	 * <p>This defines the type signature for the operation's arguments and is used
-	 * for type checking in strongly-typed genetic programming.
+	 * <p>This defines the type signature for the operation's arguments and is used for type checking in strongly-typed
+	 * genetic programming.
 	 * 
 	 * @return an array of classes representing the accepted argument types
 	 */
-	//TODO make a List<Class>
+	// TODO make a List<Class>
 	Class[] acceptedTypes();
 
 	/**
@@ -51,9 +51,8 @@ public interface OperationFactory {
 	/**
 	 * Creates a new operation instance using the provided input specification.
 	 * 
-	 * <p>The input specification provides context about the problem domain,
-	 * such as the number and types of input variables, which can be used
-	 * to customize the created operation.
+	 * <p>The input specification provides context about the problem domain, such as the number and types of input
+	 * variables, which can be used to customize the created operation.
 	 * 
 	 * @param inputSpec the input specification providing context for operation creation
 	 * @return a new operation instance configured according to the input specification

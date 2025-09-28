@@ -13,9 +13,7 @@ import net.bmahe.genetics4j.moo.ObjectiveDistance;
 
 /**
  * NSGA2 Selection specification
- * <p>
- * Select individuals based on their NSGA2 score, going from the most dominating
- * ones to the lesser ones
+ * <p>Select individuals based on their NSGA2 score, going from the most dominating ones to the lesser ones
  * 
  * @param <T> Type of the fitness measurement
  */
@@ -32,9 +30,7 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 
 	/**
 	 * Override the dominance operator.
-	 * <p>
-	 * If not specified, it assumes the default comparator conforms to the Pareto
-	 * dominance relation
+	 * <p>If not specified, it assumes the default comparator conforms to the Pareto dominance relation
 	 * 
 	 * @return
 	 */
@@ -45,8 +41,7 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 
 	/**
 	 * Comparator used for deduplication of solution prior to processing
-	 * <p>
-	 * If not specified, it defaults to not do any deduplication
+	 * <p>If not specified, it defaults to not do any deduplication
 	 * 
 	 * @return
 	 */
@@ -79,23 +74,26 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 	}
 
 	/**
-	 * Factory method to instantiate a NSGA2Selection when fitness is defined as a
-	 * FitnessVector of a Number
+	 * Factory method to instantiate a NSGA2Selection when fitness is defined as a FitnessVector of a Number
 	 * 
 	 * @param <U>              Type of the fitness measurement
-	 * @param numberObjectives Number of objectives and dimensions of the
-	 *                         FitnessVector
-	 * @param deduplicate      Deduplicator comparator. Null value with disable
-	 *                         deduplication
+	 * @param numberObjectives Number of objectives and dimensions of the FitnessVector
+	 * @param deduplicate      Deduplicator comparator. Null value with disable deduplication
 	 * @return A new instance of NSGA2Selection
 	 */
-	public static <U extends Number & Comparable<U>> NSGA2Selection<FitnessVector<U>>
-			ofFitnessVector(final int numberObjectives, final Comparator<Genotype> deduplicate) {
+	public static <U extends Number & Comparable<U>> NSGA2Selection<FitnessVector<U>> ofFitnessVector(
+			final int numberObjectives, final Comparator<Genotype> deduplicate) {
 
 		final var builder = new Builder<FitnessVector<U>>();
 
-		builder.objectiveComparator((m) -> (a, b) -> Double.compare(a.get(m).doubleValue(), b.get(m).doubleValue()))
-				.distance((a, b, m) -> Math.abs(b.get(m).doubleValue() - a.get(m).doubleValue()))
+		builder.objectiveComparator((m) -> (a, b) -> Double.compare(a.get(m)
+				.doubleValue(),
+				b.get(m)
+						.doubleValue()))
+				.distance((a, b, m) -> Math.abs(b.get(m)
+						.doubleValue()
+						- a.get(m)
+								.doubleValue()))
 				.numberObjectives(numberObjectives)
 				.deduplicate(Optional.ofNullable(deduplicate));
 
@@ -103,16 +101,14 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 	}
 
 	/**
-	 * Factory method to instantiate a NSGA2Selection when fitness is defined as a
-	 * FitnessVector of a Number
+	 * Factory method to instantiate a NSGA2Selection when fitness is defined as a FitnessVector of a Number
 	 * 
 	 * @param <U>              Type of the fitness measurement
-	 * @param numberObjectives Number of objectives and dimensions of the
-	 *                         FitnessVector
+	 * @param numberObjectives Number of objectives and dimensions of the FitnessVector
 	 * @return A new instance of NSGA2Selection
 	 */
-	public static <U extends Number & Comparable<U>> NSGA2Selection<FitnessVector<U>>
-			ofFitnessVector(final int numberObjectives) {
+	public static <U extends Number & Comparable<U>> NSGA2Selection<FitnessVector<U>> ofFitnessVector(
+			final int numberObjectives) {
 
 		return ofFitnessVector(numberObjectives, null);
 	}

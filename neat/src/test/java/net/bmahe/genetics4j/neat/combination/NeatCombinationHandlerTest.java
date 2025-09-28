@@ -45,8 +45,7 @@ public class NeatCombinationHandlerTest {
 				() -> neatCombinationHandler.canHandle(chromosomeCombinatorResolver, SinglePointCrossover.build(), null));
 
 		/**
-		 * Valid input but not matching for the combination policy or the chromosome
-		 * spec
+		 * Valid input but not matching for the combination policy or the chromosome spec
 		 */
 		assertFalse(neatCombinationHandler
 				.canHandle(chromosomeCombinatorResolver, SinglePointCrossover.build(), IntChromosomeSpec.of(10, -5, 5)));

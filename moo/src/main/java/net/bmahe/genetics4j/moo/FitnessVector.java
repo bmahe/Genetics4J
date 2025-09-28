@@ -11,10 +11,9 @@ import org.apache.commons.lang3.Validate;
 /**
  * Represents a multi-objective fitness vector for multi-objective optimization (MOO).
  * 
- * <p>A FitnessVector encapsulates multiple fitness values, each representing the quality
- * of a solution in a different objective dimension. This is essential for multi-objective
- * evolutionary algorithms like NSGA-II and SPEA-II where solutions are evaluated against
- * multiple, often conflicting objectives.
+ * <p>A FitnessVector encapsulates multiple fitness values, each representing the quality of a solution in a different
+ * objective dimension. This is essential for multi-objective evolutionary algorithms like NSGA-II and SPEA-II where
+ * solutions are evaluated against multiple, often conflicting objectives.
  * 
  * <p>The fitness vector provides:
  * <ul>
@@ -44,7 +43,7 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	/**
 	 * Creates a fitness vector with the specified values and comparators.
 	 * 
-	 * @param _vector the fitness values for each objective
+	 * @param _vector      the fitness values for each objective
 	 * @param _comparators the comparators defining optimization direction for each objective
 	 * @throws IllegalArgumentException if vectors are null, empty, or have different sizes
 	 */
@@ -61,8 +60,8 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	/**
 	 * Creates a fitness vector with natural ordering for all objectives.
 	 * 
-	 * <p>All objectives will use natural ordering (ascending), which means
-	 * smaller values are considered better (minimization).
+	 * <p>All objectives will use natural ordering (ascending), which means smaller values are considered better
+	 * (minimization).
 	 * 
 	 * @param _vector the fitness values for each objective
 	 * @throws IllegalArgumentException if vector is null or empty
@@ -192,7 +191,8 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 			final U d1 = fv1.get(i);
 			final U d2 = fv2.get(i);
 
-			final int compared = fv1.comparators.get(i).compare(d1, d2);
+			final int compared = fv1.comparators.get(i)
+					.compare(d1, d2);
 
 			if (compared < 0) {
 				lesser++;

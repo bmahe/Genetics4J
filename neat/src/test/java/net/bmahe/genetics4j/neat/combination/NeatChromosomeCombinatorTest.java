@@ -163,8 +163,8 @@ public class NeatChromosomeCombinatorTest {
 				: neatChromosomeB.getConnections();
 
 		/**
-		 * Note: The first connection is an excess and does not match with the other
-		 * chromosome. So it will never re-enable
+		 * Note: The first connection is an excess and does not match with the other chromosome. So it will never
+		 * re-enable
 		 */
 		final List<Connection> expected2;
 

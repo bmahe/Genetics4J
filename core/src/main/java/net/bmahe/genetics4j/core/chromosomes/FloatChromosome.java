@@ -6,15 +6,17 @@ import java.util.Objects;
 import org.apache.commons.lang3.Validate;
 
 /**
- * A chromosome implementation that represents genetic information as an array of single-precision floating-point values.
+ * A chromosome implementation that represents genetic information as an array of single-precision floating-point
+ * values.
  * 
- * <p>FloatChromosome provides a memory-efficient alternative to DoubleChromosome for continuous optimization
- * problems where single precision (32-bit) is sufficient. This chromosome type offers good performance for
- * real-valued optimization while using approximately half the memory of double-precision alternatives.
+ * <p>FloatChromosome provides a memory-efficient alternative to DoubleChromosome for continuous optimization problems
+ * where single precision (32-bit) is sufficient. This chromosome type offers good performance for real-valued
+ * optimization while using approximately half the memory of double-precision alternatives.
  * 
  * <p>This chromosome type is particularly suitable for:
  * <ul>
- * <li><strong>Large-scale optimization</strong>: Problems with thousands of parameters where memory efficiency matters</li>
+ * <li><strong>Large-scale optimization</strong>: Problems with thousands of parameters where memory efficiency
+ * matters</li>
  * <li><strong>Neural network evolution</strong>: Evolving weights when single precision is adequate</li>
  * <li><strong>Graphics and gaming</strong>: Position, rotation, and scaling parameters</li>
  * <li><strong>Signal processing</strong>: Audio and image processing parameter optimization</li>
@@ -68,13 +70,12 @@ public class FloatChromosome implements Chromosome {
 	/**
 	 * Creates a new float chromosome with the specified parameters and values.
 	 * 
-	 * @param _size the number of float values in this chromosome
+	 * @param _size     the number of float values in this chromosome
 	 * @param _minValue the minimum allowed value for any float in this chromosome
 	 * @param _maxValue the maximum allowed value for any float in this chromosome
-	 * @param _values the array of float values for this chromosome
-	 * @throws IllegalArgumentException if size is not positive, if minValue > maxValue,
-	 *                                  if values array is null, or if the array length
-	 *                                  doesn't match the specified size
+	 * @param _values   the array of float values for this chromosome
+	 * @throws IllegalArgumentException if size is not positive, if minValue > maxValue, if values array is null, or if
+	 *                                  the array length doesn't match the specified size
 	 */
 	public FloatChromosome(final int _size, final float _minValue, final float _maxValue, final float[] _values) {
 		Validate.isTrue(_size > 0);
@@ -136,8 +137,7 @@ public class FloatChromosome implements Chromosome {
 	/**
 	 * Returns a copy of the float values in this chromosome.
 	 * 
-	 * <p>The returned array is a defensive copy; modifications to it will not
-	 * affect this chromosome.
+	 * <p>The returned array is a defensive copy; modifications to it will not affect this chromosome.
 	 * 
 	 * @return a copy of the float values array
 	 */

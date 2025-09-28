@@ -11,10 +11,9 @@ import org.jocl.cl_platform_id;
 /**
  * Utility class providing convenient methods for OpenCL platform discovery and information queries.
  * 
- * <p>PlatformUtils encapsulates the low-level OpenCL API calls required for platform enumeration and
- * property retrieval, providing a higher-level interface for GPU-accelerated evolutionary algorithm
- * implementations. This class handles the OpenCL buffer management and type conversions necessary
- * for interacting with the native OpenCL runtime.
+ * <p>PlatformUtils encapsulates the low-level OpenCL API calls required for platform enumeration and property
+ * retrieval, providing a higher-level interface for GPU-accelerated evolutionary algorithm implementations. This class
+ * handles the OpenCL buffer management and type conversions necessary for interacting with the native OpenCL runtime.
  * 
  * <p>Key functionality includes:
  * <ul>
@@ -25,6 +24,7 @@ import org.jocl.cl_platform_id;
  * </ul>
  * 
  * <p>Common usage patterns:
+ * 
  * <pre>{@code
  * // Enumerate platforms in the system
  * int platformCount = PlatformUtils.numPlatforms();
@@ -32,13 +32,13 @@ import org.jocl.cl_platform_id;
  * 
  * // Query platform properties
  * for (cl_platform_id platformId : platformIds) {
- *     String platformName = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_NAME);
- *     String vendor = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_VENDOR);
- *     String version = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_VERSION);
- *     
- *     // Count devices on this platform
- *     int deviceCount = PlatformUtils.numDevices(platformId);
- *     int gpuCount = PlatformUtils.numDevices(platformId, CL.CL_DEVICE_TYPE_GPU);
+ * 	String platformName = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_NAME);
+ * 	String vendor = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_VENDOR);
+ * 	String version = PlatformUtils.getStringParameter(platformId, CL.CL_PLATFORM_VERSION);
+ * 
+ * 	// Count devices on this platform
+ * 	int deviceCount = PlatformUtils.numDevices(platformId);
+ * 	int gpuCount = PlatformUtils.numDevices(platformId, CL.CL_DEVICE_TYPE_GPU);
  * }
  * }</pre>
  * 
@@ -103,10 +103,10 @@ public class PlatformUtils {
 	/**
 	 * Queries and returns a string property of the specified OpenCL platform.
 	 * 
-	 * <p>This method handles the OpenCL API calls and buffer management required to retrieve
-	 * string properties from platforms, such as platform name, vendor, or version information.
+	 * <p>This method handles the OpenCL API calls and buffer management required to retrieve string properties from
+	 * platforms, such as platform name, vendor, or version information.
 	 * 
-	 * @param platformId the OpenCL platform to query
+	 * @param platformId   the OpenCL platform to query
 	 * @param platformName the OpenCL parameter constant (e.g., CL_PLATFORM_NAME, CL_PLATFORM_VENDOR)
 	 * @return the string value of the requested platform property
 	 * @throws IllegalArgumentException if platformId is null
@@ -143,8 +143,8 @@ public class PlatformUtils {
 	/**
 	 * Returns the total number of OpenCL devices available on the platform.
 	 * 
-	 * <p>This is equivalent to calling {@link #numDevices(cl_platform_id, long)} with
-	 * {@code CL_DEVICE_TYPE_ALL} as the device type.
+	 * <p>This is equivalent to calling {@link #numDevices(cl_platform_id, long)} with {@code CL_DEVICE_TYPE_ALL} as the
+	 * device type.
 	 * 
 	 * @param platformId the OpenCL platform to query
 	 * @return the total number of available devices on the platform
@@ -152,7 +152,7 @@ public class PlatformUtils {
 	 */
 	public static int numDevices(final cl_platform_id platformId) {
 		Validate.notNull(platformId);
-		
+
 		return numDevices(platformId, CL.CL_DEVICE_TYPE_ALL);
 	}
 }

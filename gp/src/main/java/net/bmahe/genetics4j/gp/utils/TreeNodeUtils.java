@@ -27,8 +27,7 @@ public class TreeNodeUtils {
 
 	/**
 	 * Simple strict comparison.
-	 * <p>
-	 * Does not take in account commutativity or rotations
+	 * <p>Does not take in account commutativity or rotations
 	 * 
 	 * @param <T>
 	 * @param rootA
@@ -51,12 +50,14 @@ public class TreeNodeUtils {
 		final Operation<T> dataA = rootA.getData();
 		final Operation<T> dataB = rootB.getData();
 
-		final int opNameCompare = dataA.getName().compareTo(dataB.getName());
+		final int opNameCompare = dataA.getName()
+				.compareTo(dataB.getName());
 		if (opNameCompare != 0) {
 			return opNameCompare;
 		}
 
-		final int opPrettyNameCompare = dataA.getPrettyName().compareTo(dataB.getPrettyName());
+		final int opPrettyNameCompare = dataA.getPrettyName()
+				.compareTo(dataB.getPrettyName());
 		if (opPrettyNameCompare != 0) {
 			return opPrettyNameCompare;
 		}
@@ -73,7 +74,9 @@ public class TreeNodeUtils {
 			final int classCompare = dataA.acceptedTypes()
 					.get(i)
 					.getCanonicalName()
-					.compareTo(dataB.acceptedTypes().get(i).getCanonicalName());
+					.compareTo(dataB.acceptedTypes()
+							.get(i)
+							.getCanonicalName());
 
 			if (classCompare != 0) {
 				return classCompare;
@@ -82,7 +85,8 @@ public class TreeNodeUtils {
 
 		final int returnClassCompare = dataA.returnedType()
 				.getCanonicalName()
-				.compareTo(dataB.returnedType().getCanonicalName());
+				.compareTo(dataB.returnedType()
+						.getCanonicalName());
 
 		if (returnClassCompare != 0) {
 			return returnClassCompare;

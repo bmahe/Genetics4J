@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.moo;
 
 /**
- * Provide a method to compute distances between to fitness scores along one
- * objective
+ * Provide a method to compute distances between to fitness scores along one objective
  *
  * @param <T>
  */

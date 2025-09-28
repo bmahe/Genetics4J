@@ -102,7 +102,8 @@ public class FitnessUtils {
 		final int clusterI = closestClusterIndex[i];
 
 		double silhouetteScore = 0.0d;
-		if (clusterToMembers.getOrDefault(clusterI, Set.of()).size() > 1) {
+		if (clusterToMembers.getOrDefault(clusterI, Set.of())
+				.size() > 1) {
 			final double ai = a_i(data, distances, clusterToMembers, clusterI, i);
 			final double bi = b_i(data, distances, clusterToMembers, numClusters, clusterI, i);
 
@@ -160,8 +161,7 @@ public class FitnessUtils {
 	}
 	// end::fitness[]
 
-	// Copy/pasted for the Clustering doc
-	// tag::fitness_with_sse[]
+	// Copy/pasted for the Clustering doc tag::fitness_with_sse[]
 	public final static Fitness<Double> computeFitnessWithSSE(final int numDataPoints, final double[][] data,
 			double[][] distances, final int numClusters) {
 		Validate.notNull(data);
