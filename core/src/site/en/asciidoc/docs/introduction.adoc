@@ -10,13 +10,6 @@
 
 == Introduction
 
-sourcedir: {module-basedir}/src/main/java
-
-outdir: {module-basedir}/target/site/en/docs
-
-imagesoutdir: {module-basedir}/target/site/en/docs
-
-
 Genetics4j uses a standard version of Genetic Algorithms. However many steps are highly configurable.
 
 Here is a diagram of the main flow:
