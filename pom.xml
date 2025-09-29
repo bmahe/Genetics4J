@@ -57,6 +57,7 @@
 		<maven.asciidoctorj.diagram.plantuml.version>1.2025.3</maven.asciidoctorj.diagram.plantuml.version>
 		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
 		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
+		<maven.central.publishing.maven.plugin.version>0.9.0</maven.central.publishing.maven.plugin.version>
 		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
 		<maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
 		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
@@ -450,7 +451,7 @@
 					</services>
 				</configuration>
 				<executions>
-					<!-- Default services a module can export-->
+					<!-- Default services a module can export -->
 					<execution>
 						<id>serviceloader-general</id>
 						<phase>compile</phase>
@@ -529,6 +530,16 @@
 						<phase>site</phase>
 					</execution>
 				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.sonatype.central</groupId>
+				<artifactId>central-publishing-maven-plugin</artifactId>
+				<version>${maven.central.publishing.maven.plugin.version}</version>
+				<extensions>true</extensions>
+				<configuration>
+					<publishingServerId>central</publishingServerId>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
@@ -671,14 +682,10 @@
 			<url>${website.url}</url>
 		</site>
 		<repository>
-			<id>gitlab-maven</id>
-			<url>
-				https://gitlab.com/api/v4/projects/${gitlab.project.id}/packages/maven</url>
+			<id>central</id>
 		</repository>
 		<snapshotRepository>
-			<id>gitlab-maven</id>
-			<url>
-				https://gitlab.com/api/v4/projects/${gitlab.project.id}/packages/maven</url>
+			<id>central</id>
 		</snapshotRepository>
 	</distributionManagement>
 
