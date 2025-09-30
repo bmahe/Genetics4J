@@ -64,6 +64,7 @@
 		<maven.failsafe.plugin.version>3.5.3</maven.failsafe.plugin.version>
 		<maven.findbugs.version>3.0.5</maven.findbugs.version>
 		<maven.git.id.plugin.version>4.9.10</maven.git.id.plugin.version>
+		<maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
 		<maven.install.plugin.version>3.1.4</maven.install.plugin.version>
 		<maven.jacoco.plugin.version>0.8.13</maven.jacoco.plugin.version>
 		<maven.jar.plugin.verison>3.4.2</maven.jar.plugin.verison>
@@ -538,6 +539,21 @@
 				<configuration>
 					<publishingServerId>central</publishingServerId>
 				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-gpg-plugin</artifactId>
+				<version>${maven.gpg.plugin.version}</version>
+				<executions>
+					<execution>
+						<id>sign-artifacts</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>sign</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
