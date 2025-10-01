@@ -256,7 +256,7 @@ release:
     - mkdir -p ~/.gnupg
     - echo "${MVN_GPG_SIGN_PRIV_KEY_B64}" | base64 -d > ~/.gnupg/private_key.asc
     - echo "${MVN_GPG_PASSP_B64}" | base64 -d > ~/.gnupg/passphrase.txt
-    - yes | gpg --pinentry-mode=loopback --batch --passphrase-fd ~/.gnupg/passphrase.txt --import ~/.gnupg/private_key.asc
+    - (yes | gpg --pinentry-mode=loopback --batch --passphrase-fd ~/.gnupg/passphrase.txt --import ~/.gnupg/private_key.asc) || true
     - export MAVEN_GPG_PASSPHRASE=`cat ~/.gnupg/passphrase.txt`
     - eval $(ssh-agent -s)
     - rm -rf ~/.ssh/*
