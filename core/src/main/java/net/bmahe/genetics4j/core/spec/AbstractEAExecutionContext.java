@@ -105,6 +105,9 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	/////////////////////////////////////////
 
+	/**
+	 * Default list of SelectionPolicyHandler
+	 */
 	@Value.Default
 	public List<SelectionPolicyHandler<T>> defaultSelectionPolicyHandlers() {
 		return Arrays.asList(new RandomSelectionPolicyHandler<T>(randomGenerator()),
@@ -147,6 +150,9 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	/////////////////////////////////////////
 
+	/**
+	 * Default list for MutationPolicyHandler
+	 */
 	@Value.Default
 	public List<MutationPolicyHandler<T>> defaultMutationPolicyHandlers() {
 		return Arrays.asList(new RandomMutationPolicyHandler<>(randomGenerator()),
@@ -187,6 +193,9 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	/////////////////////////////////////////
 
+	/**
+	 * Default list of ChromosomeMutationPolicyHandler
+	 */
 	@Value.Default
 	public List<ChromosomeMutationHandler<? extends Chromosome>> defaultChromosomeMutationPolicyHandlers() {
 		return Arrays.asList(new BitChromosomeRandomMutationHandler(randomGenerator()),
@@ -233,6 +242,9 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	/////////////////////////////////////////
 
+	/**
+	 * Default list of ReplacementStrategyHandler
+	 */
 	@Value.Default
 	public List<ReplacementStrategyHandler<T>> defaultReplacementStrategyHandlers() {
 		return List.of(new ElitismReplacementStrategyHandler<>(), new GenerationalReplacementStrategyHandler<>());
@@ -268,6 +280,9 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	/////////////////////////////////////////
 
+	/**
+	 * Default Random Generator
+	 */
 	@Value.Default
 	public RandomGenerator randomGenerator() {
 		return RandomGenerator.getDefault();

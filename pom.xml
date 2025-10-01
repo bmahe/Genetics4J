@@ -81,7 +81,7 @@
 		<maven.taglist.plugin>3.2.1</maven.taglist.plugin>
 		<maven.versions.plugin>2.18.0</maven.versions.plugin>
 		<umldoclet.version>2.2.2</umldoclet.version>
-		<pitest.plugin.version>1.20.2</pitest.plugin.version>
+		<pitest.plugin.version>1.20.3</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
 
 		<apache.commons.cli.version>1.10.0</apache.commons.cli.version>
@@ -112,11 +112,11 @@
 
 	<profiles>
 
-		<!-- Update once pitest supports java 22 -->
+		<!-- Update once pitest supports java 26 -->
 		<profile>
 			<id>pitest-java</id>
 			<activation>
-				<jdk>25</jdk>
+				<jdk>26</jdk>
 			</activation>
 			<properties>
 				<skipPITests>true</skipPITests>
@@ -285,6 +285,13 @@
 						<release>${java.version}</release>
 						<source>${java.version}</source>
 						<target>${java.version}</target>
+
+						<annotationProcessorPaths>
+							<path>
+								<groupId>org.immutables</groupId>
+								<artifactId>value</artifactId>
+							</path>
+						</annotationProcessorPaths>
 					</configuration>
 				</plugin>
 
