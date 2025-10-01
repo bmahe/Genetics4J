@@ -212,8 +212,9 @@ site:
   stage: package
   artifacts:
     paths:
-    - core/target
-    - target/staging
+      - core/target
+      - target/staging
+    expire_in: 1 week
   script:
     - ls -altrh core/target
     - ls -altrh core/target/pit-reports
@@ -236,7 +237,9 @@ pages:
     - mv target/staging/en public
   artifacts:
     paths:
-    - public
+      - public
+    expire_in: 1 week
+
   only:
     - master
 
