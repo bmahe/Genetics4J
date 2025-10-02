@@ -31,20 +31,7 @@ include::{sourcedir}/net/bmahe/genetics4j/samples/QuickStart.java[tags=quickstar
 
 == Dependencies
 
-Let's add the repository:
-
-[source,xml,indent=0]
-----
-<repositories>
-    <repository>
-        <id>gitlab-maven</id>
-        <url>https://gitlab.com/api/v4/projects/13863766/packages/maven</url>
-    </repository>
-</repositories>
-----
-
-
-Then the dependency on the _core_ module:
+Let's add a dependency on the _core_ module:
 [source,xml,indent=0,subs="verbatim,attributes"]
 ----
 <dependency>
