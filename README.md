@@ -9,7 +9,7 @@
 [![pipeline status](https://gitlab.com/bmahe/genetics4j/badges/master/pipeline.svg)](https://gitlab.com/bmahe/genetics4j/-/commits/master)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21+-orange.svg)](https://openjdk.java.net/)
-[![Maven Central](https://img.shields.io/badge/Maven%20Central-Available-green.svg)](https://search.maven.org/search?q=genetics4j)
+[![Maven Central](https://img.shields.io/maven-central/v/net.bmahe.genetics4j/core)]()
 
 [🚀 Quick Start](https://genetics4j.org/docs/quickstart.html) • [📖 Documentation](https://genetics4j.org) • [💡 Examples](https://genetics4j.org/samples/) • [🔧 API Docs](https://genetics4j.org/apidocs/index.html)
 
@@ -27,7 +27,7 @@ Genetics4j is a cutting-edge, high-performance Java 21 library that brings the p
 <dependency>
     <groupId>net.bmahe.genetics4j</groupId>
     <artifactId>core</artifactId>
-    <version>4.2</version>
+    <version>5.1</version>
 </dependency>
 ```
 
