@@ -79,7 +79,7 @@
 		<maven.site.plugin.version>3.21.0</maven.site.plugin.version>
 		<maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
 		<maven.taglist.plugin>3.2.1</maven.taglist.plugin>
-		<maven.versions.plugin>2.18.0</maven.versions.plugin>
+		<maven.versions.plugin>2.19.1</maven.versions.plugin>
 		<umldoclet.version>2.2.2</umldoclet.version>
 		<pitest.plugin.version>1.20.3</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
@@ -91,7 +91,7 @@
 		<apache.commons.lang.version>3.18.0</apache.commons.lang.version>
 		<apache.commons.math.version>3.6.1</apache.commons.math.version>
 		<apache.log4j.version>2.25.1</apache.log4j.version>
-		<immutables.version>2.11.3</immutables.version>
+		<immutables.version>2.11.6</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
 		<jocl.version>2.0.5</jocl.version>
 		<junit.version>5.13.4</junit.version>
