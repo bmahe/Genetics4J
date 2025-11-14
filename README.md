@@ -2,26 +2,24 @@
 
 # 🧬 Genetics4j
 
-**The Ultimate Java Library for Evolutionary Algorithms**
-
-*Unleash the power of evolution to solve complex optimization problems*
+A practical and modern Java library for evolutionary computation
 
 [![pipeline status](https://gitlab.com/bmahe/genetics4j/badges/master/pipeline.svg)](https://gitlab.com/bmahe/genetics4j/-/commits/master)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21+-orange.svg)](https://openjdk.java.net/)
 [![Maven Central](https://img.shields.io/maven-central/v/net.bmahe.genetics4j/core)]()
 
-[🚀 Quick Start](https://genetics4j.org/docs/quickstart.html) • [📖 Documentation](https://genetics4j.org) • [💡 Examples](https://genetics4j.org/samples/) • [🔧 API Docs](https://genetics4j.org/apidocs/index.html)
+[Quick Start](https://genetics4j.org/docs/quickstart.html) • [Documentation](https://genetics4j.org) • [Examples](https://genetics4j.org/samples/) • [API Docs](https://genetics4j.org/apidocs/index.html)
 
 </div>
 
 ---
 
-## 🌟 What is Genetics4j?
+## Overview
 
-Genetics4j is a cutting-edge, high-performance Java 21 library that brings the power of **evolutionary computation** to your applications. Whether you're solving complex optimization problems, evolving neural networks, or exploring multi-objective solutions, Genetics4j provides the modern tools you need with enterprise-grade quality and GPU acceleration.
+Genetics4j is a cutting-edge, high-performance Java library for evolutionary algorithms. It covers standard genetic algorithms, strongly typed genetic programming, multi-objective methods (NSGA-II, SPEA-II), NEAT neural networks, and GPU-backed workloads through OpenCL. Modules are independent, so you can pull in only the components required for a project.
 
-## ⚡ Quick Start
+## Quick Start
 
 ```xml
 <dependency>
@@ -69,126 +67,67 @@ var result = eaSystem.evolve();
 var bestSolution = result.bestGenotype();
 ```
 
-## 🎯 Key Features
+## Feature Highlights
 
-<table>
-<tr>
-<td width="50%">
+- Genetic algorithms with Bit, Int, Double, Float, and Tree chromosomes plus configurable selection, crossover, and mutation strategies
+- Strongly typed genetic programming with custom function sets and safe evaluation
+- Multi-objective optimization via NSGA-II and SPEA-II utilities for managing Pareto fronts
+- NEAT: feed-forward and recurrent executors, innovation tracking, speciation, and NEAT-specific operators
+- GPU module that exposes JOCL/OpenCL helpers for offloading compute-intensive evaluations
+- Extras module with listeners, CSV logging, and ready-made evolution monitors
 
-### 🧬 **Genetic Algorithms**
-Classic GA with multiple chromosome types:
-- BitChromosome for binary problems
-- IntChromosome for permutation problems
-- DoubleChromosome for real-valued optimization
-
-### 🌳 **Genetic Programming**
-Strongly-typed GP with tree evolution:
-- Custom function sets
-- Type-safe operations
-- Automatic code generation
-
-### 🎯 **Multi-Objective Optimization**
-Advanced algorithms for complex trade-offs:
-- **NSGA-II** - Non-dominated Sorting
-- **SPEA-II** - Strength Pareto Evolution
-
-</td>
-<td width="50%">
-
-### 🧠 **NEAT Neural Networks**
-NeuroEvolution of Augmenting Topologies:
-- Evolving network topology
-- Automatic complexity growth
-- Speciation for diversity
-
-### 🚀 **GPU Acceleration**
-Harness parallel computing power:
-- **OpenCL** integration
-- Multi-GPU support
-- 10x+ performance gains
-
-### 🛠️ **Enterprise Ready**
-Production-quality features:
-- Thread-safe immutable design
-- Comprehensive testing (mutation testing!)
-- Modular architecture
-
-</td>
-</tr>
-</table>
-
-
-## 📚 Documentation Hub
+## Documentation Hub
 
 | Resource | Description |
 |----------|-------------|
-| [🚀 **Quick Start Guide**](https://genetics4j.org/docs/quickstart.html) | Get running in 5 minutes |
-| [📖 **User Manual**](https://genetics4j.org) | Complete documentation |
-| [🔧 **API Reference**](https://genetics4j.org/apidocs/index.html) | Detailed Javadocs |
-| [💡 **Examples Gallery**](https://genetics4j.org/samples/) | Real-world implementations |
-| [📊 **Performance Reports**](https://genetics4j.org/gitlog.html) | Test coverage & benchmarks |
+| [Quick Start Guide](https://genetics4j.org/docs/quickstart.html) | Minimal setup instructions |
+| [User Manual](https://genetics4j.org) | Full documentation site |
+| [API Reference](https://genetics4j.org/apidocs/index.html) | Generated Javadoc |
+| [Examples Gallery](https://genetics4j.org/samples/) | End-to-end walkthroughs |
+| [Reports](https://genetics4j.org/gitlog.html) | Build, coverage, and benchmark history |
 
-### 🎯 Featured Examples
+### Selected Examples
 
-- **[🔍 Smart Clustering](https://genetics4j.org/samples/docs/clustering.html)** - Compare different clustering approaches using evolutionary algorithms
-- **[🎲 GPU based Mixture Models](https://genetics4j.org/samples/docs/mixture_models_on_gpu.html)** - Accelerated clustering with mixture models
-- **[🎯 Fitness Sharing](https://genetics4j.org/samples/docs/fitness_sharing.html)** - Maintain diversity and escape local optima
-- **[🧠 Implementing XOR with NEAT](https://genetics4j.org/samples/docs/neat_xor.html)** - Implement a XOR gate with NeuroEvolution of Augmenting Topologies (_NEAT_)
-- **[🎨 Evolutionary Painting with GPUs](https://genetics4j.org/samples/docs/evolutionary_painting.html)** - Generate stunning artwork using genetic algorithms accelerated by GPU computation
+- [Smart Clustering](https://genetics4j.org/samples/docs/clustering.html) — comparing clustering strategies
+- [GPU Mixture Models](https://genetics4j.org/samples/docs/mixture_models_on_gpu.html) — GPU-assisted EM variants
+- [Fitness Sharing](https://genetics4j.org/samples/docs/fitness_sharing.html) — diversity preservation
+- [NEAT XOR](https://genetics4j.org/samples/docs/neat_xor.html) — classic NEAT tutorial example
+- [Evolutionary Painting](https://genetics4j.org/samples/docs/evolutionary_painting.html) — artistic workloads on GPUs
 
-## 🏗️ Architecture
+## Architecture
 
-Genetics4j follows a **modular design** with 7 specialized modules:
+Genetics4j ships as a Maven multi-module project:
 
 ```
-🏛️ genetics4j/
-├── 🧬 core/          # Foundation: chromosomes, selection, operators
-├── 🌳 gp/            # Genetic Programming with strong typing
-├── 🎯 moo/           # Multi-Objective: NSGA-II, SPEA-II
-├── 🧠 neat/          # NeuroEvolution of Augmenting Topologies (NEAT)
-├── 🚀 gpu/           # OpenCL/JOCL GPU acceleration
-├── 🛠️ extras/        # Utilities: CSV logging, listeners
-└── 💡 samples/       # Real-world example implementations
+genetics4j/
+├── core/     # Chromosomes, operators, EASystem
+├── gp/       # Strongly typed tree GP
+├── moo/      # Multi-objective algorithms
+├── neat/     # NEAT data structures and evaluators
+├── gpu/      # JOCL/OpenCL helpers and kernels
+├── extras/   # CSV logging, listeners, utilities
+└── samples/  # Example applications and walkthroughs
 ```
 
-## 🤝 Community & Contributing
+Each module can be built independently with `mvn test -pl <module>` or combined through the root POM.
 
-<div align="center">
+## Contributing
 
-### 💪 Join the Evolution!
+- [Open an issue](https://gitlab.com/bmahe/genetics4j/-/issues) for bug reports or feature requests
+- Fork the project and create a topic branch (`git checkout -b feature/my-change`)
+- Add tests alongside code changes and run `mvn test`
+- Submit a merge request with a short description of the motivation and approach
 
-We welcome contributions from the community. Whether you're fixing bugs, adding features, or improving documentation, your help makes Genetics4j better for everyone.
+## Communication
 
-[![GitLab Issues](https://img.shields.io/gitlab/issues/open-raw/bmahe/genetics4j.svg)](https://gitlab.com/bmahe/genetics4j/-/issues)
-[![MRs Welcome](https://img.shields.io/badge/MRs-welcome-brightgreen.svg)](https://gitlab.com/bmahe/genetics4j/-/merge_requests)
+- Documentation: [genetics4j.org](https://genetics4j.org)
+- Issue tracker: [GitLab Issues](https://gitlab.com/bmahe/genetics4j/-/issues)
+- Merge requests: [GitLab MRs](https://gitlab.com/bmahe/genetics4j/-/merge_requests)
 
-</div>
+## License
 
-### 🎯 How to Contribute
-
-1. **🍴 Fork** the repository
-2. **🌿 Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **✨ Commit** your changes (`git commit -m 'Add some amazing feature'`)
-4. **🚀 Push** to the branch (`git push origin feature/amazing-feature`)
-5. **📝 Open** a Pull Request
-
-### 💬 Get Help & Connect
-
-- 🐛 **Bug Reports**: [Open an issue](https://gitlab.com/bmahe/genetics4j/-/issues)
-- 💡 **Feature Requests**: [Suggest enhancements](https://gitlab.com/bmahe/genetics4j/-/issues)
-- 📧 **Questions**: Check our [documentation](https://genetics4j.org) first
-- 🌐 **Website**: [genetics4j.org](https://genetics4j.org)
-
-## 📄 License
-
-**Apache License 2.0** - feel free to use Genetics4j in commercial and open-source projects!
+Apache License 2.0. See [LICENSE](LICENSE) for details.
 
 ---
 
-<div align="center">
-
-**⭐ Star us on GitLab if Genetics4j helps your project!**
-
-*Built with ❤️ for the evolutionary computation community*
-
-</div>
+If Genetics4j is useful in your work, consider starring the repository or sharing examples built with it. Feedback from real-world usage directly drives the roadmap.
