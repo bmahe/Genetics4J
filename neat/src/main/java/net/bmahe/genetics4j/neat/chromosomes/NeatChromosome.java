@@ -107,6 +107,7 @@ import net.bmahe.genetics4j.neat.Connection;
  * 
  * @see Connection
  * @see FeedForwardNetwork
+ * @see net.bmahe.genetics4j.neat.RecurrentNetwork
  * @see InnovationManager
  * @see net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec
  */

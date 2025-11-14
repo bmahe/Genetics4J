@@ -17,7 +17,8 @@ import org.apache.logging.log4j.Logger;
  * <p>FeedForwardNetwork provides a computational engine for executing neural networks evolved by the NEAT algorithm. It
  * takes a network topology defined by connections and nodes, organizes them into computational layers, and provides
  * efficient forward propagation for fitness evaluation. The network supports arbitrary topologies with variable numbers
- * of hidden layers and connections.
+ * of hidden layers and connections, as long as the resulting graph remains acyclic. For chromosomes that contain
+ * recurrent connections, use {@link RecurrentNetwork}.
  * 
  * <p>Key features:
  * <ul>

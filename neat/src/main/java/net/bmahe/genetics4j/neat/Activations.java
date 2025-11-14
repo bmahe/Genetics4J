@@ -75,6 +75,7 @@ import java.util.function.Function;
  * </ul>
  * 
  * @see FeedForwardNetwork
+ * @see RecurrentNetwork
  * @see NeatChromosome
  * @see Function
  */
