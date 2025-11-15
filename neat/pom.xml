@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
@@ -15,7 +14,7 @@
 	<packaging>jar</packaging>
 
 	<name>Neural Networks through Augmenting Topologies (NEAT)</name>
-	<description>Library for supporting and implementing NEAT </description>
+	<description>Library for supporting and implementing NEAT</description>
 
 	<dependencies>
 		<dependency>
@@ -76,9 +75,7 @@
 				<artifactId>serviceloader-maven-plugin</artifactId>
 				<configuration>
 					<services>
-						<param>
-							net.bmahe.genetics4j.neat.combination.parentcompare.ParentComparisonHandler
-						</param>
+						<param>net.bmahe.genetics4j.neat.combination.parentcompare.ParentComparisonHandler</param>
 					</services>
 				</configuration>
 			</plugin>

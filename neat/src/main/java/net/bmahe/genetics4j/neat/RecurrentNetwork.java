@@ -23,155 +23,157 @@ import org.apache.logging.log4j.Logger;
  */
 public class RecurrentNetwork {
 
-    public static final Logger logger = LogManager.getLogger(RecurrentNetwork.class);
+	public static final Logger logger = LogManager.getLogger(RecurrentNetwork.class);
 
-    /** Default maximum number of recurrent iterations. */
-    public static final int DEFAULT_MAX_ITERATIONS = 12;
+	/** Default maximum number of recurrent iterations. */
+	public static final int DEFAULT_MAX_ITERATIONS = 12;
 
-    /** Default convergence threshold applied to node deltas between iterations. */
-    public static final float DEFAULT_CONVERGENCE_THRESHOLD = 1e-3f;
+	/** Default convergence threshold applied to node deltas between iterations. */
+	public static final float DEFAULT_CONVERGENCE_THRESHOLD = 1e-3f;
 
-    /** Default value assigned to non-input nodes before the first iteration. */
-    public static final float DEFAULT_INITIAL_STATE_VALUE = 0.0f;
+	/** Default value assigned to non-input nodes before the first iteration. */
+	public static final float DEFAULT_INITIAL_STATE_VALUE = 0.0f;
 
-    private final Set<Integer> inputNodeIndices;
-    private final Set<Integer> outputNodeIndices;
-    private final List<Connection> connections;
+	private final Set<Integer> inputNodeIndices;
+	private final Set<Integer> outputNodeIndices;
+	private final List<Connection> connections;
 
-    private final Map<Integer, Set<Connection>> backwardConnections;
-    private final List<Integer> evaluatedNodeIndices;
-    private final Set<Integer> allNodeIndices;
+	private final Map<Integer, Set<Connection>> backwardConnections;
+	private final List<Integer> evaluatedNodeIndices;
+	private final Set<Integer> allNodeIndices;
 
-    private final Function<Float, Float> activationFunction;
-    private final int maxIterations;
-    private final float convergenceThreshold;
-    private final float initialStateValue;
-    private final Map<Integer, Float> nodeState;
+	private final Function<Float, Float> activationFunction;
+	private final int maxIterations;
+	private final float convergenceThreshold;
+	private final float initialStateValue;
+	private final Map<Integer, Float> nodeState;
 
-    public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
-            final List<Connection> _connections, final Function<Float, Float> _activationFunction) {
-        this(_inputNodeIndices,
-                _outputNodeIndices,
-                _connections,
-                _activationFunction,
-                DEFAULT_MAX_ITERATIONS,
-                DEFAULT_CONVERGENCE_THRESHOLD,
-                DEFAULT_INITIAL_STATE_VALUE);
-    }
+	public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
+			final List<Connection> _connections, final Function<Float, Float> _activationFunction) {
+		this(_inputNodeIndices,
+				_outputNodeIndices,
+				_connections,
+				_activationFunction,
+				DEFAULT_MAX_ITERATIONS,
+				DEFAULT_CONVERGENCE_THRESHOLD,
+				DEFAULT_INITIAL_STATE_VALUE);
+	}
 
-    public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
-            final List<Connection> _connections, final Function<Float, Float> _activationFunction,
-            final int _maxIterations, final float _convergenceThreshold, final float _initialStateValue) {
-        Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
-        Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
-        Validate.notNull(_connections);
-        Validate.notNull(_activationFunction);
-        Validate.isTrue(_maxIterations > 0, "maxIterations must be strictly positive");
-        Validate.isTrue(_convergenceThreshold >= 0.0f, "convergenceThreshold must be non-negative");
+	public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
+			final List<Connection> _connections, final Function<Float, Float> _activationFunction,
+			final int _maxIterations, final float _convergenceThreshold, final float _initialStateValue) {
+		Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
+		Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
+		Validate.notNull(_connections);
+		Validate.notNull(_activationFunction);
+		Validate.isTrue(_maxIterations > 0, "maxIterations must be strictly positive");
+		Validate.isTrue(_convergenceThreshold >= 0.0f, "convergenceThreshold must be non-negative");
 
-        this.inputNodeIndices = Collections.unmodifiableSet(new HashSet<>(_inputNodeIndices));
-        this.outputNodeIndices = Collections.unmodifiableSet(new HashSet<>(_outputNodeIndices));
-        this.connections = Collections.unmodifiableList(new ArrayList<>(_connections));
-        this.activationFunction = _activationFunction;
-        this.maxIterations = _maxIterations;
-        this.convergenceThreshold = _convergenceThreshold;
-        this.initialStateValue = _initialStateValue;
+		this.inputNodeIndices = Collections.unmodifiableSet(new HashSet<>(_inputNodeIndices));
+		this.outputNodeIndices = Collections.unmodifiableSet(new HashSet<>(_outputNodeIndices));
+		this.connections = Collections.unmodifiableList(new ArrayList<>(_connections));
+		this.activationFunction = _activationFunction;
+		this.maxIterations = _maxIterations;
+		this.convergenceThreshold = _convergenceThreshold;
+		this.initialStateValue = _initialStateValue;
 
-        final Map<Integer, Set<Connection>> backward = NeatUtils.computeBackwardConnections(this.connections);
-        this.backwardConnections = Collections.unmodifiableMap(backward);
+		final Map<Integer, Set<Connection>> backward = NeatUtils.computeBackwardConnections(this.connections);
+		this.backwardConnections = Collections.unmodifiableMap(backward);
 
-        final Set<Integer> allNodes = new HashSet<>(this.inputNodeIndices);
-        allNodes.addAll(this.outputNodeIndices);
-        for (final Connection connection : this.connections) {
-            allNodes.add(connection.fromNodeIndex());
-            allNodes.add(connection.toNodeIndex());
-        }
+		final Set<Integer> allNodes = new HashSet<>(this.inputNodeIndices);
+		allNodes.addAll(this.outputNodeIndices);
+		for (final Connection connection : this.connections) {
+			allNodes.add(connection.fromNodeIndex());
+			allNodes.add(connection.toNodeIndex());
+		}
 
-        this.allNodeIndices = Collections.unmodifiableSet(allNodes);
-        this.evaluatedNodeIndices = Collections.unmodifiableList(this.allNodeIndices.stream()
-                .filter(nodeIndex -> this.inputNodeIndices.contains(nodeIndex) == false)
-                .sorted()
-                .toList());
-        this.nodeState = new HashMap<>();
-        resetState();
-    }
+		this.allNodeIndices = Collections.unmodifiableSet(allNodes);
+		this.evaluatedNodeIndices = Collections.unmodifiableList(this.allNodeIndices.stream()
+				.filter(nodeIndex -> this.inputNodeIndices.contains(nodeIndex) == false)
+				.sorted()
+				.toList());
+		this.nodeState = new HashMap<>();
+		resetState();
+	}
 
-    public Map<Integer, Float> compute(final Map<Integer, Float> inputValues) {
-        resetState();
-        return step(inputValues);
-    }
+	public Map<Integer, Float> compute(final Map<Integer, Float> inputValues) {
+		resetState();
+		return step(inputValues);
+	}
 
-    public Map<Integer, Float> step(final Map<Integer, Float> inputValues) {
-        Validate.notNull(inputValues);
-        Validate.isTrue(inputValues.size() == inputNodeIndices.size(),
-                "Missing input values: expected %d entries but found %d", inputNodeIndices.size(), inputValues.size());
+	public Map<Integer, Float> step(final Map<Integer, Float> inputValues) {
+		Validate.notNull(inputValues);
+		Validate.isTrue(inputValues.size() == inputNodeIndices.size(),
+				"Missing input values: expected %d entries but found %d",
+				inputNodeIndices.size(),
+				inputValues.size());
 
-        for (final Integer inputNodeIndex : inputNodeIndices) {
-            if (inputValues.containsKey(inputNodeIndex) == false) {
-                throw new IllegalArgumentException("Input vector missing values for input node " + inputNodeIndex);
-            }
-        }
+		for (final Integer inputNodeIndex : inputNodeIndices) {
+			if (inputValues.containsKey(inputNodeIndex) == false) {
+				throw new IllegalArgumentException("Input vector missing values for input node " + inputNodeIndex);
+			}
+		}
 
-        final Map<Integer, Float> previousValues = new HashMap<>(nodeState);
-        for (final Integer inputNodeIndex : inputNodeIndices) {
-            previousValues.put(inputNodeIndex, inputValues.get(inputNodeIndex));
-        }
+		final Map<Integer, Float> previousValues = new HashMap<>(nodeState);
+		for (final Integer inputNodeIndex : inputNodeIndices) {
+			previousValues.put(inputNodeIndex, inputValues.get(inputNodeIndex));
+		}
 
-        Map<Integer, Float> currentValues = previousValues;
+		Map<Integer, Float> currentValues = previousValues;
 
-        for (int iteration = 0; iteration < maxIterations; iteration++) {
-            final Map<Integer, Float> nextValues = new HashMap<>(currentValues);
+		for (int iteration = 0; iteration < maxIterations; iteration++) {
+			final Map<Integer, Float> nextValues = new HashMap<>(currentValues);
 
-            float maxDelta = 0.0f;
-            for (final Integer nodeIndex : evaluatedNodeIndices) {
-                final Set<Connection> incomingConnections = backwardConnections.getOrDefault(nodeIndex, Set.of());
+			float maxDelta = 0.0f;
+			for (final Integer nodeIndex : evaluatedNodeIndices) {
+				final Set<Connection> incomingConnections = backwardConnections.getOrDefault(nodeIndex, Set.of());
 
-                float sum = 0.0f;
-                for (final Connection incomingConnection : incomingConnections) {
-                    final float weight = incomingConnection.weight();
-                    final float incomingValue = currentValues
-                            .getOrDefault(incomingConnection.fromNodeIndex(), initialStateValue);
-                    sum += weight * incomingValue;
-                }
+				float sum = 0.0f;
+				for (final Connection incomingConnection : incomingConnections) {
+					final float weight = incomingConnection.weight();
+					final float incomingValue = currentValues.getOrDefault(incomingConnection.fromNodeIndex(),
+							initialStateValue);
+					sum += weight * incomingValue;
+				}
 
-                final float newValue = activationFunction.apply(sum);
-                final float previousValue = currentValues.getOrDefault(nodeIndex, initialStateValue);
-                nextValues.put(nodeIndex, newValue);
-                final float delta = Math.abs(newValue - previousValue);
-                if (delta > maxDelta) {
-                    maxDelta = delta;
-                }
-            }
+				final float newValue = activationFunction.apply(sum);
+				final float previousValue = currentValues.getOrDefault(nodeIndex, initialStateValue);
+				nextValues.put(nodeIndex, newValue);
+				final float delta = Math.abs(newValue - previousValue);
+				if (delta > maxDelta) {
+					maxDelta = delta;
+				}
+			}
 
-            currentValues = nextValues;
+			currentValues = nextValues;
 
-            if (maxDelta <= convergenceThreshold) {
-                break;
-            }
-        }
+			if (maxDelta <= convergenceThreshold) {
+				break;
+			}
+		}
 
-        nodeState.clear();
-        nodeState.putAll(currentValues);
+		nodeState.clear();
+		nodeState.putAll(currentValues);
 
-        return buildOutputValues(currentValues);
-    }
+		return buildOutputValues(currentValues);
+	}
 
-    public void resetState() {
-        nodeState.clear();
-        for (final Integer nodeIndex : allNodeIndices) {
-            nodeState.put(nodeIndex, initialStateValue);
-        }
-    }
+	public void resetState() {
+		nodeState.clear();
+		for (final Integer nodeIndex : allNodeIndices) {
+			nodeState.put(nodeIndex, initialStateValue);
+		}
+	}
 
-    private Map<Integer, Float> buildOutputValues(final Map<Integer, Float> nodeValues) {
-        final Map<Integer, Float> outputValues = new HashMap<>();
-        for (final Integer outputNodeIndex : outputNodeIndices) {
-            final Float value = nodeValues.get(outputNodeIndex);
-            if (value == null) {
-                throw new IllegalArgumentException("Missing output value for node " + outputNodeIndex);
-            }
-            outputValues.put(outputNodeIndex, value);
-        }
-        return outputValues;
-    }
+	private Map<Integer, Float> buildOutputValues(final Map<Integer, Float> nodeValues) {
+		final Map<Integer, Float> outputValues = new HashMap<>();
+		for (final Integer outputNodeIndex : outputNodeIndices) {
+			final Float value = nodeValues.get(outputNodeIndex);
+			if (value == null) {
+				throw new IllegalArgumentException("Missing output value for node " + outputNodeIndex);
+			}
+			outputValues.put(outputNodeIndex, value);
+		}
+		return outputValues;
+	}
 }
