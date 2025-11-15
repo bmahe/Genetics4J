@@ -31,10 +31,12 @@ public class DeleteConnectionPolicyHandlerTest {
 		final var mutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 
 		assertThrows(NullPointerException.class, () -> randomMutationPolicyHandler.canHandle(null, null));
-		assertThrows(NullPointerException.class,
-				() -> randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
-		assertThrows(NullPointerException.class,
-				() -> randomMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+		assertThrows(
+				NullPointerException.class,
+					() -> randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> randomMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, DeleteConnection.of(0.2)));
 	}
@@ -51,10 +53,11 @@ public class DeleteConnectionPolicyHandlerTest {
 		final DeleteConnectionPolicyHandler<Integer> deleteConnectionPolicyHandler = new DeleteConnectionPolicyHandler<>(
 				randomGenerator);
 
-		final var mutator = deleteConnectionPolicyHandler.createMutator(mockEaExecutionContext,
-				mockEaConfiguration,
-				mockMutationPolicyHandlerResolver,
-				DeleteConnection.of(0.2));
+		final var mutator = deleteConnectionPolicyHandler.createMutator(
+				mockEaExecutionContext,
+					mockEaConfiguration,
+					mockMutationPolicyHandlerResolver,
+					DeleteConnection.of(0.2));
 		assertNotNull(mutator);
 	}
 }

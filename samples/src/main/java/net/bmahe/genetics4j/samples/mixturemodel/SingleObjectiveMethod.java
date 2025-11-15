@@ -48,7 +48,8 @@ public class SingleObjectiveMethod {
 	private final String baseDir;
 	private final int maxGenerations;
 
-	public SingleObjectiveMethod(final int _distributionNumParameters, final String _baseDir,
+	public SingleObjectiveMethod(final int _distributionNumParameters,
+			final String _baseDir,
 			final int _maxGenerations) {
 
 		this.distributionNumParameters = _distributionNumParameters;
@@ -115,13 +116,17 @@ public class SingleObjectiveMethod {
 		eaConfigurationBuilder
 				.chromosomeSpecs(DoubleChromosomeSpec.of(distributionNumParameters * maxPossibleDistributions, 0, 30))
 				.parentSelectionPolicy(Tournament.of(2))
-				.combinationPolicy(MultiCombinations.of(SinglePointArithmetic.of(0.9),
-						SinglePointCrossover.build(),
-						MultiPointCrossover.of(2),
-						MultiPointArithmetic.of(2, 0.9)))
-				.mutationPolicies(MultiMutations.of(RandomMutation.of(0.40),
-						CreepMutation.of(0.40, NormalDistribution.of(0.0, 2)),
-						SwapMutation.of(0.30, 5, false)))
+				.combinationPolicy(
+						MultiCombinations.of(
+								SinglePointArithmetic.of(0.9),
+									SinglePointCrossover.build(),
+									MultiPointCrossover.of(2),
+									MultiPointArithmetic.of(2, 0.9)))
+				.mutationPolicies(
+						MultiMutations.of(
+								RandomMutation.of(0.40),
+									CreepMutation.of(0.40, NormalDistribution.of(0.0, 2)),
+									SwapMutation.of(0.30, 5, false)))
 				.fitness(fitnessCPU(maxPossibleDistributions, samples))
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
 
@@ -133,9 +138,11 @@ public class SingleObjectiveMethod {
 		// end::som_config[]
 
 		// tag::som_eaexeccontext[]
-		final var csvEvolutionListener = CSVEvolutionListener.<Double, Void>of(baseDir + "mixturemodel-so-cpu.csv",
-				List.of(ColumnExtractor.of("generation", e -> e.generation()),
-						ColumnExtractor.of("fitness", e -> e.fitness())));
+		final var csvEvolutionListener = CSVEvolutionListener.<Double, Void>of(
+				baseDir + "mixturemodel-so-cpu.csv",
+					List.of(
+							ColumnExtractor.of("generation", e -> e.generation()),
+								ColumnExtractor.of("fitness", e -> e.fitness())));
 
 		final var eaExecutionContextBuilder = EAExecutionContexts.<Double>standard();
 		eaExecutionContextBuilder.populationSize(250)
@@ -154,9 +161,7 @@ public class SingleObjectiveMethod {
 		final int[] assignedClusters = ClusteringUtils
 				.assignClustersDoubleChromosome(distributionNumParameters, samples, evolutionResult.bestGenotype());
 		final Set<Integer> uniqueAssigned = new HashSet<>();
-		uniqueAssigned.addAll(IntStream.of(assignedClusters)
-				.boxed()
-				.toList());
+		uniqueAssigned.addAll(IntStream.of(assignedClusters).boxed().toList());
 
 		ClusteringUtils
 				.persistClusters(x, y, assignedClusters, baseDir + "assigned-so-" + uniqueAssigned.size() + ".csv");

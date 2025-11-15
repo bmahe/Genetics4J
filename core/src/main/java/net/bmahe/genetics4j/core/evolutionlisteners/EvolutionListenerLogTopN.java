@@ -82,8 +82,11 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 	 * @throws NullPointerException     if _logger is null
 	 * @throws IllegalArgumentException if _topN <= 0 or _skipN < 0
 	 */
-	public EvolutionListenerLogTopN(final Logger _logger, final int _topN, final int _skipN,
-			final Comparator<T> _userComparator, final Function<Genotype, String> _prettyPrinter) {
+	public EvolutionListenerLogTopN(final Logger _logger,
+			final int _topN,
+			final int _skipN,
+			final Comparator<T> _userComparator,
+			final Function<Genotype, String> _prettyPrinter) {
 		Objects.requireNonNull(_logger);
 		Validate.isTrue(_topN > 0);
 		Validate.isTrue(_skipN >= 0);
@@ -171,8 +174,11 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 				.boxed()
 				.sorted((a, b) -> comparator.compare(fitness.get(a), fitness.get(b)))
 				.limit(topN)
-				.forEach((index) -> logger
-						.info("  Fitness: {} -> {}", fitness.get(index), this.prettyPrinter.apply(population.get(index))));
+				.forEach(
+						(index) -> logger.info(
+								"  Fitness: {} -> {}",
+									fitness.get(index),
+									this.prettyPrinter.apply(population.get(index))));
 
 	}
 }

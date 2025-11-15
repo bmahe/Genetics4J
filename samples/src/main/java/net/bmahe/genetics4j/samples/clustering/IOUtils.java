@@ -31,8 +31,7 @@ public class IOUtils {
 
 		Iterable<CSVRecord> records;
 		try {
-			records = CSVFormat.DEFAULT.withFirstRecordAsHeader()
-					.parse(in);
+			records = CSVFormat.DEFAULT.withFirstRecordAsHeader().parse(in);
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}

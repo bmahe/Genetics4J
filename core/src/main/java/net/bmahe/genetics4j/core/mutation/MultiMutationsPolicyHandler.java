@@ -35,9 +35,7 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 
 		final MultiMutations multiMutations = (MultiMutations) mutationPolicy;
 
-		return multiMutations.mutationPolicies()
-				.stream()
-				.allMatch((mp) -> mutationPolicyHandlerResolver.canHandle(mp));
+		return multiMutations.mutationPolicies().stream().allMatch((mp) -> mutationPolicyHandlerResolver.canHandle(mp));
 	}
 
 	@Override
@@ -52,16 +50,13 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 
 		final MultiMutations multiMutations = (MultiMutations) mutationPolicy;
 
-		final List<Mutator> mutators = multiMutations.mutationPolicies()
-				.stream()
-				.map((mp) -> {
+		final List<Mutator> mutators = multiMutations.mutationPolicies().stream().map((mp) -> {
 
-					final MutationPolicyHandler<T> mutationPolicyHandler = mutationPolicyHandlerResolver.resolve(mp);
+			final MutationPolicyHandler<T> mutationPolicyHandler = mutationPolicyHandlerResolver.resolve(mp);
 
-					return mutationPolicyHandler
-							.createMutator(eaExecutionContext, eaConfiguration, mutationPolicyHandlerResolver, mp);
-				})
-				.collect(Collectors.toList());
+			return mutationPolicyHandler
+					.createMutator(eaExecutionContext, eaConfiguration, mutationPolicyHandlerResolver, mp);
+		}).collect(Collectors.toList());
 
 		return new Mutator() {
 
@@ -72,8 +67,7 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 
 				final int selectedMutatorIndex = randomGenerator.nextInt(mutators.size());
 
-				return mutators.get(selectedMutatorIndex)
-						.mutate(generation, original);
+				return mutators.get(selectedMutatorIndex).mutate(generation, original);
 			}
 		};
 	}

@@ -33,16 +33,18 @@ public class FloatChromosomeRandomMutationHandlerTest {
 	public void canHandleNullMutationSpec() {
 		final var floatChromosomeRandomMutationHandler = new FloatChromosomeRandomMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> floatChromosomeRandomMutationHandler.canHandle(null, ImmutableFloatChromosomeSpec.of(10, 0, 5)));
+		assertThrows(
+				NullPointerException.class,
+					() -> floatChromosomeRandomMutationHandler.canHandle(null, ImmutableFloatChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
 	public void canHandleNullChromosomeSpec() {
 		final var floatChromosomeRandomMutationHandler = new FloatChromosomeRandomMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> floatChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> floatChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
 	}
 
 	@Test

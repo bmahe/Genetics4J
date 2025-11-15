@@ -150,12 +150,8 @@ public class PopulationIteratorTest {
 
 		assertEquals(testPopulation.size(), iteratedIndividuals.size());
 		for (int i = 0; i < testPopulation.size(); i++) {
-			assertEquals(testGenotypes.get(i),
-					iteratedIndividuals.get(i)
-							.genotype());
-			assertEquals(testFitnesses.get(i),
-					iteratedIndividuals.get(i)
-							.fitness());
+			assertEquals(testGenotypes.get(i), iteratedIndividuals.get(i).genotype());
+			assertEquals(testFitnesses.get(i), iteratedIndividuals.get(i).fitness());
 		}
 	}
 
@@ -170,12 +166,8 @@ public class PopulationIteratorTest {
 
 		assertEquals(testPopulation.size(), iteratedIndividuals.size());
 		for (int i = 0; i < testPopulation.size(); i++) {
-			assertEquals(testGenotypes.get(i),
-					iteratedIndividuals.get(i)
-							.genotype());
-			assertEquals(testFitnesses.get(i),
-					iteratedIndividuals.get(i)
-							.fitness());
+			assertEquals(testGenotypes.get(i), iteratedIndividuals.get(i).genotype());
+			assertEquals(testFitnesses.get(i), iteratedIndividuals.get(i).fitness());
 		}
 	}
 
@@ -276,12 +268,8 @@ public class PopulationIteratorTest {
 
 		assertEquals(testPopulation.size(), collected.size());
 		for (int i = 0; i < testPopulation.size(); i++) {
-			assertEquals(testGenotypes.get(i),
-					collected.get(i)
-							.genotype());
-			assertEquals(testFitnesses.get(i),
-					collected.get(i)
-							.fitness());
+			assertEquals(testGenotypes.get(i), collected.get(i).genotype());
+			assertEquals(testFitnesses.get(i), collected.get(i).fitness());
 		}
 	}
 }

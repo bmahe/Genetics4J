@@ -47,11 +47,9 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 			final Class returnedType = operation.returnedType();
 
 			returnedTypeIndex.computeIfAbsent(returnedType, k -> new ArrayList<>());
-			returnedTypeIndex.get(returnedType)
-					.add(node);
+			returnedTypeIndex.get(returnedType).add(node);
 
-			if (node.getChildren() != null && node.getChildren()
-					.isEmpty() == false) {
+			if (node.getChildren() != null && node.getChildren().isEmpty() == false) {
 				nodes.addAll(node.getChildren());
 			}
 		}
@@ -73,9 +71,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 		final List<TreeNode<Operation<?>>> children = root.getChildren();
 
 		final List<TreeNode<Operation<?>>> copiedChildren = children == null ? null
-				: children.stream()
-						.map(child -> copyAndReplace(child, replaced, replacement))
-						.collect(Collectors.toList());
+				: children.stream().map(child -> copyAndReplace(child, replaced, replacement)).collect(Collectors.toList());
 
 		final TreeNode<Operation<?>> copy = new TreeNode<>(data);
 		if (children.isEmpty() == false) {
@@ -97,10 +93,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 		Validate.notNull(returnedTypeToNodeB);
 
 		final int targetClassIndex = randomGenerator.nextInt(acceptableClasses.size());
-		final Class targetClass = acceptableClasses.stream()
-				.skip(targetClassIndex)
-				.findFirst()
-				.get();
+		final Class targetClass = acceptableClasses.stream().skip(targetClassIndex).findFirst().get();
 
 		final List<TreeNode<Operation<?>>> candidateReplacedNodes = returnedTypeToNodeA.get(targetClass);
 		final TreeNode<Operation<?>> replacedNode = candidateReplacedNodes
@@ -121,13 +114,13 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 		Validate.notNull(chromosome2);
 
 		if (chromosome1 instanceof TreeChromosome<?> == false) {
-			throw new IllegalArgumentException("This mutator does not support chromosome of type " + chromosome1.getClass()
-					.getSimpleName());
+			throw new IllegalArgumentException(
+					"This mutator does not support chromosome of type " + chromosome1.getClass().getSimpleName());
 		}
 
 		if (chromosome2 instanceof TreeChromosome<?> == false) {
-			throw new IllegalArgumentException("This mutator does not support chromosome of type " + chromosome2.getClass()
-					.getSimpleName());
+			throw new IllegalArgumentException(
+					"This mutator does not support chromosome of type " + chromosome2.getClass().getSimpleName());
 		}
 
 		if (chromosome1 == chromosome2) {
@@ -150,18 +143,20 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 
 		if (acceptableClasses.isEmpty() == false) {
 
-			final TreeNode<Operation<?>> child1 = mix(root1,
-					root2,
-					acceptableClasses,
-					returnedTypeToNode1,
-					returnedTypeToNode2);
+			final TreeNode<Operation<?>> child1 = mix(
+					root1,
+						root2,
+						acceptableClasses,
+						returnedTypeToNode1,
+						returnedTypeToNode2);
 			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<Operation<?>>(child1);
 
-			final TreeNode<Operation<?>> child2 = mix(root2,
-					root1,
-					acceptableClasses,
-					returnedTypeToNode2,
-					returnedTypeToNode1);
+			final TreeNode<Operation<?>> child2 = mix(
+					root2,
+						root1,
+						acceptableClasses,
+						returnedTypeToNode2,
+						returnedTypeToNode1);
 			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<Operation<?>>(child2);
 
 			children.add(child1Chromosome);

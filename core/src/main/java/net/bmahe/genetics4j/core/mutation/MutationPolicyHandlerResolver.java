@@ -22,8 +22,7 @@ public class MutationPolicyHandlerResolver<T extends Comparable<T>> {
 	public boolean canHandle(final MutationPolicy mutationPolicy) {
 		Validate.notNull(mutationPolicy);
 
-		return mutationPolicyHandlers.stream()
-				.anyMatch((sph) -> sph.canHandle(this, mutationPolicy));
+		return mutationPolicyHandlers.stream().anyMatch((sph) -> sph.canHandle(this, mutationPolicy));
 	}
 
 	public MutationPolicyHandler<T> resolve(final MutationPolicy mutationPolicy) {
@@ -32,8 +31,9 @@ public class MutationPolicyHandlerResolver<T extends Comparable<T>> {
 		return mutationPolicyHandlers.stream()
 				.dropWhile((sph) -> sph.canHandle(this, mutationPolicy) == false)
 				.findFirst()
-				.orElseThrow(() -> new IllegalStateException(
-						"Could not find suitable mutation policy handler for policy: " + mutationPolicy));
+				.orElseThrow(
+						() -> new IllegalStateException(
+								"Could not find suitable mutation policy handler for policy: " + mutationPolicy));
 
 	}
 }

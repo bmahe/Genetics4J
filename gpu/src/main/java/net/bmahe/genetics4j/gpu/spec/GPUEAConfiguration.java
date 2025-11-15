@@ -49,9 +49,7 @@ import net.bmahe.genetics4j.gpu.spec.fitness.OpenCLFitness;
  * 		.parentSelectionPolicy(Tournament.of(3))
  * 		.combinationPolicy(OrderCrossover.build())
  * 		.mutationPolicies(SwapMutation.of(0.1))
- * 		.replacementStrategy(Elitism.builder()
- * 				.offspringRatio(0.8)
- * 				.build())
+ * 		.replacementStrategy(Elitism.builder().offspringRatio(0.8).build())
  * 
  * 		// GPU-specific components
  * 		.program(optimizationKernels)

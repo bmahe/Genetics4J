@@ -45,10 +45,8 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 		logger.debug("Incoming population size is {}", population.size());
 
 		final Population<T> individuals = new Population<>();
-		if (nsga2Selection.deduplicate()
-				.isPresent()) {
-			final Comparator<Genotype> individualDeduplicator = nsga2Selection.deduplicate()
-					.get();
+		if (nsga2Selection.deduplicate().isPresent()) {
+			final Comparator<Genotype> individualDeduplicator = nsga2Selection.deduplicate().get();
 			final Set<Genotype> seenGenotype = new TreeSet<>(individualDeduplicator);
 
 			for (int i = 0; i < population.size(); i++) {
@@ -75,35 +73,32 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 
 		final Comparator<T> dominance = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> nsga2Selection.dominance();
-			case MINIMIZE -> nsga2Selection.dominance()
-					.reversed();
+			case MINIMIZE -> nsga2Selection.dominance().reversed();
 		};
 
 		final Function<Integer, Comparator<T>> objectiveComparator = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> nsga2Selection.objectiveComparator();
-			case MINIMIZE -> (m) -> nsga2Selection.objectiveComparator()
-					.apply(m)
-					.reversed();
+			case MINIMIZE -> (m) -> nsga2Selection.objectiveComparator().apply(m).reversed();
 		};
 
 		final ObjectiveDistance<T> objectiveDistance = nsga2Selection.distance();
 
 		logger.debug("Ranking population");
-		final List<Set<Integer>> rankedPopulation = ParetoUtils.rankedPopulation(dominance,
-				individuals.getAllFitnesses());
+		final List<Set<Integer>> rankedPopulation = ParetoUtils
+				.rankedPopulation(dominance, individuals.getAllFitnesses());
 
 		logger.debug("Computing crowding distance assignment");
-		double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(numberObjectives,
-				individuals.getAllFitnesses(),
-				objectiveComparator,
-				objectiveDistance);
+		double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
+				numberObjectives,
+					individuals.getAllFitnesses(),
+					objectiveComparator,
+					objectiveDistance);
 
 		logger.debug("Selecting individuals");
 		final Population<T> selectedIndividuals = new Population<>();
 		int currentFrontIndex = 0;
 		while (selectedIndividuals.size() < numIndividuals && currentFrontIndex < rankedPopulation.size()
-				&& rankedPopulation.get(currentFrontIndex)
-						.size() > 0) {
+				&& rankedPopulation.get(currentFrontIndex).size() > 0) {
 
 			final Set<Integer> currentFront = rankedPopulation.get(currentFrontIndex);
 
@@ -118,11 +113,12 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 
 			for (final Integer individualIndex : bestIndividuals) {
 				if (logger.isTraceEnabled()) {
-					logger.trace("Adding individual with index {}, fitness {}, rank {}, crowding distance {}",
-							individualIndex,
-							individuals.getFitness(individualIndex),
-							currentFrontIndex,
-							crowdingDistanceAssignment[individualIndex]);
+					logger.trace(
+							"Adding individual with index {}, fitness {}, rank {}, crowding distance {}",
+								individualIndex,
+								individuals.getFitness(individualIndex),
+								currentFrontIndex,
+								crowdingDistanceAssignment[individualIndex]);
 				}
 
 				selectedIndividuals.add(individuals.getGenotype(individualIndex), individuals.getFitness(individualIndex));

@@ -212,17 +212,18 @@ public class StaticDataLoaders {
 
 			final var clMem = CL.clCreateImage(clContext, fBufferFlags, imageFormat, imageDesc, Pointer.to(data), null);
 
-			CL.clEnqueueWriteImage(clCommandQueue,
-					clMem,
-					true,
-					new long[] { 0, 0, 0 },
-					new long[] { width, height, 1 },
-					0,
-					0,
-					Pointer.to(data),
-					0,
-					null,
-					null);
+			CL.clEnqueueWriteImage(
+					clCommandQueue,
+						clMem,
+						true,
+						new long[] { 0, 0, 0 },
+						new long[] { width, height, 1 },
+						0,
+						0,
+						Pointer.to(data),
+						0,
+						null,
+						null);
 
 			return CLData.of(clMem, 1, data.length);
 		};

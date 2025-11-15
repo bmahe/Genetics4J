@@ -43,8 +43,7 @@ public class ProgramRandomMutateMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
-				.build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
@@ -70,18 +69,20 @@ public class ProgramRandomMutateMutatorTest {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		final Builder programBuilder = ImmutableProgram.builder();
-		programBuilder.addFunctions(Functions.ADD,
-				Functions.MUL,
-				Functions.DIV,
-				Functions.SUB,
-				Functions.COS,
-				Functions.SIN,
-				Functions.EXP);
-		programBuilder.addTerminal(Terminals.InputDouble(random),
-				Terminals.PI,
-				Terminals.E,
-				Terminals.Coefficient(random, -50, 100),
-				Terminals.CoefficientRounded(random, -25, 25));
+		programBuilder.addFunctions(
+				Functions.ADD,
+					Functions.MUL,
+					Functions.DIV,
+					Functions.SUB,
+					Functions.COS,
+					Functions.SIN,
+					Functions.EXP);
+		programBuilder.addTerminal(
+				Terminals.InputDouble(random),
+					Terminals.PI,
+					Terminals.E,
+					Terminals.Coefficient(random, -50, 100),
+					Terminals.CoefficientRounded(random, -25, 25));
 
 		programBuilder.inputSpec(inputSpec);
 		programBuilder.maxDepth(4);
@@ -94,8 +95,7 @@ public class ProgramRandomMutateMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
-				.build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
@@ -109,15 +109,9 @@ public class ProgramRandomMutateMutatorTest {
 		final TreeNode<Operation<?>> duplicateAndMutate = programRandomMutateMutator
 				.duplicateAndMutate(program, root, 2, 0, 0);
 		assertNotNull(duplicateAndMutate);
-		assertEquals(2,
-				duplicateAndMutate.getChildren()
-						.size());
-		assertEquals(PINode.getData(),
-				duplicateAndMutate.getChild(0)
-						.getData());
-		assertNotEquals(nodeStrToDouble.getData(),
-				duplicateAndMutate.getChild(1)
-						.getData());
+		assertEquals(2, duplicateAndMutate.getChildren().size());
+		assertEquals(PINode.getData(), duplicateAndMutate.getChild(0).getData());
+		assertNotEquals(nodeStrToDouble.getData(), duplicateAndMutate.getChild(1).getData());
 		assertTrue(duplicateAndMutate.getDepth() <= program.maxDepth());
 	}
 }

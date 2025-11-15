@@ -56,19 +56,23 @@ public class FloatChromosomeSinglePointArithmeticTest {
 			final float secondAllele = chromosome2.getAllele(i);
 
 			if (i < splitIndex) {
-				assertEquals(alpha * firstAllele + (1 - alpha) * secondAllele,
-						combinedFirstChromosome.getAllele(i),
-						EPSILON);
-				assertEquals((1 - alpha) * firstAllele + alpha * secondAllele,
-						combinedSecondChromosome.getAllele(i),
-						EPSILON);
+				assertEquals(
+						alpha * firstAllele + (1 - alpha) * secondAllele,
+							combinedFirstChromosome.getAllele(i),
+							EPSILON);
+				assertEquals(
+						(1 - alpha) * firstAllele + alpha * secondAllele,
+							combinedSecondChromosome.getAllele(i),
+							EPSILON);
 			} else {
-				assertEquals((1 - alpha) * firstAllele + alpha * secondAllele,
-						combinedFirstChromosome.getAllele(i),
-						EPSILON);
-				assertEquals(alpha * firstAllele + (1 - alpha) * secondAllele,
-						combinedSecondChromosome.getAllele(i),
-						EPSILON);
+				assertEquals(
+						(1 - alpha) * firstAllele + alpha * secondAllele,
+							combinedFirstChromosome.getAllele(i),
+							EPSILON);
+				assertEquals(
+						alpha * firstAllele + (1 - alpha) * secondAllele,
+							combinedSecondChromosome.getAllele(i),
+							EPSILON);
 			}
 		}
 	}

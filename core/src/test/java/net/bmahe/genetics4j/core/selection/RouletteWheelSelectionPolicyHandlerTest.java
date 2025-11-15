@@ -89,10 +89,11 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				random);
-		final Selector<Double> selector = selectionPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				RouletteWheel.build());
+		final Selector<Double> selector = selectionPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					RouletteWheel.build());
 
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore);
@@ -135,10 +136,11 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 				.build();
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				random);
-		final Selector<Double> selector = selectionPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				RouletteWheel.build());
+		final Selector<Double> selector = selectionPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					RouletteWheel.build());
 		final Population<Double> selected = selector.select(eaConfiguration, 0L, 3, population, fitnessScore);
 
 		assertNotNull(selected);

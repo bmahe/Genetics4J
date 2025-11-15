@@ -100,8 +100,7 @@ public class Main {
 			// end::network_definition[]
 
 			// tag::fitness_definition[]
-			final int outputNodeIndex = outputNodeIndices.iterator()
-					.next();
+			final int outputNodeIndex = outputNodeIndices.iterator().next();
 			for (final boolean a : Set.of(false, true)) {
 				final float aValue = a ? 1 : 0;
 				for (final boolean b : Set.of(false, true)) {
@@ -115,12 +114,13 @@ public class Main {
 					final float computedOutput = computedOutputValues.get(outputNodeIndex);
 
 					if (print) {
-						logger.info("a: {}, b: {} ===> {} ({}) / {}",
-								aValue,
-								bValue,
-								computedOutput,
-								outputNodeIndex,
-								expectedOutput);
+						logger.info(
+								"a: {}, b: {} ===> {} ({}) / {}",
+									aValue,
+									bValue,
+									computedOutput,
+									outputNodeIndex,
+									expectedOutput);
 					}
 
 					errorDistance += Math.sqrt((expectedOutput - computedOutput) * (expectedOutput - computedOutput));
@@ -147,13 +147,16 @@ public class Main {
 
 		// tag::neatMutations[]
 		final List<MutationPolicy> neatMutations = List.of(
-				MultiMutations.of(CreepMutation.of(0.85f, NormalDistribution.of(0.0, 0.333)),
-						RandomMutation.of(0.85f),
-						NeatConnectionWeight.builder()
-								.populationMutationProbability(0.85f)
-								.build()),
-				MultiMutations.of(SwitchStateMutation.of(
-						0.01f), AddNode.of(0.20f), DeleteNode.of(0.20f), AddConnection.of(0.5f), DeleteConnection.of(0.5f)));
+				MultiMutations.of(
+						CreepMutation.of(0.85f, NormalDistribution.of(0.0, 0.333)),
+							RandomMutation.of(0.85f),
+							NeatConnectionWeight.builder().populationMutationProbability(0.85f).build()),
+					MultiMutations.of(
+							SwitchStateMutation.of(0.01f),
+								AddNode.of(0.20f),
+								DeleteNode.of(0.20f),
+								AddConnection.of(0.5f),
+								DeleteConnection.of(0.5f)));
 		// end::neatMutations[]
 
 		// tag::eaConfiguration[]
@@ -172,43 +175,50 @@ public class Main {
 
 		final List<EvolutionListener<Float>> evolutionListeners = List.of(
 				EvolutionListeners.<Float>ofLogTopN(logger, 3, Comparator.naturalOrder()),
-				CSVEvolutionListener.<Float, Void>of(csvFilename,
-						List.of(ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
-								ColumnExtractor.of("individual_index", evolutionStep -> evolutionStep.individualIndex()),
-								ColumnExtractor.of("fitness", evolutionStep -> evolutionStep.fitness()),
-								ColumnExtractor.of("individual_num_connections",
-										evolutionStep -> evolutionStep.individual()
-												.getChromosome(0, NeatChromosome.class)
-												.getConnections()
-												.size()),
-								ColumnExtractor.of("individual_num_connections_enabled",
-										evolutionStep -> evolutionStep.individual()
-												.getChromosome(0, NeatChromosome.class)
-												.getConnections()
-												.stream()
-												.filter(connection -> connection.isEnabled())
-												.count()),
-								ColumnExtractor.of("individual_num_connections_disabled",
-										evolutionStep -> evolutionStep.individual()
-												.getChromosome(0, NeatChromosome.class)
-												.getConnections()
-												.stream()
-												.filter(connection -> connection.isEnabled() == false)
-												.count()),
-								ColumnExtractor.of("individual_num_nodes",
-										evolutionStep -> evolutionStep.individual()
-												.getChromosome(0, NeatChromosome.class)
-												.getConnections()
-												.stream()
-												.flatMapToInt(connection -> IntStream.of(connection.fromNodeIndex(),
-														connection.toNodeIndex()))
-												.distinct()
-												.count()))));
+					CSVEvolutionListener.<Float, Void>of(
+							csvFilename,
+								List.of(
+										ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
+											ColumnExtractor
+													.of("individual_index", evolutionStep -> evolutionStep.individualIndex()),
+											ColumnExtractor.of("fitness", evolutionStep -> evolutionStep.fitness()),
+											ColumnExtractor.of(
+													"individual_num_connections",
+														evolutionStep -> evolutionStep.individual()
+																.getChromosome(0, NeatChromosome.class)
+																.getConnections()
+																.size()),
+											ColumnExtractor.of(
+													"individual_num_connections_enabled",
+														evolutionStep -> evolutionStep.individual()
+																.getChromosome(0, NeatChromosome.class)
+																.getConnections()
+																.stream()
+																.filter(connection -> connection.isEnabled())
+																.count()),
+											ColumnExtractor.of(
+													"individual_num_connections_disabled",
+														evolutionStep -> evolutionStep.individual()
+																.getChromosome(0, NeatChromosome.class)
+																.getConnections()
+																.stream()
+																.filter(connection -> connection.isEnabled() == false)
+																.count()),
+											ColumnExtractor.of(
+													"individual_num_nodes",
+														evolutionStep -> evolutionStep.individual()
+																.getChromosome(0, NeatChromosome.class)
+																.getConnections()
+																.stream()
+																.flatMapToInt(
+																		connection -> IntStream
+																				.of(connection.fromNodeIndex(), connection.toNodeIndex()))
+																.distinct()
+																.count()))));
 
 		// tag::eaExecutionContext[]
 		final var eaExecutionContextBuilder = NeatEAExecutionContexts.<Float>standard();
-		eaExecutionContextBuilder.populationSize(populationSize)
-				.evolutionListeners(evolutionListeners);
+		eaExecutionContextBuilder.populationSize(populationSize).evolutionListeners(evolutionListeners);
 
 		final var eaExecutionContext = eaExecutionContextBuilder.build();
 		// end::eaExecutionContext[]
@@ -233,14 +243,14 @@ public class Main {
 		final var bestOfTheBestChromosome = bestOfTheBest.getChromosome(0, NeatChromosome.class);
 		final List<List<Integer>> layersNodes = NeatUtils.partitionLayersNodes(
 				bestOfTheBestChromosome.getInputNodeIndices(),
-				bestOfTheBestChromosome.getOutputNodeIndices(),
-				bestOfTheBestChromosome.getConnections());
+					bestOfTheBestChromosome.getOutputNodeIndices(),
+					bestOfTheBestChromosome.getConnections());
 
 		logger.info("\tLayers: {}", layersNodes);
 
 		final GraphvizFormatter graphvizFormatter = new GraphvizFormatter();
-		final String bestNetworkStr = graphvizFormatter.format(bestOfTheBestChromosome,
-				Map.of(0, "A", 1, "B", 2, "bias=1", 3, "A xor B"));
+		final String bestNetworkStr = graphvizFormatter
+				.format(bestOfTheBestChromosome, Map.of(0, "A", 1, "B", 2, "bias=1", 3, "A xor B"));
 		logger.info("{}", bestNetworkStr);
 
 		if (bestNetworkFilename.isPresent()) {

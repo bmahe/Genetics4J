@@ -191,8 +191,7 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 			final U d1 = fv1.get(i);
 			final U d2 = fv2.get(i);
 
-			final int compared = fv1.comparators.get(i)
-					.compare(d1, d2);
+			final int compared = fv1.comparators.get(i).compare(d1, d2);
 
 			if (compared < 0) {
 				lesser++;

@@ -56,9 +56,7 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparison
  * NeatCombinationHandler<Double> handler = new NeatCombinationHandler<>(randomGen);
  * 
  * // Check if handler can process combination policy
- * NeatCombination policy = NeatCombination.builder()
- * 		.parentComparisonPolicy(new FitnessComparison())
- * 		.build();
+ * NeatCombination policy = NeatCombination.builder().parentComparisonPolicy(new FitnessComparison()).build();
  * NeatChromosomeSpec spec = NeatChromosomeSpec.of(3, 2, -1.0f, 1.0f);
  * 
  * boolean canHandle = handler.canHandle(resolver, policy, spec);
@@ -177,8 +175,8 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 		final ParentComparisonPolicy parentComparisonPolicy = neatCombination.parentComparisonPolicy();
 		final Optional<ParentComparisonHandler> parentComparisonHandlerOpt = parentComparisonHandlerLocator
 				.find(parentComparisonPolicy);
-		final ParentComparisonHandler parentComparisonHandler = parentComparisonHandlerOpt
-				.orElseThrow(() -> new IllegalStateException(
+		final ParentComparisonHandler parentComparisonHandler = parentComparisonHandlerOpt.orElseThrow(
+				() -> new IllegalStateException(
 						"Could not find a parent comparison handler for policy: " + parentComparisonPolicy));
 
 		return new NeatChromosomeCombinator<>(randomGenerator, neatCombination, parentComparisonHandler);

@@ -103,13 +103,13 @@ public class MultiTournamentsSelectionPolicyHandlerTest {
 
 		final MultiTournamentsSelectionPolicyHandler<Double> selectionPolicyHandler = new MultiTournamentsSelectionPolicyHandler<>(
 				random);
-		final Selector<Double> selector = selectionPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				MultiTournaments.<Double>of(Tournament.of(2),
-						Tournament.of(2,
-								Comparator.comparing(Individual<Double>::fitness)
-										.reversed())));
+		final Selector<Double> selector = selectionPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					MultiTournaments.<Double>of(
+							Tournament.of(2),
+								Tournament.of(2, Comparator.comparing(Individual<Double>::fitness).reversed())));
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 

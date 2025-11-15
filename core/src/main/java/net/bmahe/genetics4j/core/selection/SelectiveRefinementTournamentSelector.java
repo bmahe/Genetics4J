@@ -95,16 +95,18 @@ public class SelectiveRefinementTournamentSelector<T extends Comparable<T>> impl
 
 		while (selectedIndividuals.size() < numIndividuals) {
 
-			final Individual<T> first = selectForFitness(eaConfiguration,
-					fitnessComparator,
-					tournament.numCandidates(),
-					population,
-					fitnessScore);
-			final Individual<T> second = selectForFitness(eaConfiguration,
-					fitnessComparator,
-					tournament.numCandidates(),
-					population,
-					fitnessScore);
+			final Individual<T> first = selectForFitness(
+					eaConfiguration,
+						fitnessComparator,
+						tournament.numCandidates(),
+						population,
+						fitnessScore);
+			final Individual<T> second = selectForFitness(
+					eaConfiguration,
+						fitnessComparator,
+						tournament.numCandidates(),
+						population,
+						fitnessScore);
 
 			final Individual<T> selected = randomGenerator.nextFloat() < refinementRatio
 					? selectForRefinement(refinementComparator, first, second)

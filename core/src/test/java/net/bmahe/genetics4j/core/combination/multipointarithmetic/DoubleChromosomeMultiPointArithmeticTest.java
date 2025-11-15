@@ -29,8 +29,9 @@ public class DoubleChromosomeMultiPointArithmeticTest {
 
 	@Test
 	public void combinationPolicyIsRequired() {
-		assertThrows(NullPointerException.class,
-				() -> new DoubleChromosomeMultiPointArithmetic<Integer>(new Random(), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> new DoubleChromosomeMultiPointArithmetic<Integer>(new Random(), null));
 	}
 
 	private double mixAlleles(final double a, final double b, final double alpha) {
@@ -59,40 +60,50 @@ public class DoubleChromosomeMultiPointArithmeticTest {
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 
-		assertEquals(mixAlleles(chromosome1.getAllele(0), chromosome2.getAllele(0), alpha),
-				firstCombinedChromosome.getAllele(0),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome2.getAllele(1), chromosome1.getAllele(1), alpha),
-				firstCombinedChromosome.getAllele(1),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome2.getAllele(2), chromosome1.getAllele(2), alpha),
-				firstCombinedChromosome.getAllele(2),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome1.getAllele(3), chromosome2.getAllele(3), alpha),
-				firstCombinedChromosome.getAllele(3),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome2.getAllele(4), chromosome1.getAllele(4), alpha),
-				firstCombinedChromosome.getAllele(4),
-				EPSILON);
+		assertEquals(
+				mixAlleles(chromosome1.getAllele(0), chromosome2.getAllele(0), alpha),
+					firstCombinedChromosome.getAllele(0),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome2.getAllele(1), chromosome1.getAllele(1), alpha),
+					firstCombinedChromosome.getAllele(1),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome2.getAllele(2), chromosome1.getAllele(2), alpha),
+					firstCombinedChromosome.getAllele(2),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome1.getAllele(3), chromosome2.getAllele(3), alpha),
+					firstCombinedChromosome.getAllele(3),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome2.getAllele(4), chromosome1.getAllele(4), alpha),
+					firstCombinedChromosome.getAllele(4),
+					EPSILON);
 
 		final var secondCombinedChromosome = (DoubleChromosome) combinedChromosomes.get(1);
 		assertNotNull(secondCombinedChromosome);
 		assertEquals(5, secondCombinedChromosome.getNumAlleles());
 
-		assertEquals(mixAlleles(chromosome2.getAllele(0), chromosome1.getAllele(0), alpha),
-				secondCombinedChromosome.getAllele(0),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome1.getAllele(1), chromosome2.getAllele(1), alpha),
-				secondCombinedChromosome.getAllele(1),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome1.getAllele(2), chromosome2.getAllele(2), alpha),
-				secondCombinedChromosome.getAllele(2),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome2.getAllele(3), chromosome1.getAllele(3), alpha),
-				secondCombinedChromosome.getAllele(3),
-				EPSILON);
-		assertEquals(mixAlleles(chromosome1.getAllele(4), chromosome2.getAllele(4), alpha),
-				secondCombinedChromosome.getAllele(4),
-				EPSILON);
+		assertEquals(
+				mixAlleles(chromosome2.getAllele(0), chromosome1.getAllele(0), alpha),
+					secondCombinedChromosome.getAllele(0),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome1.getAllele(1), chromosome2.getAllele(1), alpha),
+					secondCombinedChromosome.getAllele(1),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome1.getAllele(2), chromosome2.getAllele(2), alpha),
+					secondCombinedChromosome.getAllele(2),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome2.getAllele(3), chromosome1.getAllele(3), alpha),
+					secondCombinedChromosome.getAllele(3),
+					EPSILON);
+		assertEquals(
+				mixAlleles(chromosome1.getAllele(4), chromosome2.getAllele(4), alpha),
+					secondCombinedChromosome.getAllele(4),
+					EPSILON);
 	}
 }

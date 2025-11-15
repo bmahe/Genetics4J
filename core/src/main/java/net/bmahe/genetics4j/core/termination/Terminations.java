@@ -33,13 +33,14 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * 
  * <pre>{@code
  * // Stop after 100 generations OR when fitness reaches 0.95 OR after 5 minutes
- * Termination<Double> complexTermination = Terminations.or(Terminations.ofMaxGeneration(100),
- * 		Terminations.ofFitnessAtLeast(0.95),
- * 		Terminations.ofMaxTime(Duration.ofMinutes(5)));
+ * Termination<Double> complexTermination = Terminations.or(
+ * 		Terminations.ofMaxGeneration(100),
+ * 			Terminations.ofFitnessAtLeast(0.95),
+ * 			Terminations.ofMaxTime(Duration.ofMinutes(5)));
  * 
  * // Stop only when BOTH conditions are met: good fitness AND stable evolution
- * Termination<Double> conservativeTermination = Terminations.and(Terminations.ofFitnessAtLeast(0.9),
- * 		Terminations.ofStableFitness(20));
+ * Termination<Double> conservativeTermination = Terminations
+ * 		.and(Terminations.ofFitnessAtLeast(0.9), Terminations.ofStableFitness(20));
  * 
  * // Simple generation limit for quick experiments
  * Termination<Double> simpleTermination = Terminations.ofMaxGeneration(50);
@@ -208,8 +209,7 @@ public class Terminations {
 					final List<Genotype> population, final List<T> fitness) {
 				Validate.isTrue(generation >= 0);
 
-				return fitness.stream()
-						.anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) <= 0);
+				return fitness.stream().anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) <= 0);
 			}
 		};
 	}
@@ -235,8 +235,7 @@ public class Terminations {
 					final List<Genotype> population, final List<T> fitness) {
 				Validate.isTrue(generation >= 0);
 
-				return fitness.stream()
-						.anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) >= 0);
+				return fitness.stream().anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) >= 0);
 			}
 		};
 	}
@@ -275,8 +274,7 @@ public class Terminations {
 
 				final Comparator<T> fitnessComparator = eaConfiguration.fitnessComparator();
 
-				final Optional<T> bestFitnessOpt = fitness.stream()
-						.max(fitnessComparator);
+				final Optional<T> bestFitnessOpt = fitness.stream().max(fitnessComparator);
 
 				if (lastImprovedGeneration < 0
 						|| bestFitnessOpt.map(bestFitness -> fitnessComparator.compare(bestFitness, lastBestFitness) > 0)

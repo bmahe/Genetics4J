@@ -193,8 +193,8 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 				.max(Comparator.naturalOrder())
 				.orElse(0);
 
-		final int maxNodeValue = Math.max(maxNodeConnectionsValue,
-				neatChromosome.getNumInputs() + neatChromosome.getNumOutputs() - 1);
+		final int maxNodeValue = Math
+				.max(maxNodeConnectionsValue, neatChromosome.getNumInputs() + neatChromosome.getNumOutputs() - 1);
 
 		final int fromNode = randomGenerator.nextInt(maxNodeValue + 1);
 		final int toNode = randomGenerator.nextInt(maxNodeValue + 1);

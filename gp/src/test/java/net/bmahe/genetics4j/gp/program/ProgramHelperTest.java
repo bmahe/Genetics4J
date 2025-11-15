@@ -253,8 +253,7 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram);
-		assertEquals(terminals.iterator()
-				.next(), randomTerminal);
+		assertEquals(terminals.iterator().next(), randomTerminal);
 	}
 
 	@Test
@@ -372,8 +371,7 @@ public class ProgramHelperTest {
 	public void pickRandomTerminalOrFunciton() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
-		when(mockRandom.nextInt(anyInt())).thenReturn(2)
-				.thenReturn(6);
+		when(mockRandom.nextInt(anyInt())).thenReturn(2).thenReturn(6);
 
 		final Program mockProgram = mock(Program.class);
 

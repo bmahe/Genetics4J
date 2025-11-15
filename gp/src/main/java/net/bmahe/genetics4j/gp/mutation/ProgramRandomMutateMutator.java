@@ -28,8 +28,10 @@ public class ProgramRandomMutateMutator implements Mutator {
 	private final AbstractEAConfiguration eaConfiguration;
 	private final double populationMutationProbability;
 
-	public ProgramRandomMutateMutator(final ProgramGenerator _programGenerator, final RandomGenerator _randomGenerator,
-			final AbstractEAConfiguration _eaConfiguration, final double _populationMutationProbability) {
+	public ProgramRandomMutateMutator(final ProgramGenerator _programGenerator,
+			final RandomGenerator _randomGenerator,
+			final AbstractEAConfiguration _eaConfiguration,
+			final double _populationMutationProbability) {
 		Objects.requireNonNull(_programGenerator);
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_eaConfiguration);
@@ -64,11 +66,12 @@ public class ProgramRandomMutateMutator implements Mutator {
 			final TreeNode<Operation<?>> treeNode = children.get(i);
 			final int childSize = treeNode.getSize();
 
-			final TreeNode<Operation<?>> childCopy = duplicateAndMutate(program,
-					treeNode,
-					cutPoint,
-					currentIndex,
-					currentDepth + 1);
+			final TreeNode<Operation<?>> childCopy = duplicateAndMutate(
+					program,
+						treeNode,
+						cutPoint,
+						currentIndex,
+						currentDepth + 1);
 			duplicateRoot.addChild(childCopy);
 			currentIndex += childSize;
 		}
@@ -99,8 +102,7 @@ public class ProgramRandomMutateMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass()
-								.getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -112,14 +114,17 @@ public class ProgramRandomMutateMutator implements Mutator {
 				final int cutPoint = randomGenerator.nextInt(chromosomeSize - 1);
 
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
-				final TreeNode<Operation<?>> newRoot = duplicateAndMutate(programTreeChromosomeSpec
-						.program(), root, cutPoint, 0, 0);
+				final TreeNode<Operation<?>> newRoot = duplicateAndMutate(
+						programTreeChromosomeSpec.program(),
+							root,
+							cutPoint,
+							0,
+							0);
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);
 				newChromosomes[chromosomeIndex] = newTreeChromosome;
 			} else {
-				final TreeNode<Operation<Object>> newRoot = programGenerator.generate(programTreeChromosomeSpec.program(),
-						programTreeChromosomeSpec.program()
-								.maxDepth());
+				final TreeNode<Operation<Object>> newRoot = programGenerator
+						.generate(programTreeChromosomeSpec.program(), programTreeChromosomeSpec.program().maxDepth());
 				final TreeChromosome<Operation<Object>> newTreeChromosome = new TreeChromosome<>(newRoot);
 
 				newChromosomes[chromosomeIndex] = newTreeChromosome;

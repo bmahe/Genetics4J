@@ -67,10 +67,8 @@ public class RouletteWheelSelectionPolicyHandler<T extends Number & Comparable<T
 
 				for (int i = 0; i < population.size(); i++) {
 					final double score = switch (eaConfiguration.optimization()) {
-						case MAXIMIZE -> fitnessScore.get(i)
-								.doubleValue();
-						case MINIMIZE -> reversedBase - fitnessScore.get(i)
-								.doubleValue();
+						case MAXIMIZE -> fitnessScore.get(i).doubleValue();
+						case MINIMIZE -> reversedBase - fitnessScore.get(i).doubleValue();
 					};
 
 					sumFitness += score;

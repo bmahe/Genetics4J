@@ -180,10 +180,14 @@ public class Clustering {
 		final var eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
 		eaConfigurationBuilder.chromosomeSpecs(DoubleChromosomeSpec.of(k * 2, min, max))
 				.parentSelectionPolicy(Tournament.of(numberTournaments))
-				.combinationPolicy(MultiCombinations.of(MultiPointArithmetic.of(combinationArithmetic, 0.5),
-						MultiPointCrossover.of(combinationCrossover)))
-				.mutationPolicies(MultiMutations.of(RandomMutation.of(randomMutationRate),
-						CreepMutation.ofNormal(creepMutationRate, creepMutationMean, creepMutationStdDev)))
+				.combinationPolicy(
+						MultiCombinations.of(
+								MultiPointArithmetic.of(combinationArithmetic, 0.5),
+									MultiPointCrossover.of(combinationCrossover)))
+				.mutationPolicies(
+						MultiMutations.of(
+								RandomMutation.of(randomMutationRate),
+									CreepMutation.ofNormal(creepMutationRate, creepMutationMean, creepMutationStdDev)))
 				.fitness(fitnessFunction)
 				.postEvaluationProcessor(FitnessSharingUtils.clusterDistance)
 				.termination(terminations);
@@ -192,18 +196,26 @@ public class Clustering {
 
 		final var eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(populationSize)
-				.addEvolutionListeners(EvolutionListeners.ofLogTopN(logger, 3),
-						new CSVEvolutionListener.Builder<Double, Double>().filename(outputCSV)
-								.columnExtractors(List.of(
-										ColumnExtractor.of("generation", (evolutionStep) -> evolutionStep.generation()),
-										ColumnExtractor.of("fitness", (evolutionStep) -> evolutionStep.fitness()),
-										ColumnExtractor.of("combination_arithmetic", (evolutionStep) -> combinationArithmetic),
-										ColumnExtractor.of("combination_crossover", (evolutionStep) -> combinationCrossover),
-										ColumnExtractor.of("random_mutation_rate", (evolutionStep) -> randomMutationRate),
-										ColumnExtractor.of("creep_mutation_mean", (evolutionStep) -> creepMutationMean),
-										ColumnExtractor.of("creep_mutation_stddev", (evolutionStep) -> creepMutationStdDev),
-										ColumnExtractor.of("creep_mutation_rate", (evolutionStep) -> creepMutationRate)))
-								.build())
+				.addEvolutionListeners(
+						EvolutionListeners.ofLogTopN(logger, 3),
+							new CSVEvolutionListener.Builder<Double, Double>().filename(outputCSV)
+									.columnExtractors(
+											List.of(
+													ColumnExtractor.of("generation", (evolutionStep) -> evolutionStep.generation()),
+														ColumnExtractor.of("fitness", (evolutionStep) -> evolutionStep.fitness()),
+														ColumnExtractor
+																.of("combination_arithmetic", (evolutionStep) -> combinationArithmetic),
+														ColumnExtractor
+																.of("combination_crossover", (evolutionStep) -> combinationCrossover),
+														ColumnExtractor
+																.of("random_mutation_rate", (evolutionStep) -> randomMutationRate),
+														ColumnExtractor
+																.of("creep_mutation_mean", (evolutionStep) -> creepMutationMean),
+														ColumnExtractor
+																.of("creep_mutation_stddev", (evolutionStep) -> creepMutationStdDev),
+														ColumnExtractor
+																.of("creep_mutation_rate", (evolutionStep) -> creepMutationRate)))
+									.build())
 				.build();
 
 		final var eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
@@ -288,26 +300,31 @@ public class Clustering {
 		options.addOption(PARAM_COMBINATION_CROSSOVER, LONG_PARAM_COMBINATION_CROSSOVER, true, "combination crossover");
 		options.addOption(PARAM_POPULATION_SIZE, LONG_PARAM_POPULATION_SIZE, true, "population size");
 		options.addOption(PARAM_BASE_DIR_OUTPUT, LONG_PARAM_BASE_DIR_OUTPUT, true, "base directory");
-		options.addOption(PARAM_CREEP_MUTATION_STD_DEV,
-				LONG_PARAM_CREEP_MUTATION_STD_DEV,
-				true,
-				"creep mutation std dev. Default: " + DEFAULT_CREEP_MUTATION_STDDEV);
-		options.addOption(PARAM_CREEP_MUTATION_MEAN,
-				LONG_PARAM_CREEP_MUTATION_MEAN,
-				true,
-				"creep mutation mean. Default: " + DEFAULT_CREEP_MUTATION_MEAN);
-		options.addOption(PARAM_CREEP_MUTATION_RATE,
-				LONG_PARAM_CREEP_MUTATION_RATE,
-				true,
-				"creep mutation rate. Default: " + DEFAULT_CREEP_MUTATION_RATE);
-		options.addOption(PARAM_RANDOM_MUTATION_RATE,
-				LONG_PARAM_RANDOM_MUTATION_RATE,
-				true,
-				"random mutation rate. Default: " + DEFAULT_RANDOM_MUTATION_RATE);
-		options.addOption(PARAM_FIXED_TERMINATION,
-				LONG_PARAM_FIXED_TERMINATION,
-				true,
-				"Fix the termination to the specified number of generations");
+		options.addOption(
+				PARAM_CREEP_MUTATION_STD_DEV,
+					LONG_PARAM_CREEP_MUTATION_STD_DEV,
+					true,
+					"creep mutation std dev. Default: " + DEFAULT_CREEP_MUTATION_STDDEV);
+		options.addOption(
+				PARAM_CREEP_MUTATION_MEAN,
+					LONG_PARAM_CREEP_MUTATION_MEAN,
+					true,
+					"creep mutation mean. Default: " + DEFAULT_CREEP_MUTATION_MEAN);
+		options.addOption(
+				PARAM_CREEP_MUTATION_RATE,
+					LONG_PARAM_CREEP_MUTATION_RATE,
+					true,
+					"creep mutation rate. Default: " + DEFAULT_CREEP_MUTATION_RATE);
+		options.addOption(
+				PARAM_RANDOM_MUTATION_RATE,
+					LONG_PARAM_RANDOM_MUTATION_RATE,
+					true,
+					"random mutation rate. Default: " + DEFAULT_RANDOM_MUTATION_RATE);
+		options.addOption(
+				PARAM_FIXED_TERMINATION,
+					LONG_PARAM_FIXED_TERMINATION,
+					true,
+					"Fix the termination to the specified number of generations");
 
 		Optional<String> paramSourceClustersCSV = Optional.empty();
 		Optional<String> paramSourceDataCSV = Optional.empty();
@@ -329,12 +346,10 @@ public class Clustering {
 			final CommandLine line = parser.parse(options, args);
 
 			if (line.hasOption(PARAM_NUMBER_TOURNAMENTS)) {
-				numberTournaments = Integer.parseInt(line.getOptionValue(PARAM_NUMBER_TOURNAMENTS)
-						.strip());
+				numberTournaments = Integer.parseInt(line.getOptionValue(PARAM_NUMBER_TOURNAMENTS).strip());
 			}
 
-			baseDir = Optional.ofNullable(line.getOptionValue(PARAM_BASE_DIR_OUTPUT))
-					.orElse("");
+			baseDir = Optional.ofNullable(line.getOptionValue(PARAM_BASE_DIR_OUTPUT)).orElse("");
 
 			combinationArithmetic = Optional.ofNullable(line.getOptionValue(PARAM_COMBINATION_ARITHMETIC))
 					.map(String::strip)
@@ -357,13 +372,10 @@ public class Clustering {
 			paramSourceClustersCSV = Optional.ofNullable(line.getOptionValue(PARAM_SOURCE_CLUSTERS_CSV))
 					.map(String::strip);
 
-			paramSourceDataCSV = Optional.ofNullable(line.getOptionValue(PARAM_SOURCE_DATA_CSV))
-					.map(String::strip);
+			paramSourceDataCSV = Optional.ofNullable(line.getOptionValue(PARAM_SOURCE_DATA_CSV)).map(String::strip);
 
-			paramOutputCSV = Optional.ofNullable(line.getOptionValue(PARAM_OUTPUT_CSV))
-					.map(String::strip);
-			paramOutputWithSSECSV = Optional.ofNullable(line.getOptionValue(PARAM_OUTPUT_WITH_SSE_CSV))
-					.map(String::strip);
+			paramOutputCSV = Optional.ofNullable(line.getOptionValue(PARAM_OUTPUT_CSV)).map(String::strip);
+			paramOutputWithSSECSV = Optional.ofNullable(line.getOptionValue(PARAM_OUTPUT_WITH_SSE_CSV)).map(String::strip);
 
 			paramFixedTermination = Optional.ofNullable(line.getOptionValue(PARAM_FIXED_TERMINATION))
 					.map(String::strip)
@@ -424,8 +436,7 @@ public class Clustering {
 			} catch (IOException e) {
 				throw new RuntimeException("Could not load " + sourceDataCSVFileName, e);
 			}
-		})
-				.orElseGet(() -> generateDataPoints(random, clusters, numDataPoints, radius));
+		}).orElseGet(() -> generateDataPoints(random, clusters, numDataPoints, radius));
 		final double[][] distances = computeAllDistances(data);
 
 		final String originalClustersFilename = "originalClusters.csv";
@@ -458,53 +469,56 @@ public class Clustering {
 				.orElseGet(() -> or(Terminations.<Double>ofMaxGeneration(500), Terminations.ofStableFitness(50)));
 
 		logger.info("Terminations: {}", paramFixedTermination);
-		logger.info("Parameters: random_mutation_rate: {} - creep_mutation_rate: {} - creep_mutation_stddev: {} ",
-				randomMutationRate,
-				creepMutationRate,
-				creepMutationStdDev);
+		logger.info(
+				"Parameters: random_mutation_rate: {} - creep_mutation_rate: {} - creep_mutation_stddev: {} ",
+					randomMutationRate,
+					creepMutationRate,
+					creepMutationStdDev);
 		logger.info("Combinations: arithmetic {} ; crossover {}", combinationArithmetic, combinationCrossover);
 
 		logger.info("Running GA with Silhouette score");
-		doGA(k,
-				min,
-				max,
-				numberTournaments,
-				combinationArithmetic,
-				combinationCrossover,
-				randomMutationRate,
-				creepMutationRate,
-				creepMutationMean,
-				creepMutationStdDev,
-				fitnessFunction,
-				terminations,
-				populationSize,
-				paramOutputCSV.orElse("output.csv"),
-				data,
-				distances,
-				baseDir,
-				"");
+		doGA(
+				k,
+					min,
+					max,
+					numberTournaments,
+					combinationArithmetic,
+					combinationCrossover,
+					randomMutationRate,
+					creepMutationRate,
+					creepMutationMean,
+					creepMutationStdDev,
+					fitnessFunction,
+					terminations,
+					populationSize,
+					paramOutputCSV.orElse("output.csv"),
+					data,
+					distances,
+					baseDir,
+					"");
 
 		logger.info("Running GA with Silhouette score + SSE");
 		final var fitnessFunctionWithSumSquareErrors = FitnessUtils
 				.computeFitnessWithSSE(numDataPoints, data, distances, k);
-		doGA(k,
-				min,
-				max,
-				numberTournaments,
-				combinationArithmetic,
-				combinationCrossover,
-				randomMutationRate,
-				creepMutationRate,
-				creepMutationMean,
-				creepMutationStdDev,
-				fitnessFunctionWithSumSquareErrors,
-				terminations,
-				populationSize,
-				paramOutputWithSSECSV.orElse("output-with-sse.csv"),
-				data,
-				distances,
-				baseDir,
-				"-with-sse");
+		doGA(
+				k,
+					min,
+					max,
+					numberTournaments,
+					combinationArithmetic,
+					combinationCrossover,
+					randomMutationRate,
+					creepMutationRate,
+					creepMutationMean,
+					creepMutationStdDev,
+					fitnessFunctionWithSumSquareErrors,
+					terminations,
+					populationSize,
+					paramOutputWithSSECSV.orElse("output-with-sse.csv"),
+					data,
+					distances,
+					baseDir,
+					"-with-sse");
 
 		logger.info("Original clusters:");
 		final double[] originalMeans = new double[numClusters * 2];
@@ -526,10 +540,8 @@ public class Clustering {
 		for (int i = 0; i < clusterResults.size(); i++) {
 			final CentroidCluster<LocationWrapper> centroidCluster = clusterResults.get(i);
 			logger.info("\t{}", centroidCluster.getCenter());
-			kmeansClusters[i * 2] = centroidCluster.getCenter()
-					.getPoint()[0];
-			kmeansClusters[i * 2 + 1] = centroidCluster.getCenter()
-					.getPoint()[1];
+			kmeansClusters[i * 2] = centroidCluster.getCenter().getPoint()[0];
+			kmeansClusters[i * 2 + 1] = centroidCluster.getCenter().getPoint()[1];
 		}
 		final var kmeansGenotype = new Genotype(new DoubleChromosome(k * 2, -100.0d, 100.0d, kmeansClusters));
 		final var kmeansFitness = fitnessFunction.compute(kmeansGenotype);
@@ -538,8 +550,9 @@ public class Clustering {
 		final int[] kmeansClusterMembership = FitnessUtils
 				.assignDataToClusters(data, distances, PhenotypeUtils.toPhenotype(kmeansGenotype));
 		IOUtils.persistDataPoints(data, kmeansClusterMembership, baseDir + "clustering-result-kmeans.csv");
-		IOUtils.persistClusters(PhenotypeUtils.toPhenotype(kmeansGenotype),
-				baseDir + "clustering-result-clusters-kmeans.csv");
+		IOUtils.persistClusters(
+				PhenotypeUtils.toPhenotype(kmeansGenotype),
+					baseDir + "clustering-result-clusters-kmeans.csv");
 
 		logger.info("Done");
 	}

@@ -39,11 +39,12 @@ import org.immutables.value.Value;
  * 
  * <pre>{@code
  * // Create a new connection
- * Connection connection = Connection.of(0, // from node index
- * 		3, // to node index
- * 		0.75f, // connection weight
- * 		true, // enabled state
- * 		42 // innovation number
+ * Connection connection = Connection.of(
+ * 		0, // from node index
+ * 			3, // to node index
+ * 			0.75f, // connection weight
+ * 			true, // enabled state
+ * 			42 // innovation number
  * );
  * 
  * // Builder pattern for complex construction
@@ -56,10 +57,7 @@ import org.immutables.value.Value;
  * 		.build();
  * 
  * // Copy with modifications
- * Connection modifiedConnection = Connection.builder()
- * 		.from(connection)
- * 		.weight(connection.weight() + 0.1f)
- * 		.build();
+ * Connection modifiedConnection = Connection.builder().from(connection).weight(connection.weight() + 0.1f).build();
  * }</pre>
  * 
  * <p>Innovation number significance:

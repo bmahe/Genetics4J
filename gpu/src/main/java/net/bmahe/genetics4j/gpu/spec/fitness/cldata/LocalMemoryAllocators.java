@@ -23,8 +23,7 @@ public class LocalMemoryAllocators {
 
 		return (openCLExecutionContext, kernelExecutionContext, generation, genotypes) -> {
 
-			final long[] workGroupSize = kernelExecutionContext.workGroupSize()
-					.get();
+			final long[] workGroupSize = kernelExecutionContext.workGroupSize().get();
 			long totalWorkGroupSize = 1;
 			for (int i = 0; i < workGroupSize.length; i++) {
 				totalWorkGroupSize *= workGroupSize[i];

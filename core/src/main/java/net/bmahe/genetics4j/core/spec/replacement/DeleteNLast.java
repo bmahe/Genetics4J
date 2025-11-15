@@ -48,8 +48,6 @@ public interface DeleteNLast extends ReplacementStrategy {
 	}
 
 	static DeleteNLast of(final double weakRatio, final SelectionPolicy selectionPolicy) {
-		return builder().weakRatio(weakRatio)
-				.offspringSelectionPolicy(selectionPolicy)
-				.build();
+		return builder().weakRatio(weakRatio).offspringSelectionPolicy(selectionPolicy).build();
 	}
 }

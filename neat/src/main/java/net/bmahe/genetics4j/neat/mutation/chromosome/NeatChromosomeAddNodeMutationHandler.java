@@ -33,10 +33,7 @@ public class NeatChromosomeAddNodeMutationHandler extends AbstractNeatChromosome
 
 		final List<Connection> connections = new ArrayList<>();
 
-		final var disabledConnection = Connection.builder()
-				.from(oldConnection)
-				.isEnabled(false)
-				.build();
+		final var disabledConnection = Connection.builder().from(oldConnection).isEnabled(false).build();
 		connections.add(disabledConnection);
 
 		final int maxNodeConnectionsValue = neatChromosome.getConnections()
@@ -45,8 +42,8 @@ public class NeatChromosomeAddNodeMutationHandler extends AbstractNeatChromosome
 				.max(Comparator.naturalOrder())
 				.orElse(0);
 
-		final int maxNodeValue = Math.max(maxNodeConnectionsValue,
-				neatChromosome.getNumInputs() + neatChromosome.getNumOutputs() - 1);
+		final int maxNodeValue = Math
+				.max(maxNodeConnectionsValue, neatChromosome.getNumInputs() + neatChromosome.getNumOutputs() - 1);
 
 		final int newNodeValue = maxNodeValue + 1;
 

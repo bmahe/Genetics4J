@@ -60,9 +60,7 @@ import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
  * 		.parentSelectionPolicy(Tournament.of(3))
  * 		.combinationPolicy(SinglePointCrossover.build())
  * 		.mutationPolicies(List.of(RandomMutation.of(0.1)))
- * 		.replacementStrategy(Elitism.builder()
- * 				.offspringRatio(0.8)
- * 				.build())
+ * 		.replacementStrategy(Elitism.builder().offspringRatio(0.8).build())
  * 		.build();
  * 
  * EAExecutionContext<Double> context = EAExecutionContextBuilder.<Double>builder()
@@ -79,9 +77,7 @@ import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
  * 		.parentSelectionPolicy(Tournament.of(3))
  * 		.combinationPolicy(SinglePointCrossover.build())
  * 		.mutationPolicies(List.of(RandomMutation.of(0.1)))
- * 		.replacementStrategy(Elitism.builder()
- * 				.offspringRatio(0.8)
- * 				.build())
+ * 		.replacementStrategy(Elitism.builder().offspringRatio(0.8).build())
  * 		.fitnessBulkAsync(genotypes -> evaluateBatch(genotypes))
  * 		.build();
  * 
@@ -152,10 +148,11 @@ public class EASystemFactory {
 		final var parentSelectionPolicyHandler = selectionPolicyHandlerResolver
 				.resolve(eaConfiguration.parentSelectionPolicy());
 
-		final var parentSelector = parentSelectionPolicyHandler.resolve(eaExecutionContext,
-				eaConfiguration,
-				selectionPolicyHandlerResolver,
-				eaConfiguration.parentSelectionPolicy());
+		final var parentSelector = parentSelectionPolicyHandler.resolve(
+				eaExecutionContext,
+					eaConfiguration,
+					selectionPolicyHandlerResolver,
+					eaConfiguration.parentSelectionPolicy());
 
 		final var mutationPolicyHandlerResolver = new MutationPolicyHandlerResolver<T>(eaExecutionContext);
 
@@ -189,8 +186,8 @@ public class EASystemFactory {
 				.filter(replacementStrategyHandler -> replacementStrategyHandler.canHandle(replacementStrategy))
 				.findFirst();
 
-		final ReplacementStrategyHandler<T> replacementStrategyHandler = replacementStrategyHandlerOpt
-				.orElseThrow(() -> new IllegalStateException(
+		final ReplacementStrategyHandler<T> replacementStrategyHandler = replacementStrategyHandlerOpt.orElseThrow(
+				() -> new IllegalStateException(
 						"Could not find an implementation to handle the replacement strategy " + replacementStrategy));
 		final var replacementStrategyImplementor = replacementStrategyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, replacementStrategy);

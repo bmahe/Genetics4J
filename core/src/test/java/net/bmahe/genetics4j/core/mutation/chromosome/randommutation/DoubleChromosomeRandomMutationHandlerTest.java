@@ -34,24 +34,27 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 	public void canHandleNullMutationSpec() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> doubleChromosomeRandomMutationHandler.canHandle(null, ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
+		assertThrows(
+				NullPointerException.class,
+					() -> doubleChromosomeRandomMutationHandler.canHandle(null, ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
 	public void canHandleNullChromosomeSpec() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> doubleChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> doubleChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
 	}
 
 	@Test
 	public void canHandle() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
-		assertTrue(doubleChromosomeRandomMutationHandler.canHandle(RandomMutation.of(0.1),
-				DoubleChromosomeSpec.of(10, 0, 100)));
+		assertTrue(
+				doubleChromosomeRandomMutationHandler
+						.canHandle(RandomMutation.of(0.1), DoubleChromosomeSpec.of(10, 0, 100)));
 		assertFalse(doubleChromosomeRandomMutationHandler.canHandle(RandomMutation.of(0.1), BitChromosomeSpec.of(54)));
 	}
 
@@ -70,9 +73,7 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 		final int numInts = 5;
 		final double minValue = -10.0;
 		final double maxValue = 10.0;
-		final double[] values = IntStream.range(0, numInts)
-				.asDoubleStream()
-				.toArray();
+		final double[] values = IntStream.range(0, numInts).asDoubleStream().toArray();
 		final var chromosome = new DoubleChromosome(numInts, minValue, maxValue, values);
 		final var mutatedChromosome = randomMutationHandler.mutate(RandomMutation.of(0.1), chromosome);
 

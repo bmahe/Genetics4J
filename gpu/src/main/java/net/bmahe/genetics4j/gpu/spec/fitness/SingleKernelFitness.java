@@ -60,10 +60,7 @@ import net.bmahe.genetics4j.gpu.spec.fitness.kernelcontext.KernelExecutionContex
  * // Define fitness extraction from GPU results
  * FitnessExtractor<Double> extractor = (context, kernelCtx, executor, generation, genotypes, results) -> {
  * 	float[] fitnessValues = results.extractFloatArray(context, 2);
- * 	return Arrays.stream(fitnessValues)
- * 			.mapToDouble(f -> (double) f)
- * 			.boxed()
- * 			.collect(Collectors.toList());
+ * 	return Arrays.stream(fitnessValues).mapToDouble(f -> (double) f).boxed().collect(Collectors.toList());
  * };
  * 
  * // Create single kernel fitness evaluator
@@ -186,8 +183,7 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 			final var dataSupplier = entry.getValue();
 
 			if (logger.isTraceEnabled()) {
-				final var deviceName = openCLExecutionContext.device()
-						.name();
+				final var deviceName = openCLExecutionContext.device().name();
 				logger.trace("[{}] Loading static data for index {}", deviceName, argumentIdx);
 			}
 			final CLData clData = dataSupplier.load(openCLExecutionContext);
@@ -302,45 +298,44 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 
 			final var globalWorkDimensions = kernelExecutionContext.globalWorkDimensions();
 			final var globalWorkSize = kernelExecutionContext.globalWorkSize();
-			final long[] workGroupSize = kernelExecutionContext.workGroupSize()
-					.orElse(null);
+			final long[] workGroupSize = kernelExecutionContext.workGroupSize().orElse(null);
 
 			logger.trace(
 					"Starting computation on kernel {} for {} genotypes and global work size {} and local work size {}",
-					kernelName,
-					genotypes.size(),
-					globalWorkSize,
-					workGroupSize);
+						kernelName,
+						genotypes.size(),
+						globalWorkSize,
+						workGroupSize);
 			final long startTime = System.nanoTime();
-			CL.clEnqueueNDRangeKernel(clCommandQueue,
-					kernel,
-					globalWorkDimensions,
-					null,
-					globalWorkSize,
-					workGroupSize,
-					0,
-					null,
-					null);
+			CL.clEnqueueNDRangeKernel(
+					clCommandQueue,
+						kernel,
+						globalWorkDimensions,
+						null,
+						globalWorkSize,
+						workGroupSize,
+						0,
+						null,
+						null);
 
 			final long endTime = System.nanoTime();
 			final long duration = endTime - startTime;
 			if (logger.isDebugEnabled()) {
-				final var deviceName = openCLExecutionContext.device()
-						.name();
+				final var deviceName = openCLExecutionContext.device().name();
 				logger.debug("{} - Took {} microsec for {} genotypes", deviceName, duration / 1000., genotypes.size());
 			}
 			return kernelExecutionContext;
-		}, executorService)
-				.thenApply(kernelExecutionContext -> {
+		}, executorService).thenApply(kernelExecutionContext -> {
 
-					final var resultExtractor = new ResultExtractor(resultData);
-					return fitnessExtractor.compute(openCLExecutionContext,
-							kernelExecutionContext,
-							executorService,
-							generation,
-							genotypes,
-							resultExtractor);
-				});
+			final var resultExtractor = new ResultExtractor(resultData);
+			return fitnessExtractor.compute(
+					openCLExecutionContext,
+						kernelExecutionContext,
+						executorService,
+						generation,
+						genotypes,
+						resultExtractor);
+		});
 	}
 
 	@Override

@@ -46,9 +46,7 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 
 		final Comparator<Individual<T>> comparator = tournament.comparator();
 
-		return candidates.stream()
-				.max(comparator)
-				.get();
+		return candidates.stream().max(comparator).get();
 	}
 
 	private Individual<T> runTournament(final RandomGenerator randomGenerator, final List<Tournament<T>> tournaments,
@@ -69,11 +67,12 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 			candidates = new ArrayList<>();
 
 			for (int i = 0; i < numCandidates; i++) {
-				final Individual<T> candidate = runTournament(randomGenerator,
-						tournaments,
-						population,
-						fitnessScore,
-						tournamentIndex - 1);
+				final Individual<T> candidate = runTournament(
+						randomGenerator,
+							tournaments,
+							population,
+							fitnessScore,
+							tournamentIndex - 1);
 				candidates.add(candidate);
 			}
 		}
@@ -120,11 +119,12 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 				logger.debug("Selecting {} individuals", numIndividuals);
 				final Population<T> selectedIndividuals = new Population<>();
 				while (selectedIndividuals.size() < numIndividuals) {
-					final Individual<T> selectedIndividual = runTournament(randomGenerator,
-							tournaments,
-							population,
-							fitnessScore,
-							tournaments.size() - 1);
+					final Individual<T> selectedIndividual = runTournament(
+							randomGenerator,
+								tournaments,
+								population,
+								fitnessScore,
+								tournaments.size() - 1);
 					selectedIndividuals.add(selectedIndividual);
 				}
 

@@ -27,8 +27,9 @@ public class SupersimpleTest {
 		final var eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
 		eaConfigurationBuilder.chromosomeSpecs(BitChromosomeSpec.of(5), IntChromosomeSpec.of(6, 10, 100))
 				.fitness((genotype) -> 1.0)
-				.termination((AbstractEAConfiguration<Double> eaConfiguration, long generation, List<Genotype> population,
-						List<Double> fitness) -> true)
+				.termination(
+						(AbstractEAConfiguration<Double> eaConfiguration, long generation, List<Genotype> population,
+								List<Double> fitness) -> true)
 				.parentSelectionPolicy(RandomSelection.build())
 				.combinationPolicy(SinglePointCrossover.build())
 				.addMutationPolicies(MultiMutations.of(RandomMutation.of(0.15), SwapMutation.of(0.05, 2, true)));

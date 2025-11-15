@@ -31,10 +31,12 @@ public class AddNodePolicyHandlerTest {
 		final var mutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 
 		assertThrows(NullPointerException.class, () -> addNodeMutationPolicyHandler.canHandle(null, null));
-		assertThrows(NullPointerException.class,
-				() -> addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
-		assertThrows(NullPointerException.class,
-				() -> addNodeMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+		assertThrows(
+				NullPointerException.class,
+					() -> addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> addNodeMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, AddNode.of(0.2)));
 	}
@@ -50,10 +52,11 @@ public class AddNodePolicyHandlerTest {
 
 		final AddNodePolicyHandler<Integer> addNodePolicyHandler = new AddNodePolicyHandler<>(randomGenerator);
 
-		final var mutator = addNodePolicyHandler.createMutator(mockEaExecutionContext,
-				mockEaConfiguration,
-				mockMutationPolicyHandlerResolver,
-				AddNode.of(0.2));
+		final var mutator = addNodePolicyHandler.createMutator(
+				mockEaExecutionContext,
+					mockEaConfiguration,
+					mockMutationPolicyHandlerResolver,
+					AddNode.of(0.2));
 		assertNotNull(mutator);
 	}
 }

@@ -35,8 +35,8 @@ import org.jocl.cl_device_id;
  * 
  * <pre>{@code
  * // Select GPU devices with sufficient parallel processing capability
- * Predicate<Device> gpuFilter = device -> device.deviceType()
- * 		.contains(DeviceType.GPU) && device.maxComputeUnits() >= 8;
+ * Predicate<Device> gpuFilter = device -> device.deviceType().contains(DeviceType.GPU)
+ * 		&& device.maxComputeUnits() >= 8;
  * 
  * // Select devices with large work group support for population processing
  * Predicate<Device> workGroupFilter = device -> device.maxWorkGroupSize() >= 256;
@@ -48,8 +48,8 @@ import org.jocl.cl_device_id;
  * Predicate<Device> vectorFilter = device -> device.preferredVectorWidthFloat() >= 4;
  * 
  * // Comprehensive filter for evolutionary algorithm suitability
- * Predicate<Device> eaOptimizedFilter = device -> device.deviceType()
- * 		.contains(DeviceType.GPU) && device.maxComputeUnits() >= 4 && device.maxWorkGroupSize() >= 128
+ * Predicate<Device> eaOptimizedFilter = device -> device.deviceType().contains(DeviceType.GPU)
+ * 		&& device.maxComputeUnits() >= 4 && device.maxWorkGroupSize() >= 128
  * 		&& device.preferredVectorWidthFloat() >= 2;
  * }</pre>
  * 

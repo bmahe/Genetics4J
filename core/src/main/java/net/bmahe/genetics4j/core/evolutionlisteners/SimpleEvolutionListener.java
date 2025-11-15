@@ -19,8 +19,7 @@ public class SimpleEvolutionListener<T extends Number & Comparable<T>> implement
 		double sum = 0.0d;
 
 		for (int i = 0; i < fitness.size(); i++) {
-			double score = fitness.get(i)
-					.doubleValue();
+			double score = fitness.get(i).doubleValue();
 
 			if (score > max) {
 				max = score;
@@ -35,10 +34,11 @@ public class SimpleEvolutionListener<T extends Number & Comparable<T>> implement
 
 		final double average = sum / fitness.size();
 
-		logger.info("Generation: {} - Average fitness: {} - Min fitness: {} - Max fitness: {}",
-				generation,
-				average,
-				min,
-				max);
+		logger.info(
+				"Generation: {} - Average fitness: {} - Min fitness: {} - Max fitness: {}",
+					generation,
+					average,
+					min,
+					max);
 	}
 }

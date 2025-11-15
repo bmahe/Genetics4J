@@ -23,8 +23,7 @@ public class NeatChromosomeSwitchStateHandler
 		Validate.notNull(neatChromosome);
 		Validate.notNull(oldConnection);
 
-		final var connectionBuilder = Connection.builder()
-				.from(oldConnection);
+		final var connectionBuilder = Connection.builder().from(oldConnection);
 		connectionBuilder.isEnabled(!oldConnection.isEnabled());
 		return List.of(connectionBuilder.build());
 	}

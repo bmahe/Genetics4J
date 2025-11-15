@@ -34,7 +34,8 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 	private final ExecutorService executorService;
 
 	public FitnessEvaluatorSync(final EAExecutionContext<T> _eaExecutionContext,
-			final EAConfiguration<T> _eaConfigurationSync, final ExecutorService _executorService) {
+			final EAConfiguration<T> _eaConfigurationSync,
+			final ExecutorService _executorService) {
 		Objects.requireNonNull(_eaExecutionContext);
 		Objects.requireNonNull(_eaConfigurationSync);
 		Objects.requireNonNull(_executorService);

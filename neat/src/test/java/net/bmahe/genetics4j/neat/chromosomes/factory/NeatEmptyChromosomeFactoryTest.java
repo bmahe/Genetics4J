@@ -35,8 +35,9 @@ public class NeatEmptyChromosomeFactoryTest {
 		final var neatEmptyChromosomeFactory = new NeatEmptyChromosomeFactory();
 
 		assertThrows(NullPointerException.class, () -> neatEmptyChromosomeFactory.generate(null));
-		assertThrows(IllegalArgumentException.class,
-				() -> neatEmptyChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> neatEmptyChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
 	}
 
 	@Test
@@ -48,9 +49,7 @@ public class NeatEmptyChromosomeFactoryTest {
 		assertNotNull(neatChromosome);
 
 		assertNotNull(neatChromosome.getConnections());
-		assertEquals(0,
-				neatChromosome.getConnections()
-						.size());
+		assertEquals(0, neatChromosome.getConnections().size());
 
 		assertEquals(neatChromosomeSpec.numInputs(), neatChromosome.getNumInputs());
 		assertEquals(neatChromosomeSpec.numOutputs(), neatChromosome.getNumOutputs());

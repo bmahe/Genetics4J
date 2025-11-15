@@ -59,9 +59,7 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessCompariso
  * 		.build();
  * 
  * // Use in EA configuration
- * var combinationSpec = ChromosomeCombinatorSpec.builder()
- * 		.combinationPolicy(biasedPolicy)
- * 		.build();
+ * var combinationSpec = ChromosomeCombinatorSpec.builder().combinationPolicy(biasedPolicy).build();
  * }</pre>
  * 
  * <p>Inheritance threshold effects:

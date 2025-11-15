@@ -102,8 +102,9 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 		final Comparator<Individual<T>> parsimonyComparator = doubleTournament.parsimonyComparator();
 		final double parsimonyTournamentSize = doubleTournament.parsimonyTournamentSize();
 
-		Validate.isTrue((doFitnessFirst && parsimonyTournamentSize <= 2.0 && parsimonyTournamentSize >= 0.0)
-				|| doFitnessFirst == false);
+		Validate.isTrue(
+				(doFitnessFirst && parsimonyTournamentSize <= 2.0 && parsimonyTournamentSize >= 0.0)
+						|| doFitnessFirst == false);
 
 		final Comparator<Individual<T>> fitnessComparator = IndividualUtils.fitnessBasedComparator(eaConfiguration);
 
@@ -114,16 +115,18 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 		while (selectedIndividuals.size() < numIndividuals) {
 
 			if (doFitnessFirst) {
-				final Individual<T> first = selectForFitness(eaConfiguration,
-						fitnessComparator,
-						fitnessTournament.numCandidates(),
-						population,
-						fitnessScore);
-				final Individual<T> second = selectForFitness(eaConfiguration,
-						fitnessComparator,
-						fitnessTournament.numCandidates(),
-						population,
-						fitnessScore);
+				final Individual<T> first = selectForFitness(
+						eaConfiguration,
+							fitnessComparator,
+							fitnessTournament.numCandidates(),
+							population,
+							fitnessScore);
+				final Individual<T> second = selectForFitness(
+						eaConfiguration,
+							fitnessComparator,
+							fitnessTournament.numCandidates(),
+							population,
+							fitnessScore);
 
 				final Individual<T> selected = parsimonyPick(parsimonyComparator, parsimonyTournamentSize, first, second);
 
@@ -137,10 +140,11 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 					final Individual<T> first = randomIndividual(population, fitnessScore);
 					final Individual<T> second = randomIndividual(population, fitnessScore);
 
-					final Individual<T> selected = parsimonyPick(parsimonyComparator,
-							parsimonyTournamentSize,
-							first,
-							second);
+					final Individual<T> selected = parsimonyPick(
+							parsimonyComparator,
+								parsimonyTournamentSize,
+								first,
+								second);
 
 					candidatesFitness.add(selected);
 				}

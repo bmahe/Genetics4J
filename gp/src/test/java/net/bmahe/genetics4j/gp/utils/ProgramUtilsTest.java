@@ -39,17 +39,13 @@ public class ProgramUtilsTest {
 		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
 			final List<Class> types = inputSpec.types();
 
-			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx)
-					.isAssignableFrom(clazz) == false) {
+			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx).isAssignableFrom(clazz) == false) {
 				throw new IllegalArgumentException("No input with type " + clazz + " found");
 			}
 
 			final net.bmahe.genetics4j.gp.math.ImmutableInputOperation.Builder<T> operationBuilder = ImmutableInputOperation
 					.builder();
-			operationBuilder.name("Input")
-					.prettyName("Input[" + inputIdx + "]")
-					.returnedType(clazz)
-					.index(inputIdx);
+			operationBuilder.name("Input").prettyName("Input[" + inputIdx + "]").returnedType(clazz).index(inputIdx);
 
 			return operationBuilder.build();
 		});
@@ -110,10 +106,12 @@ public class ProgramUtilsTest {
 	public void complexOperators(final boolean value0, final boolean value1, final boolean outputValue) {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Boolean.class, Boolean.class, String.class));
 
-		final TreeNode<Operation<?>> treeNode = TreeNode.of(AND.build(inputSpec),
-				List.of(
-						TreeNode.of(NOT.build(inputSpec), List.of(new TreeNode<>(Input(0, Boolean.class).build(inputSpec)))),
-						new TreeNode<>(Input(1, Boolean.class).build(inputSpec))));
+		final TreeNode<Operation<?>> treeNode = TreeNode.of(
+				AND.build(inputSpec),
+					List.of(
+							TreeNode
+									.of(NOT.build(inputSpec), List.of(new TreeNode<>(Input(0, Boolean.class).build(inputSpec)))),
+								new TreeNode<>(Input(1, Boolean.class).build(inputSpec))));
 
 		final TreeChromosome<Operation<?>> treeChromosome = new TreeChromosome<>(treeNode);
 

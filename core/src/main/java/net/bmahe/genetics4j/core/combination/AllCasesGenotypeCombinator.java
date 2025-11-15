@@ -24,8 +24,7 @@ public class AllCasesGenotypeCombinator implements GenotypeCombinator {
 			final List<List<Chromosome>> chromosomes) {
 		Validate.notNull(eaConfiguration);
 		Validate.notNull(chromosomes);
-		Validate.isTrue(eaConfiguration.chromosomeSpecs()
-				.size() == chromosomes.size());
+		Validate.isTrue(eaConfiguration.chromosomeSpecs().size() == chromosomes.size());
 
 		boolean hasChild = true;
 		for (int i = 0; i < chromosomes.size() && hasChild; i++) {
@@ -39,9 +38,7 @@ public class AllCasesGenotypeCombinator implements GenotypeCombinator {
 			return Collections.emptyList();
 		}
 
-		final int[] maxIndices = chromosomes.stream()
-				.mapToInt(List::size)
-				.toArray();
+		final int[] maxIndices = chromosomes.stream().mapToInt(List::size).toArray();
 
 		final MultiIntCounter multiIntCounter = new MultiIntCounter(maxIndices);
 
@@ -53,8 +50,7 @@ public class AllCasesGenotypeCombinator implements GenotypeCombinator {
 
 			for (int i = 0; i < chromosomes.size(); i++) {
 				final int index = multiIntCounter.getIndex(i);
-				currentGenotype.add(chromosomes.get(i)
-						.get(index));
+				currentGenotype.add(chromosomes.get(i).get(index));
 			}
 			combined.add(new Genotype(currentGenotype));
 

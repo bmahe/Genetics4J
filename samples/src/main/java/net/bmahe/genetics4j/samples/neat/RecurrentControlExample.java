@@ -65,9 +65,7 @@ public final class RecurrentControlExample {
 		final var result = eaSystem.evolve();
 
 		logger.info("Best controller fitness: {}", result.bestFitness());
-		describeBestController(result.bestIndividual()
-				.genotype()
-				.getChromosome(0, NeatChromosome.class));
+		describeBestController(result.bestIndividual().genotype().getChromosome(0, NeatChromosome.class));
 	}
 
 	// tag::control_configuration[]
@@ -79,9 +77,7 @@ public final class RecurrentControlExample {
 				.mutationPolicies(buildMutations())
 				.fitness(createControllerFitness(false))
 				.optimization(Optimization.MAXIMIZE)
-				.termination(Terminations.<Float>or(
-						Terminations.ofStableFitness(400),
-						Terminations.ofMaxGeneration(2500)));
+				.termination(Terminations.<Float>or(Terminations.ofStableFitness(400), Terminations.ofMaxGeneration(2500)));
 		return builder.build();
 	}
 	// end::control_configuration[]
@@ -98,31 +94,28 @@ public final class RecurrentControlExample {
 
 	private static List<MutationPolicy> buildMutations() {
 		return List.of(
-				MultiMutations.of(CreepMutation.of(0.75f, NormalDistribution.of(0.0, 0.333)),
-						RandomMutation.of(0.65f),
-						NeatConnectionWeight.builder()
-								.populationMutationProbability(0.8f)
-								.build()),
-				MultiMutations.of(SwitchStateMutation.of(0.02f),
-						AddNode.of(0.2f),
-						DeleteNode.of(0.15f),
-						AddConnection.of(0.6f),
-						DeleteConnection.of(0.4f)));
+				MultiMutations.of(
+						CreepMutation.of(0.75f, NormalDistribution.of(0.0, 0.333)),
+							RandomMutation.of(0.65f),
+							NeatConnectionWeight.builder().populationMutationProbability(0.8f).build()),
+					MultiMutations.of(
+							SwitchStateMutation.of(0.02f),
+								AddNode.of(0.2f),
+								DeleteNode.of(0.15f),
+								AddConnection.of(0.6f),
+								DeleteConnection.of(0.4f)));
 	}
 
 	// tag::control_fitness[]
 	private static Fitness<Float> createControllerFitness(final boolean verbose) {
 		return genotype -> {
 			final NeatChromosome chromosome = genotype.getChromosome(0, NeatChromosome.class);
-			if (chromosome.getConnections()
-					.isEmpty()) {
+			if (chromosome.getConnections().isEmpty()) {
 				return 0f;
 			}
 
 			final RecurrentNetwork network = buildNetwork(chromosome);
-			final Integer outputNodeIndex = chromosome.getOutputNodeIndices()
-					.iterator()
-					.next();
+			final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
 
 			float cumulativeError = 0.0f;
 			for (final float startPosition : START_POSITIONS) {
@@ -135,10 +128,8 @@ public final class RecurrentControlExample {
 	}
 	// end::control_fitness[]
 
-	private static float simulateEpisode(final RecurrentNetwork network,
-			final Integer outputNodeIndex,
-			final float startPosition,
-			final boolean verbose) {
+	private static float simulateEpisode(final RecurrentNetwork network, final Integer outputNodeIndex,
+			final float startPosition, final boolean verbose) {
 		float position = startPosition;
 		float velocity = 0.0f;
 		float episodeError = 0.0f;
@@ -146,9 +137,7 @@ public final class RecurrentControlExample {
 		network.resetState();
 
 		for (int step = 0; step < HORIZON_STEPS; step++) {
-			final Map<Integer, Float> outputs = network.step(Map.of(
-					0, normalizedPosition(position),
-					1, 1.0f));
+			final Map<Integer, Float> outputs = network.step(Map.of(0, normalizedPosition(position), 1, 1.0f));
 			float thrust = outputs.getOrDefault(outputNodeIndex, 0.0f);
 			thrust = clamp(thrust, MAX_THRUST);
 
@@ -171,13 +160,7 @@ public final class RecurrentControlExample {
 		final Set<Integer> outputIndices = chromosome.getOutputNodeIndices();
 		final List<Connection> connections = chromosome.getConnections();
 
-		return new RecurrentNetwork(inputIndices,
-				outputIndices,
-				connections,
-				Activations.tanhFloat,
-				16,
-				1e-4f,
-				0.0f);
+		return new RecurrentNetwork(inputIndices, outputIndices, connections, Activations.tanhFloat, 16, 1e-4f, 0.0f);
 	}
 
 	private static float normalizedPosition(final float position) {
@@ -190,9 +173,7 @@ public final class RecurrentControlExample {
 
 	private static void describeBestController(final NeatChromosome chromosome) {
 		final RecurrentNetwork network = buildNetwork(chromosome);
-		final Integer outputNodeIndex = chromosome.getOutputNodeIndices()
-				.iterator()
-				.next();
+		final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
 
 		for (final float startPosition : START_POSITIONS) {
 			simulateEpisode(network, outputNodeIndex, startPosition, true);

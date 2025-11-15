@@ -37,8 +37,9 @@ public class ChromosomeCombinatorResolver<T extends Comparable<T>> {
 				.dropWhile((cch) -> cch.canHandle(this, combinationPolicy, chromosome) == false)
 				.findFirst()
 				.map((cch) -> cch.resolve(this, combinationPolicy, chromosome))
-				.orElseThrow(() -> new IllegalStateException(
-						"Could not find suitable chromosome combination policy handler for policy " + combinationPolicy
-								+ " and chromosome " + chromosome));
+				.orElseThrow(
+						() -> new IllegalStateException(
+								"Could not find suitable chromosome combination policy handler for policy " + combinationPolicy
+										+ " and chromosome " + chromosome));
 	}
 }

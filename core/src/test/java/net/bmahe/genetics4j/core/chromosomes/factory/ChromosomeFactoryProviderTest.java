@@ -37,9 +37,10 @@ public class ChromosomeFactoryProviderTest {
 		builder.randomGenerator(random);
 		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
-		assertThrows(IllegalStateException.class,
-				() -> chromosomeFactoryProvider.provideChromosomeFactory(new ChromosomeSpec() {
-				}));
+		assertThrows(
+				IllegalStateException.class,
+					() -> chromosomeFactoryProvider.provideChromosomeFactory(new ChromosomeSpec() {
+					}));
 	}
 
 	@Test

@@ -35,18 +35,17 @@ import net.bmahe.genetics4j.gpu.opencl.model.DeviceType;
  * Predicate<Device> cpuFilter = DeviceFilters.ofCPU();
  * 
  * // Select GPU or accelerator devices
- * Predicate<Device> computeFilter = DeviceFilters.or(DeviceFilters.ofGPU(),
- * 		DeviceFilters.ofType(DeviceType.ACCELERATOR));
+ * Predicate<Device> computeFilter = DeviceFilters
+ * 		.or(DeviceFilters.ofGPU(), DeviceFilters.ofType(DeviceType.ACCELERATOR));
  * 
  * // Select high-performance GPU devices
- * Predicate<Device> highPerformanceGPU = DeviceFilters.and(DeviceFilters.ofGPU(),
- * 		device -> device.maxComputeUnits() >= 8,
- * 		device -> device.maxWorkGroupSize() >= 256);
+ * Predicate<Device> highPerformanceGPU = DeviceFilters.and(
+ * 		DeviceFilters.ofGPU(),
+ * 			device -> device.maxComputeUnits() >= 8,
+ * 			device -> device.maxWorkGroupSize() >= 256);
  * 
  * // Apply filter to device selection
- * GPUEAExecutionContext context = GPUEAExecutionContext.builder()
- * 		.deviceFilters(gpuFilter)
- * 		.build();
+ * GPUEAExecutionContext context = GPUEAExecutionContext.builder().deviceFilters(gpuFilter).build();
  * }</pre>
  * 
  * <p>Device selection workflow:
@@ -93,8 +92,7 @@ public class DeviceFilters {
 	public static Predicate<Device> ofType(final DeviceType deviceType) {
 		Validate.notNull(deviceType);
 
-		return (device) -> device.deviceType()
-				.contains(deviceType);
+		return (device) -> device.deviceType().contains(deviceType);
 	}
 
 	/**
@@ -130,8 +128,7 @@ public class DeviceFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
-		return device -> Arrays.stream(predicates)
-				.anyMatch(predicate -> predicate.test(device));
+		return device -> Arrays.stream(predicates).anyMatch(predicate -> predicate.test(device));
 	}
 
 	/**
@@ -145,8 +142,7 @@ public class DeviceFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.size() > 0);
 
-		return device -> predicates.stream()
-				.anyMatch(predicate -> predicate.test(device));
+		return device -> predicates.stream().anyMatch(predicate -> predicate.test(device));
 	}
 
 	/**
@@ -161,8 +157,7 @@ public class DeviceFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
-		return device -> Arrays.stream(predicates)
-				.allMatch(predicate -> predicate.test(device));
+		return device -> Arrays.stream(predicates).allMatch(predicate -> predicate.test(device));
 	}
 
 	/**
@@ -176,8 +171,7 @@ public class DeviceFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.size() > 0);
 
-		return device -> predicates.stream()
-				.allMatch(predicate -> predicate.test(device));
+		return device -> predicates.stream().allMatch(predicate -> predicate.test(device));
 	}
 
 }

@@ -24,8 +24,7 @@ public class NeatChromosomeRandomMutationHandler
 		Validate.notNull(neatChromosome);
 		Validate.notNull(oldConnection);
 
-		final var connectionBuilder = Connection.builder()
-				.from(oldConnection);
+		final var connectionBuilder = Connection.builder().from(oldConnection);
 
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();

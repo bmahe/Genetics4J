@@ -77,9 +77,9 @@ public class IntChromosomeMultiPointArithmetic<T extends Comparable<T>> implemen
 
 		return List.of(
 				new IntChromosome(numAlleles, intChromosome1.getMinValue(), intChromosome2.getMaxValue(), firstChildValues),
-				new IntChromosome(numAlleles,
-						intChromosome1.getMinValue(),
-						intChromosome2.getMaxValue(),
-						secondChildValues));
+					new IntChromosome(numAlleles,
+							intChromosome1.getMinValue(),
+							intChromosome2.getMaxValue(),
+							secondChildValues));
 	}
 }

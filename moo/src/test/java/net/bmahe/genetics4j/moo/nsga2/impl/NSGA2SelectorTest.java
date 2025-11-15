@@ -25,9 +25,10 @@ import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 public class NSGA2SelectorTest {
 
 	private final NSGA2Selection<FitnessVector<Integer>> SIMPLE_NSGA2_SELECTION_SPEC = ImmutableNSGA2Selection
-			.<FitnessVector<Integer>>of(2,
-					(m) -> (a, b) -> Double.compare(a.get(m), b.get(m)),
-					(a, b, m) -> b.get(m) - a.get(m));
+			.<FitnessVector<Integer>>of(
+					2,
+						(m) -> (a, b) -> Double.compare(a.get(m), b.get(m)),
+						(a, b, m) -> b.get(m) - a.get(m));
 
 	private final EAConfiguration<FitnessVector<Integer>> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<FitnessVector<Integer>>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
@@ -48,8 +49,9 @@ public class NSGA2SelectorTest {
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
 		final NSGA2Selector<Integer> nsga2Selector = new NSGA2Selector<>(nsga2Selection);
-		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(null, 0L, 4, Collections.emptyList(), Collections.emptyList()));
+		assertThrows(
+				NullPointerException.class,
+					() -> nsga2Selector.select(null, 0L, 4, Collections.emptyList(), Collections.emptyList()));
 	}
 
 	@Test
@@ -58,8 +60,9 @@ public class NSGA2SelectorTest {
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
 		final NSGA2Selector<Integer> nsga2Selector = new NSGA2Selector<>(nsga2Selection);
-		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, null, Collections.emptyList()));
+		assertThrows(
+				NullPointerException.class,
+					() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, null, Collections.emptyList()));
 	}
 
 	@Test
@@ -68,8 +71,9 @@ public class NSGA2SelectorTest {
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
 		final NSGA2Selector<Integer> nsga2Selector = new NSGA2Selector<>(nsga2Selection);
-		assertThrows(NullPointerException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, Collections.emptyList(), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 4, Collections.emptyList(), null));
 	}
 
 	@Test
@@ -78,9 +82,10 @@ public class NSGA2SelectorTest {
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
 		final NSGA2Selector<Integer> nsga2Selector = new NSGA2Selector<>(nsga2Selection);
-		assertThrows(IllegalArgumentException.class,
-				() -> nsga2Selector
-						.select(mock(EAConfiguration.class), 0L, 0, Collections.emptyList(), Collections.emptyList()));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> nsga2Selector
+							.select(mock(EAConfiguration.class), 0L, 0, Collections.emptyList(), Collections.emptyList()));
 	}
 
 	@Test
@@ -89,8 +94,9 @@ public class NSGA2SelectorTest {
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
 		final NSGA2Selector<Integer> nsga2Selector = new NSGA2Selector<>(nsga2Selection);
-		assertThrows(IllegalArgumentException.class,
-				() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 1, Collections.emptyList(), List.of(4)));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> nsga2Selector.select(mock(EAConfiguration.class), 0L, 1, Collections.emptyList(), List.of(4)));
 	}
 
 	@Test
@@ -103,15 +109,16 @@ public class NSGA2SelectorTest {
 
 		final List<Genotype> population = List.of(
 				new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
-				new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
-				new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
-				new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
-				new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))));
-		final List<FitnessVector<Integer>> fitnessScore = List.of(new FitnessVector<>(1, 2),
-				new FitnessVector<>(12, 12),
-				new FitnessVector<>(-5, -5),
-				new FitnessVector<>(-10, -10),
-				new FitnessVector<>(2, 1));
+					new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
+					new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
+					new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))),
+					new Genotype(chromosomeFactory.generate(SIMPLE_MAXIMIZING_EA_CONFIGURATION.getChromosomeSpec(0))));
+		final List<FitnessVector<Integer>> fitnessScore = List.of(
+				new FitnessVector<>(1, 2),
+					new FitnessVector<>(12, 12),
+					new FitnessVector<>(-5, -5),
+					new FitnessVector<>(-10, -10),
+					new FitnessVector<>(2, 1));
 
 		final var selectedTopOne = nsga2Selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 1, population, fitnessScore);
@@ -126,13 +133,11 @@ public class NSGA2SelectorTest {
 		assertEquals(population.get(1), selectedTopThree.getGenotype(0));
 
 		// Cannot garantee the order
-		assertTrue(population.get(0)
-				.equals(selectedTopThree.getGenotype(1))
-				|| population.get(0)
-						.equals(selectedTopThree.getGenotype(2)));
-		assertTrue(population.get(4)
-				.equals(selectedTopThree.getGenotype(1))
-				|| population.get(4)
-						.equals(selectedTopThree.getGenotype(2)));
+		assertTrue(
+				population.get(0).equals(selectedTopThree.getGenotype(1))
+						|| population.get(0).equals(selectedTopThree.getGenotype(2)));
+		assertTrue(
+				population.get(4).equals(selectedTopThree.getGenotype(1))
+						|| population.get(4).equals(selectedTopThree.getGenotype(2)));
 	}
 }

@@ -67,7 +67,9 @@ public class MooGPU {
 	private final String baseDir;
 	private final int maxGenerations;
 
-	public MooGPU(final int _distributionNumParameters, final Comparator<Genotype> _deduplicator, final String _baseDir,
+	public MooGPU(final int _distributionNumParameters,
+			final Comparator<Genotype> _deduplicator,
+			final String _baseDir,
 			final int _maxGenerations) {
 
 		this.distributionNumParameters = _distributionNumParameters;
@@ -86,40 +88,34 @@ public class MooGPU {
 
 			try {
 				final var extractionTask = executorService.submit(() -> {
-					return IntStream.range(0, genotypes.size())
-							.boxed()
-							.parallel()
-							.map(genotypeIndex -> {
-								float tally = 0;
+					return IntStream.range(0, genotypes.size()).boxed().parallel().map(genotypeIndex -> {
+						float tally = 0;
 
-								final int startIndex = genotypeIndex * samples.length;
-								final int endIndex = startIndex + samples.length;
-								int notFiniteCount = 0;
-								for (int i = startIndex; i < endIndex; i++) {
-									if (Float.isFinite(results[i])) {
-										tally += results[i];
-									} else {
-										notFiniteCount++;
-										tally -= 10_000f;
-									}
-								}
-								final int[] assignedClusters = ClusteringUtils.assignClustersFloatChromosome(
-										distributionNumParameters,
-										samples,
-										genotypes.get(genotypeIndex));
-								final Set<Integer> uniqueAssigned = new HashSet<>();
-								uniqueAssigned.addAll(IntStream.of(assignedClusters)
-										.boxed()
-										.toList());
+						final int startIndex = genotypeIndex * samples.length;
+						final int endIndex = startIndex + samples.length;
+						int notFiniteCount = 0;
+						for (int i = startIndex; i < endIndex; i++) {
+							if (Float.isFinite(results[i])) {
+								tally += results[i];
+							} else {
+								notFiniteCount++;
+								tally -= 10_000f;
+							}
+						}
+						final int[] assignedClusters = ClusteringUtils.assignClustersFloatChromosome(
+								distributionNumParameters,
+									samples,
+									genotypes.get(genotypeIndex));
+						final Set<Integer> uniqueAssigned = new HashSet<>();
+						uniqueAssigned.addAll(IntStream.of(assignedClusters).boxed().toList());
 
-								if (notFiniteCount > 0 || notFiniteCount == samples.length || uniqueAssigned.size() == 0) {
-									return new FitnessVector<>(-100_000_000f, -100f);
-								}
+						if (notFiniteCount > 0 || notFiniteCount == samples.length || uniqueAssigned.size() == 0) {
+							return new FitnessVector<>(-100_000_000f, -100f);
+						}
 
-								final float numUnusedCluster = (float) (maxPossibleDistributions - uniqueAssigned.size());
-								return new FitnessVector<>(tally / samples.length, numUnusedCluster);
-							})
-							.toList();
+						final float numUnusedCluster = (float) (maxPossibleDistributions - uniqueAssigned.size());
+						return new FitnessVector<>(tally / samples.length, numUnusedCluster);
+					}).toList();
 				});
 
 				return extractionTask.get();
@@ -202,9 +198,10 @@ public class MooGPU {
 		singleKernelFitnessDescriptorBuilder.kernelName(kernelName)
 				.kernelExecutionContextComputer(KernelExecutionContextComputers.ofGlobalWorkSize1D(samples.length))
 				.putStaticDataLoaders(0, StaticDataLoaders.ofLinearize(samples))
-				.putStaticDataLoaders(1,
-						StaticDataLoaders
-								.of(distributionNumParameters, maxPossibleDistributions, chromosomeSize, samples.length))
+				.putStaticDataLoaders(
+						1,
+							StaticDataLoaders
+									.of(distributionNumParameters, maxPossibleDistributions, chromosomeSize, samples.length))
 				.putDataLoaders(2, DataLoaders.ofGenerationAndPopulationSize())
 				.putDataLoaders(3, DataLoaders.ofLinearizeFloatChromosome(0))
 				.putDataLoaders(4, DataLoaders.ofFloatSupplier(computeSideData(maxPossibleDistributions)))
@@ -213,24 +210,29 @@ public class MooGPU {
 		// end::moo_gpu_skfd[]
 
 		// tag::moo_gpu_config[]
-		final var singleKernelFitness = SingleKernelFitness.of(singleKernelFitnessDescriptor,
-				fitnessExtractor(maxPossibleDistributions, samplesDouble));
+		final var singleKernelFitness = SingleKernelFitness
+				.of(singleKernelFitnessDescriptor, fitnessExtractor(maxPossibleDistributions, samplesDouble));
 
 		final var eaConfigurationBuilder = GPUEAConfiguration.<FitnessVector<Float>>builder()
 				.chromosomeSpecs(FloatChromosomeSpec.of(chromosomeSize, 0, 30))
 				.parentSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 5, deduplicator))
-				.replacementStrategy(Elitism.builder()
-						.offspringRatio(0.950)
-						.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 5, deduplicator))
-						.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
-						.build())
-				.combinationPolicy(MultiCombinations.of(SinglePointArithmetic.of(0.9),
-						SinglePointCrossover.build(),
-						MultiPointCrossover.of(3),
-						MultiPointArithmetic.of(3, 0.9)))
-				.mutationPolicies(MultiMutations.of(RandomMutation.of(0.40),
-						CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
-						SwapMutation.of(0.40, 5, false)))
+				.replacementStrategy(
+						Elitism.builder()
+								.offspringRatio(0.950)
+								.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 5, deduplicator))
+								.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
+								.build())
+				.combinationPolicy(
+						MultiCombinations.of(
+								SinglePointArithmetic.of(0.9),
+									SinglePointCrossover.build(),
+									MultiPointCrossover.of(3),
+									MultiPointArithmetic.of(3, 0.9)))
+				.mutationPolicies(
+						MultiMutations.of(
+								RandomMutation.of(0.40),
+									CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
+									SwapMutation.of(0.40, 5, false)))
 				.program(Program.ofResource("/opencl/mixturemodel/main.cl", kernelName, ""))
 				.fitness(singleKernelFitness)
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
@@ -245,20 +247,16 @@ public class MooGPU {
 		// tag::moo_gpu_eaexeccontext[]
 		final var csvEvolutionListener = CSVEvolutionListener.<FitnessVector<Float>, Void>of(
 				baseDir + algorithmName + ".csv",
-				List.of(ColumnExtractor.of("generation", e -> e.generation()),
-						ColumnExtractor.of("fitness",
-								e -> e.fitness()
-										.get(0)),
-						ColumnExtractor.of("numUnusedCluster",
-								e -> e.fitness()
-										.get(1)),
-						ColumnExtractor.of("numCluster",
-								e -> maxPossibleDistributions - e.fitness()
-										.get(1))));
+					List.of(
+							ColumnExtractor.of("generation", e -> e.generation()),
+								ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
+								ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1)),
+								ColumnExtractor.of("numCluster", e -> maxPossibleDistributions - e.fitness().get(1))));
 
-		final var topNloggerEvolutionListener = EvolutionListeners.<FitnessVector<Float>>ofLogTopN(logger,
-				5,
-				Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0)));
+		final var topNloggerEvolutionListener = EvolutionListeners.<FitnessVector<Float>>ofLogTopN(
+				logger,
+					5,
+					Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0)));
 
 		final var eaExecutionContextBuilder = GPUEAExecutionContext.<FitnessVector<Float>>builder()
 				.deviceFilters(DeviceFilters.ofGPU())
@@ -268,8 +266,9 @@ public class MooGPU {
 		/**
 		 * TODO should be in the library
 		 */
-		eaExecutionContextBuilder.addSelectionPolicyHandlerFactories((gsd) -> new NSGA2SelectionPolicyHandler<>(),
-				gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
+		eaExecutionContextBuilder.addSelectionPolicyHandlerFactories(
+				(gsd) -> new NSGA2SelectionPolicyHandler<>(),
+					gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
 
 		eaExecutionContextBuilder
 				.addReplacementStrategyHandlerFactories((gsd) -> new SPEA2ReplacementStrategyHandler<>());
@@ -285,13 +284,14 @@ public class MooGPU {
 		logger.info("  with fitness: {}", evolutionResult.bestFitness());
 		logger.info("  at generation: {}", evolutionResult.generation());
 
-		ClusteringUtils.categorizeByNumClusters(distributionNumParameters,
-				maxPossibleDistributions,
-				x,
-				y,
-				samplesDouble,
-				evolutionResult,
-				baseDir,
-				algorithmName);
+		ClusteringUtils.categorizeByNumClusters(
+				distributionNumParameters,
+					maxPossibleDistributions,
+					x,
+					y,
+					samplesDouble,
+					evolutionResult,
+					baseDir,
+					algorithmName);
 	}
 }

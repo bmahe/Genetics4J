@@ -6,7 +6,6 @@ import org.immutables.value.Value;
 public abstract class UniformDistribution implements Distribution {
 
 	public static UniformDistribution build() {
-		return ImmutableUniformDistribution.builder()
-				.build();
+		return ImmutableUniformDistribution.builder().build();
 	}
 }

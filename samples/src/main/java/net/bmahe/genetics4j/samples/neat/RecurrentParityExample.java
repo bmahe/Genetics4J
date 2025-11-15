@@ -48,11 +48,11 @@ public final class RecurrentParityExample {
 	// tag::parity_sequences[]
 	private static final List<List<Integer>> TRAINING_SEQUENCES = List.of(
 			List.of(0, 1, 0, 1, 1, 0),
-			List.of(1, 0, 1, 0, 1, 0, 0),
-			List.of(1, 1, 1, 0, 0),
-			List.of(0, 0, 0, 1, 1, 1),
-			List.of(0, 1, 1, 0, 0, 1, 0),
-			List.of(1, 0, 0, 1, 0));
+				List.of(1, 0, 1, 0, 1, 0, 0),
+				List.of(1, 1, 1, 0, 0),
+				List.of(0, 0, 0, 1, 1, 1),
+				List.of(0, 1, 1, 0, 0, 1, 0),
+				List.of(1, 0, 0, 1, 0));
 	// end::parity_sequences[]
 
 	public static void main(final String[] args) {
@@ -66,9 +66,7 @@ public final class RecurrentParityExample {
 		final var result = eaSystem.evolve();
 
 		logger.info("Best fitness: {}", result.bestFitness());
-		describeBestChromosome(result.bestIndividual()
-				.genotype()
-				.getChromosome(0, NeatChromosome.class));
+		describeBestChromosome(result.bestIndividual().genotype().getChromosome(0, NeatChromosome.class));
 	}
 
 	// tag::parity_configuration[]
@@ -80,9 +78,7 @@ public final class RecurrentParityExample {
 				.mutationPolicies(buildMutations())
 				.fitness(createParityFitness(false))
 				.optimization(Optimization.MAXIMIZE)
-				.termination(Terminations.<Float>or(
-						Terminations.ofStableFitness(250),
-						Terminations.ofMaxGeneration(2000)));
+				.termination(Terminations.<Float>or(Terminations.ofStableFitness(250), Terminations.ofMaxGeneration(2000)));
 		return builder.build();
 	}
 	// end::parity_configuration[]
@@ -99,16 +95,16 @@ public final class RecurrentParityExample {
 
 	private static List<MutationPolicy> buildMutations() {
 		return List.of(
-				MultiMutations.of(CreepMutation.of(0.75f, NormalDistribution.of(0.0, 0.333)),
-						RandomMutation.of(0.65f),
-						NeatConnectionWeight.builder()
-								.populationMutationProbability(0.8f)
-								.build()),
-				MultiMutations.of(SwitchStateMutation.of(0.02f),
-						AddNode.of(0.2f),
-						DeleteNode.of(0.15f),
-						AddConnection.of(0.6f),
-						DeleteConnection.of(0.4f)));
+				MultiMutations.of(
+						CreepMutation.of(0.75f, NormalDistribution.of(0.0, 0.333)),
+							RandomMutation.of(0.65f),
+							NeatConnectionWeight.builder().populationMutationProbability(0.8f).build()),
+					MultiMutations.of(
+							SwitchStateMutation.of(0.02f),
+								AddNode.of(0.2f),
+								DeleteNode.of(0.15f),
+								AddConnection.of(0.6f),
+								DeleteConnection.of(0.4f)));
 	}
 
 	// tag::parity_fitness[]
@@ -117,33 +113,30 @@ public final class RecurrentParityExample {
 			final NeatChromosome chromosome = genotype.getChromosome(0, NeatChromosome.class);
 			final RecurrentNetwork network = buildNetwork(chromosome);
 
-			if (chromosome.getConnections()
-					.isEmpty()) {
+			if (chromosome.getConnections().isEmpty()) {
 				return 0f;
 			}
 
-			final Integer outputNodeIndex = chromosome.getOutputNodeIndices()
-					.iterator()
-					.next();
+			final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
 
-				float cumulativeError = 0f;
-				for (final List<Integer> sequence : TRAINING_SEQUENCES) {
-					final float expectedValue = expectedParity(sequence);
-					network.resetState();
+			float cumulativeError = 0f;
+			for (final List<Integer> sequence : TRAINING_SEQUENCES) {
+				final float expectedValue = expectedParity(sequence);
+				network.resetState();
 
-					Map<Integer, Float> outputs = Map.of();
-					for (final int bit : sequence) {
-						outputs = network.step(Map.of(0, encodeBit(bit), 1, 1.0f));
-					}
-
-					final float prediction = outputs.getOrDefault(outputNodeIndex, 0.0f);
-					final float error = Math.abs(expectedValue - prediction) * 0.5f;
-					cumulativeError += error;
-
-					if (verbose) {
-						logger.info("Sequence {} -> expected {}, predicted {}", sequence, expectedValue, prediction);
-					}
+				Map<Integer, Float> outputs = Map.of();
+				for (final int bit : sequence) {
+					outputs = network.step(Map.of(0, encodeBit(bit), 1, 1.0f));
 				}
+
+				final float prediction = outputs.getOrDefault(outputNodeIndex, 0.0f);
+				final float error = Math.abs(expectedValue - prediction) * 0.5f;
+				cumulativeError += error;
+
+				if (verbose) {
+					logger.info("Sequence {} -> expected {}, predicted {}", sequence, expectedValue, prediction);
+				}
+			}
 
 			return TRAINING_SEQUENCES.size() - cumulativeError;
 		};
@@ -155,13 +148,7 @@ public final class RecurrentParityExample {
 		final Set<Integer> outputIndices = chromosome.getOutputNodeIndices();
 		final List<Connection> connections = chromosome.getConnections();
 
-		return new RecurrentNetwork(inputIndices,
-				outputIndices,
-				connections,
-				Activations.tanhFloat,
-				12,
-				1e-4f,
-				0.0f);
+		return new RecurrentNetwork(inputIndices, outputIndices, connections, Activations.tanhFloat, 12, 1e-4f, 0.0f);
 	}
 
 	private static float encodeBit(final int bit) {
@@ -169,17 +156,13 @@ public final class RecurrentParityExample {
 	}
 
 	private static float expectedParity(final List<Integer> bits) {
-		final long ones = bits.stream()
-				.filter(bit -> bit == 1)
-				.count();
+		final long ones = bits.stream().filter(bit -> bit == 1).count();
 		return ones % 2 == 0 ? -1.0f : 1.0f;
 	}
 
 	private static void describeBestChromosome(final NeatChromosome chromosome) {
 		final RecurrentNetwork network = buildNetwork(chromosome);
-		final Integer outputNodeIndex = chromosome.getOutputNodeIndices()
-				.iterator()
-				.next();
+		final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
 
 		for (final List<Integer> sequence : TRAINING_SEQUENCES) {
 			network.resetState();

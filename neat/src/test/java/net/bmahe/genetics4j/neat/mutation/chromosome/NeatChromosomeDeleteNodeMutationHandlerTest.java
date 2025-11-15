@@ -47,8 +47,9 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 
 		assertThrows(NullPointerException.class, () -> neatChromosomeDeleteNode.canHandle(null, null));
 		assertThrows(NullPointerException.class, () -> neatChromosomeDeleteNode.canHandle(AddNode.of(0.2), null));
-		assertThrows(NullPointerException.class,
-				() -> neatChromosomeDeleteNode.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatChromosomeDeleteNode.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
 
 		assertFalse(neatChromosomeDeleteNode.canHandle(AddNode.of(0.2), NeatChromosomeSpec.of(3, 2, 0, 10)));
 		assertFalse(neatChromosomeDeleteNode.canHandle(DeleteNode.of(0.2), IntChromosomeSpec.of(10, 0, 10)));
@@ -58,11 +59,12 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	@Test
 	public void mutateConnectionOnlyOneNonInputOutputToNode() {
 
-		final List<Connection> originalConnections = List.of(Connection.of(0, 1, 0.5f, true, 0),
-				Connection.of(1, 2, 1.5f, true, 1),
-				Connection.of(2, 3, 2.5f, true, 2),
-				Connection.of(3, 4, 3.5f, true, 3),
-				Connection.of(4, 5, 4.5f, true, 4));
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 1, 0.5f, true, 0),
+					Connection.of(1, 2, 1.5f, true, 1),
+					Connection.of(2, 3, 2.5f, true, 2),
+					Connection.of(3, 4, 3.5f, true, 3),
+					Connection.of(4, 5, 4.5f, true, 4));
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextInt(anyInt())).thenReturn(1);
@@ -72,8 +74,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 
 		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
-		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler.mutate(DeleteNode.of(0.2),
-				originalNeatChromosome);
+		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler
+				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
 		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());
@@ -84,20 +86,22 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 		final List<Connection> mutatedConnections = mutatedChromosome.getConnections();
 		assertNotNull(mutatedConnections);
 		assertEquals(4, mutatedConnections.size());
-		assertEquals(0,
-				mutatedConnections.stream()
-						.filter(connection -> connection.fromNodeIndex() == 5 || connection.toNodeIndex() == 5)
-						.count());
+		assertEquals(
+				0,
+					mutatedConnections.stream()
+							.filter(connection -> connection.fromNodeIndex() == 5 || connection.toNodeIndex() == 5)
+							.count());
 	}
 
 	@Test
 	public void mutateConnectionOnlyOneNonInputOutputFromNode() {
 
-		final List<Connection> originalConnections = List.of(Connection.of(0, 1, 0.5f, true, 0),
-				Connection.of(1, 2, 1.5f, true, 1),
-				Connection.of(2, 3, 2.5f, true, 2),
-				Connection.of(3, 4, 3.5f, true, 3),
-				Connection.of(5, 4, 4.5f, true, 4));
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 1, 0.5f, true, 0),
+					Connection.of(1, 2, 1.5f, true, 1),
+					Connection.of(2, 3, 2.5f, true, 2),
+					Connection.of(3, 4, 3.5f, true, 3),
+					Connection.of(5, 4, 4.5f, true, 4));
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextInt(anyInt())).thenReturn(1);
@@ -107,8 +111,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 
 		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
-		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler.mutate(DeleteNode.of(0.2),
-				originalNeatChromosome);
+		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler
+				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
 		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());
@@ -119,10 +123,11 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 		final List<Connection> mutatedConnections = mutatedChromosome.getConnections();
 		assertNotNull(mutatedConnections);
 		assertEquals(4, mutatedConnections.size());
-		assertEquals(0,
-				mutatedConnections.stream()
-						.filter(connection -> connection.fromNodeIndex() == 5 || connection.toNodeIndex() == 5)
-						.count());
+		assertEquals(
+				0,
+					mutatedConnections.stream()
+							.filter(connection -> connection.fromNodeIndex() == 5 || connection.toNodeIndex() == 5)
+							.count());
 	}
 
 	@Test
@@ -138,8 +143,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 
 		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
-		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler.mutate(DeleteNode.of(0.2),
-				originalNeatChromosome);
+		final NeatChromosome mutatedChromosome = neatChromosomeDeleteNodeMutationHandler
+				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
 		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());

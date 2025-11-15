@@ -63,8 +63,9 @@ public class GrowProgramGeneratorTest {
 		final GrowProgramGenerator programGenerator = new GrowProgramGenerator(programHelper);
 
 		final TreeNode<Operation<?>> program = programGenerator.generate(mockProgram, 3);
-		assertTrue(program.getDepth() <= 3,
-				"Message longer than expected. Depth: " + program.getDepth() + "; Program: " + program);
+		assertTrue(
+				program.getDepth() <= 3,
+					"Message longer than expected. Depth: " + program.getDepth() + "; Program: " + program);
 	}
 
 	@Test
@@ -103,10 +104,9 @@ public class GrowProgramGeneratorTest {
 		final GrowProgramGenerator programGenerator = new GrowProgramGenerator(programHelper);
 
 		final TreeNode<Operation<String>> program = programGenerator.generate(mockProgram, 3, String.class);
-		assertTrue(program.getDepth() <= 3,
-				"Message longer than expected. Depth: " + program.getDepth() + "; Program: " + program);
-		assertEquals(String.class,
-				program.getData()
-						.returnedType());
+		assertTrue(
+				program.getDepth() <= 3,
+					"Message longer than expected. Depth: " + program.getDepth() + "; Program: " + program);
+		assertEquals(String.class, program.getData().returnedType());
 	}
 }

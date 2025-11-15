@@ -42,8 +42,7 @@ public class EASystemTest {
 				.mutationPolicies(RandomMutation.of(0.1))
 				.fitness(genotype -> {
 					final BitChromosome chromosome = genotype.getChromosome(0, BitChromosome.class);
-					return chromosome.getBitSet()
-							.cardinality(); // Count of 1s
+					return chromosome.getBitSet().cardinality(); // Count of 1s
 				})
 				.termination(Terminations.ofMaxGeneration(maxGeneration))
 				.build();
@@ -62,10 +61,7 @@ public class EASystemTest {
 		assertNotNull(result.bestFitness(), "Best fitness should not be null");
 		assertEquals(maxGeneration, result.generation(), "Should run for 3 generations");
 		assertNotNull(result.population(), "Population should not be null");
-		assertEquals(populationSize,
-				result.population()
-						.size(),
-				"Population size should be maintained");
+		assertEquals(populationSize, result.population().size(), "Population size should be maintained");
 
 		// Fitness should be in valid range (0-8 for 8-bit chromosome)
 		assertTrue(result.bestFitness() >= 0 && result.bestFitness() <= 8, "Best fitness should be between 0 and 8");
@@ -95,10 +91,7 @@ public class EASystemTest {
 
 		assertNotNull(result);
 		assertEquals(0, result.generation(), "Should terminate at generation 0");
-		assertEquals(10,
-				result.population()
-						.size(),
-				"Should have initial population");
+		assertEquals(10, result.population().size(), "Should have initial population");
 	}
 
 	@Test
@@ -113,8 +106,7 @@ public class EASystemTest {
 				.mutationPolicies(RandomMutation.of(0.1))
 				.fitness(genotype -> {
 					final BitChromosome chromosome = genotype.getChromosome(0, BitChromosome.class);
-					return chromosome.getBitSet()
-							.cardinality();
+					return chromosome.getBitSet().cardinality();
 				})
 				.termination(Terminations.ofMaxGeneration(1))
 				.build();
@@ -161,15 +153,12 @@ public class EASystemTest {
 				.mutationPolicies(RandomMutation.of(0.1))
 				.fitness(genotype -> {
 					final BitChromosome chromosome = genotype.getChromosome(0, BitChromosome.class);
-					return chromosome.getBitSet()
-							.cardinality();
+					return chromosome.getBitSet().cardinality();
 				})
 				.termination(Terminations.ofMaxGeneration(1))
 				.build();
 
-		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness()
-				.populationSize(5)
-				.build();
+		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness().populationSize(5).build();
 
 		EASystem<Integer> system = EASystemFactory.from(config, context);
 
@@ -201,9 +190,7 @@ public class EASystemTest {
 				.termination(Terminations.ofMaxGeneration(1))
 				.build();
 
-		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness()
-				.populationSize(25)
-				.build();
+		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness().populationSize(25).build();
 
 		EASystem<Integer> system = EASystemFactory.from(config, context);
 
@@ -235,9 +222,7 @@ public class EASystemTest {
 				.termination(Terminations.ofMaxGeneration(2))
 				.build();
 
-		EAExecutionContext<Double> context = EAExecutionContexts.<Double>forScalarFitness()
-				.populationSize(15)
-				.build();
+		EAExecutionContext<Double> context = EAExecutionContexts.<Double>forScalarFitness().populationSize(15).build();
 
 		EASystem<Double> system = EASystemFactory.from(config, context);
 
@@ -245,10 +230,7 @@ public class EASystemTest {
 
 		assertNotNull(result);
 		assertEquals(2, result.generation(), "Should run for 2 generations");
-		assertEquals(15,
-				result.population()
-						.size(),
-				"Population size should be maintained");
+		assertEquals(15, result.population().size(), "Population size should be maintained");
 
 		// Fitness should be reasonable (sum of 3 integers from 0-10)
 		assertTrue(result.bestFitness() >= 0 && result.bestFitness() <= 30, "Best fitness should be between 0 and 30");
@@ -265,9 +247,7 @@ public class EASystemTest {
 				.termination(Terminations.ofMaxGeneration(1))
 				.build();
 
-		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness()
-				.populationSize(10)
-				.build();
+		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness().populationSize(10).build();
 
 		// Create multiple systems with same configuration
 		EASystem<Integer> system1 = EASystemFactory.from(config, context);
@@ -277,12 +257,14 @@ public class EASystemTest {
 		assertNotNull(system1, "First system should be created");
 		assertNotNull(system2, "Second system should be created");
 
-		assertEquals(system1.getPopulationSize(),
-				system2.getPopulationSize(),
-				"Systems with same config should have same population size");
-		assertEquals(system1.getEAConfiguration(),
-				system2.getEAConfiguration(),
-				"Systems with same config should reference same configuration");
+		assertEquals(
+				system1.getPopulationSize(),
+					system2.getPopulationSize(),
+					"Systems with same config should have same population size");
+		assertEquals(
+				system1.getEAConfiguration(),
+					system2.getEAConfiguration(),
+					"Systems with same config should reference same configuration");
 	}
 
 	@Test
@@ -305,16 +287,13 @@ public class EASystemTest {
 				.mutationPolicies(RandomMutation.of(0.1))
 				.fitness(genotype -> {
 					final BitChromosome chromosome = genotype.getChromosome(0, BitChromosome.class);
-					return chromosome.getBitSet()
-							.cardinality();
+					return chromosome.getBitSet().cardinality();
 				})
 				.postEvaluationProcessor(postProcessor) // This should trigger lambda coverage
 				.termination(Terminations.ofMaxGeneration(2))
 				.build();
 
-		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness()
-				.populationSize(10)
-				.build();
+		EAExecutionContext<Integer> context = EAExecutionContexts.<Integer>forScalarFitness().populationSize(10).build();
 
 		EASystem<Integer> system = EASystemFactory.from(config, context);
 
@@ -323,13 +302,11 @@ public class EASystemTest {
 
 		assertNotNull(result, "Evolution result should not be null");
 		assertEquals(2, result.generation(), "Should run for 2 generations");
-		assertEquals(10,
-				result.population()
-						.size(),
-				"Population size should be maintained");
+		assertEquals(10, result.population().size(), "Population size should be maintained");
 
 		// Since post-processor doubles fitness, values should be even and potentially higher than original bit count
-		assertTrue(result.bestFitness() >= 0 && result.bestFitness() <= 8,
-				"Best fitness should be in expected range after post-processing");
+		assertTrue(
+				result.bestFitness() >= 0 && result.bestFitness() <= 8,
+					"Best fitness should be in expected range after post-processing");
 	}
 }

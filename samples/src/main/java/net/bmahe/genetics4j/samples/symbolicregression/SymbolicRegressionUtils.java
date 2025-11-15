@@ -66,26 +66,26 @@ public class SymbolicRegressionUtils {
 			final List<FitnessVector<Double>> fitnessAndSizeVectors = convert2FitnessVector.apply(population, fitness);
 			return ParetoUtils.rankedPopulation(Comparator.<FitnessVector<Double>>reverseOrder(), fitnessAndSizeVectors); // <1>
 		},
-				List.of(ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
-						ColumnExtractor.of("score", evolutionStep -> computeScore.apply(evolutionStep)),
-						ColumnExtractor.of("complexity", evolutionStep -> computeComplexity.apply(evolutionStep)),
-						ColumnExtractor.of("rank", evolutionStep -> {
+					List.of(
+							ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
+								ColumnExtractor.of("score", evolutionStep -> computeScore.apply(evolutionStep)),
+								ColumnExtractor.of("complexity", evolutionStep -> computeComplexity.apply(evolutionStep)),
+								ColumnExtractor.of("rank", evolutionStep -> {
 
-							final List<Set<Integer>> rankedPopulation = evolutionStep.context()
-									.get();
-							Integer rank = null;
-							for (int i = 0; i < 5 && i < rankedPopulation.size() && rank == null; i++) {
+									final List<Set<Integer>> rankedPopulation = evolutionStep.context().get();
+									Integer rank = null;
+									for (int i = 0; i < 5 && i < rankedPopulation.size() && rank == null; i++) {
 
-								if (rankedPopulation.get(i)
-										.contains(evolutionStep.individualIndex())) {
-									rank = i;
-								}
-							}
+										if (rankedPopulation.get(i).contains(evolutionStep.individualIndex())) {
+											rank = i;
+										}
+									}
 
-							return rank != null ? rank : -1;
-						}),
-						ColumnExtractor.of("expression",
-								evolutionStep -> TreeNodeUtils.toStringTreeNode(evolutionStep.individual(), 0)))
+									return rank != null ? rank : -1;
+								}),
+								ColumnExtractor.of(
+										"expression",
+											evolutionStep -> TreeNodeUtils.toStringTreeNode(evolutionStep.individual(), 0)))
 
 		);
 	}

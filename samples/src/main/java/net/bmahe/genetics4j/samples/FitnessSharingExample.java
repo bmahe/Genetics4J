@@ -80,15 +80,17 @@ public class FitnessSharingExample {
 		final CommandLineParser parser = new DefaultParser();
 
 		final Options options = new Options();
-		options.addOption(PARAM_DEST_CSV_WITHOUT_SHARING,
-				LONG_PARAM_DEST_CSV_WITHOUT_SHARING,
-				true,
-				"destination csv file for the case without fitness sharing");
+		options.addOption(
+				PARAM_DEST_CSV_WITHOUT_SHARING,
+					LONG_PARAM_DEST_CSV_WITHOUT_SHARING,
+					true,
+					"destination csv file for the case without fitness sharing");
 
-		options.addOption(PARAM_DEST_CSV_WITH_SHARING,
-				LONG_PARAM_DEST_CSV_WITH_SHARING,
-				true,
-				"destination csv file for the case with fitness sharing");
+		options.addOption(
+				PARAM_DEST_CSV_WITH_SHARING,
+					LONG_PARAM_DEST_CSV_WITH_SHARING,
+					true,
+					"destination csv file for the case with fitness sharing");
 
 		options.addOption(PARAM_POPULATION_SIZE, LONG_PARAM_POPULATION_SIZE, true, "Population size");
 
@@ -134,10 +136,12 @@ public class FitnessSharingExample {
 		// end::eaConfigurationBuilder[]
 
 		// tag::eaExecutionContext[]
-		final var csvEvolutionListener = CSVEvolutionListener.<Double, Void>of(csvFilenameWithoutSharing,
-				List.of(ColumnExtractor.of("generation", es -> es.generation()),
-						ColumnExtractor.of("fitness", es -> es.fitness()),
-						ColumnExtractor.of("x", es -> toPhenotype(es.individual()))));
+		final var csvEvolutionListener = CSVEvolutionListener.<Double, Void>of(
+				csvFilenameWithoutSharing,
+					List.of(
+							ColumnExtractor.of("generation", es -> es.generation()),
+								ColumnExtractor.of("fitness", es -> es.fitness()),
+								ColumnExtractor.of("x", es -> toPhenotype(es.individual()))));
 
 		final var logTop5EvolutionListener = EvolutionListeners
 				.<Double>ofLogTopN(logger, 5, genotype -> Integer.toString(toPhenotype(genotype)));
@@ -187,8 +191,8 @@ public class FitnessSharingExample {
 		// end::eaExecutionContextWithFS[]
 
 		// tag::eaSystemWithFS[]
-		final EASystem<Double> eaSystemWithFitnessSharing = EASystemFactory.from(eaConfigurationWithFitnessSharing,
-				eaExecutionContextWithFitnessSharing);
+		final EASystem<Double> eaSystemWithFitnessSharing = EASystemFactory
+				.from(eaConfigurationWithFitnessSharing, eaExecutionContextWithFitnessSharing);
 
 		final EvolutionResult<Double> evolutionResultWithFitnessSharing = eaSystemWithFitnessSharing.evolve();
 		logger.info("Best genotype: {}", evolutionResultWithFitnessSharing.bestGenotype());

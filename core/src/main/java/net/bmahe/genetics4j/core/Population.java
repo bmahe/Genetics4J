@@ -43,10 +43,11 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	public Population(final List<Genotype> _genotype, final List<T> _fitnesses) {
 		Objects.requireNonNull(_genotype);
 		Objects.requireNonNull(_fitnesses);
-		Validate.isTrue(_genotype.size() == _fitnesses.size(),
-				"Size of genotype (%d) does not match size of fitnesses (%d)",
-				_genotype.size(),
-				_fitnesses.size());
+		Validate.isTrue(
+				_genotype.size() == _fitnesses.size(),
+					"Size of genotype (%d) does not match size of fitnesses (%d)",
+					_genotype.size(),
+					_fitnesses.size());
 
 		this.genotypes = new ArrayList<Genotype>(_genotype);
 		this.fitnesses = new ArrayList<>(_fitnesses);
@@ -233,13 +234,9 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	public static <U extends Comparable<U>> Population<U> of(final List<Individual<U>> individuals) {
 		Objects.requireNonNull(individuals);
 
-		final List<Genotype> genotypes = individuals.stream()
-				.map(Individual::genotype)
-				.toList();
+		final List<Genotype> genotypes = individuals.stream().map(Individual::genotype).toList();
 
-		final List<U> fitnesses = individuals.stream()
-				.map(Individual::fitness)
-				.toList();
+		final List<U> fitnesses = individuals.stream().map(Individual::fitness).toList();
 
 		return new Population<U>(genotypes, fitnesses);
 	}

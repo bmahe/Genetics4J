@@ -55,7 +55,8 @@ public class FloatChromosomeSinglePointCrossover<T extends Comparable<T>> implem
 		final float minValue = floatChromosome1.getMinValue();
 		final float maxValue = floatChromosome2.getMaxValue();
 
-		return List.of(new FloatChromosome(numAlleles, minValue, maxValue, firstChildValues),
-				new FloatChromosome(numAlleles, minValue, maxValue, secondChildValues));
+		return List.of(
+				new FloatChromosome(numAlleles, minValue, maxValue, firstChildValues),
+					new FloatChromosome(numAlleles, minValue, maxValue, secondChildValues));
 	}
 }

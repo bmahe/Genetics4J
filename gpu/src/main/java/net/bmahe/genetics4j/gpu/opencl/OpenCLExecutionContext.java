@@ -48,8 +48,7 @@ import net.bmahe.genetics4j.gpu.opencl.model.Platform;
  * 		int maxWorkGroupSize = device.maxWorkGroupSize();
  * 
  * 		// Get compiled kernel for execution
- * 		cl_kernel fitnessKernel = context.kernels()
- * 				.get("fitness_evaluation");
+ * 		cl_kernel fitnessKernel = context.kernels().get("fitness_evaluation");
  * 
  * 		// Get kernel execution parameters
  * 		KernelInfo kernelInfo = context.kernelInfo("fitness_evaluation");

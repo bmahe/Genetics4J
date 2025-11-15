@@ -57,8 +57,7 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 			final Supplier<Float> distributionValueSupplier, final Supplier<Float> distributionNewValueSupplier,
 			final float minValue, final float maxValue) {
 
-		final var connectionBuilder = Connection.builder()
-				.from(connection);
+		final var connectionBuilder = Connection.builder().from(connection);
 
 		float newWeight = connection.weight();
 		if (randomGenerator.nextDouble() < perturbationRatio) {
@@ -96,12 +95,14 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 
 		final var oldConnections = neatChromosome.getConnections();
 		final List<Connection> newConnections = oldConnections.stream()
-				.map(connection -> mutateConnection(connection,
-						perturbationRatio,
-						distributionValueSupplier,
-						distributionNewValueSupplier,
-						minValue,
-						maxValue))
+				.map(
+						connection -> mutateConnection(
+								connection,
+									perturbationRatio,
+									distributionValueSupplier,
+									distributionNewValueSupplier,
+									minValue,
+									maxValue))
 				.toList();
 
 		return new NeatChromosome(numInputs, numOutputs, minValue, maxValue, newConnections);

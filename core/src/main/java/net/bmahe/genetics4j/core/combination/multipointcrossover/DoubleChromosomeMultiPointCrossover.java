@@ -75,7 +75,8 @@ public class DoubleChromosomeMultiPointCrossover<T extends Comparable<T>> implem
 		final double minValue = doubleChromosome1.getMinValue();
 		final double maxValue = doubleChromosome2.getMaxValue();
 
-		return List.of(new DoubleChromosome(numAlleles, minValue, maxValue, firstChildValues),
-				new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
+		return List.of(
+				new DoubleChromosome(numAlleles, minValue, maxValue, firstChildValues),
+					new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
 	}
 }

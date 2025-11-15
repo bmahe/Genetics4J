@@ -332,8 +332,7 @@ public class NeatUtils {
 			final int numMembers = speciesIterator.getNumMembers();
 			if (numMembers > 0) {
 				final int randomIndex = random.nextInt(numMembers);
-				final var newAncestors = List.of(speciesIterator.getMembers()
-						.get(randomIndex));
+				final var newAncestors = List.of(speciesIterator.getMembers().get(randomIndex));
 				final var newSpecies = new Species<>(speciesId, newAncestors);
 				species.add(newSpecies);
 			}
@@ -371,8 +370,6 @@ public class NeatUtils {
 			}
 		}
 
-		return species.stream()
-				.filter(sp -> sp.getNumMembers() > 0)
-				.toList();
+		return species.stream().filter(sp -> sp.getNumMembers() > 0).toList();
 	}
 }

@@ -34,10 +34,11 @@ package net.bmahe.genetics4j.neat;
  * int innovationNumber = innovationCache.computeIfAbsent(pair, k -> innovationManager.getNextInnovationNumber());
  * 
  * // Connection pair represents potential connection topology
- * List<ConnectionPair> possibleConnections = List.of(new ConnectionPair(0, 2), // Input 0 -> Output 2
- * 		new ConnectionPair(1, 2), // Input 1 -> Output 2
- * 		new ConnectionPair(0, 3), // Input 0 -> Output 3
- * 		new ConnectionPair(1, 3) // Input 1 -> Output 3
+ * List<ConnectionPair> possibleConnections = List.of(
+ * 		new ConnectionPair(0, 2), // Input 0 -> Output 2
+ * 			new ConnectionPair(1, 2), // Input 1 -> Output 2
+ * 			new ConnectionPair(0, 3), // Input 0 -> Output 3
+ * 			new ConnectionPair(1, 3) // Input 1 -> Output 3
  * );
  * }</pre>
  * 

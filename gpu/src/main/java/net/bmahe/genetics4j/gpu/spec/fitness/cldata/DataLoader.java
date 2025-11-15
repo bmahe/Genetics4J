@@ -27,15 +27,20 @@ import net.bmahe.genetics4j.gpu.opencl.OpenCLExecutionContext;
  * DataLoader floatLoader = (context, generation, genotypes) -> {
  * 	// Convert genotypes to float array
  * 	float[] data = genotypes.stream()
- * 			.flatMap(genotype -> genotype.getChromosome(FloatChromosome.class)
- * 					.stream()
- * 					.mapToDouble(FloatChromosome::getValue)
- * 					.mapToObj(d -> (float) d))
+ * 			.flatMap(
+ * 					genotype -> genotype.getChromosome(FloatChromosome.class)
+ * 							.stream()
+ * 							.mapToDouble(FloatChromosome::getValue)
+ * 							.mapToObj(d -> (float) d))
  * 			.toArray(float[]::new);
  * 
  * 	// Allocate and populate GPU memory
- * 	cl_mem buffer = clCreateBuffer(context
- * 			.context(), CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR, data.length * Sizeof.cl_float, Pointer.to(data), null);
+ * 	cl_mem buffer = clCreateBuffer(
+ * 			context.context(),
+ * 				CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR,
+ * 				data.length * Sizeof.cl_float,
+ * 				Pointer.to(data),
+ * 				null);
  * 
  * 	return CLData.of(buffer, CL_FLOAT, data.length);
  * };

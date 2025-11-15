@@ -73,10 +73,10 @@ public abstract class TarpeianMethod implements PostEvaluationProcessor<Double> 
 	public static TarpeianMethod ofTreeChromosome(final RandomGenerator randomGenerator, final int chromosomeIndex,
 			final double probability, final double newValue) {
 
-		return ImmutableTarpeianMethod.of(randomGenerator,
-				(genotype) -> genotype.getChromosome(chromosomeIndex, TreeChromosome.class)
-						.getSize(),
-				probability,
-				newValue);
+		return ImmutableTarpeianMethod.of(
+				randomGenerator,
+					(genotype) -> genotype.getChromosome(chromosomeIndex, TreeChromosome.class).getSize(),
+					probability,
+					newValue);
 	}
 }

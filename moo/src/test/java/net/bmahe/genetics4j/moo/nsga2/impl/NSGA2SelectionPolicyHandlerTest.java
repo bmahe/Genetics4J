@@ -72,9 +72,13 @@ public class NSGA2SelectionPolicyHandlerTest {
 		final SelectionPolicyHandlerResolver<Integer> selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<>(
 				eaExecutionContext);
 
-		assertThrows(NullPointerException.class,
-				() -> selectionPolicyHandler
-						.resolve(null, SIMPLE_MAXIMIZING_EA_CONFIGURATION, selectionPolicyHandlerResolver, nsga2Selection));
+		assertThrows(
+				NullPointerException.class,
+					() -> selectionPolicyHandler.resolve(
+							null,
+								SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+								selectionPolicyHandlerResolver,
+								nsga2Selection));
 	}
 
 	@Test
@@ -95,9 +99,10 @@ public class NSGA2SelectionPolicyHandlerTest {
 		final SelectionPolicyHandlerResolver<Integer> selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<>(
 				eaExecutionContext);
 
-		assertThrows(NullPointerException.class,
-				() -> selectionPolicyHandler
-						.resolve(eaExecutionContext, null, selectionPolicyHandlerResolver, nsga2Selection));
+		assertThrows(
+				NullPointerException.class,
+					() -> selectionPolicyHandler
+							.resolve(eaExecutionContext, null, selectionPolicyHandlerResolver, nsga2Selection));
 	}
 
 	@Test
@@ -119,9 +124,10 @@ public class NSGA2SelectionPolicyHandlerTest {
 		final SelectionPolicyHandlerResolver<Integer> selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<>(
 				eaExecutionContext);
 
-		assertThrows(NullPointerException.class,
-				() -> selectionPolicyHandler
-						.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
+		assertThrows(
+				NullPointerException.class,
+					() -> selectionPolicyHandler
+							.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
 	}
 
 	@Test
@@ -140,9 +146,10 @@ public class NSGA2SelectionPolicyHandlerTest {
 		eaExecutionContextBuilder.populationSize(100);
 		final EAExecutionContext<Integer> eaExecutionContext = eaExecutionContextBuilder.build();
 
-		assertThrows(NullPointerException.class,
-				() -> selectionPolicyHandler
-						.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
+		assertThrows(
+				NullPointerException.class,
+					() -> selectionPolicyHandler
+							.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
 	}
 
 	@Test
@@ -157,11 +164,13 @@ public class NSGA2SelectionPolicyHandlerTest {
 		final SelectionPolicyHandlerResolver<Integer> selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<>(
 				eaExecutionContext);
 
-		assertThrows(IllegalArgumentException.class,
-				() -> selectionPolicyHandler.resolve(eaExecutionContext,
-						SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-						selectionPolicyHandlerResolver,
-						RandomSelection.build()));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> selectionPolicyHandler.resolve(
+							eaExecutionContext,
+								SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+								selectionPolicyHandlerResolver,
+								RandomSelection.build()));
 	}
 
 	@Test
@@ -183,10 +192,11 @@ public class NSGA2SelectionPolicyHandlerTest {
 		final SelectionPolicyHandlerResolver<Integer> selectionPolicyHandlerResolver = new SelectionPolicyHandlerResolver<>(
 				eaExecutionContext);
 
-		final Selector<Integer> selector = selectionPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				nsga2Selection);
+		final Selector<Integer> selector = selectionPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					nsga2Selection);
 
 		assertNotNull(selector);
 		assertTrue(selector instanceof NSGA2Selector<?>);

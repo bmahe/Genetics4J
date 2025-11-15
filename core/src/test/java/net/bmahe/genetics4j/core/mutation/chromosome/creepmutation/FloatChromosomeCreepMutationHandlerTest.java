@@ -34,26 +34,30 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	public void canHandleNullMutationSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> floatChromosomeCreepMutationHandler.canHandle(null, ImmutableFloatChromosomeSpec.of(10, 0, 5)));
+		assertThrows(
+				NullPointerException.class,
+					() -> floatChromosomeCreepMutationHandler.canHandle(null, ImmutableFloatChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
 	public void canHandleNullChromosomeSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> floatChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> floatChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
 	}
 
 	@Test
 	public void canHandle() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
-		assertTrue(floatChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d),
-				FloatChromosomeSpec.of(10, 0, 100)));
-		assertFalse(floatChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d),
-				BitChromosomeSpec.of(54)));
+		assertTrue(
+				floatChromosomeCreepMutationHandler
+						.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), FloatChromosomeSpec.of(10, 0, 100)));
+		assertFalse(
+				floatChromosomeCreepMutationHandler
+						.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), BitChromosomeSpec.of(54)));
 		assertFalse(floatChromosomeCreepMutationHandler.canHandle(RandomMutation.of(0.1), BitChromosomeSpec.of(54)));
 	}
 
@@ -74,8 +78,8 @@ public class FloatChromosomeCreepMutationHandlerTest {
 		}
 
 		final var chromosome = new FloatChromosome(numInts, minValue, maxValue, values);
-		final var mutatedChromosome = creepMutationHandler.mutate(CreepMutation.of(0.1, UniformDistribution.build()),
-				chromosome);
+		final var mutatedChromosome = creepMutationHandler
+				.mutate(CreepMutation.of(0.1, UniformDistribution.build()), chromosome);
 
 		assertEquals(chromosome.getNumAlleles(), mutatedChromosome.getNumAlleles());
 		for (int i = 0; i < numInts; i++) {

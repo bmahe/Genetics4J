@@ -53,7 +53,9 @@ public class MooCPU {
 	private final String baseDir;
 	private final int maxGenerations;
 
-	public MooCPU(final int _distributionNumParameters, final Comparator<Genotype> _deduplicator, final String _baseDir,
+	public MooCPU(final int _distributionNumParameters,
+			final Comparator<Genotype> _deduplicator,
+			final String _baseDir,
 			final int _maxGenerations) {
 
 		this.distributionNumParameters = _distributionNumParameters;
@@ -109,9 +111,7 @@ public class MooCPU {
 			final int[] assigned = ClusteringUtils
 					.assignClustersFloatChromosome(distributionNumParameters, samples, genotype);
 			final Set<Integer> uniqueAssigned = new HashSet<>();
-			uniqueAssigned.addAll(IntStream.of(assigned)
-					.boxed()
-					.toList());
+			uniqueAssigned.addAll(IntStream.of(assigned).boxed().toList());
 
 			final float numUnusedCluster = uniqueAssigned.size() == 0 ? -10f
 					: (float) (numDistributions - uniqueAssigned.size());
@@ -132,18 +132,23 @@ public class MooCPU {
 		eaConfigurationBuilder
 				.chromosomeSpecs(FloatChromosomeSpec.of(distributionNumParameters * maxPossibleDistributions, 0, 30))
 				.parentSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator))
-				.replacementStrategy(Elitism.builder()
-						.offspringRatio(0.950)
-						.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator))
-						.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
-						.build())
-				.combinationPolicy(MultiCombinations.of(SinglePointArithmetic.of(0.9),
-						SinglePointCrossover.build(),
-						MultiPointCrossover.of(2),
-						MultiPointArithmetic.of(2, 0.9)))
-				.mutationPolicies(MultiMutations.of(RandomMutation.of(0.40),
-						CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
-						SwapMutation.of(0.40, 5, false)))
+				.replacementStrategy(
+						Elitism.builder()
+								.offspringRatio(0.950)
+								.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator))
+								.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
+								.build())
+				.combinationPolicy(
+						MultiCombinations.of(
+								SinglePointArithmetic.of(0.9),
+									SinglePointCrossover.build(),
+									MultiPointCrossover.of(2),
+									MultiPointArithmetic.of(2, 0.9)))
+				.mutationPolicies(
+						MultiMutations.of(
+								RandomMutation.of(0.40),
+									CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
+									SwapMutation.of(0.40, 5, false)))
 				.fitness(fitnessFunc)
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
 
@@ -157,20 +162,19 @@ public class MooCPU {
 		// tag::moo_cpu_eaexeccontext[]
 		final var csvEvolutionListener = CSVEvolutionListener.<FitnessVector<Float>, Void>of(
 				baseDir + "mixturemodel-moo-cpu.csv",
-				List.of(ColumnExtractor.of("generation", e -> e.generation()),
-						ColumnExtractor.of("fitness",
-								e -> e.fitness()
-										.get(0)),
-						ColumnExtractor.of("numUnusedCluster",
-								e -> e.fitness()
-										.get(1))));
+					List.of(
+							ColumnExtractor.of("generation", e -> e.generation()),
+								ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
+								ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1))));
 
 		final var eaExecutionContextBuilder = EAExecutionContexts.<FitnessVector<Float>>standard();
 		eaExecutionContextBuilder.populationSize(250)
-				.addEvolutionListeners(csvEvolutionListener,
-						EvolutionListeners.<FitnessVector<Float>>ofLogTopN(logger,
-								5,
-								Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0))))
+				.addEvolutionListeners(
+						csvEvolutionListener,
+							EvolutionListeners.<FitnessVector<Float>>ofLogTopN(
+									logger,
+										5,
+										Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0))))
 				.build();
 		final var eaExecutionContext = eaExecutionContextBuilder.build();
 		// end::moo_cpu_eaexeccontext[]
@@ -182,14 +186,15 @@ public class MooCPU {
 		logger.info("  with fitness: {}", evolutionResult.bestFitness());
 		logger.info("  at generation: {}", evolutionResult.generation());
 
-		ClusteringUtils.categorizeByNumClusters(distributionNumParameters,
-				maxPossibleDistributions,
-				x,
-				y,
-				samples,
-				evolutionResult,
-				baseDir,
-				"moo-cpu");
+		ClusteringUtils.categorizeByNumClusters(
+				distributionNumParameters,
+					maxPossibleDistributions,
+					x,
+					y,
+					samples,
+					evolutionResult,
+					baseDir,
+					"moo-cpu");
 
 		return evolutionResult;
 	}

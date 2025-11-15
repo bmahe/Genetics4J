@@ -33,8 +33,9 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 
 		final ProgramApplyRules mutationPolicy = ProgramApplyRules
 				.of(List.of(ImmutableRule.of((n) -> false, (p, t) -> t)));
-		assertThrows(NullPointerException.class,
-				() -> programRulesApplicatorPolicyHandler.canHandle(null, mutationPolicy));
+		assertThrows(
+				NullPointerException.class,
+					() -> programRulesApplicatorPolicyHandler.canHandle(null, mutationPolicy));
 	}
 
 	@Test
@@ -46,8 +47,9 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 		final ProgramRulesApplicatorPolicyHandler programRulesApplicatorPolicyHandler = new ProgramRulesApplicatorPolicyHandler();
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
-		assertThrows(NullPointerException.class,
-				() -> programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
 	}
 
 	@Test
@@ -63,8 +65,9 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 
 		assertTrue(programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, mutationPolicy));
-		assertFalse(programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver,
-				SwapMutation.of(0.2, 10, true)));
+		assertFalse(
+				programRulesApplicatorPolicyHandler
+						.canHandle(mockMutationPolicyHandlerResolver, SwapMutation.of(0.2, 10, true)));
 	}
 
 	@Test
@@ -81,10 +84,11 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 		final EAExecutionContext mockEaExecutionContext = mock(EAExecutionContext.class);
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
-		final Mutator mutator = programRulesApplicatorPolicyHandler.createMutator(mockEaExecutionContext,
-				mockEaConfiguration,
-				mockMutationPolicyHandlerResolver,
-				mutationPolicy);
+		final Mutator mutator = programRulesApplicatorPolicyHandler.createMutator(
+				mockEaExecutionContext,
+					mockEaConfiguration,
+					mockMutationPolicyHandlerResolver,
+					mutationPolicy);
 		assertNotNull(mutator);
 		assertTrue(mutator instanceof ProgramRulesApplicatorMutator);
 	}

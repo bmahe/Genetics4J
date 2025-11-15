@@ -48,8 +48,10 @@ public class RecurrentNetwork {
 	private final float initialStateValue;
 	private final Map<Integer, Float> nodeState;
 
-	public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
-			final List<Connection> _connections, final Function<Float, Float> _activationFunction) {
+	public RecurrentNetwork(final Set<Integer> _inputNodeIndices,
+			final Set<Integer> _outputNodeIndices,
+			final List<Connection> _connections,
+			final Function<Float, Float> _activationFunction) {
 		this(_inputNodeIndices,
 				_outputNodeIndices,
 				_connections,
@@ -59,9 +61,13 @@ public class RecurrentNetwork {
 				DEFAULT_INITIAL_STATE_VALUE);
 	}
 
-	public RecurrentNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
-			final List<Connection> _connections, final Function<Float, Float> _activationFunction,
-			final int _maxIterations, final float _convergenceThreshold, final float _initialStateValue) {
+	public RecurrentNetwork(final Set<Integer> _inputNodeIndices,
+			final Set<Integer> _outputNodeIndices,
+			final List<Connection> _connections,
+			final Function<Float, Float> _activationFunction,
+			final int _maxIterations,
+			final float _convergenceThreshold,
+			final float _initialStateValue) {
 		Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
 		Validate.notNull(_connections);
@@ -88,10 +94,11 @@ public class RecurrentNetwork {
 		}
 
 		this.allNodeIndices = Collections.unmodifiableSet(allNodes);
-		this.evaluatedNodeIndices = Collections.unmodifiableList(this.allNodeIndices.stream()
-				.filter(nodeIndex -> this.inputNodeIndices.contains(nodeIndex) == false)
-				.sorted()
-				.toList());
+		this.evaluatedNodeIndices = Collections.unmodifiableList(
+				this.allNodeIndices.stream()
+						.filter(nodeIndex -> this.inputNodeIndices.contains(nodeIndex) == false)
+						.sorted()
+						.toList());
 		this.nodeState = new HashMap<>();
 		resetState();
 	}
@@ -103,10 +110,11 @@ public class RecurrentNetwork {
 
 	public Map<Integer, Float> step(final Map<Integer, Float> inputValues) {
 		Validate.notNull(inputValues);
-		Validate.isTrue(inputValues.size() == inputNodeIndices.size(),
-				"Missing input values: expected %d entries but found %d",
-				inputNodeIndices.size(),
-				inputValues.size());
+		Validate.isTrue(
+				inputValues.size() == inputNodeIndices.size(),
+					"Missing input values: expected %d entries but found %d",
+					inputNodeIndices.size(),
+					inputValues.size());
 
 		for (final Integer inputNodeIndex : inputNodeIndices) {
 			if (inputValues.containsKey(inputNodeIndex) == false) {
@@ -131,8 +139,8 @@ public class RecurrentNetwork {
 				float sum = 0.0f;
 				for (final Connection incomingConnection : incomingConnections) {
 					final float weight = incomingConnection.weight();
-					final float incomingValue = currentValues.getOrDefault(incomingConnection.fromNodeIndex(),
-							initialStateValue);
+					final float incomingValue = currentValues
+							.getOrDefault(incomingConnection.fromNodeIndex(), initialStateValue);
 					sum += weight * incomingValue;
 				}
 

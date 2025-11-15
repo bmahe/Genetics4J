@@ -94,14 +94,8 @@ public class ActivationsTest {
 
 			final double expected = iDouble * a + b;
 			final double expectedFloat = iFloat * aFloat + bFloat;
-			assertEquals(expected,
-					Activations.linear(a, b)
-							.apply(iDouble),
-					EPSILON);
-			assertEquals(expectedFloat,
-					Activations.linearFloat(aFloat, bFloat)
-							.apply(iFloat),
-					EPSILON);
+			assertEquals(expected, Activations.linear(a, b).apply(iDouble), EPSILON);
+			assertEquals(expectedFloat, Activations.linearFloat(aFloat, bFloat).apply(iFloat), EPSILON);
 		}
 	}
 }

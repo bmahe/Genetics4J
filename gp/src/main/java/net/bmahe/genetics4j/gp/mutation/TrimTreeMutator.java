@@ -29,8 +29,10 @@ public class TrimTreeMutator implements Mutator {
 	private final AbstractEAConfiguration eaConfiguration;
 	private final TrimTree trimTree;
 
-	public TrimTreeMutator(final ProgramGenerator _programGenerator, final RandomGenerator _randomGenerator,
-			final AbstractEAConfiguration _eaConfiguration, final TrimTree _trimTree) {
+	public TrimTreeMutator(final ProgramGenerator _programGenerator,
+			final RandomGenerator _randomGenerator,
+			final AbstractEAConfiguration _eaConfiguration,
+			final TrimTree _trimTree) {
 		Objects.requireNonNull(_programGenerator);
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_eaConfiguration);
@@ -72,8 +74,7 @@ public class TrimTreeMutator implements Mutator {
 		Objects.requireNonNull(program);
 		Objects.requireNonNull(trimTree);
 
-		return trimTree.maxDepth()
-				.orElseGet(() -> program.maxDepth());
+		return trimTree.maxDepth().orElseGet(() -> program.maxDepth());
 	}
 
 	@Override
@@ -95,8 +96,7 @@ public class TrimTreeMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass()
-								.getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -106,8 +106,7 @@ public class TrimTreeMutator implements Mutator {
 
 			final int maxDepthValue = maxDepthValue(program, trimTree);
 
-			if (treeChromosome.getRoot()
-					.getDepth() > maxDepthValue) {
+			if (treeChromosome.getRoot().getDepth() > maxDepthValue) {
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
 				final TreeNode<Operation<?>> newRoot = duplicateAndMutate(program, root, maxDepthValue, 0);
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);

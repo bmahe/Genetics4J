@@ -47,9 +47,7 @@ public class SimpleTest {
 
 			final float[] results = resultExtractor.extractFloatArray(openCLExecutionContext, 2);
 
-			return IntStream.range(0, results.length)
-					.mapToObj(i -> Float.valueOf(results[i]))
-					.toList();
+			return IntStream.range(0, results.length).mapToObj(i -> Float.valueOf(results[i])).toList();
 		};
 
 		final var singleKernelFitnessDescriptor = SingleKernelFitnessDescriptor.builder()

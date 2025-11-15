@@ -41,13 +41,11 @@ import net.bmahe.genetics4j.gpu.opencl.model.PlatformProfile;
  * Predicate<Platform> extensionFilter = PlatformFilters.ofExtensions(requiredExtensions);
  * 
  * // Combine multiple criteria
- * Predicate<Platform> advancedFilter = PlatformFilters.and(PlatformFilters.ofProfile(PlatformProfile.FULL_PROFILE),
- * 		PlatformFilters.ofExtension("cl_khr_fp64"));
+ * Predicate<Platform> advancedFilter = PlatformFilters
+ * 		.and(PlatformFilters.ofProfile(PlatformProfile.FULL_PROFILE), PlatformFilters.ofExtension("cl_khr_fp64"));
  * 
  * // Apply filter to platform selection
- * GPUEAExecutionContext context = GPUEAExecutionContext.builder()
- * 		.platformFilters(fullProfileFilter)
- * 		.build();
+ * GPUEAExecutionContext context = GPUEAExecutionContext.builder().platformFilters(fullProfileFilter).build();
  * }</pre>
  * 
  * <p>Platform selection workflow:
@@ -107,8 +105,7 @@ public class PlatformFilters {
 	public static Predicate<Platform> ofExtension(final String extension) {
 		Validate.notBlank(extension);
 
-		return (platform) -> platform.extensions()
-				.contains(extension);
+		return (platform) -> platform.extensions().contains(extension);
 	}
 
 	/**
@@ -135,8 +132,7 @@ public class PlatformFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
-		return platform -> Arrays.stream(predicates)
-				.anyMatch(predicate -> predicate.test(platform));
+		return platform -> Arrays.stream(predicates).anyMatch(predicate -> predicate.test(platform));
 	}
 
 	/**
@@ -150,8 +146,7 @@ public class PlatformFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.size() > 0);
 
-		return platform -> predicates.stream()
-				.anyMatch(predicate -> predicate.test(platform));
+		return platform -> predicates.stream().anyMatch(predicate -> predicate.test(platform));
 	}
 
 	/**
@@ -165,8 +160,7 @@ public class PlatformFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
-		return platform -> Arrays.stream(predicates)
-				.allMatch(predicate -> predicate.test(platform));
+		return platform -> Arrays.stream(predicates).allMatch(predicate -> predicate.test(platform));
 	}
 
 	/**
@@ -180,8 +174,7 @@ public class PlatformFilters {
 		Validate.notNull(predicates);
 		Validate.isTrue(predicates.size() > 0);
 
-		return platform -> predicates.stream()
-				.allMatch(predicate -> predicate.test(platform));
+		return platform -> predicates.stream().allMatch(predicate -> predicate.test(platform));
 	}
 
 }

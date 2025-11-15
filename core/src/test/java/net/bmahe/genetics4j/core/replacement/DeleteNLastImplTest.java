@@ -80,30 +80,26 @@ public class DeleteNLastImplTest {
 		final AbstractEAConfiguration<Integer> mockEAConfiguration = mock(AbstractEAConfiguration.class);
 		when(mockEAConfiguration.fitnessComparator()).thenReturn(Comparator.reverseOrder());
 
-		final Population<Integer> nextGeneration = deleteNLastImpl.select(mockEAConfiguration,
-				0L,
-				populationSize,
-				population.getAllGenotypes(),
-				population.getAllFitnesses(),
-				offsprings.getAllGenotypes(),
-				offsprings.getAllFitnesses());
+		final Population<Integer> nextGeneration = deleteNLastImpl.select(
+				mockEAConfiguration,
+					0L,
+					populationSize,
+					population.getAllGenotypes(),
+					population.getAllFitnesses(),
+					offsprings.getAllGenotypes(),
+					offsprings.getAllFitnesses());
 
 		assertNotNull(nextGeneration);
 		logger.info("\nNext Generation: {}", nextGeneration);
 
 		assertEquals(populationSize, nextGeneration.size());
-		assertTrue(nextGeneration.getAllGenotypes()
-				.containsAll(offsprings.getAllGenotypes()
-						.subList(0, 2)));
-		assertFalse(nextGeneration.getAllGenotypes()
-				.contains(population.getGenotype(6)));
-		assertFalse(nextGeneration.getAllGenotypes()
-				.contains(population.getGenotype(8)));
+		assertTrue(nextGeneration.getAllGenotypes().containsAll(offsprings.getAllGenotypes().subList(0, 2)));
+		assertFalse(nextGeneration.getAllGenotypes().contains(population.getGenotype(6)));
+		assertFalse(nextGeneration.getAllGenotypes().contains(population.getGenotype(8)));
 
 		for (int j = 0; j < populationSize; j++) {
 			if (j != 6 && j != 8) {
-				assertTrue(nextGeneration.getAllGenotypes()
-						.contains(population.getGenotype(j)));
+				assertTrue(nextGeneration.getAllGenotypes().contains(population.getGenotype(j)));
 			}
 		}
 	}

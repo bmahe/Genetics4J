@@ -53,10 +53,7 @@ import java.util.concurrent.ExecutorService;
  * 		float[] results = gpuKernel.evaluate(inputData);
  * 
  * 		// Convert back to fitness values
- * 		return Arrays.stream(results)
- * 				.boxed()
- * 				.map(Double::valueOf)
- * 				.collect(toList());
+ * 		return Arrays.stream(results).boxed().map(Double::valueOf).collect(toList());
  * 	}, executorService);
  * };
  * 
@@ -80,9 +77,7 @@ import java.util.concurrent.ExecutorService;
  * 			.collect(toList());
  * 
  * 	return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
- * 			.thenApply(ignored -> futures.stream()
- * 					.map(CompletableFuture::join)
- * 					.collect(toList()));
+ * 			.thenApply(ignored -> futures.stream().map(CompletableFuture::join).collect(toList()));
  * };
  * }</pre>
  * 

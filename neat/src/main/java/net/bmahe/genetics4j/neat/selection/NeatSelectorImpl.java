@@ -141,8 +141,10 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 	 * @param _speciesSelector    selector for choosing parents within each species
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
-	public NeatSelectorImpl(final RandomGenerator _randomGenerator, final NeatSelection<T> _neatSelection,
-			final SpeciesIdGenerator _speciesIdGenerator, final Selector<T> _speciesSelector) {
+	public NeatSelectorImpl(final RandomGenerator _randomGenerator,
+			final NeatSelection<T> _neatSelection,
+			final SpeciesIdGenerator _speciesIdGenerator,
+			final Selector<T> _speciesSelector) {
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_neatSelection);
 		Objects.requireNonNull(_speciesIdGenerator);
@@ -181,13 +183,11 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 		if (logger.isDebugEnabled()) {
 			logger.debug(
 					"Species id: {}, size: {}, perSepciesKeepRatio: {}, we want to keep {} members - best fitness: {}",
-					species.getId(),
-					speciesSize,
-					perSpeciesKeepRatio,
-					numIndividualtoKeep,
-					members.stream()
-							.max(comparator)
-							.map(Individual::fitness));
+						species.getId(),
+						speciesSize,
+						perSpeciesKeepRatio,
+						numIndividualtoKeep,
+						members.stream().max(comparator).map(Individual::fitness));
 		}
 
 		final Species<T> trimmedSpecies = new Species<>(species.getId(), List.of());
@@ -245,11 +245,12 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 
 		final Population<T> population = Population.of(genotypes, fitnessScore);
 
-		final List<Species<T>> allSpecies = NeatUtils.speciate(randomGenerator,
-				speciesIdGenerator,
-				previousSpecies,
-				population,
-				neatSelection.speciesPredicate());
+		final List<Species<T>> allSpecies = NeatUtils.speciate(
+				randomGenerator,
+					speciesIdGenerator,
+					previousSpecies,
+					population,
+					neatSelection.speciesPredicate());
 
 		logger.debug("Number of species found: {}", allSpecies.size());
 		logger.trace("Species: {}", allSpecies);
@@ -276,16 +277,14 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 			final var species = allTrimmedSpecies.get(i);
 			sumFitnesses[i] = species.getMembers()
 					.stream()
-					.mapToDouble(individual -> individual.fitness()
-							.doubleValue())
+					.mapToDouble(individual -> individual.fitness().doubleValue())
 					.sum() / (float) species.getNumMembers();
 			totalSum += sumFitnesses[i];
 		}
 
 		final List<Integer> decreasingFitnessIndex = IntStream.range(0, sumFitnesses.length)
 				.boxed()
-				.sorted(Comparator.comparing(i -> sumFitnesses[(int) i])
-						.reversed())
+				.sorted(Comparator.comparing(i -> sumFitnesses[(int) i]).reversed())
 				.toList();
 
 		final Population<T> selected = new Population<>();
@@ -306,17 +305,18 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 			if (numIndividualSpecies > 0) {
 				final Population<T> speciesPopulation = trimmedPopulations.get(speciesIndex);
 
-				logger.debug("sub selecting {} for index {} - species id: {}",
-						numIndividualSpecies,
-						speciesIndex,
-						allTrimmedSpecies.get(speciesIndex)
-								.getId());
+				logger.debug(
+						"sub selecting {} for index {} - species id: {}",
+							numIndividualSpecies,
+							speciesIndex,
+							allTrimmedSpecies.get(speciesIndex).getId());
 
-				final var selectedFromSpecies = speciesSelector.select(eaConfiguration,
-						generation,
-						numIndividualSpecies,
-						speciesPopulation.getAllGenotypes(),
-						speciesPopulation.getAllFitnesses());
+				final var selectedFromSpecies = speciesSelector.select(
+						eaConfiguration,
+							generation,
+							numIndividualSpecies,
+							speciesPopulation.getAllGenotypes(),
+							speciesPopulation.getAllFitnesses());
 
 				selected.addAll(selectedFromSpecies);
 			}
@@ -325,16 +325,19 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 		}
 
 		if (selected.size() < numIndividuals) {
-			logger.debug("There are less selected individual [{}] than desired [{}]. Will include additional invididuals",
-					selected.size(),
-					numIndividuals);
+			logger.debug(
+					"There are less selected individual [{}] than desired [{}]. Will include additional invididuals",
+						selected.size(),
+						numIndividuals);
 			final Population<T> speciesPopulation = trimmedPopulations.get(decreasingFitnessIndex.get(0));
 
-			selected.addAll(speciesSelector.select(eaConfiguration,
-					generation,
-					numIndividuals - selected.size(),
-					speciesPopulation.getAllGenotypes(),
-					speciesPopulation.getAllFitnesses()));
+			selected.addAll(
+					speciesSelector.select(
+							eaConfiguration,
+								generation,
+								numIndividuals - selected.size(),
+								speciesPopulation.getAllGenotypes(),
+								speciesPopulation.getAllFitnesses()));
 		}
 
 		return selected;

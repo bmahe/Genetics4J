@@ -36,13 +36,11 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 		final List<SelectionPolicy> selectionPolicies = multiSelections.selectionPolicies();
 		Validate.isTrue(selectionPolicies.isEmpty() == false);
 
-		final List<Selector<T>> selectors = selectionPolicies.stream()
-				.map((sp) -> {
+		final List<Selector<T>> selectors = selectionPolicies.stream().map((sp) -> {
 
-					final SelectionPolicyHandler<T> spHandler = selectionPolicyHandlerResolver.resolve(sp);
-					return spHandler.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, sp);
-				})
-				.collect(Collectors.toList());
+			final SelectionPolicyHandler<T> spHandler = selectionPolicyHandlerResolver.resolve(sp);
+			return spHandler.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, sp);
+		}).collect(Collectors.toList());
 
 		return new Selector<T>() {
 
@@ -60,8 +58,9 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 				int i = 0;
 				while (selectedIndividuals.size() < numIndividuals) {
 
-					selectedIndividuals.addAll(selectors.get(i)
-							.select(eaConfiguration, generation, incrementSelection, population, fitnessScore));
+					selectedIndividuals.addAll(
+							selectors.get(i)
+									.select(eaConfiguration, generation, incrementSelection, population, fitnessScore));
 
 					i = (i + 1) % selectors.size();
 				}

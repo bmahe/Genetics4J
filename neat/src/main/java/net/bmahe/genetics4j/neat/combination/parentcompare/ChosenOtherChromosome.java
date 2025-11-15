@@ -38,12 +38,10 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
  * // Use in gene inheritance decisions
  * if (fitnessComparison != 0 || random.nextDouble() < inheritanceThreshold) {
  * 	// Inherit from chosen parent
- * 	inheritGene(chosenParent.getConnections()
- * 			.get(index));
+ * 	inheritGene(chosenParent.getConnections().get(index));
  * } else {
  * 	// Inherit from other parent
- * 	inheritGene(otherParent.getConnections()
- * 			.get(index));
+ * 	inheritGene(otherParent.getConnections().get(index));
  * }
  * 
  * // Access parent properties

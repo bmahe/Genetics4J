@@ -60,8 +60,8 @@ import org.apache.commons.lang3.Validate;
  * int treeDepth = multiply.getDepth(); // Maximum depth from root
  * 
  * // Factory method for creating nodes with children
- * TreeNode<String> expression = TreeNode.of("*",
- * 		List.of(TreeNode.of("+", List.of(new TreeNode<>("x"), new TreeNode<>("2"))), new TreeNode<>("3")));
+ * TreeNode<String> expression = TreeNode
+ * 		.of("*", List.of(TreeNode.of("+", List.of(new TreeNode<>("x"), new TreeNode<>("2"))), new TreeNode<>("3")));
  * }</pre>
  * 
  * <p>Integration with genetic operations:
@@ -198,9 +198,7 @@ public class TreeNode<T> {
 	 * @return the total number of nodes in this subtree (always >= 1)
 	 */
 	public int getSize() {
-		return 1 + children.stream()
-				.map(TreeNode::getSize)
-				.collect(Collectors.summingInt(x -> x));
+		return 1 + children.stream().map(TreeNode::getSize).collect(Collectors.summingInt(x -> x));
 	}
 
 	/**
@@ -212,10 +210,7 @@ public class TreeNode<T> {
 	 * @return the maximum depth of this subtree (always >= 1)
 	 */
 	public int getDepth() {
-		return 1 + children.stream()
-				.map(TreeNode::getDepth)
-				.max(Comparator.naturalOrder())
-				.orElse(0);
+		return 1 + children.stream().map(TreeNode::getDepth).max(Comparator.naturalOrder()).orElse(0);
 	}
 
 	@Override

@@ -79,8 +79,7 @@ public class Terminals {
 
 		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
 			final List<Class> types = inputSpec.types();
-			Validate.isTrue(types.get(inputIndex)
-					.isAssignableFrom(clazz));
+			Validate.isTrue(types.get(inputIndex).isAssignableFrom(clazz));
 
 			final var operationBuilder = ImmutableInputOperation.builder();
 			operationBuilder.name(TYPE_INPUT)
@@ -100,8 +99,7 @@ public class Terminals {
 		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
 			final List<Class> types = inputSpec.types();
 			final List<Integer> candidates = IntStream.range(0, types.size())
-					.filter((i) -> types.get(i)
-							.isAssignableFrom(clazz))
+					.filter((i) -> types.get(i).isAssignableFrom(clazz))
 					.boxed()
 					.collect(Collectors.toList());
 

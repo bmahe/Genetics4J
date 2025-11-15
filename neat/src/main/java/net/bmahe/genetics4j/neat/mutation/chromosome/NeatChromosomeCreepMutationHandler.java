@@ -25,8 +25,7 @@ public class NeatChromosomeCreepMutationHandler extends AbstractNeatChromosomeCo
 		Validate.notNull(neatChromosome);
 		Validate.notNull(oldConnection);
 
-		final var connectionBuilder = Connection.builder()
-				.from(oldConnection);
+		final var connectionBuilder = Connection.builder().from(oldConnection);
 
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();
@@ -37,9 +36,7 @@ public class NeatChromosomeCreepMutationHandler extends AbstractNeatChromosomeCo
 		final Supplier<Float> distributionValueSupplier = DistributionUtils
 				.distributionFloatValueSupplier(randomGenerator, minValue, maxValue, distribution);
 
-		float newWeight = neatChromosome.getConnections()
-				.get(i)
-				.weight();
+		float newWeight = neatChromosome.getConnections().get(i).weight();
 		newWeight += distributionValueSupplier.get();
 		if (newWeight > maxValue) {
 			newWeight = maxValue;

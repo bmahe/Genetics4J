@@ -48,10 +48,11 @@ public class ElitismImplTest {
 				eaExecutionContext);
 
 		final var selectAllPolicyHandler = new SelectAllPolicyHandler<Double>();
-		final var allSelector = selectAllPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				SelectAll.build());
+		final var allSelector = selectAllPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					SelectAll.build());
 
 		assertThrows(NullPointerException.class, () -> new ElitismImpl<>(null, allSelector, allSelector));
 	}
@@ -66,10 +67,11 @@ public class ElitismImplTest {
 				eaExecutionContext);
 
 		final var selectAllPolicyHandler = new SelectAllPolicyHandler<Double>();
-		final var allSelector = selectAllPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				SelectAll.build());
+		final var allSelector = selectAllPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					SelectAll.build());
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())
@@ -90,10 +92,11 @@ public class ElitismImplTest {
 				eaExecutionContext);
 
 		final var selectAllPolicyHandler = new SelectAllPolicyHandler<Double>();
-		final var allSelector = selectAllPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				SelectAll.build());
+		final var allSelector = selectAllPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					SelectAll.build());
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())
@@ -120,10 +123,11 @@ public class ElitismImplTest {
 				eaExecutionContext);
 
 		final var selectAllPolicyHandler = new SelectAllPolicyHandler<Double>();
-		final var allSelector = selectAllPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				SelectAll.build());
+		final var allSelector = selectAllPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					SelectAll.build());
 
 		final int populationSize = 20;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -149,13 +153,14 @@ public class ElitismImplTest {
 
 		final int selectionSize = 10;
 
-		final Population<Double> selected = elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				0L,
-				selectionSize,
-				population,
-				fitnessScore,
-				offsprings,
-				offspringsFitnessScore);
+		final Population<Double> selected = elitismImpl.select(
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					0L,
+					selectionSize,
+					population,
+					fitnessScore,
+					offsprings,
+					offspringsFitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(selectionSize, selected.size());
@@ -192,10 +197,11 @@ public class ElitismImplTest {
 				eaExecutionContext);
 
 		final var selectAllPolicyHandler = new SelectAllPolicyHandler<Double>();
-		final var allSelector = selectAllPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				SelectAll.build());
+		final var allSelector = selectAllPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					SelectAll.build());
 
 		final int populationSize = 20;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -221,22 +227,25 @@ public class ElitismImplTest {
 
 		final int selectionSize = 15;
 
-		assertThrows(IllegalArgumentException.class,
-				() -> elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-						0L,
-						10,
-						population,
-						fitnessScore,
-						offsprings,
-						offspringsFitnessScore));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> elitismImpl.select(
+							SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+								0L,
+								10,
+								population,
+								fitnessScore,
+								offsprings,
+								offspringsFitnessScore));
 
-		final Population<Double> selected = elitismImpl.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				0L,
-				selectionSize,
-				population,
-				fitnessScore,
-				offsprings,
-				offspringsFitnessScore);
+		final Population<Double> selected = elitismImpl.select(
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					0L,
+					selectionSize,
+					population,
+					fitnessScore,
+					offsprings,
+					offspringsFitnessScore);
 
 		assertNotNull(selected);
 		assertEquals(selectionSize, selected.size());
