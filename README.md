@@ -92,6 +92,8 @@ var bestSolution = result.bestGenotype();
 - [GPU Mixture Models](https://genetics4j.org/samples/docs/mixture_models_on_gpu.html) — GPU-assisted EM variants
 - [Fitness Sharing](https://genetics4j.org/samples/docs/fitness_sharing.html) — diversity preservation
 - [NEAT XOR](https://genetics4j.org/samples/docs/neat_xor.html) — classic NEAT tutorial example
+- [NEAT Streaming Parity](https://genetics4j.org/samples/docs/neat_recurrent_parity.html) — running parity tracker powered by recurrent NEAT
+- [NEAT Thrust Controller](https://genetics4j.org/samples/docs/neat_recurrent_control.html) — closed-loop control that infers hidden velocity
 - [Evolutionary Painting](https://genetics4j.org/samples/docs/evolutionary_painting.html) — artistic workloads on GPUs
 
 ## Architecture

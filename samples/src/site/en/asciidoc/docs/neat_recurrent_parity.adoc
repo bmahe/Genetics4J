@@ -1,0 +1,56 @@
+= NEAT Streaming Parity Classification
+:stem:
+:toc:
+:docinfo:
+:module-basedir: {root-basedir}/samples
+:sourcedir: {module-basedir}/src/main/java
+:outdir: {module-basedir}/target/site/en/docs
+:imagesoutdir: {module-basedir}/target/site/en/docs
+:icons: font
+
+Streaming parity classification highlights the situations where NEAT must lean on a `RecurrentNetwork`. The network
+receives an infinite stream of bits but can only output a single parity value per timestep, so the running context must
+live inside the recurrent state. This document walks through the specific setup used in
+`RecurrentParityExample`.
+
+To execute the demo locally:
+
+[source,shell]
+----
+mvn -pl samples exec:java -Dexec.mainClass=net.bmahe.genetics4j.samples.neat.RecurrentParityExample
+----
+
+== Problem overview
+
+The evaluator feeds one input bit plus a bias into the network at each timestep. The network has to output whether the
+prefix observed so far contains an odd (`1`) or even (`-1`) number of ones. Purely feed-forward NEAT networks cannot
+solve the task because they forget the history once a timestep is processed.
+
+=== Training sequences
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=parity_sequences]
+----
+
+=== Fitness
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=parity_fitness]
+----
+
+The sequences are encoded as `-1` / `1` inputs to match the `tanh` activation. After the final timestep, the output is
+compared with the expected parity and the absolute error is accumulated for all sequences. The maximum score equals the
+number of sequences, ensuring a gradient that pushes the population toward consistent predictions.
+
+=== Configuration
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=parity_configuration]
+----
+
+The configuration mirrors the standard NEAT XOR demo but drops the second problem input and keeps the bias node. We keep
+mutation rates high so new hidden states can appear quickly; the recurrent evaluator then decides how long to iterate
+before converging.
