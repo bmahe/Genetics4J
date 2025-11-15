@@ -37,6 +37,12 @@ cache:
   paths:
     - .m2/repository
 
+check-format:
+  stage: build
+  before_script:
+    - apt-get update -yqq
+  script:
+    - 'mvn $MAVEN_CLI_OPTS $JOB_MAVEN_OVERRIDE spotless:check'
 
 build:
   stage: build

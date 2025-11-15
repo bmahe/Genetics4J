@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
@@ -206,11 +205,10 @@
 	<build>
 		<resources>
 			<resource>
-				<directory>src/main/resources</directory>
 				<filtering>true</filtering>
+				<directory>src/main/resources</directory>
 			</resource>
 		</resources>
-
 
 		<plugins>
 			<plugin>
@@ -269,7 +267,6 @@
 							<commandlineArgs>-e "filename='${fitnesssharingexample.filename.csv.with_fitness_sharing}'" -e "plot_title='With Fitness Sharing'" -e "output_filename='${fitnesssharingexample.filename.png.with_fitness_sharing}'" ${project.build.outputDirectory}/fitness_sharing.gnuplot</commandlineArgs>
 						</configuration>
 					</execution>
-
 
 					<!-- Bloat Issues Document -->
 					<!-- Tarpeian Method -->
@@ -604,7 +601,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga.csv --destination=${base.site.build.directory}/docs/clustering-result-ga.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga.csv --destination=${base.site.build.directory}/docs/clustering-result-ga.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -616,7 +613,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga-with-sse.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga-with-sse.csv --destination=${base.site.build.directory}/docs/clustering-result-ga-with-sse.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-ga-with-sse.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-ga-with-sse.csv --destination=${base.site.build.directory}/docs/clustering-result-ga-with-sse.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -628,7 +625,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-kmeans.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-kmeans.csv --destination=${base.site.build.directory}/docs/clustering-result-kmeans.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-kmeans.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-kmeans.csv --destination=${base.site.build.directory}/docs/clustering-result-kmeans.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -640,7 +637,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-original.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-original.csv --destination=${base.site.build.directory}/docs/clustering-result-original.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150 </commandlineArgs>
+							<commandlineArgs>--result_membership=${base.site.build.directory}/docs/clustering-result-original.csv --result_clustering=${base.site.build.directory}/docs/clustering-result-clusters-original.csv --destination=${base.site.build.directory}/docs/clustering-result-original.png --min_x=-150 --max_x=150 --min_y=-150 --max_y=150</commandlineArgs>
 						</configuration>
 					</execution>
 
@@ -654,7 +651,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.original.csv} --destination=${mixturemodel.data.original.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.original.csv} --destination=${mixturemodel.data.original.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -666,7 +663,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.commons-math.csv} --destination=${mixturemodel.data.commons-math.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.commons-math.csv} --destination=${mixturemodel.data.commons-math.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -678,7 +675,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.so-5.csv} --destination=${mixturemodel.data.so-5.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.so-5.csv} --destination=${mixturemodel.data.so-5.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -714,7 +711,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.1.csv} --destination=${mixturemodel.data.moo.cpu.1.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.1.csv} --destination=${mixturemodel.data.moo.cpu.1.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -726,7 +723,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.2.csv} --destination=${mixturemodel.data.moo.cpu.2.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.2.csv} --destination=${mixturemodel.data.moo.cpu.2.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -738,7 +735,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.3.csv} --destination=${mixturemodel.data.moo.cpu.3.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.3.csv} --destination=${mixturemodel.data.moo.cpu.3.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -750,7 +747,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.4.csv} --destination=${mixturemodel.data.moo.cpu.4.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.4.csv} --destination=${mixturemodel.data.moo.cpu.4.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -762,7 +759,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.5.csv} --destination=${mixturemodel.data.moo.cpu.5.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.cpu.5.csv} --destination=${mixturemodel.data.moo.cpu.5.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -798,7 +795,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.1.csv} --destination=${mixturemodel.data.moo.gpu.1.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.1.csv} --destination=${mixturemodel.data.moo.gpu.1.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -810,7 +807,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.2.csv} --destination=${mixturemodel.data.moo.gpu.2.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.2.csv} --destination=${mixturemodel.data.moo.gpu.2.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -822,7 +819,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.3.csv} --destination=${mixturemodel.data.moo.gpu.3.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.3.csv} --destination=${mixturemodel.data.moo.gpu.3.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -834,7 +831,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.4.csv} --destination=${mixturemodel.data.moo.gpu.4.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.4.csv} --destination=${mixturemodel.data.moo.gpu.4.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -846,7 +843,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.5.csv} --destination=${mixturemodel.data.moo.gpu.5.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu.5.csv} --destination=${mixturemodel.data.moo.gpu.5.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -906,7 +903,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.1.csv} --destination=${mixturemodel.data.moo.gpu-seed.1.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.1.csv} --destination=${mixturemodel.data.moo.gpu-seed.1.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -918,7 +915,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.3.csv} --destination=${mixturemodel.data.moo.gpu-seed.3.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.3.csv} --destination=${mixturemodel.data.moo.gpu-seed.3.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 					<execution>
@@ -930,7 +927,7 @@
 						<configuration>
 							<executable>${project.basedir}/scripts/plot_clustering.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
-							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.4.csv} --destination=${mixturemodel.data.moo.gpu-seed.4.png.dest} </commandlineArgs>
+							<commandlineArgs>--result_membership=${mixturemodel.data.moo.gpu-seed.4.csv} --destination=${mixturemodel.data.moo.gpu-seed.4.png.dest}</commandlineArgs>
 						</configuration>
 					</execution>
 
@@ -1017,7 +1014,6 @@
 	</build>
 
 	<reporting>
-		<plugins>
-		</plugins>
+		<plugins/>
 	</reporting>
 </project>

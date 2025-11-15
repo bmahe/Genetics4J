@@ -19,24 +19,47 @@
 		</license>
 	</licenses>
 
-	<issueManagement>
-		<url>https://gitlab.com/bmahe/genetics4j/issues</url>
-		<system>Gitlab</system>
-	</issueManagement>
-
-	<scm>
-		<url>https://gitlab.com/bmahe/genetics4j</url>
-		<connection>scm:git:git@gitlab.com:bmahe/genetics4j.git</connection>
-		<developerConnection>scm:git:git@gitlab.com:bmahe/genetics4j.git</developerConnection>
-		<tag>HEAD</tag>
-	</scm>
-
 	<developers>
 		<developer>
 			<name>Bruno Mahé</name>
 			<email>bmahe@apache.org</email>
 		</developer>
 	</developers>
+
+	<modules>
+		<module>core</module>
+		<module>gp</module>
+		<module>moo</module>
+		<module>samples</module>
+		<module>extras</module>
+		<module>gpu</module>
+		<module>neat</module>
+	</modules>
+
+	<scm>
+		<connection>scm:git:git@gitlab.com:bmahe/genetics4j.git</connection>
+		<developerConnection>scm:git:git@gitlab.com:bmahe/genetics4j.git</developerConnection>
+		<tag>HEAD</tag>
+		<url>https://gitlab.com/bmahe/genetics4j</url>
+	</scm>
+
+	<issueManagement>
+		<system>Gitlab</system>
+		<url>https://gitlab.com/bmahe/genetics4j/issues</url>
+	</issueManagement>
+
+	<distributionManagement>
+		<repository>
+			<id>central</id>
+		</repository>
+		<snapshotRepository>
+			<id>central</id>
+		</snapshotRepository>
+		<site>
+			<id>${project.artifactId}-site</id>
+			<url>${website.url}</url>
+		</site>
+	</distributionManagement>
 
 	<properties>
 		<website.url>https://genetics4j.org</website.url>
@@ -83,6 +106,7 @@
 		<umldoclet.version>2.2.2</umldoclet.version>
 		<pitest.plugin.version>1.20.3</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
+		<spotless.version>3.0.0</spotless.version>
 
 		<apache.commons.cli.version>1.10.0</apache.commons.cli.version>
 		<apache.commons.collections.version>4.5.0</apache.commons.collections.version>
@@ -97,67 +121,9 @@
 		<junit.version>5.13.4</junit.version>
 		<mockito.version>5.19.0</mockito.version>
 
+		<eclipse.formatter.config>${maven.multiModuleProjectDirectory}/eclipse-formatter.xml</eclipse.formatter.config>
 		<skipPITests>${skipITs}</skipPITests>
 	</properties>
-
-	<modules>
-		<module>core</module>
-		<module>gp</module>
-		<module>moo</module>
-		<module>samples</module>
-		<module>extras</module>
-		<module>gpu</module>
-		<module>neat</module>
-	</modules>
-
-	<profiles>
-
-		<!-- Update once pitest supports java 26 -->
-		<profile>
-			<id>pitest-java</id>
-			<activation>
-				<jdk>26</jdk>
-			</activation>
-			<properties>
-				<skipPITests>true</skipPITests>
-			</properties>
-		</profile>
-
-		<profile>
-			<id>release</id>
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-gpg-plugin</artifactId>
-						<version>${maven.gpg.plugin.version}</version>
-						<executions>
-							<execution>
-								<id>sign-artifacts</id>
-								<phase>verify</phase>
-								<goals>
-									<goal>sign</goal>
-								</goals>
-							</execution>
-						</executions>
-					</plugin>
-
-					<plugin>
-						<groupId>org.sonatype.central</groupId>
-						<artifactId>central-publishing-maven-plugin</artifactId>
-						<version>${maven.central.publishing.maven.plugin.version}</version>
-						<extensions>true</extensions>
-						<configuration>
-							<publishingServerId>central</publishingServerId>
-							<autoPublish>true</autoPublish>
-							<checksums>all</checksums>
-						</configuration>
-					</plugin>
-
-				</plugins>
-			</build>
-		</profile>
-	</profiles>
 
 	<dependencyManagement>
 		<dependencies>
@@ -201,8 +167,8 @@
 				<groupId>org.apache.logging.log4j</groupId>
 				<artifactId>log4j-bom</artifactId>
 				<version>${apache.log4j.version}</version>
-				<scope>import</scope>
 				<type>pom</type>
+				<scope>import</scope>
 			</dependency>
 
 			<dependency>
@@ -265,6 +231,13 @@
 		</dependencies>
 	</dependencyManagement>
 
+	<repositories>
+		<repository>
+			<id>gitlab-maven</id>
+			<url>https://gitlab.com/api/v4/projects/${gitlab.project.id}/packages/maven</url>
+		</repository>
+	</repositories>
+
 	<build>
 		<pluginManagement>
 			<plugins>
@@ -322,14 +295,6 @@
 					<groupId>org.pitest</groupId>
 					<artifactId>pitest-maven</artifactId>
 					<version>${pitest.plugin.version}</version>
-					<executions>
-						<execution>
-							<goals>
-								<goal>mutationCoverage</goal>
-							</goals>
-							<phase>verify</phase>
-						</execution>
-					</executions>
 					<configuration>
 						<skipTests>${skipPITests}</skipTests>
 						<exportLineCoverage>true</exportLineCoverage>
@@ -354,6 +319,14 @@
 							<version>${pitest.junit5.plugin.version}</version>
 						</dependency>
 					</dependencies>
+					<executions>
+						<execution>
+							<goals>
+								<goal>mutationCoverage</goal>
+							</goals>
+							<phase>verify</phase>
+						</execution>
+					</executions>
 				</plugin>
 
 				<plugin>
@@ -372,20 +345,12 @@
 				<plugin>
 					<artifactId>maven-site-plugin</artifactId>
 					<version>${maven.site.plugin.version}</version>
-					<executions>
-						<execution>
-							<id>attach-descriptor</id>
-							<goals>
-								<goal>attach-descriptor</goal>
-							</goals>
-						</execution>
-					</executions>
 					<configuration>
 						<locales>en</locales>
 
 						<asciidoc>
 							<attributes>
-								<stem />
+								<stem/>
 								<source-highlighter>coderay</source-highlighter>
 								<coderay-css>style</coderay-css>
 								<icons>font</icons>
@@ -427,6 +392,14 @@
 							<version>${maven.asciidoctorj.diagram.ditaamini.version}</version>
 						</dependency>
 					</dependencies>
+					<executions>
+						<execution>
+							<id>attach-descriptor</id>
+							<goals>
+								<goal>attach-descriptor</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 
 				<plugin>
@@ -489,17 +462,16 @@
 				<artifactId>serviceloader-maven-plugin</artifactId>
 				<!--Needs and empty configuration or else it crashes :( -->
 				<configuration>
-					<services>
-					</services>
+					<services/>
 				</configuration>
 				<executions>
 					<!-- Default services a module can export -->
 					<execution>
 						<id>serviceloader-general</id>
-						<phase>compile</phase>
 						<goals>
 							<goal>generate</goal>
 						</goals>
+						<phase>compile</phase>
 						<configuration>
 							<services>
 								<param>net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandlerFactory</param>
@@ -517,7 +489,7 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>${maven.javadoc.plugin.version}</version>
-				<configuration />
+				<configuration/>
 				<executions>
 					<execution>
 						<id>attach-javadocs</id>
@@ -583,6 +555,53 @@
 					<releaseProfiles>release</releaseProfiles>
 				</configuration>
 			</plugin>
+
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>${spotless.version}</version>
+				<configuration>
+					<formats>
+						<format>
+							<includes>
+								<include>.gitattributes</include>
+								<include>.gitignore</include>
+							</includes>
+							<trimTrailingWhitespace/>
+							<indent>
+								<tabs>true</tabs>
+							</indent>
+						</format>
+					</formats>
+					<pom>
+						<includes>
+							<include>pom.xml</include>
+						</includes>
+						<sortPom>
+							<endWithNewline>false</endWithNewline>
+							<nrOfIndentSpace>-1</nrOfIndentSpace>
+						</sortPom>
+					</pom>
+
+					<java>
+						<eclipse>
+							<file>${eclipse.formatter.config}</file>
+						</eclipse>
+					</java>
+				</configuration>
+				<!-- TODO: Re-enable when Maven 4 is out so multimodule references to parent work -->
+				<!--
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<phase>validate</phase>
+					</execution>
+				</executions>
+				-->
+			</plugin>
+
 		</plugins>
 	</build>
 
@@ -595,10 +614,10 @@
 				<reportSets>
 					<reportSet>
 						<id>aggregate</id>
-						<inherited>false</inherited>
 						<reports>
 							<report>aggregate</report>
 						</reports>
+						<inherited>false</inherited>
 					</reportSet>
 				</reportSets>
 			</plugin>
@@ -641,17 +660,17 @@
 				<reportSets>
 					<reportSet>
 						<id>non-aggregate</id>
-						<configuration />
 						<reports>
 							<report>javadoc</report>
 						</reports>
+						<configuration/>
 					</reportSet>
 					<reportSet>
 						<id>aggregate</id>
-						<configuration />
 						<reports>
 							<report>aggregate</report>
 						</reports>
+						<configuration/>
 					</reportSet>
 				</reportSets>
 			</plugin>
@@ -718,24 +737,52 @@
 		</plugins>
 	</reporting>
 
-	<distributionManagement>
-		<site>
-			<id>${project.artifactId}-site</id>
-			<url>${website.url}</url>
-		</site>
-		<repository>
-			<id>central</id>
-		</repository>
-		<snapshotRepository>
-			<id>central</id>
-		</snapshotRepository>
-	</distributionManagement>
+	<profiles>
 
-	<repositories>
-		<repository>
-			<id>gitlab-maven</id>
-			<url>
-				https://gitlab.com/api/v4/projects/${gitlab.project.id}/packages/maven</url>
-		</repository>
-	</repositories>
+		<!-- Update once pitest supports java 26 -->
+		<profile>
+			<id>pitest-java</id>
+			<activation>
+				<jdk>26</jdk>
+			</activation>
+			<properties>
+				<skipPITests>true</skipPITests>
+			</properties>
+		</profile>
+
+		<profile>
+			<id>release</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-gpg-plugin</artifactId>
+						<version>${maven.gpg.plugin.version}</version>
+						<executions>
+							<execution>
+								<id>sign-artifacts</id>
+								<goals>
+									<goal>sign</goal>
+								</goals>
+								<phase>verify</phase>
+							</execution>
+						</executions>
+					</plugin>
+
+					<plugin>
+						<groupId>org.sonatype.central</groupId>
+						<artifactId>central-publishing-maven-plugin</artifactId>
+						<version>${maven.central.publishing.maven.plugin.version}</version>
+						<extensions>true</extensions>
+						<configuration>
+							<publishingServerId>central</publishingServerId>
+							<autoPublish>true</autoPublish>
+							<checksums>all</checksums>
+						</configuration>
+					</plugin>
+
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
