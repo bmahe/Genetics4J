@@ -26,9 +26,10 @@ public class ChromosomeResolverUtils {
 		return chromosomeMutationPolicyHandlers.stream()
 				.dropWhile((sph) -> sph.canHandle(mutationPolicy, chromosomeSpec) == false)
 				.findFirst()
-				.orElseThrow(() -> new IllegalStateException(
-						"Could not find suitable chromosome mutation policy handler for policy: " + mutationPolicy
-								+ " and chromosome spec: " + chromosomeSpec));
+				.orElseThrow(
+						() -> new IllegalStateException(
+								"Could not find suitable chromosome mutation policy handler for policy: " + mutationPolicy
+										+ " and chromosome spec: " + chromosomeSpec));
 	}
 
 	public static <T extends Comparable<T>> ChromosomeMutationHandler<? extends Chromosome>[] resolveChromosomeMutationHandlers(
@@ -44,9 +45,10 @@ public class ChromosomeResolverUtils {
 		final List<ChromosomeSpec> chromosomeSpecs = eaConfiguration.chromosomeSpecs();
 		for (int i = 0; i < chromosomeSpecs.size(); i++) {
 			final ChromosomeSpec chromosomeSpec = chromosomeSpecs.get(i);
-			chromosomePolicyHandlers[i] = findMatchingChromosomeMutationPolicyHandler(eaExecutionContext,
-					mutationPolicy,
-					chromosomeSpec);
+			chromosomePolicyHandlers[i] = findMatchingChromosomeMutationPolicyHandler(
+					eaExecutionContext,
+						mutationPolicy,
+						chromosomeSpec);
 		}
 
 		return chromosomePolicyHandlers;

@@ -118,6 +118,9 @@
 		<neat.xor.num_connections.png>${base.site.build.directory}/docs/neat/num_connections.png</neat.xor.num_connections.png>
 		<neat.xor.num_connections_enabled.png>${base.site.build.directory}/docs/neat/num_connections_enabled.png</neat.xor.num_connections_enabled.png>
 		<neat.xor.num_connections_disabled.png>${base.site.build.directory}/docs/neat/num_connections_disabled.png</neat.xor.num_connections_disabled.png>
+
+		<neat.parity.results>${project.build.outputDirectory}/recurrent_parity_benchmark-all-steps.csv.gz</neat.parity.results>
+		<neat.parity.plots_dir>${base.site.build.directory}/docs/neat-parity</neat.parity.plots_dir>
 	</properties>
 
 	<dependencies>
@@ -180,6 +183,11 @@
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-math3</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
 		</dependency>
 
 		<dependency>
@@ -1005,6 +1013,18 @@
 							<executable>${project.basedir}/scripts/plot_fitness.py</executable>
 							<!-- arguments doesn't work. commandlineArgs works somehow -->
 							<commandlineArgs>--execution_trace="${neat.xor.csv.filename}" --destination="${neat.xor.num_connections_disabled.png}" -l "individual_num_connections_disabled" -t "Number of disabled connections"</commandlineArgs>
+						</configuration>
+					</execution>
+					<execution>
+						<id>example-neat-parity-plot</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<phase>pre-site</phase>
+						<configuration>
+							<executable>${project.basedir}/scripts/plot_neat_parity.py</executable>
+							<!-- arguments doesn't work. commandlineArgs works somehow -->
+							<commandlineArgs>--csv="${neat.parity.results}" --destination-dir="${neat.parity.plots_dir}"</commandlineArgs>
 						</configuration>
 					</execution>
 

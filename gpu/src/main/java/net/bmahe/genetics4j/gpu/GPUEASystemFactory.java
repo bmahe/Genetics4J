@@ -36,8 +36,7 @@ import net.bmahe.genetics4j.gpu.spec.GPUEAExecutionContext;
  * 
  * <pre>{@code
  * // Define OpenCL kernel for fitness evaluation
- * Program fitnessProgram = Program.ofResource("/kernels/fitness.cl")
- * 		.withBuildOption("-DPROBLEM_SIZE=256");
+ * Program fitnessProgram = Program.ofResource("/kernels/fitness.cl").withBuildOption("-DPROBLEM_SIZE=256");
  * 
  * // Configure GPU-specific EA settings
  * GPUEAConfiguration<Double> gpuConfig = GPUEAConfigurationBuilder.<Double>builder()
@@ -45,9 +44,7 @@ import net.bmahe.genetics4j.gpu.spec.GPUEAExecutionContext;
  * 		.parentSelectionPolicy(Tournament.of(3))
  * 		.combinationPolicy(SinglePointCrossover.build())
  * 		.mutationPolicies(List.of(RandomMutation.of(0.1)))
- * 		.replacementStrategy(Elitism.builder()
- * 				.offspringRatio(0.8)
- * 				.build())
+ * 		.replacementStrategy(Elitism.builder().offspringRatio(0.8).build())
  * 		.program(fitnessProgram)
  * 		.fitness(myGPUFitness)
  * 		.build();

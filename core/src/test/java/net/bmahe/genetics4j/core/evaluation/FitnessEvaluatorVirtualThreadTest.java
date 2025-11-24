@@ -29,8 +29,7 @@ class FitnessEvaluatorVirtualThreadTest {
 				.mutationPolicies(RandomMutation.of(0.1))
 				.fitness(genotype -> {
 					final BitChromosome chromosome = genotype.getChromosome(0, BitChromosome.class);
-					return chromosome.getBitSet()
-							.cardinality(); // Count of 1s
+					return chromosome.getBitSet().cardinality(); // Count of 1s
 				})
 				.termination(Terminations.ofMaxGeneration(1))
 				.build();

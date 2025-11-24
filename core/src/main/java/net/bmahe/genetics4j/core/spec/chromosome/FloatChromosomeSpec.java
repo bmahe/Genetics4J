@@ -51,10 +51,7 @@ public abstract class FloatChromosomeSpec implements ChromosomeSpec {
 
 		final var floatChromosomeSpecBuilder = new ImmutableFloatChromosomeSpec.Builder();
 
-		floatChromosomeSpecBuilder.size(size)
-				.minValue(minValue)
-				.maxValue(maxValue)
-				.distribution(distribution);
+		floatChromosomeSpecBuilder.size(size).minValue(minValue).maxValue(maxValue).distribution(distribution);
 
 		return floatChromosomeSpecBuilder.build();
 	}

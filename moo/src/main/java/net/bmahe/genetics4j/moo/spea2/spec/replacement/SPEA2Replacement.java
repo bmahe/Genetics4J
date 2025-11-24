@@ -79,10 +79,8 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 
 			double sum = 0.0;
 			for (int i = 0; i < dimensions; i++) {
-				final double v1 = fv1.get(i)
-						.doubleValue();
-				final double v2 = fv2.get(i)
-						.doubleValue();
+				final double v1 = fv1.get(i).doubleValue();
+				final double v2 = fv2.get(i).doubleValue();
 
 				sum += (v2 - v1) * (v2 - v1);
 			}

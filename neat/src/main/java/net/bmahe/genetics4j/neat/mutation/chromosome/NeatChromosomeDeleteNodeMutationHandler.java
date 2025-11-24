@@ -72,14 +72,12 @@ public class NeatChromosomeDeleteNodeMutationHandler implements ChromosomeMutati
 			default -> {
 				final int nodeIndexToRemove = nodeValues.size() > 1 ? randomGenerator.nextInt(nodeValues.size() - 1) : 0;
 
-				final int nodeValueToRemove = nodeValues.stream()
-						.skip(nodeIndexToRemove)
-						.findFirst()
-						.get();
+				final int nodeValueToRemove = nodeValues.stream().skip(nodeIndexToRemove).findFirst().get();
 
 				yield oldConnections.stream()
-						.filter(connection -> connection.fromNodeIndex() != nodeValueToRemove
-								&& connection.toNodeIndex() != nodeValueToRemove)
+						.filter(
+								connection -> connection.fromNodeIndex() != nodeValueToRemove
+										&& connection.toNodeIndex() != nodeValueToRemove)
 						.toList();
 			}
 		};

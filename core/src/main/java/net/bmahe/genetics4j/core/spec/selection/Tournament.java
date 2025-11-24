@@ -32,9 +32,7 @@ public abstract class Tournament<T extends Comparable<T>> implements SelectionPo
 
 	public static <U extends Comparable<U>> Tournament<U> of(final int numCandidates,
 			final Comparator<Individual<U>> comparator) {
-		return new Builder<U>().numCandidates(numCandidates)
-				.comparator(comparator)
-				.build();
+		return new Builder<U>().numCandidates(numCandidates).comparator(comparator).build();
 	}
 
 }

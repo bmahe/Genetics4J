@@ -39,28 +39,39 @@ public class NeatCombinationHandlerTest {
 		 * Validate that invalid input throws errors
 		 */
 		assertThrows(NullPointerException.class, () -> neatCombinationHandler.canHandle(null, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatCombinationHandler.canHandle(chromosomeCombinatorResolver, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatCombinationHandler.canHandle(chromosomeCombinatorResolver, SinglePointCrossover.build(), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatCombinationHandler.canHandle(chromosomeCombinatorResolver, null, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatCombinationHandler
+							.canHandle(chromosomeCombinatorResolver, SinglePointCrossover.build(), null));
 
 		/**
 		 * Valid input but not matching for the combination policy or the chromosome spec
 		 */
-		assertFalse(neatCombinationHandler
-				.canHandle(chromosomeCombinatorResolver, SinglePointCrossover.build(), IntChromosomeSpec.of(10, -5, 5)));
-		assertFalse(neatCombinationHandler.canHandle(chromosomeCombinatorResolver,
-				SinglePointCrossover.build(),
-				NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
-		assertFalse(neatCombinationHandler
-				.canHandle(chromosomeCombinatorResolver, NeatCombination.build(), DoubleChromosomeSpec.of(5, 0, 10)));
+		assertFalse(
+				neatCombinationHandler.canHandle(
+						chromosomeCombinatorResolver,
+							SinglePointCrossover.build(),
+							IntChromosomeSpec.of(10, -5, 5)));
+		assertFalse(
+				neatCombinationHandler.canHandle(
+						chromosomeCombinatorResolver,
+							SinglePointCrossover.build(),
+							NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
+		assertFalse(
+				neatCombinationHandler
+						.canHandle(chromosomeCombinatorResolver, NeatCombination.build(), DoubleChromosomeSpec.of(5, 0, 10)));
 
 		/**
 		 * Example of valid input that it can handle
 		 */
-		assertTrue(neatCombinationHandler.canHandle(chromosomeCombinatorResolver,
-				NeatCombination.build(),
-				NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
+		assertTrue(
+				neatCombinationHandler.canHandle(
+						chromosomeCombinatorResolver,
+							NeatCombination.build(),
+							NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
 	}
 
 	@Test
@@ -75,20 +86,28 @@ public class NeatCombinationHandlerTest {
 		final var chromosomeCombinatorResolver = new ChromosomeCombinatorResolver<Integer>(eaExecutionContext);
 
 		assertThrows(NullPointerException.class, () -> neatCombinationHandler.resolve(null, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatCombinationHandler.resolve(chromosomeCombinatorResolver, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatCombinationHandler.resolve(chromosomeCombinatorResolver, NeatCombination.build(), null));
-		assertThrows(NullPointerException.class,
-				() -> neatCombinationHandler
-						.resolve(chromosomeCombinatorResolver, null, DoubleChromosomeSpec.of(5, 0, 10)));
-		assertThrows(IllegalArgumentException.class,
-				() -> neatCombinationHandler
-						.resolve(chromosomeCombinatorResolver, NeatCombination.build(), DoubleChromosomeSpec.of(5, 0, 10)));
-		assertThrows(IllegalArgumentException.class,
-				() -> neatCombinationHandler.resolve(chromosomeCombinatorResolver,
-						SinglePointCrossover.build(),
-						NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatCombinationHandler.resolve(chromosomeCombinatorResolver, null, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatCombinationHandler.resolve(chromosomeCombinatorResolver, NeatCombination.build(), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatCombinationHandler
+							.resolve(chromosomeCombinatorResolver, null, DoubleChromosomeSpec.of(5, 0, 10)));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> neatCombinationHandler.resolve(
+							chromosomeCombinatorResolver,
+								NeatCombination.build(),
+								DoubleChromosomeSpec.of(5, 0, 10)));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> neatCombinationHandler.resolve(
+							chromosomeCombinatorResolver,
+								SinglePointCrossover.build(),
+								NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f)));
 
 		final ChromosomeCombinator<Integer> chromosomeCombinator = neatCombinationHandler
 				.resolve(chromosomeCombinatorResolver, NeatCombination.build(), NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f));

@@ -89,10 +89,11 @@ public abstract class AbstractNeatChromosomeConnectionMutationHandler<T>
 			 * Pick a random weight
 			 */
 			final var oldConnection = oldConnections.get(i);
-			final var mutatedConnection = mutateConnection(mutationClazz.cast(mutationPolicy),
-					neatChromosome,
-					oldConnection,
-					i);
+			final var mutatedConnection = mutateConnection(
+					mutationClazz.cast(mutationPolicy),
+						neatChromosome,
+						oldConnection,
+						i);
 			newConnections.addAll(mutatedConnection);
 			i++;
 

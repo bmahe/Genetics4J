@@ -70,23 +70,33 @@ public class NeatSelectionPolicyHandlerTest {
 		when(selectionPolicyHandler.resolve(any(), any(), any(), any())).thenReturn(mock(TournamentSelector.class));
 
 		assertThrows(NullPointerException.class, () -> neatSelectionPolicyHandler.resolve(null, null, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, null, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, abstractEAConfiguration, null, null));
-		assertThrows(NullPointerException.class,
-				() -> neatSelectionPolicyHandler
-						.resolve(abstractEAExecutionContext, abstractEAConfiguration, selectionPolicyHandlerResolver, null));
-		assertThrows(IllegalArgumentException.class,
-				() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext,
-						abstractEAConfiguration,
-						selectionPolicyHandlerResolver,
-						Tournament.of(3)));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, null, null, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatSelectionPolicyHandler
+							.resolve(abstractEAExecutionContext, abstractEAConfiguration, null, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> neatSelectionPolicyHandler.resolve(
+							abstractEAExecutionContext,
+								abstractEAConfiguration,
+								selectionPolicyHandlerResolver,
+								null));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> neatSelectionPolicyHandler.resolve(
+							abstractEAExecutionContext,
+								abstractEAConfiguration,
+								selectionPolicyHandlerResolver,
+								Tournament.of(3)));
 
-		final Selector<Integer> selector = neatSelectionPolicyHandler.resolve(abstractEAExecutionContext,
-				abstractEAConfiguration,
-				selectionPolicyHandlerResolver,
-				NeatSelection.ofDefault());
+		final Selector<Integer> selector = neatSelectionPolicyHandler.resolve(
+				abstractEAExecutionContext,
+					abstractEAConfiguration,
+					selectionPolicyHandlerResolver,
+					NeatSelection.ofDefault());
 		assertNotNull(selector);
 
 	}

@@ -35,26 +35,30 @@ public class IntChromosomeCreepMutationHandlerTest {
 	public void canHandleNullMutationSpec() {
 		final var intChromosomeCreepMutationHandler = new IntChromosomeCreepMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> intChromosomeCreepMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
+		assertThrows(
+				NullPointerException.class,
+					() -> intChromosomeCreepMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
 	public void canHandleNullChromosomeSpec() {
 		final var intChromosomeCreepMutationHandler = new IntChromosomeCreepMutationHandler(new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
 	}
 
 	@Test
 	public void canHandle() {
 		final var intChromosomeCreepMutationHandler = new IntChromosomeCreepMutationHandler(new Random());
 
-		assertTrue(intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d),
-				IntChromosomeSpec.of(10, 0, 100)));
-		assertFalse(intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d),
-				BitChromosomeSpec.of(54)));
+		assertTrue(
+				intChromosomeCreepMutationHandler
+						.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), IntChromosomeSpec.of(10, 0, 100)));
+		assertFalse(
+				intChromosomeCreepMutationHandler
+						.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), BitChromosomeSpec.of(54)));
 		assertFalse(intChromosomeCreepMutationHandler.canHandle(RandomMutation.of(0.1), BitChromosomeSpec.of(54)));
 	}
 
@@ -69,12 +73,10 @@ public class IntChromosomeCreepMutationHandlerTest {
 
 		final int numInts = 5;
 		final int offset = -2;
-		final int[] values = IntStream.range(0, numInts)
-				.map(d -> d + offset)
-				.toArray();
+		final int[] values = IntStream.range(0, numInts).map(d -> d + offset).toArray();
 		final var chromosome = new IntChromosome(numInts, minValue, maxValue, values);
-		final var mutatedChromosome = creepMutationHandler.mutate(CreepMutation.of(0.1, UniformDistribution.build()),
-				chromosome);
+		final var mutatedChromosome = creepMutationHandler
+				.mutate(CreepMutation.of(0.1, UniformDistribution.build()), chromosome);
 
 		assertEquals(chromosome.getNumAlleles(), mutatedChromosome.getNumAlleles());
 		for (int i = 0; i < numInts; i++) {

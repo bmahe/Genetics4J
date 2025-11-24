@@ -26,8 +26,10 @@ public class ProgramRandomPruneMutator implements Mutator {
 	private final AbstractEAConfiguration eaConfiguration;
 	private final double populationMutationProbability;
 
-	public ProgramRandomPruneMutator(final ProgramHelper _programHelper, final RandomGenerator _randomGenerator,
-			final AbstractEAConfiguration _eaConfiguration, final double populationMutationProbability) {
+	public ProgramRandomPruneMutator(final ProgramHelper _programHelper,
+			final RandomGenerator _randomGenerator,
+			final AbstractEAConfiguration _eaConfiguration,
+			final double populationMutationProbability) {
 		Objects.requireNonNull(_programHelper);
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_eaConfiguration);
@@ -90,8 +92,7 @@ public class ProgramRandomPruneMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass()
-								.getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -103,10 +104,11 @@ public class ProgramRandomPruneMutator implements Mutator {
 				final int cutPoint = randomGenerator.nextInt(chromosomeSize - 1) + 1;
 
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
-				final TreeNode<Operation<?>> newRoot = duplicateAndCut(programTreeChromosomeSpec.program(),
-						root,
-						cutPoint,
-						0);
+				final TreeNode<Operation<?>> newRoot = duplicateAndCut(
+						programTreeChromosomeSpec.program(),
+							root,
+							cutPoint,
+							0);
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);
 				newChromosomes[chromosomeIndex] = newTreeChromosome;
 			} else {

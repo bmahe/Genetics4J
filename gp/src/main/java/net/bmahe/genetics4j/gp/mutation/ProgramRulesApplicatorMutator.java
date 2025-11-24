@@ -65,13 +65,10 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 
 			logger.trace("B - {}", TreeNodeUtils.toStringTreeNode(localRoot));
 
-			final Optional<Rule> applicableRule = rules.stream()
-					.filter((rule) -> rule.test(localRoot))
-					.findFirst();
+			final Optional<Rule> applicableRule = rules.stream().filter((rule) -> rule.test(localRoot)).findFirst();
 			final Optional<TreeNode<Operation<?>>> newRootOpt = applicableRule.map(x -> x.apply(program, localRoot));
 
-			done = newRootOpt.map(newRoot -> TreeNodeUtils.areSame(newRoot, localRoot))
-					.orElse(true);
+			done = newRootOpt.map(newRoot -> TreeNodeUtils.areSame(newRoot, localRoot)).orElse(true);
 
 			if (newRootOpt.isPresent()) {
 				currentRoot = newRootOpt.get();
@@ -99,8 +96,7 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass()
-								.getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;

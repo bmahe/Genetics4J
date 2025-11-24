@@ -27,14 +27,14 @@ public class NeatChromosomeRandomMutationHandlerTest {
 	public void mutateConnection() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
-		when(mockRandomGenerator.nextFloat(anyFloat())).thenReturn(0.0f)
-				.thenReturn(20.0f);
+		when(mockRandomGenerator.nextFloat(anyFloat())).thenReturn(0.0f).thenReturn(20.0f);
 
-		final List<Connection> originalConnections = List.of(Connection.of(0, 5, 0.5f, true, 0),
-				Connection.of(5, 6, -8.5f, true, 1),
-				Connection.of(6, 7, 2.5f, true, 2),
-				Connection.of(7, 8, 9.5f, true, 3),
-				Connection.of(8, 3, 4.5f, true, 4));
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 5, 0.5f, true, 0),
+					Connection.of(5, 6, -8.5f, true, 1),
+					Connection.of(6, 7, 2.5f, true, 2),
+					Connection.of(7, 8, 9.5f, true, 3),
+					Connection.of(8, 3, 4.5f, true, 4));
 
 		final NeatChromosome originalChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
@@ -47,10 +47,7 @@ public class NeatChromosomeRandomMutationHandlerTest {
 				.mutateConnection(RandomMutation.of(0.2), originalChromosome, connectionA, 1);
 		assertNotNull(mutatedConnectionA);
 		assertEquals(1, mutatedConnectionA.size());
-		assertEquals(originalChromosome.getMinWeightValue(),
-				mutatedConnectionA.get(0)
-						.weight(),
-				0.001);
+		assertEquals(originalChromosome.getMinWeightValue(), mutatedConnectionA.get(0).weight(), 0.001);
 
 		// max value
 		final Connection connectionB = originalConnections.get(2);
@@ -58,9 +55,6 @@ public class NeatChromosomeRandomMutationHandlerTest {
 				.mutateConnection(RandomMutation.of(0.2), originalChromosome, connectionB, 2);
 		assertNotNull(mutatedConnectionB);
 		assertEquals(1, mutatedConnectionB.size());
-		assertEquals(originalChromosome.getMaxWeightValue(),
-				mutatedConnectionB.get(0)
-						.weight(),
-				0.001);
+		assertEquals(originalChromosome.getMaxWeightValue(), mutatedConnectionB.get(0).weight(), 0.001);
 	}
 }

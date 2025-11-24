@@ -65,8 +65,9 @@ public class ProgramRandomMutatePolicyHandlerTest {
 				programGenerator);
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
-		assertThrows(NullPointerException.class,
-				() -> programRandomMutatePolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
+		assertThrows(
+				NullPointerException.class,
+					() -> programRandomMutatePolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
 	}
 
 	@Test
@@ -83,8 +84,9 @@ public class ProgramRandomMutatePolicyHandlerTest {
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 
 		assertTrue(programRandomMutatePolicyHandler.canHandle(mockMutationPolicyHandlerResolver, mutationPolicy));
-		assertFalse(programRandomMutatePolicyHandler.canHandle(mockMutationPolicyHandlerResolver,
-				SwapMutation.of(0.2, 10, true)));
+		assertFalse(
+				programRandomMutatePolicyHandler
+						.canHandle(mockMutationPolicyHandlerResolver, SwapMutation.of(0.2, 10, true)));
 	}
 
 	@Test
@@ -102,10 +104,11 @@ public class ProgramRandomMutatePolicyHandlerTest {
 		final EAExecutionContext mockEaExecutionContext = mock(EAExecutionContext.class);
 		final AbstractEAConfiguration mockEaConfiguration = mock(AbstractEAConfiguration.class);
 
-		final Mutator mutator = programRandomMutatePolicyHandler.createMutator(mockEaExecutionContext,
-				mockEaConfiguration,
-				mockMutationPolicyHandlerResolver,
-				mutationPolicy);
+		final Mutator mutator = programRandomMutatePolicyHandler.createMutator(
+				mockEaExecutionContext,
+					mockEaConfiguration,
+					mockMutationPolicyHandlerResolver,
+					mutationPolicy);
 		assertNotNull(mutator);
 		assertTrue(mutator instanceof ProgramRandomMutateMutator);
 	}

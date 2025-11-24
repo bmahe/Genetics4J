@@ -148,8 +148,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 		final int fromNodeIndex = connection.fromNodeIndex();
 		final int toNodeIndex = connection.toNodeIndex();
 
-		return linksCache.containsKey(fromNodeIndex) == true && linksCache.get(fromNodeIndex)
-				.contains(toNodeIndex) == true;
+		return linksCache.containsKey(fromNodeIndex) == true
+				&& linksCache.get(fromNodeIndex).contains(toNodeIndex) == true;
 	}
 
 	/**
@@ -169,8 +169,7 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 		final int fromNodeIndex = connection.fromNodeIndex();
 		final int toNodeIndex = connection.toNodeIndex();
 
-		linksCache.computeIfAbsent(fromNodeIndex, k -> new HashSet<>())
-				.add(toNodeIndex);
+		linksCache.computeIfAbsent(fromNodeIndex, k -> new HashSet<>()).add(toNodeIndex);
 	}
 
 	/**
@@ -210,7 +209,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	 * @param _parentComparisonHandler handler for comparing parent fitness and determining inheritance bias
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
-	public NeatChromosomeCombinator(final RandomGenerator _randomGenerator, final NeatCombination _neatCombination,
+	public NeatChromosomeCombinator(final RandomGenerator _randomGenerator,
+			final NeatCombination _neatCombination,
 			final ParentComparisonHandler _parentComparisonHandler) {
 		Validate.notNull(_randomGenerator);
 		Validate.notNull(_neatCombination);
@@ -301,10 +301,7 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 					 */
 					final boolean isEnabled = shouldReEnable(original, other) ? true : original.isEnabled();
 
-					final var childConnection = Connection.builder()
-							.from(original)
-							.isEnabled(isEnabled)
-							.build();
+					final var childConnection = Connection.builder().from(original).isEnabled(isEnabled).build();
 					combinedConnections.add(childConnection);
 					insertInlinksCache(linksCache, original);
 				}
@@ -378,10 +375,11 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 			indexWorst++;
 		}
 
-		return List.of(new NeatChromosome(bestChromosome.getNumInputs(),
-				bestChromosome.getNumOutputs(),
-				bestChromosome.getMinWeightValue(),
-				bestChromosome.getMaxWeightValue(),
-				combinedConnections));
+		return List.of(
+				new NeatChromosome(bestChromosome.getNumInputs(),
+						bestChromosome.getNumOutputs(),
+						bestChromosome.getMinWeightValue(),
+						bestChromosome.getMaxWeightValue(),
+						combinedConnections));
 	}
 }

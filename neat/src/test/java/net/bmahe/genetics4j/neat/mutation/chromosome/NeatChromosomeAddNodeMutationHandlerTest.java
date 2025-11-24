@@ -31,15 +31,13 @@ public class NeatChromosomeAddNodeMutationHandlerTest {
 	@Test
 	public void mutateConnection() {
 
-		final List<Connection> originalConnections = List.of(Connection.of(0, 5, 0.5f, true, 0),
-				Connection.of(5, 6, 1.5f, true, 1),
-				Connection.of(6, 7, 2.5f, true, 2),
-				Connection.of(7, 8, 3.5f, true, 3),
-				Connection.of(8, 3, 4.5f, true, 4));
-		final int maxOriginalInnovation = originalConnections.stream()
-				.mapToInt(Connection::innovation)
-				.max()
-				.getAsInt();
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 5, 0.5f, true, 0),
+					Connection.of(5, 6, 1.5f, true, 1),
+					Connection.of(6, 7, 2.5f, true, 2),
+					Connection.of(7, 8, 3.5f, true, 3),
+					Connection.of(8, 3, 4.5f, true, 4));
+		final int maxOriginalInnovation = originalConnections.stream().mapToInt(Connection::innovation).max().getAsInt();
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final InnovationManager innovationManager = new InnovationManager(maxOriginalInnovation + 1);
@@ -55,52 +53,40 @@ public class NeatChromosomeAddNodeMutationHandlerTest {
 				.mutateConnection(AddNode.of(0.2), originalNeatChromosome, toMutateConnection, toMutateIndex);
 		assertNotNull(mutatedConnections);
 		assertEquals(3, mutatedConnections.size());
-		assertEquals(toMutateConnection.fromNodeIndex(),
-				mutatedConnections.get(0)
-						.fromNodeIndex());
-		assertEquals(toMutateConnection.toNodeIndex(),
-				mutatedConnections.get(0)
-						.toNodeIndex());
-		assertEquals(toMutateConnection.innovation(),
-				mutatedConnections.get(0)
-						.innovation());
-		assertEquals(toMutateConnection.weight(),
-				mutatedConnections.get(0)
-						.weight(),
-				0.0001f);
-		assertEquals(false,
-				mutatedConnections.get(0)
-						.isEnabled());
+		assertEquals(toMutateConnection.fromNodeIndex(), mutatedConnections.get(0).fromNodeIndex());
+		assertEquals(toMutateConnection.toNodeIndex(), mutatedConnections.get(0).toNodeIndex());
+		assertEquals(toMutateConnection.innovation(), mutatedConnections.get(0).innovation());
+		assertEquals(toMutateConnection.weight(), mutatedConnections.get(0).weight(), 0.0001f);
+		assertEquals(false, mutatedConnections.get(0).isEnabled());
 
 		final int expectedNewNodeValue = originalConnections.stream()
 				.mapToInt(connection -> Math.max(connection.fromNodeIndex(), connection.toNodeIndex()))
 				.max()
 				.getAsInt() + 1;
 
-		assertTrue(mutatedConnections.stream()
-				.filter(connection -> connection.isEnabled())
-				.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
-				.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
-				.count() == 1);
-		assertTrue(mutatedConnections.stream()
-				.filter(connection -> connection.isEnabled())
-				.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
-				.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
-				.count() == 1);
-
-		assertEquals(maxOriginalInnovation + 1,
-				mutatedConnections.get(1)
-						.innovation());
-
-		assertEquals(maxOriginalInnovation + 2,
-				mutatedConnections.get(2)
-						.innovation());
-
-		assertEquals(toMutateConnection.weight(),
+		assertTrue(
 				mutatedConnections.stream()
 						.filter(connection -> connection.isEnabled())
-						.mapToDouble(Connection::weight)
-						.reduce(1.0, (acc, weight) -> acc * weight),
-				0.0001);
+						.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
+						.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
+						.count() == 1);
+		assertTrue(
+				mutatedConnections.stream()
+						.filter(connection -> connection.isEnabled())
+						.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
+						.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
+						.count() == 1);
+
+		assertEquals(maxOriginalInnovation + 1, mutatedConnections.get(1).innovation());
+
+		assertEquals(maxOriginalInnovation + 2, mutatedConnections.get(2).innovation());
+
+		assertEquals(
+				toMutateConnection.weight(),
+					mutatedConnections.stream()
+							.filter(connection -> connection.isEnabled())
+							.mapToDouble(Connection::weight)
+							.reduce(1.0, (acc, weight) -> acc * weight),
+					0.0001);
 	}
 }

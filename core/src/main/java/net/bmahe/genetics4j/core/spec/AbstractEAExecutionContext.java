@@ -64,14 +64,15 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	@Value.Default
 	public List<ChromosomeCombinatorHandler<T>> defaultChromosomeCombinatorHandlers() {
-		return Arrays.asList(new MultiCombinationsHandler<T>(randomGenerator()),
-				new IntOrderCrossoverHandler<T>(randomGenerator()),
-				new MultiPointCrossoverCombinationHandler<T>(randomGenerator()),
-				new MultiPointArithmeticCombinationHandler<T>(randomGenerator()),
-				new SinglePointCrossoverHandler<T>(randomGenerator()),
-				new SinglePointArithmeticCombinationHandler<T>(randomGenerator()),
-				new EdgeRecombinationCrossoverHandler<T>(randomGenerator()),
-				new PickFirstParentHandler<T>());
+		return Arrays.asList(
+				new MultiCombinationsHandler<T>(randomGenerator()),
+					new IntOrderCrossoverHandler<T>(randomGenerator()),
+					new MultiPointCrossoverCombinationHandler<T>(randomGenerator()),
+					new MultiPointArithmeticCombinationHandler<T>(randomGenerator()),
+					new SinglePointCrossoverHandler<T>(randomGenerator()),
+					new SinglePointArithmeticCombinationHandler<T>(randomGenerator()),
+					new EdgeRecombinationCrossoverHandler<T>(randomGenerator()),
+					new PickFirstParentHandler<T>());
 	}
 
 	public abstract List<ChromosomeCombinatorHandlerFactory<T>> chromosomeCombinatorHandlerFactories();
@@ -110,13 +111,14 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 	 */
 	@Value.Default
 	public List<SelectionPolicyHandler<T>> defaultSelectionPolicyHandlers() {
-		return Arrays.asList(new RandomSelectionPolicyHandler<T>(randomGenerator()),
-				new TournamentSelectionPolicyHandler<T>(randomGenerator()),
-				new ProportionalTournamentSelectionPolicyHandler<T>(randomGenerator()),
-				new MultiTournamentsSelectionPolicyHandler<T>(randomGenerator()),
-				new MultiSelectionsPolicyHandler<T>(),
-				new SelectAllPolicyHandler<T>(),
-				new SelectiveRefinementTournamentPolicyHandler<T>(randomGenerator()));
+		return Arrays.asList(
+				new RandomSelectionPolicyHandler<T>(randomGenerator()),
+					new TournamentSelectionPolicyHandler<T>(randomGenerator()),
+					new ProportionalTournamentSelectionPolicyHandler<T>(randomGenerator()),
+					new MultiTournamentsSelectionPolicyHandler<T>(randomGenerator()),
+					new MultiSelectionsPolicyHandler<T>(),
+					new SelectAllPolicyHandler<T>(),
+					new SelectiveRefinementTournamentPolicyHandler<T>(randomGenerator()));
 	}
 
 	public abstract List<SelectionPolicyHandlerFactory<T>> selectionPolicyHandlerFactories();
@@ -155,11 +157,12 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 	 */
 	@Value.Default
 	public List<MutationPolicyHandler<T>> defaultMutationPolicyHandlers() {
-		return Arrays.asList(new RandomMutationPolicyHandler<>(randomGenerator()),
-				new SwapMutationPolicyHandler<>(randomGenerator()),
-				new MultiMutationsPolicyHandler<>(randomGenerator()),
-				new PartialMutationPolicyHandler<>(),
-				new CreepMutationPolicyHandler<T>(randomGenerator()));
+		return Arrays.asList(
+				new RandomMutationPolicyHandler<>(randomGenerator()),
+					new SwapMutationPolicyHandler<>(randomGenerator()),
+					new MultiMutationsPolicyHandler<>(randomGenerator()),
+					new PartialMutationPolicyHandler<>(),
+					new CreepMutationPolicyHandler<T>(randomGenerator()));
 	}
 
 	public abstract List<MutationPolicyHandlerFactory<T>> mutationPolicyHandlerFactories();
@@ -198,17 +201,18 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 	 */
 	@Value.Default
 	public List<ChromosomeMutationHandler<? extends Chromosome>> defaultChromosomeMutationPolicyHandlers() {
-		return Arrays.asList(new BitChromosomeRandomMutationHandler(randomGenerator()),
-				new IntChromosomeRandomMutationHandler(randomGenerator()),
-				new DoubleChromosomeRandomMutationHandler(randomGenerator()),
-				new FloatChromosomeRandomMutationHandler(randomGenerator()),
-				new BitChromosomeSwapMutationHandler(randomGenerator()),
-				new IntChromosomeSwapMutationHandler(randomGenerator()),
-				new DoubleChromosomeSwapMutationHandler(randomGenerator()),
-				new FloatChromosomeSwapMutationHandler(randomGenerator()),
-				new IntChromosomeCreepMutationHandler(randomGenerator()),
-				new DoubleChromosomeCreepMutationHandler(randomGenerator()),
-				new FloatChromosomeCreepMutationHandler(randomGenerator()));
+		return Arrays.asList(
+				new BitChromosomeRandomMutationHandler(randomGenerator()),
+					new IntChromosomeRandomMutationHandler(randomGenerator()),
+					new DoubleChromosomeRandomMutationHandler(randomGenerator()),
+					new FloatChromosomeRandomMutationHandler(randomGenerator()),
+					new BitChromosomeSwapMutationHandler(randomGenerator()),
+					new IntChromosomeSwapMutationHandler(randomGenerator()),
+					new DoubleChromosomeSwapMutationHandler(randomGenerator()),
+					new FloatChromosomeSwapMutationHandler(randomGenerator()),
+					new IntChromosomeCreepMutationHandler(randomGenerator()),
+					new DoubleChromosomeCreepMutationHandler(randomGenerator()),
+					new FloatChromosomeCreepMutationHandler(randomGenerator()));
 	}
 
 	public abstract List<ChromosomeMutationHandlerFactory<T>> chromosomeMutationPolicyHandlerFactories();
@@ -295,9 +299,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 
 	@Value.Default
 	public ChromosomeFactoryProvider chromosomeFactoryProvider() {
-		return ImmutableChromosomeFactoryProvider.builder()
-				.randomGenerator(randomGenerator())
-				.build();
+		return ImmutableChromosomeFactoryProvider.builder().randomGenerator(randomGenerator()).build();
 	}
 
 	@Value.Default

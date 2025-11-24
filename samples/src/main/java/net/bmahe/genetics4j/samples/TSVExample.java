@@ -96,10 +96,8 @@ public class TSVExample {
 
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(500)
-				.addEvolutionListeners(EvolutionListeners.ofLogTopN(logger,
-						5,
-						genotype -> genotype.toString()
-								.substring(0, 200)))
+				.addEvolutionListeners(
+						EvolutionListeners.ofLogTopN(logger, 5, genotype -> genotype.toString().substring(0, 200)))
 				.build();
 
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);

@@ -20,7 +20,8 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 	private final Selector<T> offspringSelector;
 	private final Selector<T> survivorSelector;
 
-	public ElitismImpl(final Elitism _elistismSpec, final Selector<T> _offspringSelector,
+	public ElitismImpl(final Elitism _elistismSpec,
+			final Selector<T> _offspringSelector,
 			final Selector<T> _survivorSelector) {
 		Objects.requireNonNull(_elistismSpec);
 		Objects.requireNonNull(_offspringSelector);
@@ -61,11 +62,12 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 			adjustedSurvivorNeeded = survivorNeeded;
 		}
 
-		logger.debug("We have {} individuals requested and an offspring ratio of {}. Survivors:{}, Offsprings:{}",
-				numIndividuals,
-				elitismSpec.offspringRatio(),
-				adjustedSurvivorNeeded,
-				adjustedOffspringNeeded);
+		logger.debug(
+				"We have {} individuals requested and an offspring ratio of {}. Survivors:{}, Offsprings:{}",
+					numIndividuals,
+					elitismSpec.offspringRatio(),
+					adjustedSurvivorNeeded,
+					adjustedOffspringNeeded);
 
 		final Population<T> selected = new Population<>();
 

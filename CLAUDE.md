@@ -1,10 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with code in this repository.
 
 ## Project Overview
 
-Genetics4j is a comprehensive Java 21 library for Evolutionary Algorithms including Genetic Algorithms, Genetic Programming, Multi-Objective Optimization (NSGA-II, SPEA-II), NEAT neural networks, and GPU-accelerated computations using OpenCL.
+Genetics4j is a comprehensive Java library for Evolutionary Algorithms including Genetic Algorithms, Genetic Programming, Multi-Objective Optimization (NSGA-II, SPEA-II), NEAT neural networks, and GPU-accelerated computations using OpenCL.
 
 ## Build Commands
 
@@ -72,3 +72,17 @@ EAConfiguration<BitChromosome> config = EAConfigurationBuilder.<BitChromosome>bu
 **Parallel Execution**: The library supports multi-threaded execution. Be aware of thread safety requirements when extending core components.
 
 **GPU Support**: OpenCL integration requires careful memory management and kernel compilation. GPU module provides abstractions for device selection and kernel execution.
+
+## Commit Guidance
+
+- Stage every file relevant to the change before committing; no partial code/doc updates.
+- Use a single commit per logical change.
+
+Commit messages must cover:
+
+- A concise subject line that summarizes the change (ideally 50ish characters, present tense, no period).
+- Optional body paragraphs explaining the purpose and benefits of the change and any noteworthy side effects or caveats; wrap at ~120 characters for readability.
+- If helpful, references to issues/tickets or testing evidence (e.g., “Fixes #123” or “Tests: mvn test”).
+- Mention both code and documentation impact when applicable.
+ 
+

@@ -44,8 +44,7 @@ public class NodeReplacementMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
-				.build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
@@ -70,18 +69,20 @@ public class NodeReplacementMutatorTest {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		final Builder programBuilder = ImmutableProgram.builder();
-		programBuilder.addFunctions(Functions.ADD,
-				Functions.MUL,
-				Functions.DIV,
-				Functions.SUB,
-				Functions.COS,
-				Functions.SIN,
-				Functions.EXP);
-		programBuilder.addTerminal(Terminals.InputDouble(random),
-				Terminals.PI,
-				Terminals.E,
-				Terminals.Coefficient(random, -50, 100),
-				Terminals.CoefficientRounded(random, -25, 25));
+		programBuilder.addFunctions(
+				Functions.ADD,
+					Functions.MUL,
+					Functions.DIV,
+					Functions.SUB,
+					Functions.COS,
+					Functions.SIN,
+					Functions.EXP);
+		programBuilder.addTerminal(
+				Terminals.InputDouble(random),
+					Terminals.PI,
+					Terminals.E,
+					Terminals.Coefficient(random, -50, 100),
+					Terminals.CoefficientRounded(random, -25, 25));
 
 		programBuilder.inputSpec(inputSpec);
 		programBuilder.maxDepth(4);
@@ -94,8 +95,7 @@ public class NodeReplacementMutatorTest {
 
 		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
-		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
-				.build(inputSpec)));
+		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
@@ -106,12 +106,11 @@ public class NodeReplacementMutatorTest {
 				mockEaConfiguration,
 				1.0);
 
-		final List<OperationFactory> piReplacementCandidates = nodeReplacementMutator.findReplacementCandidates(program,
-				PINode);
+		final List<OperationFactory> piReplacementCandidates = nodeReplacementMutator
+				.findReplacementCandidates(program, PINode);
 		logger.info("PI replacement candidates: {}", piReplacementCandidates);
 		assertNotNull(piReplacementCandidates);
-		assertEquals(program.terminal()
-				.size(), piReplacementCandidates.size());
+		assertEquals(program.terminal().size(), piReplacementCandidates.size());
 
 		final List<OperationFactory> strToDoubleReplacementCandidates = nodeReplacementMutator
 				.findReplacementCandidates(program, nodeStrToDouble);
@@ -128,18 +127,20 @@ public class NodeReplacementMutatorTest {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		final Builder programBuilder = ImmutableProgram.builder();
-		programBuilder.addFunctions(Functions.ADD,
-				Functions.MUL,
-				Functions.DIV,
-				Functions.SUB,
-				Functions.COS,
-				Functions.SIN,
-				Functions.EXP);
-		programBuilder.addTerminal(Terminals.InputDouble(random),
-				Terminals.PI,
-				Terminals.E,
-				Terminals.Coefficient(random, -50, 100),
-				Terminals.CoefficientRounded(random, -25, 25));
+		programBuilder.addFunctions(
+				Functions.ADD,
+					Functions.MUL,
+					Functions.DIV,
+					Functions.SUB,
+					Functions.COS,
+					Functions.SIN,
+					Functions.EXP);
+		programBuilder.addTerminal(
+				Terminals.InputDouble(random),
+					Terminals.PI,
+					Terminals.E,
+					Terminals.Coefficient(random, -50, 100),
+					Terminals.CoefficientRounded(random, -25, 25));
 
 		programBuilder.inputSpec(inputSpec);
 		programBuilder.maxDepth(4);
@@ -151,8 +152,7 @@ public class NodeReplacementMutatorTest {
 		root.addChild(PINode);
 
 		final TreeNode<Operation<?>> cosNode = new TreeNode<Operation<?>>(Functions.COS.build(inputSpec));
-		cosNode.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random)
-				.build(inputSpec)));
+		cosNode.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(cosNode);
 		///////////////////////
 
@@ -166,12 +166,8 @@ public class NodeReplacementMutatorTest {
 		final TreeNode<Operation<?>> duplicateAndCut = nodeReplacementMutator
 				.duplicateAndReplaceNode(program, root, 2, 0);
 		assertNotNull(duplicateAndCut);
-		assertEquals(2,
-				duplicateAndCut.getChildren()
-						.size());
-		assertEquals(PINode.getData(),
-				duplicateAndCut.getChild(0)
-						.getData());
+		assertEquals(2, duplicateAndCut.getChildren().size());
+		assertEquals(PINode.getData(), duplicateAndCut.getChild(0).getData());
 		assertTrue(duplicateAndCut.getDepth() <= program.maxDepth());
 	}
 }

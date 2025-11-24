@@ -213,15 +213,16 @@ public class Main {
 
 		final var mooGPU = new MooGPU(DISTRIBUTION_NUM_PARAMETERS, deduplicator, baseDir, MAX_GENERATIONS);
 		final long startGPU = System.currentTimeMillis();
-		mooGPU.run(maxPossibleDistributions,
-				numDistributions,
-				samplesDouble,
-				samples,
-				x,
-				y,
-				"mixturemodel-moo-gpu",
-				List.of(),
-				bestCPUResult);
+		mooGPU.run(
+				maxPossibleDistributions,
+					numDistributions,
+					samplesDouble,
+					samples,
+					x,
+					y,
+					"mixturemodel-moo-gpu",
+					List.of(),
+					bestCPUResult);
 		final long endGPU = System.currentTimeMillis();
 		final long durationGPUMs = endGPU - startGPU;
 
@@ -231,8 +232,8 @@ public class Main {
 		logger.info("Evaluating with commons math");
 		final var mmmmm = new MultivariateNormalMixtureExpectationMaximization(samplesDouble);
 
-		final var initialEstimatedDistribution = MultivariateNormalMixtureExpectationMaximization.estimate(samplesDouble,
-				numDistributions);
+		final var initialEstimatedDistribution = MultivariateNormalMixtureExpectationMaximization
+				.estimate(samplesDouble, numDistributions);
 		mmmmm.fit(initialEstimatedDistribution);
 		final var mixtureMultivariateNormalDistribution = mmmmm.getFittedModel();
 		final var components = mixtureMultivariateNormalDistribution.getComponents();
@@ -240,15 +241,16 @@ public class Main {
 		// end::commons-math[]
 
 		logger.info("GPU run with best seeds from commons math results");
-		mooGPU.run(maxPossibleDistributions,
-				numDistributions,
-				samplesDouble,
-				samples,
-				x,
-				y,
-				"mixturemodel-moo-gpu-seed",
-				List.of(fittedCommonsMathGenotype),
-				bestCPUResult);
+		mooGPU.run(
+				maxPossibleDistributions,
+					numDistributions,
+					samplesDouble,
+					samples,
+					x,
+					y,
+					"mixturemodel-moo-gpu-seed",
+					List.of(fittedCommonsMathGenotype),
+					bestCPUResult);
 
 		logger.info("Best results from apache commons math:");
 		final int[] mnmeAssigned = new int[samples.length];
@@ -274,10 +276,11 @@ public class Main {
 			final var alpha = component.getFirst();
 			final var distribution = component.getSecond();
 
-			logger.debug("\talpha: {} - means: {} - covariances: {}",
-					alpha,
-					distribution.getMeans(),
-					distribution.getCovariances());
+			logger.debug(
+					"\talpha: {} - means: {} - covariances: {}",
+						alpha,
+						distribution.getMeans(),
+						distribution.getCovariances());
 		}
 
 		logger.info("Commons-math: log likelyhood: {}", mmmmm.getLogLikelihood());

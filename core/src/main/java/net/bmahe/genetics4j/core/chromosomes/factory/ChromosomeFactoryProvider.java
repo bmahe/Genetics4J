@@ -24,10 +24,11 @@ public abstract class ChromosomeFactoryProvider {
 	public List<ChromosomeFactory<? extends Chromosome>> defaultChromosomeFactories() {
 		final var randomGenerator = randomGenerator();
 
-		return Arrays.asList(new BitChromosomeFactory(randomGenerator),
-				new IntChromosomeFactory(randomGenerator),
-				new DoubleChromosomeFactory(randomGenerator),
-				new FloatChromosomeFactory(randomGenerator));
+		return Arrays.asList(
+				new BitChromosomeFactory(randomGenerator),
+					new IntChromosomeFactory(randomGenerator),
+					new DoubleChromosomeFactory(randomGenerator),
+					new FloatChromosomeFactory(randomGenerator));
 	}
 
 	public abstract List<Function<ChromosomeFactoryProvider, ChromosomeFactory<? extends Chromosome>>> chromosomeFactoriesGenerator();
@@ -59,8 +60,9 @@ public abstract class ChromosomeFactoryProvider {
 		return chromosomeFactories.stream()
 				.dropWhile((chromosomeFactory) -> chromosomeFactory.canHandle(chromosomeSpec) == false)
 				.findFirst()
-				.orElseThrow(() -> new IllegalStateException(
-						"Could not find a chromosome factory for chromosome spec: " + chromosomeSpec));
+				.orElseThrow(
+						() -> new IllegalStateException(
+								"Could not find a chromosome factory for chromosome spec: " + chromosomeSpec));
 	}
 
 	public static ImmutableChromosomeFactoryProvider.Builder builder() {

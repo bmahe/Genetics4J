@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
@@ -49,8 +50,7 @@ public class TerminationsTest {
 
 		for (int i = 0; i < size; i++) {
 
-			final int[] values = randomGenerator.ints(CHROMOSOME_SIZE)
-					.toArray();
+			final int[] values = randomGenerator.ints(CHROMOSOME_SIZE).toArray();
 			final var chromosome = new IntChromosome(CHROMOSOME_SIZE, 0, 10, values);
 			final var genotype = new Genotype(chromosome);
 			population.add(genotype);
@@ -63,10 +63,7 @@ public class TerminationsTest {
 		Validate.isTrue(size > 0);
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
-		return randomGenerator.doubles(size)
-				.map(d -> d + offset)
-				.boxed()
-				.toList();
+		return randomGenerator.doubles(size).map(d -> d + offset).boxed().toList();
 	}
 
 	protected List<Double> generateFitness(final int size) {
@@ -167,5 +164,98 @@ public class TerminationsTest {
 		}
 		assertTrue(stableFitnessMaximize.isDone(MAXIMIZING_EA_CONFIGURATION, generation, population, fitnessUp));
 		assertTrue(stableFitnessMinimize.isDone(MINIMIZING_EA_CONFIGURATION, generation, population, fitnessDown));
+	}
+
+	@Test
+	void ofFitnessAtLeastRequiresThreshold() {
+		assertThrows(NullPointerException.class, () -> Terminations.ofFitnessAtLeast(null));
+	}
+
+	@Test
+	void ofFitnessAtLeastStopsWhenThresholdMet() {
+		final var population = generatePopulation(5);
+		final Termination<Double> termination = Terminations.ofFitnessAtLeast(0.5d);
+
+		final var belowThresholdFitness = List.of(0.1d, 0.2d, 0.3d);
+		assertFalse(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, belowThresholdFitness));
+
+		final var meetingThresholdFitness = List.of(0.1d, 0.5d, 0.3d);
+		assertTrue(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, meetingThresholdFitness));
+	}
+
+	@Test
+	void ofFitnessAtMostRequiresThreshold() {
+		assertThrows(NullPointerException.class, () -> Terminations.ofFitnessAtMost(null));
+	}
+
+	@Test
+	void ofFitnessAtMostStopsWhenThresholdMet() {
+		final var population = generatePopulation(5);
+		final Termination<Double> termination = Terminations.ofFitnessAtMost(0.1d);
+
+		final var aboveThresholdFitness = List.of(0.3d, 0.4d, 0.2d);
+		assertFalse(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, aboveThresholdFitness));
+
+		final var meetingThresholdFitness = List.of(0.3d, 0.05d, 0.2d);
+		assertTrue(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, meetingThresholdFitness));
+	}
+
+	@Test
+	void andRequiresAtLeastOneTermination() {
+		assertThrows(IllegalArgumentException.class, () -> Terminations.and());
+	}
+
+	@Test
+	void logicalAndRequiresAllConditions() {
+		final var population = generatePopulation(3);
+		final var fitness = generateFitness(3);
+
+		final Termination<Double> alwaysTrue = (cfg, gen, pop, fit) -> true;
+		final Termination<Double> alwaysFalse = (cfg, gen, pop, fit) -> false;
+
+		final var termination = Terminations.and(alwaysTrue, alwaysTrue);
+		assertTrue(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
+
+		final var mixedTermination = Terminations.and(alwaysTrue, alwaysFalse);
+		assertFalse(mixedTermination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
+	}
+
+	@Test
+	void orRequiresAtLeastOneTermination() {
+		assertThrows(IllegalArgumentException.class, () -> Terminations.or());
+	}
+
+	@Test
+	void logicalOrStopsWhenAnyConditionMet() {
+		final var population = generatePopulation(3);
+		final var fitness = generateFitness(3);
+
+		final Termination<Double> alwaysTrue = (cfg, gen, pop, fit) -> true;
+		final Termination<Double> alwaysFalse = (cfg, gen, pop, fit) -> false;
+
+		final var termination = Terminations.or(alwaysFalse, alwaysTrue);
+		assertTrue(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
+
+		final var allFalse = Terminations.or(alwaysFalse, alwaysFalse);
+		assertFalse(allFalse.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
+	}
+
+	@Test
+	void maxTimeRequiresDuration() {
+		assertThrows(NullPointerException.class, () -> Terminations.ofMaxTime(null));
+	}
+
+	@Test
+	void ofMaxTimeStopsAfterDuration() throws InterruptedException {
+		final var population = generatePopulation(3);
+		final var fitness = generateFitness(3);
+
+		final Termination<Double> termination = Terminations.ofMaxTime(Duration.ofMillis(5));
+
+		assertFalse(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
+
+		Thread.sleep(10L);
+
+		assertTrue(termination.isDone(MAXIMIZING_EA_CONFIGURATION, 0, population, fitness));
 	}
 }

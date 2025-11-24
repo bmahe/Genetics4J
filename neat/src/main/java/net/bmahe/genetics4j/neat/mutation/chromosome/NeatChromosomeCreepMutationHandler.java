@@ -1,10 +1,9 @@
 package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.spec.mutation.CreepMutation;
 import net.bmahe.genetics4j.core.spec.statistics.distributions.Distribution;
@@ -21,12 +20,11 @@ public class NeatChromosomeCreepMutationHandler extends AbstractNeatChromosomeCo
 	@Override
 	protected List<Connection> mutateConnection(final CreepMutation creepMutation, final NeatChromosome neatChromosome,
 			final Connection oldConnection, final int i) {
-		Validate.notNull(creepMutation);
-		Validate.notNull(neatChromosome);
-		Validate.notNull(oldConnection);
+		Objects.requireNonNull(creepMutation);
+		Objects.requireNonNull(neatChromosome);
+		Objects.requireNonNull(oldConnection);
 
-		final var connectionBuilder = Connection.builder()
-				.from(oldConnection);
+		final var connectionBuilder = Connection.builder().from(oldConnection);
 
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();
@@ -37,9 +35,7 @@ public class NeatChromosomeCreepMutationHandler extends AbstractNeatChromosomeCo
 		final Supplier<Float> distributionValueSupplier = DistributionUtils
 				.distributionFloatValueSupplier(randomGenerator, minValue, maxValue, distribution);
 
-		float newWeight = neatChromosome.getConnections()
-				.get(i)
-				.weight();
+		float newWeight = neatChromosome.getConnections().get(i).weight();
 		newWeight += distributionValueSupplier.get();
 		if (newWeight > maxValue) {
 			newWeight = maxValue;

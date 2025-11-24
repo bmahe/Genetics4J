@@ -31,8 +31,9 @@ public class BitChromosomeRandomMutationHandlerTest {
 		final BitChromosomeRandomMutationHandler bitChromosomeRandomMutationHandler = new BitChromosomeRandomMutationHandler(
 				new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> bitChromosomeRandomMutationHandler.canHandle(null, ImmutableBitChromosomeSpec.of(10)));
+		assertThrows(
+				NullPointerException.class,
+					() -> bitChromosomeRandomMutationHandler.canHandle(null, ImmutableBitChromosomeSpec.of(10)));
 	}
 
 	@Test
@@ -40,8 +41,9 @@ public class BitChromosomeRandomMutationHandlerTest {
 		final BitChromosomeRandomMutationHandler bitChromosomeRandomMutationHandler = new BitChromosomeRandomMutationHandler(
 				new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> bitChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> bitChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
 	}
 
 	@Test
@@ -49,10 +51,12 @@ public class BitChromosomeRandomMutationHandlerTest {
 		final BitChromosomeRandomMutationHandler bitChromosomeRandomMutationHandler = new BitChromosomeRandomMutationHandler(
 				new Random());
 
-		assertTrue(bitChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1),
-				ImmutableBitChromosomeSpec.of(54)));
-		assertFalse(bitChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1),
-				ImmutableIntChromosomeSpec.of(10, 0, 100)));
+		assertTrue(
+				bitChromosomeRandomMutationHandler
+						.canHandle(ImmutableRandomMutation.of(0.1), ImmutableBitChromosomeSpec.of(54)));
+		assertFalse(
+				bitChromosomeRandomMutationHandler
+						.canHandle(ImmutableRandomMutation.of(0.1), ImmutableIntChromosomeSpec.of(10, 0, 100)));
 	}
 
 	@Test
@@ -69,8 +73,8 @@ public class BitChromosomeRandomMutationHandlerTest {
 		final BitSet bitSet = new BitSet();
 		bitSet.set(0, numBits, true);
 		final BitChromosome bitChromosome = new BitChromosome(numBits, bitSet);
-		final BitChromosome mutatedBitChromosome = randomMutationHandler.mutate(ImmutableRandomMutation.of(0.1),
-				bitChromosome);
+		final BitChromosome mutatedBitChromosome = randomMutationHandler
+				.mutate(ImmutableRandomMutation.of(0.1), bitChromosome);
 
 		assertEquals(bitChromosome.getNumAlleles(), mutatedBitChromosome.getNumAlleles());
 		for (int i = 0; i < numBits; i++) {

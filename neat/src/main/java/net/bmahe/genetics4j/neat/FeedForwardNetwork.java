@@ -128,8 +128,10 @@ public class FeedForwardNetwork {
 	 * @param _activationFunction activation function to apply to hidden and output nodes
 	 * @throws IllegalArgumentException if any parameter is null or empty
 	 */
-	public FeedForwardNetwork(final Set<Integer> _inputNodeIndices, final Set<Integer> _outputNodeIndices,
-			final List<Connection> _connections, final Function<Float, Float> _activationFunction) {
+	public FeedForwardNetwork(final Set<Integer> _inputNodeIndices,
+			final Set<Integer> _outputNodeIndices,
+			final List<Connection> _connections,
+			final Function<Float, Float> _activationFunction) {
 		Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_connections));

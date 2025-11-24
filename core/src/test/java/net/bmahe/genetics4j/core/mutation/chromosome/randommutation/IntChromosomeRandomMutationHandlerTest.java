@@ -31,8 +31,9 @@ public class IntChromosomeRandomMutationHandlerTest {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> intChromosomeRandomMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
+		assertThrows(
+				NullPointerException.class,
+					() -> intChromosomeRandomMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
@@ -40,8 +41,9 @@ public class IntChromosomeRandomMutationHandlerTest {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
-		assertThrows(NullPointerException.class,
-				() -> intChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
+		assertThrows(
+				NullPointerException.class,
+					() -> intChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
 	}
 
 	@Test
@@ -49,10 +51,12 @@ public class IntChromosomeRandomMutationHandlerTest {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
-		assertTrue(intChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1),
-				ImmutableIntChromosomeSpec.of(10, 0, 100)));
-		assertFalse(intChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1),
-				ImmutableBitChromosomeSpec.of(54)));
+		assertTrue(
+				intChromosomeRandomMutationHandler
+						.canHandle(ImmutableRandomMutation.of(0.1), ImmutableIntChromosomeSpec.of(10, 0, 100)));
+		assertFalse(
+				intChromosomeRandomMutationHandler
+						.canHandle(ImmutableRandomMutation.of(0.1), ImmutableBitChromosomeSpec.of(54)));
 	}
 
 	@Test
@@ -67,13 +71,9 @@ public class IntChromosomeRandomMutationHandlerTest {
 		final IntChromosomeRandomMutationHandler randomMutationHandler = new IntChromosomeRandomMutationHandler(random);
 
 		final int numInts = 5;
-		final IntChromosome intChromosome = new IntChromosome(numInts,
-				0,
-				100,
-				IntStream.range(0, numInts)
-						.toArray());
-		final IntChromosome mutatedIntChromosome = randomMutationHandler.mutate(ImmutableRandomMutation.of(0.1),
-				intChromosome);
+		final IntChromosome intChromosome = new IntChromosome(numInts, 0, 100, IntStream.range(0, numInts).toArray());
+		final IntChromosome mutatedIntChromosome = randomMutationHandler
+				.mutate(ImmutableRandomMutation.of(0.1), intChromosome);
 
 		assertEquals(intChromosome.getNumAlleles(), mutatedIntChromosome.getNumAlleles());
 		for (int i = 0; i < numInts; i++) {

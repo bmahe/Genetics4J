@@ -96,10 +96,11 @@ public class DefaultEvolutionListenerTest {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2);
 		setupMockConfig(listener);
 
-		List<Genotype> population = Arrays.asList(createTestGenotype("101"),
-				createTestGenotype("010"),
-				createTestGenotype("111"),
-				createTestGenotype("000"));
+		List<Genotype> population = Arrays.asList(
+				createTestGenotype("101"),
+					createTestGenotype("010"),
+					createTestGenotype("111"),
+					createTestGenotype("000"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8, 0.5);
 
 		listener.onEvolution(5, population, fitness, false);
@@ -207,8 +208,7 @@ public class DefaultEvolutionListenerTest {
 		listener.onEvolution(0, population, fitness, false);
 
 		String output = getCapturedOutput();
-		String currentThreadName = Thread.currentThread()
-				.getName();
+		String currentThreadName = Thread.currentThread().getName();
 		assert output.contains("[" + currentThreadName + "]");
 	}
 

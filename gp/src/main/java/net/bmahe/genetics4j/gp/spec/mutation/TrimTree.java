@@ -47,7 +47,6 @@ public interface TrimTree extends MutationPolicy {
 	 * @return
 	 */
 	public static TrimTree build() {
-		return ImmutableTrimTree.builder()
-				.build();
+		return ImmutableTrimTree.builder().build();
 	}
 }

@@ -27,16 +27,20 @@ public class NeatChromosomeCombinatorTest {
 
 	@Test
 	public void constructorNeedsRandom() {
-		assertThrows(NullPointerException.class,
-				() -> new NeatChromosomeCombinator<>(null, NeatCombination.build(), mock(ParentComparisonHandler.class)));
+		assertThrows(
+				NullPointerException.class,
+					() -> new NeatChromosomeCombinator<>(null,
+							NeatCombination.build(),
+							mock(ParentComparisonHandler.class)));
 	}
 
 	@Test
 	public void constructorNeedsCombinationPolicy() {
-		assertThrows(NullPointerException.class,
-				() -> new NeatChromosomeCombinator<>(RandomGenerator.getDefault(),
-						null,
-						mock(ParentComparisonHandler.class)));
+		assertThrows(
+				NullPointerException.class,
+					() -> new NeatChromosomeCombinator<>(RandomGenerator.getDefault(),
+							null,
+							mock(ParentComparisonHandler.class)));
 	}
 
 	private void shouldReEnable(final boolean expectEnable) {
@@ -98,10 +102,11 @@ public class NeatChromosomeCombinatorTest {
 				3,
 				-10,
 				10,
-				List.of(Connection.of(0, 1, 0, false, 0),
-						Connection.of(0, 2, 0, false, 1),
-						Connection.of(0, 3, 0, false, 2),
-						Connection.of(0, 4, 0, false, 3)));
+				List.of(
+						Connection.of(0, 1, 0, false, 0),
+							Connection.of(0, 2, 0, false, 1),
+							Connection.of(0, 3, 0, false, 2),
+							Connection.of(0, 4, 0, false, 3)));
 
 		/**
 		 * Start after and has excess gene
@@ -110,10 +115,11 @@ public class NeatChromosomeCombinatorTest {
 				3,
 				-10,
 				10,
-				List.of(Connection.of(1, 2, 0, true, 1),
-						Connection.of(1, 3, 0, true, 2),
-						Connection.of(1, 4, 0, true, 3),
-						Connection.of(1, 5, 0, true, 4)));
+				List.of(
+						Connection.of(1, 2, 0, true, 1),
+							Connection.of(1, 3, 0, true, 2),
+							Connection.of(1, 4, 0, true, 3),
+							Connection.of(1, 5, 0, true, 4)));
 
 		final AbstractEAConfiguration<Integer> eaConfiguration = mock(AbstractEAConfiguration.class);
 		when(eaConfiguration.fitnessComparator()).thenReturn((a, b) -> -1);
@@ -131,23 +137,23 @@ public class NeatChromosomeCombinatorTest {
 		final List<Connection> expected;
 		if (pickBest) {
 			expected = baseExpected.stream()
-					.map(connection -> (Connection) Connection.builder()
-							.from(connection)
-							.isEnabled(reEnableGene ? true : connection.isEnabled())
-							.build())
+					.map(
+							connection -> (Connection) Connection.builder()
+									.from(connection)
+									.isEnabled(reEnableGene ? true : connection.isEnabled())
+									.build())
 					.toList();
 
 		} else {
 			expected = baseExpected.subList(1, baseExpected.size())
 					.stream()
-					.map(connection -> (Connection) Connection.builder()
-							.from(connection)
-							.isEnabled(reEnableGene ? true : connection.isEnabled())
-							.build())
+					.map(
+							connection -> (Connection) Connection.builder()
+									.from(connection)
+									.isEnabled(reEnableGene ? true : connection.isEnabled())
+									.build())
 					.collect(Collectors.toCollection(() -> new ArrayList<>()));
-			expected.add(neatChromosomeB.getConnections()
-					.get(neatChromosomeB.getConnections()
-							.size() - 1));
+			expected.add(neatChromosomeB.getConnections().get(neatChromosomeB.getConnections().size() - 1));
 		}
 		assertEquals(expected, combinedNeat.getConnections());
 
@@ -170,22 +176,22 @@ public class NeatChromosomeCombinatorTest {
 
 		if (pickBest) {
 			expected2 = baseExpected2.stream()
-					.map(connection -> (Connection) Connection.builder()
-							.from(connection)
-							.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
-							.build())
+					.map(
+							connection -> (Connection) Connection.builder()
+									.from(connection)
+									.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
+									.build())
 					.toList();
 		} else {
 			expected2 = baseExpected2.subList(0, baseExpected.size() - 1)
 					.stream()
-					.map(connection -> (Connection) Connection.builder()
-							.from(connection)
-							.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
-							.build())
+					.map(
+							connection -> (Connection) Connection.builder()
+									.from(connection)
+									.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
+									.build())
 					.collect(Collectors.toCollection(() -> new ArrayList<>()));
-			expected2.add(0,
-					neatChromosomeA.getConnections()
-							.get(0));
+			expected2.add(0, neatChromosomeA.getConnections().get(0));
 		}
 		assertEquals(expected2, combinedNeat2.getConnections());
 	}

@@ -79,8 +79,9 @@ public class NeatChromosomeTest {
 				final Set<Integer> outputNodeIndices = neatChromosome.getOutputNodeIndices();
 				assertEquals(numOutput, outputNodeIndices.size());
 				for (int i = 0; i < numOutput; i++) {
-					assertTrue(outputNodeIndices.contains(numInput + i),
-							"Output " + i + " not found in output indices: " + outputNodeIndices);
+					assertTrue(
+							outputNodeIndices.contains(numInput + i),
+								"Output " + i + " not found in output indices: " + outputNodeIndices);
 				}
 
 				assertEquals(Set.copyOf(connections), Set.copyOf(neatChromosome.getConnections()));
@@ -88,9 +89,8 @@ public class NeatChromosomeTest {
 				if (numInput > 1 && numOutput > 1) {
 					for (int i = 1; i < numOutput; i++) {
 
-						assertTrue(neatChromosome.getConnections()
-								.get(i)
-								.innovation() >= neatChromosome.getConnections()
+						assertTrue(
+								neatChromosome.getConnections().get(i).innovation() >= neatChromosome.getConnections()
 										.get(i - 1)
 										.innovation());
 					}
@@ -104,20 +104,29 @@ public class NeatChromosomeTest {
 					assertEquals(neatChromosome, otherNeatChromosome);
 					assertEquals(neatChromosome.hashCode(), otherNeatChromosome.hashCode());
 
-					assertNotEquals(neatChromosome,
-							new NeatChromosome(numInput - 1, numOutput, -5 - numInput, 10 + numOutput, connections));
+					assertNotEquals(
+							neatChromosome,
+								new NeatChromosome(numInput - 1, numOutput, -5 - numInput, 10 + numOutput, connections));
 
-					assertNotEquals(neatChromosome,
-							new NeatChromosome(numInput, numOutput - 1, -5 - numInput, 10 + numOutput, connections));
+					assertNotEquals(
+							neatChromosome,
+								new NeatChromosome(numInput, numOutput - 1, -5 - numInput, 10 + numOutput, connections));
 
-					assertNotEquals(neatChromosome,
-							new NeatChromosome(numInput, numOutput, -4 - numInput, 10 + numOutput, connections));
+					assertNotEquals(
+							neatChromosome,
+								new NeatChromosome(numInput, numOutput, -4 - numInput, 10 + numOutput, connections));
 
-					assertNotEquals(neatChromosome,
-							new NeatChromosome(numInput, numOutput, -5 - numInput, 8 + numOutput, connections));
+					assertNotEquals(
+							neatChromosome,
+								new NeatChromosome(numInput, numOutput, -5 - numInput, 8 + numOutput, connections));
 
-					assertNotEquals(neatChromosome,
-							new NeatChromosome(numInput, numOutput, -5 - numInput, 10 + numOutput, connections.subList(0, 1)));
+					assertNotEquals(
+							neatChromosome,
+								new NeatChromosome(numInput,
+										numOutput,
+										-5 - numInput,
+										10 + numOutput,
+										connections.subList(0, 1)));
 
 				}
 			}

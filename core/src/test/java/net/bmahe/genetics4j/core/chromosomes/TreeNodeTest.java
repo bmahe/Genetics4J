@@ -41,20 +41,17 @@ public class TreeNodeTest {
 		assertEquals(2, treeNode.getSize());
 		assertNotNull(treeNode.getChildren());
 		assertNotNull(treeNode.getChild(0));
-		assertEquals(Integer.valueOf(3),
-				treeNode.getChild(0)
-						.getData());
-		assertEquals(Integer.valueOf(3),
-				treeNode.getChildren()
-						.get(0)
-						.getData());
+		assertEquals(Integer.valueOf(3), treeNode.getChild(0).getData());
+		assertEquals(Integer.valueOf(3), treeNode.getChildren().get(0).getData());
 	}
 
 	@Test
 	public void staticFactoryMultipleChildren() {
-		final TreeNode<Integer> treeNode = TreeNode.of(2,
-				List.of(TreeNode.of(4, List.of(new TreeNode<>(6), new TreeNode<>(1))),
-						TreeNode.of(7, List.of(new TreeNode<>(9)))));
+		final TreeNode<Integer> treeNode = TreeNode.of(
+				2,
+					List.of(
+							TreeNode.of(4, List.of(new TreeNode<>(6), new TreeNode<>(1))),
+								TreeNode.of(7, List.of(new TreeNode<>(9)))));
 
 		assertNotNull(treeNode);
 		assertEquals(Integer.valueOf(2), treeNode.getData());
@@ -62,41 +59,15 @@ public class TreeNodeTest {
 		assertEquals(6, treeNode.getSize());
 		assertNotNull(treeNode.getChildren());
 		assertNotNull(treeNode.getChild(0));
-		assertEquals(Integer.valueOf(4),
-				treeNode.getChild(0)
-						.getData());
-		assertEquals(Integer.valueOf(4),
-				treeNode.getChild(0)
-						.getData());
-		assertEquals(2,
-				treeNode.getChild(0)
-						.getDepth());
-		assertEquals(1,
-				treeNode.getChild(0)
-						.getChild(0)
-						.getDepth());
-		assertEquals(3,
-				treeNode.getChild(0)
-						.getSize());
-		assertEquals(1,
-				treeNode.getChild(0)
-						.getChild(0)
-						.getSize());
-		assertEquals(Integer.valueOf(6),
-				treeNode.getChildren()
-						.get(0)
-						.getChild(0)
-						.getData());
-		assertEquals(Integer.valueOf(6),
-				treeNode.getChildren()
-						.get(0)
-						.getChild(0)
-						.getData());
-		assertEquals(Integer.valueOf(9),
-				treeNode.getChildren()
-						.get(1)
-						.getChild(0)
-						.getData());
+		assertEquals(Integer.valueOf(4), treeNode.getChild(0).getData());
+		assertEquals(Integer.valueOf(4), treeNode.getChild(0).getData());
+		assertEquals(2, treeNode.getChild(0).getDepth());
+		assertEquals(1, treeNode.getChild(0).getChild(0).getDepth());
+		assertEquals(3, treeNode.getChild(0).getSize());
+		assertEquals(1, treeNode.getChild(0).getChild(0).getSize());
+		assertEquals(Integer.valueOf(6), treeNode.getChildren().get(0).getChild(0).getData());
+		assertEquals(Integer.valueOf(6), treeNode.getChildren().get(0).getChild(0).getData());
+		assertEquals(Integer.valueOf(9), treeNode.getChildren().get(1).getChild(0).getData());
 
 	}
 }

@@ -55,8 +55,9 @@ public class NeatConnectedChromosomeFactoryTest {
 		final var neatConnectedChromosomeFactory = new NeatConnectedChromosomeFactory(randomGenerator, innovationManager);
 
 		assertThrows(NullPointerException.class, () -> neatConnectedChromosomeFactory.generate(null));
-		assertThrows(IllegalArgumentException.class,
-				() -> neatConnectedChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> neatConnectedChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
 	}
 
 	@Test
@@ -79,9 +80,7 @@ public class NeatConnectedChromosomeFactoryTest {
 		assertEquals(neatChromosomeSpec.maxWeightValue(), neatChromosome.getMaxWeightValue(), 0.00001);
 
 		assertNotNull(neatChromosome.getConnections());
-		assertEquals(numInputs * numOutputs,
-				neatChromosome.getConnections()
-						.size());
+		assertEquals(numInputs * numOutputs, neatChromosome.getConnections().size());
 
 		verify(spyRandomGenerator, times(numInputs * numOutputs)).nextFloat(anyFloat(), anyFloat());
 
@@ -90,8 +89,9 @@ public class NeatConnectedChromosomeFactoryTest {
 			assertTrue(connection.isEnabled());
 			assertTrue(connection.weight() >= neatChromosomeSpec.minWeightValue());
 			assertTrue(connection.weight() <= neatChromosomeSpec.maxWeightValue());
-			assertEquals(innovationManager.computeNewId(connection.fromNodeIndex(), connection.toNodeIndex()),
-					connection.innovation());
+			assertEquals(
+					innovationManager.computeNewId(connection.fromNodeIndex(), connection.toNodeIndex()),
+						connection.innovation());
 		}
 	}
 }

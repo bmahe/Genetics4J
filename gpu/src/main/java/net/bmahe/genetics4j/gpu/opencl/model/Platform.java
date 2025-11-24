@@ -37,12 +37,8 @@ import org.jocl.cl_platform_id;
  * Predicate<Platform> fullProfileFilter = platform -> platform.profile() == PlatformProfile.FULL_PROFILE;
  * 
  * // Select platforms from specific vendors
- * Predicate<Platform> vendorFilter = platform -> platform.vendor()
- * 		.toLowerCase()
- * 		.contains("nvidia")
- * 		|| platform.vendor()
- * 				.toLowerCase()
- * 				.contains("amd");
+ * Predicate<Platform> vendorFilter = platform -> platform.vendor().toLowerCase().contains("nvidia")
+ * 		|| platform.vendor().toLowerCase().contains("amd");
  * 
  * // Select platforms with minimum OpenCL version
  * Predicate<Platform> versionFilter = platform -> {
@@ -51,12 +47,10 @@ import org.jocl.cl_platform_id;
  * };
  * 
  * // Select platforms with required extensions
- * Predicate<Platform> extensionFilter = platform -> platform.extensions()
- * 		.contains("cl_khr_fp64");
+ * Predicate<Platform> extensionFilter = platform -> platform.extensions().contains("cl_khr_fp64");
  * 
  * // Combine filters for comprehensive platform selection
- * Predicate<Platform> combinedFilter = fullProfileFilter.and(versionFilter)
- * 		.and(platform -> platform.numDevices() > 0);
+ * Predicate<Platform> combinedFilter = fullProfileFilter.and(versionFilter).and(platform -> platform.numDevices() > 0);
  * }</pre>
  * 
  * <p>Platform discovery workflow:

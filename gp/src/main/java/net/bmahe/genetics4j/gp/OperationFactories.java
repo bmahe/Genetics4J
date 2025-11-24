@@ -116,10 +116,7 @@ public final class OperationFactories {
 			public Operation build(final InputSpec inputSpec) {
 				final Builder<Object> operationBuilder = ImmutableCoefficientOperation.builder();
 
-				operationBuilder.name(name)
-						.value(value)
-						.returnedType(returnedType)
-						.prettyName(name + "[" + value + "]");
+				operationBuilder.name(name).value(value).returnedType(returnedType).prettyName(name + "[" + value + "]");
 
 				return operationBuilder.build();
 			}

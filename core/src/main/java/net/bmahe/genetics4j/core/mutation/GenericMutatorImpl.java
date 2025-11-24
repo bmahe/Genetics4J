@@ -19,7 +19,8 @@ public class GenericMutatorImpl implements Mutator {
 
 	public GenericMutatorImpl(final RandomGenerator _randomGenerator,
 			final ChromosomeMutationHandler<? extends Chromosome>[] _chromosomeMutationHandlers,
-			final MutationPolicy _mutationPolicy, final double _populationMutationProbability) {
+			final MutationPolicy _mutationPolicy,
+			final double _populationMutationProbability) {
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_chromosomeMutationHandlers);
 		Objects.requireNonNull(_mutationPolicy);

@@ -64,9 +64,10 @@ import net.bmahe.genetics4j.neat.NeatUtils;
  * 		.build();
  * 
  * // Aggressive diversity preservation
- * NeatSelection<Double> diverseSelection = NeatSelection.of(0.95f, // Keep 95% of each species
- * 		compatibilityPredicate,
- * 		new ProportionalSelection() // Proportional selection within species
+ * NeatSelection<Double> diverseSelection = NeatSelection.of(
+ * 		0.95f, // Keep 95% of each species
+ * 			compatibilityPredicate,
+ * 			new ProportionalSelection() // Proportional selection within species
  * );
  * }</pre>
  * 
@@ -232,9 +233,7 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	 */
 	public static <U extends Comparable<U>> NeatSelection<U> of(
 			final BiPredicate<Individual<U>, Individual<U>> speciesPredicate, final SelectionPolicy speciesSelection) {
-		return new Builder<U>().speciesPredicate(speciesPredicate)
-				.speciesSelection(speciesSelection)
-				.build();
+		return new Builder<U>().speciesPredicate(speciesPredicate).speciesSelection(speciesSelection).build();
 	}
 
 	/**

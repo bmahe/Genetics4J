@@ -16,10 +16,11 @@ public class NeatEAExecutionContextsTest {
 	private <T extends Number & Comparable<T>> void validate(AbstractEAExecutionContext<T> eaExecutionContext) {
 		assertNotNull(eaExecutionContext);
 
-		assertTrue(eaExecutionContext.chromosomeFactoryProvider()
-				.chromosomeFactories()
-				.stream()
-				.anyMatch(chromosomeFactory -> chromosomeFactory instanceof NeatConnectedChromosomeFactory));
+		assertTrue(
+				eaExecutionContext.chromosomeFactoryProvider()
+						.chromosomeFactories()
+						.stream()
+						.anyMatch(chromosomeFactory -> chromosomeFactory instanceof NeatConnectedChromosomeFactory));
 	}
 
 	@Test

@@ -46,15 +46,16 @@ import org.immutables.value.Value;
  * long totalPrivateMem = kernelInfo.privateMemSize() * populationSize;
  * 
  * // Configure kernel execution with validated parameters
- * clEnqueueNDRangeKernel(commandQueue,
- * 		kernel,
- * 		1,
- * 		null,
- * 		new long[] { populationSize },
- * 		new long[] { optimalWorkGroupSize },
- * 		0,
- * 		null,
- * 		null);
+ * clEnqueueNDRangeKernel(
+ * 		commandQueue,
+ * 			kernel,
+ * 			1,
+ * 			null,
+ * 			new long[] { populationSize },
+ * 			new long[] { optimalWorkGroupSize },
+ * 			0,
+ * 			null,
+ * 			null);
  * }</pre>
  * 
  * <p>Performance optimization workflow:

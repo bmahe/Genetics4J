@@ -1,0 +1,242 @@
+= NEAT Streaming Parity Classification
+:stem:
+:toc:
+:docinfo:
+:module-basedir: {root-basedir}/samples
+:sourcedir: {module-basedir}/src/main/java
+:outdir: {module-basedir}/target/site/en/docs
+:imagesoutdir: {module-basedir}/target/site/en/docs
+:icons: font
+
+== Introduction
+
+
+[plantuml, format=svg]
+----
+@startuml
+'skinparam backgroundColor transparent
+
+top to bottom direction
+
+Node "Neural Network"
+interface Input
+
+Input -> "Neural Network": "0 .. 1 .. 0 .. 0 .. 1 .. 1 .. 0"
+
+"Neural Network" -> "Parity Bit": "0/1"
+@enduml
+----
+
+Streaming parity classification is about receiving a sequence of bits and computing the parity bit, which tells us if there was an even or odd number of `1` seen in that input sequence. In this article, I will focus on 4-bit long sequences.
+
+The network receives an infinite stream of bits but only has access to the current bit at a given timestep, so the running context must live inside the recurrent state. 
+It highlights the situations where NEAT must lean on a `RecurrentNetwork`. 
+
+
+== Code overview
+
+The evaluator feeds one input bit plus a bias into the network at each timestep. The network has to output whether the prefix observed so far contains an odd (`1`) or even (`-1`) number of ones. Purely feed-forward NEAT networks cannot solve the task because they forget the history once a timestep is processed. Thus the need for a recurrent neural network.
+
+This means we expect a recurrent network with two inputs and one output. The two inputs are composed of the current bit in the sequence along with a bias input and the output is the expected parity bit given the sequence seen so far.
+
+=== Training dataset
+
+We generate 100 sequences of randomly chosen 4 bit sequences.
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=training_dataset]
+----
+
+We could wonder about the biases types of examples generated this way, but that will be for another time.
+
+
+=== Fitness
+
+The sequences are encoded as `-1` / `1` inputs to match the `tanh` activation. After each timestep, the output is
+compared with the expected parity and the absolute error is accumulated for all sequences. The maximum score equals stem:["number of bits" * "range(-1,1)" * "number of sequences"], ensuring a maximum fitness that is high enough to push the population toward consistent predictions.
+
+And let's not forget to reset the state of the network between each sequence to ensure independent results.
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=parity_fitness]
+----
+
+
+=== Configuration
+
+==== Overview
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=parity_configuration]
+----
+
+The configuration mirrors standard NEAT problems. We define a single NEAT chromosome with selection, combination and mutation. We also ensure tight termination conditions via perfect score, which demonstrates we solved the problem, or a maximum set of duration, generations or inability to make progress.
+
+==== Selection
+
+Similalry, selection uses a pretty standard set of parameters:
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=config_selection]
+----
+
+
+==== Mutation
+
+
+In terms of mutations, we will have 3 kinds of operators:
+
+* Weight mutations, be it completely random new values or adjustments
+* Structural changes by adding orremoving nodes and connections
+* Switching the state of a connection
+
+Given the nature of the problem we want to solve, we do require additional connections and thus we note the probability to add a connection is far higher than the probability to add a node.
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=config_mutation_default_values]
+----
+
+
+[source,java,indent=0]
+----
+include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=config_mutation]
+----
+
+== Results
+
+== Overview
+
+Let's look at an example of generated solution but I also want to take a look at the impact of the parameters.
+
+Here is an example of generated solution:
+
+[graphviz,  "neat-streaming-parity-ex-solution", format=svg]
+....
+digraph g {
+        rankdir=LR;
+        root[style="invis"]
+        end[style="invis"]
+        root -> 0 [style="invis"]
+        root -> 1 [style="invis"]
+        2 -> end [style="invis"]
+        0 -> 2 [ label="innovation=0, weight=0.335" ] 
+        1 -> 2 [ style="dashed", label="innovation=1, weight=0.875" ] 
+        1 -> 3 [ style="dashed", label="innovation=2, weight=0.052" ] 
+        3 -> 2 [ label="innovation=3, weight=-0.378" ] 
+        0 -> 3 [ label="innovation=4, weight=1.763" ] 
+        1 -> 4 [ label="innovation=5, weight=-0.165" ] 
+        4 -> 2 [ style="dashed", label="innovation=6, weight=-1.999" ] 
+        4 -> 3 [ label="innovation=8, weight=-1.802" ] 
+        1 -> 5 [ style="dashed", label="innovation=10, weight=2.652" ] 
+        5 -> 4 [ style="dashed", label="innovation=12, weight=3.000" ] 
+        1 -> 6 [ label="innovation=16, weight=1.258" ] 
+        6 -> 4 [ label="innovation=17, weight=0.358" ] 
+        6 -> 2 [ label="innovation=19, weight=3.000" ] 
+        5 -> 6 [ label="innovation=20, weight=-1.767" ] 
+        3 -> 6 [ label="innovation=24, weight=3.000" ] 
+        1 -> 7 [ label="innovation=25, weight=3.000" ] 
+        6 -> 3 [ label="innovation=32, weight=-2.462" ] 
+        3 -> 8 [ style="dashed", label="innovation=37, weight=2.811" ] 
+        8 -> 2 [ style="dashed", label="innovation=43, weight=2.889" ] 
+        0 -> 8 [ label="innovation=50, weight=1.427" ] 
+        1 -> 9 [ style="dashed", label="innovation=51, weight=1.413" ] 
+        7 -> 9 [ style="dashed", label="innovation=53, weight=0.637" ] 
+        5 -> 11 [ style="dashed", label="innovation=63, weight=1.000" ] 
+        1 -> 10 [ style="dashed", label="innovation=65, weight=0.469" ] 
+        10 -> 2 [ style="dashed", label="innovation=71, weight=3.000" ] 
+        11 -> 4 [ style="dashed", label="innovation=95, weight=3.000" ] 
+        3 -> 12 [ label="innovation=101, weight=1.000" ] 
+        12 -> 8 [ label="innovation=107, weight=2.811" ] 
+        0[ label="Input" ]
+        1[ label="bias=1" ]
+        2[ label="Output" ]
+}
+
+....
+
+As a reminder, dashed lines mean the connection is disabled. We can see quite a few nodes with connections disabled or that lead to nowhere. They are all remnants of the exploration done. After simplifying the network, it looks like:
+
+[graphviz,  "neat-streaming-parity-ex-solution-high-vis", format=svg]
+....
+digraph g {
+        rankdir=LR;
+        root[style="invis"]
+        end[style="invis"]
+        root -> 0 [style="invis"]
+        root -> 1 [style="invis"]
+        2 -> end [style="invis"]
+        0 -> 2 [ label="innovation=0, weight=0.335" ] 
+        3 -> 2 [ label="innovation=3, weight=-0.378" ] 
+        0 -> 3 [ label="innovation=4, weight=1.763" ] 
+        1 -> 4 [ label="innovation=5, weight=-0.165" ] 
+        4 -> 3 [ label="innovation=8, weight=-1.802" ] 
+        1 -> 6 [ label="innovation=16, weight=1.258" ] 
+        6 -> 4 [ label="innovation=17, weight=0.358" ] 
+        6 -> 2 [ label="innovation=19, weight=3.000" ] 
+        3 -> 6 [ label="innovation=24, weight=3.000" ] 
+        6 -> 3 [ label="innovation=32, weight=-2.462" ] 
+        0[ label="Input" ]
+        1[ label="bias=1" ]
+        2[ label="Output" ]
+}
+
+....
+
+We can note this looks much simple now and that both nodes `4` and `6` have backlinks in this network.
+
+At first, I was exploring only computing the parity bit for the final bit once the sequence was seen, and most solutions involved a single backlink. This is an interesting contrast where I do observe two backlinks in most solutions where it needs to compute the parity bit at all steps of the bit sequence.
+
+
+== Number of nodes vs connections
+
+I wanted to explore the impact of nodes comparing to connections.
+
+So I have have done 10 runs for each combination of values for the add connection/node mutation and here are the results
+
+=== Solution founds
+
+image::neat-parity/pct_solution.png[Number of connections]
+
+We can see that the number of connection has far more impact than the number of nodes. I would actually go as far as saying the number of note doesn't really impact the results here.
+
+=== Runtime
+
+image::neat-parity/avg_duration.png[Number of connections]
+
+This chart makes sense as the addition of connections makes it faster to find a solution, and having more nodes would require more exploration.
+
+image::neat-parity/avg_generations.png[Number of connections]
+
+Here, the more nodes and connections, the less generation required to find a solution
+
+=== Connections
+
+image::neat-parity/avg_connections_enabled.png[Number of connections]
+image::neat-parity/avg_connections_enabled_solutions.png[Number of connections]
+image::neat-parity/avg_disabled_connections.png[Number of connections]
+
+
+Interesting to contrast that in terms of solution found, the number of connections can go from ~15 to almost 40!
+
+And the number of disabled connections seems more linked to the probability to add nodes than to add connections
+
+=== Nodes
+
+image::neat-parity/avg_nodes_enabled.png[Number of connections]
+image::neat-parity/avg_nodes_solution_enabled.png[Number of connections]
+
+In terms of nodes, we can see the higher the probability to add nodes, the more likely there will be nodes. Which is tautological.
+
+== Future ideas
+
+* Exploring the impact of the crowding function as it will carve out the niches to explore
+* Plotting the number and quality of the niches over time
+* Exploring combining NEAT with MOO by having a fitness function combining the current fitness and also the size of the network. We could then observe the pareto front of the best solution given the complexity of the network
+* I have focused on 4 bit streams, but what about longer sequences? How does that impact the amount of work to find solutions?
+* Would our current network trained on 4 bit streams work on longer streams? I would expect it to decay over time, but how far would that be?
+* What if we used link:https://en.wikipedia.org/wiki/Gated_recurrent_unit[Gated Recurrent Unit] ? They can be quite useful to create a stable memory and help us in this scenario

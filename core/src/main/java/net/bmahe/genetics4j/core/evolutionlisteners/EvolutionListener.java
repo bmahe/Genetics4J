@@ -43,13 +43,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * <pre>{@code
  * // Simple fitness tracker
  * EvolutionListener<Double> fitnessTracker = (generation, population, fitness, isDone) -> {
- * 	double bestFitness = fitness.stream()
- * 			.max(Double::compare)
- * 			.orElse(0.0);
- * 	double avgFitness = fitness.stream()
- * 			.mapToDouble(Double::doubleValue)
- * 			.average()
- * 			.orElse(0.0);
+ * 	double bestFitness = fitness.stream().max(Double::compare).orElse(0.0);
+ * 	double avgFitness = fitness.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
  * 	System.out.printf("Generation %d: Best=%.3f, Avg=%.3f%n", generation, bestFitness, avgFitness);
  * };
  * 

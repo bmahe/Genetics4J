@@ -160,7 +160,8 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	 * @throws IllegalArgumentException if any parameter is null
 	 */
 	public GPUFitnessEvaluator(final GPUEAExecutionContext<T> _gpuEAExecutionContext,
-			final GPUEAConfiguration<T> _gpuEAConfiguration, final ExecutorService _executorService) {
+			final GPUEAConfiguration<T> _gpuEAConfiguration,
+			final ExecutorService _executorService) {
 		Validate.notNull(_gpuEAExecutionContext);
 		Validate.notNull(_gpuEAConfiguration);
 		Validate.notNull(_executorService);
@@ -191,12 +192,9 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 		sources.addAll(programSpec.content());
 
-		programSpec.resources()
-				.stream()
-				.map(resource -> loadResource(resource))
-				.forEach(program -> {
-					sources.add(program);
-				});
+		programSpec.resources().stream().map(resource -> loadResource(resource)).forEach(program -> {
+			sources.add(program);
+		});
 
 		return sources;
 	}
@@ -256,8 +254,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 					logger.trace("\tPlatform {}: {} devices", platform.name(), numDevices);
 
 					final var deviceIds = DeviceUtils.getDeviceIds(platformId, numDevices);
-					return deviceIds.stream()
-							.map(deviceId -> Pair.of(platform, deviceId));
+					return deviceIds.stream().map(deviceId -> Pair.of(platform, deviceId));
 				})
 				.map(platformToDeviceId -> {
 					final var platform = platformToDeviceId.getLeft();
@@ -299,8 +296,9 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 			logger.info("\tCreating command queue");
 			final cl_queue_properties queueProperties = new cl_queue_properties();
-			queueProperties.addProperty(CL.CL_QUEUE_PROPERTIES,
-					CL.CL_QUEUE_PROFILING_ENABLE | CL.CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE);
+			queueProperties.addProperty(
+					CL.CL_QUEUE_PROPERTIES,
+						CL.CL_QUEUE_PROFILING_ENABLE | CL.CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE);
 			final cl_command_queue commandQueue = CL
 					.clCreateCommandQueueWithProperties(context, device.deviceId(), queueProperties, null);
 
@@ -308,13 +306,11 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			final cl_program program = CL.clCreateProgramWithSource(context, programsArr.length, programsArr, null, null);
 
 			final var programSpec = gpuEAConfiguration.program();
-			final var buildOptions = programSpec.buildOptions()
-					.orElse(null);
+			final var buildOptions = programSpec.buildOptions().orElse(null);
 			logger.info("\tBuilding program with options: {}", buildOptions);
 			CL.clBuildProgram(program, 0, null, buildOptions, null, null);
 
-			final Set<String> kernelNames = gpuEAConfiguration.program()
-					.kernelNames();
+			final Set<String> kernelNames = gpuEAConfiguration.program().kernelNames();
 
 			final Map<String, cl_kernel> kernels = new HashMap<>();
 			final Map<String, KernelInfo> kernelInfos = new HashMap<>();

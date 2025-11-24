@@ -104,9 +104,7 @@ public class SymbolicRegressionWithMOO {
 				}
 			}
 
-			return Double.isFinite(mse) ? new FitnessVector<Double>(mse / 100.0,
-					(double) chromosome.getRoot()
-							.getSize())
+			return Double.isFinite(mse) ? new FitnessVector<Double>(mse / 100.0, (double) chromosome.getRoot().getSize())
 					: new FitnessVector<Double>(Double.MAX_VALUE, Double.MAX_VALUE);
 		};
 		// end::compute_fitness[]
@@ -115,19 +113,25 @@ public class SymbolicRegressionWithMOO {
 		final var eaConfigurationBuilder = new EAConfiguration.Builder<FitnessVector<Double>>();
 		eaConfigurationBuilder.chromosomeSpecs(ProgramTreeChromosomeSpec.of(program)) // <1>
 				.parentSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator)) // <2>
-				.replacementStrategy(Elitism.builder() // <3>
-						.offspringRatio(0.995)
-						.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator))
-						.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
-						.build())
+				.replacementStrategy(
+						Elitism.builder() // <3>
+								.offspringRatio(0.995)
+								.offspringSelectionPolicy(TournamentNSGA2Selection.ofFitnessVector(2, 3, deduplicator))
+								.survivorSelectionPolicy(NSGA2Selection.ofFitnessVector(2, deduplicator))
+								.build())
 				.combinationPolicy(ProgramRandomCombine.build())
-				.mutationPolicies(MultiMutations
-						.of(ProgramRandomMutate.of(0.15 * 3), ProgramRandomPrune.of(0.15 * 3), NodeReplacement.of(0.15 * 3)),
-						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+				.mutationPolicies(
+						MultiMutations.of(
+								ProgramRandomMutate.of(0.15 * 3),
+									ProgramRandomPrune.of(0.15 * 3),
+									NodeReplacement.of(0.15 * 3)),
+							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE)
-				.termination(Terminations.or(Terminations.<FitnessVector<Double>>ofMaxGeneration(200),
-						(eaConfiguration, generation, population, fitness) -> fitness.stream()
-								.anyMatch(fv -> fv.get(0) <= 0.000001 && fv.get(1) <= 20))) // <4>
+				.termination(
+						Terminations.or(
+								Terminations.<FitnessVector<Double>>ofMaxGeneration(200),
+									(eaConfiguration, generation, population, fitness) -> fitness.stream()
+											.anyMatch(fv -> fv.get(0) <= 0.000001 && fv.get(1) <= 20))) // <4>
 				.fitness(computeFitness);
 		final EAConfiguration<FitnessVector<Double>> eaConfiguration = eaConfigurationBuilder.build();
 		// end::ea_config[]
@@ -136,21 +140,18 @@ public class SymbolicRegressionWithMOO {
 		final var eaExecutionContextBuilder = GPEAExecutionContexts.<FitnessVector<Double>>forGP(random);
 		// end::eae_moo[]
 		eaExecutionContextBuilder.populationSize(populationSize);
-		eaExecutionContextBuilder.numberOfPartitions(Math.max(1,
-				Runtime.getRuntime()
-						.availableProcessors() - 3));
+		eaExecutionContextBuilder.numberOfPartitions(Math.max(1, Runtime.getRuntime().availableProcessors() - 3));
 
 		eaExecutionContextBuilder.addEvolutionListeners(
-				EvolutionListeners.ofLogTopN(logger,
-						5,
-						Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0))
-								.reversed(),
-						(genotype) -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
-				SymbolicRegressionUtils.csvLogger(csvFilename,
-						evolutionStep -> evolutionStep.fitness()
-								.get(0),
-						evolutionStep -> evolutionStep.fitness()
-								.get(1)));
+				EvolutionListeners.ofLogTopN(
+						logger,
+							5,
+							Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
+							(genotype) -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
+					SymbolicRegressionUtils.csvLogger(
+							csvFilename,
+								evolutionStep -> evolutionStep.fitness().get(0),
+								evolutionStep -> evolutionStep.fitness().get(1)));
 
 		final EAExecutionContext<FitnessVector<Double>> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<FitnessVector<Double>> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
@@ -164,35 +165,26 @@ public class SymbolicRegressionWithMOO {
 		final int depthIdx = 1;
 		for (int i = 0; i < 15; i++) {
 			final int depth = i;
-			final Optional<Integer> optIdx = IntStream.range(0,
-					evolutionResult.fitness()
-							.size())
+			final Optional<Integer> optIdx = IntStream.range(0, evolutionResult.fitness().size())
 					.boxed()
-					.filter((idx) -> evolutionResult.fitness()
-							.get(idx)
-							.get(depthIdx) == depth)
-					.sorted((a, b) -> Double.compare(evolutionResult.fitness()
-							.get(a)
-							.get(0),
-							evolutionResult.fitness()
-									.get(b)
-									.get(0)))
+					.filter((idx) -> evolutionResult.fitness().get(idx).get(depthIdx) == depth)
+					.sorted(
+							(a, b) -> Double
+									.compare(evolutionResult.fitness().get(a).get(0), evolutionResult.fitness().get(b).get(0)))
 					.findFirst();
 
-			optIdx.stream()
-					.forEach((idx) -> {
-						final TreeChromosome<Operation<?>> treeChromosome = (TreeChromosome<Operation<?>>) evolutionResult
-								.population()
-								.get(idx)
-								.getChromosome(0);
+			optIdx.stream().forEach((idx) -> {
+				final TreeChromosome<Operation<?>> treeChromosome = (TreeChromosome<Operation<?>>) evolutionResult
+						.population()
+						.get(idx)
+						.getChromosome(0);
 
-						logger.info("Best genotype for depth {} - score {} -> {}",
-								depth,
-								evolutionResult.fitness()
-										.get(idx)
-										.get(0),
-								TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
-					});
+				logger.info(
+						"Best genotype for depth {} - score {} -> {}",
+							depth,
+							evolutionResult.fitness().get(idx).get(0),
+							TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
+			});
 		}
 	}
 

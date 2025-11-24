@@ -30,13 +30,16 @@ public class GenericMutatorImplTest {
 
 		assertThrows(NullPointerException.class, () -> new GenericMutatorImpl(null, null, null, 0));
 		assertThrows(NullPointerException.class, () -> new GenericMutatorImpl(randomGenerator, null, null, 0));
-		assertThrows(NullPointerException.class,
-				() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, null, 0));
+		assertThrows(
+				NullPointerException.class,
+					() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, null, 0));
 
-		assertThrows(IllegalArgumentException.class,
-				() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, mutationPolicy, -0.5));
-		assertThrows(IllegalArgumentException.class,
-				() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, mutationPolicy, 1.5));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, mutationPolicy, -0.5));
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> new GenericMutatorImpl(randomGenerator, chromosomeMutationHandlers, mutationPolicy, 1.5));
 	}
 
 	@Test

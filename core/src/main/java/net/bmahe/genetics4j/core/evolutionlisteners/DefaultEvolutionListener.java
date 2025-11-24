@@ -132,7 +132,9 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 	 *                       custom genotype representations.
 	 * @throws IllegalArgumentException if topN is not positive or skipN is negative
 	 */
-	public DefaultEvolutionListener(final int topN, final int skipN, final Comparator<T> userComparator,
+	public DefaultEvolutionListener(final int topN,
+			final int skipN,
+			final Comparator<T> userComparator,
 			final Function<Genotype, String> prettyPrinter) {
 		Validate.isTrue(topN > 0, "topN must be positive");
 		Validate.isTrue(skipN >= 0, "skipN must be non-negative");
@@ -182,21 +184,22 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 			final boolean isDone) {
 		Objects.requireNonNull(population, "population cannot be null");
 		Objects.requireNonNull(fitness, "fitness cannot be null");
-		Objects.requireNonNull(comparator,
-				"comaparator cannot be null and likely due to eaConfiguration was not passed on initialization");
+		Objects.requireNonNull(
+				comparator,
+					"comaparator cannot be null and likely due to eaConfiguration was not passed on initialization");
 
 		if (skipN > 0 && generation % (skipN + 1) != 0) {
 			return;
 		}
 
 		final String status = isDone ? " (COMPLETED)" : "";
-		System.out.printf("%s - [%s] - Generation %d: Population size: %d%s%n",
-				LocalDateTime.now(),
-				Thread.currentThread()
-						.getName(),
-				generation,
-				population.size(),
-				status);
+		System.out.printf(
+				"%s - [%s] - Generation %d: Population size: %d%s%n",
+					LocalDateTime.now(),
+					Thread.currentThread().getName(),
+					generation,
+					population.size(),
+					status);
 
 		if (fitness.isEmpty()) {
 			System.out.println("  No individuals to display");

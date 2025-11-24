@@ -69,11 +69,12 @@ public class RandomSelectionPolicyHandlerTest {
 		final int oddIndex = 3;
 
 		final RandomGenerator random = mock(RandomGenerator.class);
-		when(random.nextInt(anyInt())).thenReturn(2,
-				Stream.iterate(1, i -> i + 1)
-						.limit(numRequestedSelection)
-						.map(i -> i % 2 == 0 ? evenIndex : oddIndex)
-						.toArray((s) -> new Integer[s]));
+		when(random.nextInt(anyInt())).thenReturn(
+				2,
+					Stream.iterate(1, i -> i + 1)
+							.limit(numRequestedSelection)
+							.map(i -> i % 2 == 0 ? evenIndex : oddIndex)
+							.toArray((s) -> new Integer[s]));
 
 		final int populationSize = 5;
 		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
@@ -93,10 +94,11 @@ public class RandomSelectionPolicyHandlerTest {
 				eaExecutionContext);
 
 		final RandomSelectionPolicyHandler<Double> selectionPolicyHandler = new RandomSelectionPolicyHandler<>(random);
-		final Selector<Double> selector = selectionPolicyHandler.resolve(eaExecutionContext,
-				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-				selectionPolicyHandlerResolver,
-				RandomSelection.build());
+		final Selector<Double> selector = selectionPolicyHandler.resolve(
+				eaExecutionContext,
+					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+					selectionPolicyHandlerResolver,
+					RandomSelection.build());
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 100, population, fitnessScore);
 

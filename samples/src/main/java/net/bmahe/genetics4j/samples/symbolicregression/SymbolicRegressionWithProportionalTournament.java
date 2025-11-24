@@ -106,10 +106,8 @@ public class SymbolicRegressionWithProportionalTournament {
 
 		// tag::proportional_tournament[]
 		final Comparator<Individual<Double>> parsimonyComparator = (a, b) -> {
-			final TreeChromosome<Operation<?>> treeChromosomeA = a.genotype()
-					.getChromosome(0, TreeChromosome.class);
-			final TreeChromosome<Operation<?>> treeChromosomeB = b.genotype()
-					.getChromosome(0, TreeChromosome.class);
+			final TreeChromosome<Operation<?>> treeChromosomeA = a.genotype().getChromosome(0, TreeChromosome.class);
+			final TreeChromosome<Operation<?>> treeChromosomeB = b.genotype().getChromosome(0, TreeChromosome.class);
 
 			return Integer.compare(treeChromosomeA.getSize(), treeChromosomeB.getSize());
 		};
@@ -122,16 +120,18 @@ public class SymbolicRegressionWithProportionalTournament {
 		final var eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
 		eaConfigurationBuilder.chromosomeSpecs(ProgramTreeChromosomeSpec.of(program)) // <1>
 				.parentSelectionPolicy(proportionalTournament)
-				.replacementStrategy(Elitism.builder() // <2>
-						.offspringRatio(0.99)
-						.offspringSelectionPolicy(proportionalTournament)
-						.survivorSelectionPolicy(proportionalTournament)
-						.build())
+				.replacementStrategy(
+						Elitism.builder() // <2>
+								.offspringRatio(0.99)
+								.offspringSelectionPolicy(proportionalTournament)
+								.survivorSelectionPolicy(proportionalTournament)
+								.build())
 				.combinationPolicy(ProgramRandomCombine.build())
-				.mutationPolicies(ProgramRandomMutate.of(0.10),
-						ProgramRandomPrune.of(0.12),
-						NodeReplacement.of(0.05),
-						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+				.mutationPolicies(
+						ProgramRandomMutate.of(0.10),
+							ProgramRandomPrune.of(0.12),
+							NodeReplacement.of(0.05),
+							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE) // <3>
 				.termination(or(ofMaxGeneration(200), ofFitnessAtMost(0.00001)))
 				.fitness(computeFitness);
@@ -142,9 +142,7 @@ public class SymbolicRegressionWithProportionalTournament {
 		EAExecutionContexts.enrichForScalarFitness(eaExecutionContextBuilder);
 
 		eaExecutionContextBuilder.populationSize(populationSize);
-		eaExecutionContextBuilder.numberOfPartitions(Math.max(1,
-				Runtime.getRuntime()
-						.availableProcessors() - 1));
+		eaExecutionContextBuilder.numberOfPartitions(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
 
 		eaExecutionContextBuilder.addEvolutionListeners(
 				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), (genotype) -> {
@@ -153,11 +151,12 @@ public class SymbolicRegressionWithProportionalTournament {
 
 					return TreeNodeUtils.toStringTreeNode(root);
 				}),
-				SymbolicRegressionUtils.csvLoggerDouble(csvFilename,
-						evolutionStep -> evolutionStep.fitness(),
-						evolutionStep -> (double) evolutionStep.individual()
-								.getChromosome(0, TreeChromosome.class)
-								.getSize()));
+					SymbolicRegressionUtils.csvLoggerDouble(
+							csvFilename,
+								evolutionStep -> evolutionStep.fitness(),
+								evolutionStep -> (double) evolutionStep.individual()
+										.getChromosome(0, TreeChromosome.class)
+										.getSize()));
 
 		final EAExecutionContext<Double> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);

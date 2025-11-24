@@ -32,17 +32,19 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
  * 
  * <pre>{@code
  * // Simple XOR problem specification
- * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(2, // 2 inputs (A, B)
- * 		1, // 1 output (A XOR B)
- * 		-1.0f, // minimum weight
- * 		1.0f // maximum weight
+ * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(
+ * 		2, // 2 inputs (A, B)
+ * 			1, // 1 output (A XOR B)
+ * 			-1.0f, // minimum weight
+ * 			1.0f // maximum weight
  * );
  * 
  * // Complex classification problem
- * NeatChromosomeSpec classificationSpec = NeatChromosomeSpec.of(784, // 28x28 pixel inputs
- * 		10, // 10 class outputs
- * 		-2.0f, // wider weight range
- * 		2.0f);
+ * NeatChromosomeSpec classificationSpec = NeatChromosomeSpec.of(
+ * 		784, // 28x28 pixel inputs
+ * 			10, // 10 class outputs
+ * 			-2.0f, // wider weight range
+ * 			2.0f);
  * 
  * // Builder pattern for complex construction
  * NeatChromosomeSpec spec = new NeatChromosomeSpec.Builder().numInputs(5)

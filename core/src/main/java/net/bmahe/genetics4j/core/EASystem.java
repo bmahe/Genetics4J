@@ -130,11 +130,15 @@ public class EASystem<T extends Comparable<T>> {
 
 	private Selector<T> parentSelector;
 
-	public EASystem(final AbstractEAConfiguration<T> _eaConfiguration, final long _populationSize,
-			final List<ChromosomeCombinator<T>> _chromosomeCombinators, final double _offspringRatio,
-			final Selector<T> _parentSelectionPolicyHandler, final List<Mutator> _mutators,
+	public EASystem(final AbstractEAConfiguration<T> _eaConfiguration,
+			final long _populationSize,
+			final List<ChromosomeCombinator<T>> _chromosomeCombinators,
+			final double _offspringRatio,
+			final Selector<T> _parentSelectionPolicyHandler,
+			final List<Mutator> _mutators,
 			final ReplacementStrategyImplementor<T> _replacementStrategyImplementor,
-			final AbstractEAExecutionContext<T> _eaExecutionContext, final FitnessEvaluator<T> _fitnessEvaluator) {
+			final AbstractEAExecutionContext<T> _eaExecutionContext,
+			final FitnessEvaluator<T> _fitnessEvaluator) {
 		Objects.requireNonNull(_eaConfiguration);
 		Validate.isTrue(_populationSize > 0);
 		Objects.requireNonNull(_chromosomeCombinators);
@@ -186,9 +190,9 @@ public class EASystem<T extends Comparable<T>> {
 			final var missingInitialIndividualCount = initialPopulationSize - genotypes.size();
 			logger.info(
 					"{} seed individual(s) added and generating {} individuals to reach the target of {} initial population size",
-					genotypes.size(),
-					missingInitialIndividualCount,
-					initialPopulationSize);
+						genotypes.size(),
+						missingInitialIndividualCount,
+						initialPopulationSize);
 
 			final var extraIndividuals = genotypeGenerator.generateGenotypes(missingInitialIndividualCount);
 			genotypes.addAll(extraIndividuals);
@@ -201,56 +205,46 @@ public class EASystem<T extends Comparable<T>> {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(genotypes);
 
-		return genotypes.stream()
-				.map(child -> {
-					Genotype mutatedChild = child;
+		return genotypes.stream().map(child -> {
+			Genotype mutatedChild = child;
 
-					for (final Mutator mutator : mutators) {
-						mutatedChild = mutator.mutate(generation, mutatedChild);
-					}
+			for (final Mutator mutator : mutators) {
+				mutatedChild = mutator.mutate(generation, mutatedChild);
+			}
 
-					return mutatedChild;
-				})
-				.toList();
+			return mutatedChild;
+		}).toList();
 	}
 
 	private List<Genotype> combineParents(final Population<T> parents, final GenotypeCombinator genotypeCombinator) {
 		Objects.requireNonNull(parents);
 		Objects.requireNonNull(genotypeCombinator);
 
-		final List<Genotype> children = IntStream.range(0, parents.size() / 2)
-				.parallel()
-				.boxed()
-				.flatMap(baseIndex -> {
-					final int firstParentIndex = baseIndex * 2;
-					final Genotype firstParent = parents.getGenotype(firstParentIndex);
-					final T firstParentFitness = parents.getFitness(firstParentIndex);
+		final List<Genotype> children = IntStream.range(0, parents.size() / 2).parallel().boxed().flatMap(baseIndex -> {
+			final int firstParentIndex = baseIndex * 2;
+			final Genotype firstParent = parents.getGenotype(firstParentIndex);
+			final T firstParentFitness = parents.getFitness(firstParentIndex);
 
-					final int secondParentIndex = firstParentIndex + 1;
-					final Genotype secondParent = parents.getGenotype(secondParentIndex);
-					final T secondParentFitness = parents.getFitness(secondParentIndex);
+			final int secondParentIndex = firstParentIndex + 1;
+			final Genotype secondParent = parents.getGenotype(secondParentIndex);
+			final T secondParentFitness = parents.getFitness(secondParentIndex);
 
-					final List<List<Chromosome>> chromosomes = new ArrayList<>();
-					for (int chromosomeIndex = 0; chromosomeIndex < eaConfiguration.numChromosomes(); chromosomeIndex++) {
+			final List<List<Chromosome>> chromosomes = new ArrayList<>();
+			for (int chromosomeIndex = 0; chromosomeIndex < eaConfiguration.numChromosomes(); chromosomeIndex++) {
 
-						final Chromosome firstChromosome = firstParent.getChromosome(chromosomeIndex);
-						final Chromosome secondChromosome = secondParent.getChromosome(chromosomeIndex);
+				final Chromosome firstChromosome = firstParent.getChromosome(chromosomeIndex);
+				final Chromosome secondChromosome = secondParent.getChromosome(chromosomeIndex);
 
-						final List<Chromosome> combinedChromosomes = chromosomeCombinators.get(chromosomeIndex)
-								.combine(eaConfiguration,
-										firstChromosome,
-										firstParentFitness,
-										secondChromosome,
-										secondParentFitness);
+				final List<Chromosome> combinedChromosomes = chromosomeCombinators.get(chromosomeIndex)
+						.combine(eaConfiguration, firstChromosome, firstParentFitness, secondChromosome, secondParentFitness);
 
-						chromosomes.add(combinedChromosomes);
-						logger.trace("Combining {} with {} ---> {}", firstChromosome, secondChromosome, combinedChromosomes);
-					}
+				chromosomes.add(combinedChromosomes);
+				logger.trace("Combining {} with {} ---> {}", firstChromosome, secondChromosome, combinedChromosomes);
+			}
 
-					final List<Genotype> offsprings = genotypeCombinator.combine(eaConfiguration, chromosomes);
-					return offsprings.stream();
-				})
-				.toList();
+			final List<Genotype> offsprings = genotypeCombinator.combine(eaConfiguration, chromosomes);
+			return offsprings.stream();
+		}).toList();
 
 		return children;
 	}
@@ -272,11 +266,12 @@ public class EASystem<T extends Comparable<T>> {
 
 		final int parentsNeeded = (int) (offspringsNeeded * 2);
 		logger.info("Selecting {} parents as we expect to generate {} offsprings", parentsNeeded, offspringsNeeded);
-		final Population<T> selectedParents = parentSelector.select(eaConfiguration,
-				generation,
-				parentsNeeded,
-				population.getAllGenotypes(),
-				population.getAllFitnesses());
+		final Population<T> selectedParents = parentSelector.select(
+				eaConfiguration,
+					generation,
+					parentsNeeded,
+					population.getAllGenotypes(),
+					population.getAllFitnesses());
 		logger.trace("Selected parents: {}", selectedParents);
 		Validate.isTrue(selectedParents.size() % 2 == 0);
 
@@ -397,13 +392,14 @@ public class EASystem<T extends Comparable<T>> {
 
 			logger.info("Executing replacement strategy");
 			final int nextGenerationPopulationSize = eaExecutionContext.populationSize();
-			final Population<T> newPopulation = replacementStrategyImplementor.select(eaConfiguration,
-					currentGeneration,
-					nextGenerationPopulationSize,
-					population.getAllGenotypes(),
-					population.getAllFitnesses(),
-					childrenPopulation.getAllGenotypes(),
-					childrenPopulation.getAllFitnesses());
+			final Population<T> newPopulation = replacementStrategyImplementor.select(
+					eaConfiguration,
+						currentGeneration,
+						nextGenerationPopulationSize,
+						population.getAllGenotypes(),
+						population.getAllFitnesses(),
+						childrenPopulation.getAllGenotypes(),
+						childrenPopulation.getAllFitnesses());
 
 			if (newPopulation.size() < nextGenerationPopulationSize) {
 				logger.info("New population only has {} members. Generating more individuals", newPopulation.size());

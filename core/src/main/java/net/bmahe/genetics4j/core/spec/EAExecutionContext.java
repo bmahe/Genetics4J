@@ -13,8 +13,7 @@ public abstract class EAExecutionContext<T extends Comparable<T>> extends Abstra
 
 	@Value.Default
 	public int numberOfPartitions() {
-		return Runtime.getRuntime()
-				.availableProcessors();
+		return Runtime.getRuntime().availableProcessors();
 	}
 
 	public static <U extends Comparable<U>> ImmutableEAExecutionContext.Builder<U> builder() {

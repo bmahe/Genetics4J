@@ -133,12 +133,14 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 
 		final var rawIndividualStream = IntStream.range(0, population.size())
 				.boxed()
-				.map(individualIndex -> EvolutionStep.of(context,
-						generation,
-						individualIndex,
-						population.get(individualIndex),
-						fitness.get(individualIndex),
-						isDone));
+				.map(
+						individualIndex -> EvolutionStep.of(
+								context,
+									generation,
+									individualIndex,
+									population.get(individualIndex),
+									fitness.get(individualIndex),
+									isDone));
 
 		final var filteredStream = filter().apply(rawIndividualStream);
 
@@ -213,9 +215,9 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 		csvEvolutionListenerBuilder.filename(filename)
 				.evolutionContextSupplier(evolutionContextSupplier)
 				.addAllColumnExtractors(columnExtractors)
-				.filter(stream -> stream.sorted((a, b) -> comparator.reversed()
-						.compare(a.fitness(), b.fitness()))
-						.limit(topN));
+				.filter(
+						stream -> stream.sorted((a, b) -> comparator.reversed().compare(a.fitness(), b.fitness()))
+								.limit(topN));
 
 		return csvEvolutionListenerBuilder.build();
 	}
@@ -228,8 +230,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 		csvEvolutionListenerBuilder.filename(filename)
 				.evolutionContextSupplier(evolutionContextSupplier)
 				.addAllColumnExtractors(columnExtractors)
-				.filter(stream -> stream.sorted(Comparator.comparing(EvolutionStep::fitness))
-						.limit(topN));
+				.filter(stream -> stream.sorted(Comparator.comparing(EvolutionStep::fitness)).limit(topN));
 
 		return csvEvolutionListenerBuilder.build();
 	}

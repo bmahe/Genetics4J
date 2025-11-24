@@ -22,10 +22,11 @@ public class NSGA2UtilsTest {
 		final FitnessVector<Integer> fv6 = new FitnessVector<Integer>(6, 6);
 		final List<FitnessVector<Integer>> fitnessScore = List.of(fv1, fv2, fv3, fv4, fv5, fv6);
 
-		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(2,
-				fitnessScore,
-				(m) -> Comparator.naturalOrder(),
-				(a, b, m) -> b.get(m) - a.get(m));
+		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
+				2,
+					fitnessScore,
+					(m) -> Comparator.naturalOrder(),
+					(a, b, m) -> b.get(m) - a.get(m));
 
 		logger.info("fitnessScore: {}", fitnessScore);
 		logger.info("CrowdingDistanceAssignment: {}", crowdingDistanceAssignment);

@@ -149,10 +149,7 @@ public abstract class Program {
 		Validate.notBlank(content);
 		Validate.notBlank(kernelName);
 
-		return ImmutableProgram.builder()
-				.addContent(content)
-				.addKernelNames(kernelName)
-				.build();
+		return ImmutableProgram.builder().addContent(content).addKernelNames(kernelName).build();
 	}
 
 	/**
@@ -170,10 +167,7 @@ public abstract class Program {
 		Validate.notBlank(resource);
 		Validate.notBlank(kernelName);
 
-		return ImmutableProgram.builder()
-				.addResources(resource)
-				.addKernelNames(kernelName)
-				.build();
+		return ImmutableProgram.builder().addResources(resource).addKernelNames(kernelName).build();
 	}
 
 	/**

@@ -49,10 +49,8 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 		logger.debug("Incoming population size is {}", population.size());
 
 		final Population<T> individuals = new Population<>();
-		if (tournamentNSGA2Selection.deduplicate()
-				.isPresent()) {
-			final Comparator<Genotype> individualDeduplicator = tournamentNSGA2Selection.deduplicate()
-					.get();
+		if (tournamentNSGA2Selection.deduplicate().isPresent()) {
+			final Comparator<Genotype> individualDeduplicator = tournamentNSGA2Selection.deduplicate().get();
 			final Set<Genotype> seenGenotype = new TreeSet<>(individualDeduplicator);
 
 			for (int i = 0; i < population.size(); i++) {
@@ -79,23 +77,20 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 
 		final Comparator<T> dominance = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> tournamentNSGA2Selection.dominance();
-			case MINIMIZE -> tournamentNSGA2Selection.dominance()
-					.reversed();
+			case MINIMIZE -> tournamentNSGA2Selection.dominance().reversed();
 		};
 
 		final Function<Integer, Comparator<T>> objectiveComparator = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> tournamentNSGA2Selection.objectiveComparator();
-			case MINIMIZE -> (m) -> tournamentNSGA2Selection.objectiveComparator()
-					.apply(m)
-					.reversed();
+			case MINIMIZE -> (m) -> tournamentNSGA2Selection.objectiveComparator().apply(m).reversed();
 		};
 
 		final ObjectiveDistance<T> objectiveDistance = tournamentNSGA2Selection.distance();
 		final int numCandidates = tournamentNSGA2Selection.numCandidates();
 
 		logger.debug("Ranking population");
-		final List<Set<Integer>> rankedPopulation = ParetoUtils.rankedPopulation(dominance,
-				individuals.getAllFitnesses());
+		final List<Set<Integer>> rankedPopulation = ParetoUtils
+				.rankedPopulation(dominance, individuals.getAllFitnesses());
 		// Build a reverse index
 		final int[] individual2Rank = new int[individuals.size()];
 		for (int j = 0; j < rankedPopulation.size(); j++) {
@@ -117,10 +112,11 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 			}
 		}
 		logger.debug("Computing crowding distance assignment");
-		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(numberObjectives,
-				individuals.getAllFitnesses(),
-				objectiveComparator,
-				objectiveDistance);
+		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
+				numberObjectives,
+					individuals.getAllFitnesses(),
+					objectiveComparator,
+					objectiveDistance);
 
 		logger.debug("Performing tournaments");
 		final Population<T> selectedIndividuals = new Population<>();
@@ -134,11 +130,12 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 			for (int i = 0; i < numCandidates; i++) {
 				final int candidateIndex = randomGenerator.nextInt(individuals.size());
 
-				logger.trace("\tCandidate - index {} - rank {} - crowding distance {} - fitness {}",
-						candidateIndex,
-						individual2Rank[candidateIndex],
-						crowdingDistanceAssignment[candidateIndex],
-						individuals.getFitness(candidateIndex));
+				logger.trace(
+						"\tCandidate - index {} - rank {} - crowding distance {} - fitness {}",
+							candidateIndex,
+							individual2Rank[candidateIndex],
+							crowdingDistanceAssignment[candidateIndex],
+							individuals.getFitness(candidateIndex));
 
 				if (bestCandidate == null || individual2Rank[candidateIndex] < individual2Rank[bestCandidateIndex]
 						|| (individual2Rank[candidateIndex] == individual2Rank[bestCandidateIndex]

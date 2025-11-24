@@ -198,9 +198,11 @@ public class ClusteringUtils {
 			final var genotype = populationResult.get(i);
 			final var fitness = listFitnessResult.get(i);
 
-			groups.compute(Math.round(fitness.get(1)),
-					(k, currentBestIndividual) -> currentBestIndividual == null || currentBestIndividual.fitness()
-							.get(0) < fitness.get(0) ? Individual.of(genotype, fitness) : currentBestIndividual);
+			groups.compute(
+					Math.round(fitness.get(1)),
+						(k, currentBestIndividual) -> currentBestIndividual == null
+								|| currentBestIndividual.fitness().get(0) < fitness.get(0) ? Individual.of(genotype, fitness)
+										: currentBestIndividual);
 		}
 
 		return groups;
@@ -223,22 +225,22 @@ public class ClusteringUtils {
 
 			final int numClusters = maxPossibleDistributions - numUnusedClusters;
 
-			logger.info("\tNum Clusters: {} - Unused Clusters: {} - Fitness: {}",
-					numClusters,
-					numUnusedClusters,
-					individual.fitness());
+			logger.info(
+					"\tNum Clusters: {} - Unused Clusters: {} - Fitness: {}",
+						numClusters,
+						numUnusedClusters,
+						individual.fitness());
 
 			final int[] assignedClusters = ClusteringUtils
 					.assignClustersFloatChromosome(distributionNumParameters, samplesDouble, individual.genotype());
 			final Set<Integer> uniqueAssigned = new HashSet<>();
-			uniqueAssigned.addAll(IntStream.of(assignedClusters)
-					.boxed()
-					.toList());
+			uniqueAssigned.addAll(IntStream.of(assignedClusters).boxed().toList());
 
-			ClusteringUtils.persistClusters(x,
-					y,
-					assignedClusters,
-					baseDir + "assigned-" + type + "-" + uniqueAssigned.size() + ".csv");
+			ClusteringUtils.persistClusters(
+					x,
+						y,
+						assignedClusters,
+						baseDir + "assigned-" + type + "-" + uniqueAssigned.size() + ".csv");
 		}
 	}
 

@@ -29,8 +29,10 @@ public class NodeReplacementMutator implements Mutator {
 	private final AbstractEAConfiguration eaConfiguration;
 	private final double populationMutationProbability;
 
-	public NodeReplacementMutator(final ProgramHelper _programHelper, final RandomGenerator _randomGenerator,
-			final AbstractEAConfiguration _eaConfiguration, final double populationMutationProbability) {
+	public NodeReplacementMutator(final ProgramHelper _programHelper,
+			final RandomGenerator _randomGenerator,
+			final AbstractEAConfiguration _eaConfiguration,
+			final double populationMutationProbability) {
 		Objects.requireNonNull(_programHelper);
 		Objects.requireNonNull(_randomGenerator);
 		Objects.requireNonNull(_eaConfiguration);
@@ -90,8 +92,7 @@ public class NodeReplacementMutator implements Mutator {
 
 					for (int i = 0; i < acceptedTypes.size(); i++) {
 
-						if (acceptedTypes.get(i)
-								.isAssignableFrom(opFactory.acceptedTypes()[i]) == false) {
+						if (acceptedTypes.get(i).isAssignableFrom(opFactory.acceptedTypes()[i]) == false) {
 							return false;
 						}
 					}
@@ -160,8 +161,7 @@ public class NodeReplacementMutator implements Mutator {
 
 			if (chromosome instanceof TreeChromosome<?> == false) {
 				throw new IllegalArgumentException(
-						"This mutator does not support chromosome of type " + chromosome.getClass()
-								.getSimpleName());
+						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}
 
 			final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
@@ -173,10 +173,11 @@ public class NodeReplacementMutator implements Mutator {
 				final int cutPoint = randomGenerator.nextInt(chromosomeSize - 1) + 1;
 
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
-				final TreeNode<Operation<?>> newRoot = duplicateAndReplaceNode(programTreeChromosomeSpec.program(),
-						root,
-						cutPoint,
-						0);
+				final TreeNode<Operation<?>> newRoot = duplicateAndReplaceNode(
+						programTreeChromosomeSpec.program(),
+							root,
+							cutPoint,
+							0);
 
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);
 				newChromosomes[chromosomeIndex] = newTreeChromosome;

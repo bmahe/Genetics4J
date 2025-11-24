@@ -78,8 +78,8 @@ public class DeviceReader {
 		final long maxWorkGroupSize = DeviceUtils.getDeviceInfoLong(deviceId, CL.CL_DEVICE_MAX_WORK_GROUP_SIZE);
 		deviceBuilder.maxWorkGroupSize(maxWorkGroupSize);
 
-		final int preferredVectorWidthFloat = DeviceUtils.getDeviceInfoInt(deviceId,
-				CL.CL_DEVICE_PREFERRED_VECTOR_WIDTH_FLOAT);
+		final int preferredVectorWidthFloat = DeviceUtils
+				.getDeviceInfoInt(deviceId, CL.CL_DEVICE_PREFERRED_VECTOR_WIDTH_FLOAT);
 		deviceBuilder.preferredVectorWidthFloat(preferredVectorWidthFloat);
 
 		final long[] maxWorkItemSizes = DeviceUtils

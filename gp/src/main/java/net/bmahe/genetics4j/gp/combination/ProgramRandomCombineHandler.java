@@ -41,10 +41,11 @@ public class ProgramRandomCombineHandler<T extends Comparable<T>> implements Chr
 		Validate.notNull(chromosomeCombinatorResolver);
 		Validate.notNull(combinationPolicy);
 		Validate.notNull(chromosomeSpec);
-		Validate.isInstanceOf(ProgramTreeChromosomeSpec.class,
-				chromosomeSpec,
-				"This combinator does not support chromosome specs %s",
-				chromosomeSpec);
+		Validate.isInstanceOf(
+				ProgramTreeChromosomeSpec.class,
+					chromosomeSpec,
+					"This combinator does not support chromosome specs %s",
+					chromosomeSpec);
 
 		final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
 

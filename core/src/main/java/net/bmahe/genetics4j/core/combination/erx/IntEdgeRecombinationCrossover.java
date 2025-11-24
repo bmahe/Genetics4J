@@ -48,8 +48,8 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 			}
 		}
 
-		final Set<Integer> lastCities = edgeMap.computeIfAbsent(chromosomeValues[chromosomeValues.length - 1],
-				k -> new HashSet<Integer>());
+		final Set<Integer> lastCities = edgeMap
+				.computeIfAbsent(chromosomeValues[chromosomeValues.length - 1], k -> new HashSet<Integer>());
 		lastCities.add(chromosomeValues[0]);
 
 		final Set<Integer> firstCities = edgeMap.computeIfAbsent(chromosomeValues[0], k -> new HashSet<Integer>());
@@ -137,13 +137,9 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 			} else {
 				final Set<Integer> citiesSet = edgeMap.keySet();
 				if (citiesSet.size() == 1) {
-					currentCity = citiesSet.iterator()
-							.next();
+					currentCity = citiesSet.iterator().next();
 				} else if (citiesSet.size() > 0) {
-					currentCity = citiesSet.stream()
-							.skip(randomGenerator.nextInt(citiesSet.size() - 1))
-							.findFirst()
-							.get();
+					currentCity = citiesSet.stream().skip(randomGenerator.nextInt(citiesSet.size() - 1)).findFirst().get();
 				}
 			}
 		}
@@ -163,9 +159,10 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 			}
 		}
 
-		return List.of(new IntChromosome(chromosome1.getNumAlleles(),
-				intChromosome1.getMinValue(),
-				intChromosome1.getMaxValue(),
-				chromosome));
+		return List.of(
+				new IntChromosome(chromosome1.getNumAlleles(),
+						intChromosome1.getMinValue(),
+						intChromosome1.getMaxValue(),
+						chromosome));
 	}
 }

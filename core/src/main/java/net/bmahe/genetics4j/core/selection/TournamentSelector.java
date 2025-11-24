@@ -59,8 +59,8 @@ public class TournamentSelector<T extends Comparable<T>> implements Selector<T> 
 
 			for (int i = 0; i < tournamentSelection.numCandidates(); i++) {
 				final int candidateIndex = randomGenerator.nextInt(fitnessScore.size());
-				final Individual<T> candidate = Individual.of(population.get(candidateIndex),
-						fitnessScore.get(candidateIndex));
+				final Individual<T> candidate = Individual
+						.of(population.get(candidateIndex), fitnessScore.get(candidateIndex));
 
 				if (bestIndividual == null || comparator.compare(bestIndividual, candidate) < 0) {
 					bestIndividual = candidate;

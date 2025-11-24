@@ -25,11 +25,12 @@ public class DataLoaders {
 			logger.trace("Allocating memory on GPU for float[] of {} elements", data.length);
 
 			final Pointer dataPtr = Pointer.to(data);
-			final cl_mem inputMem = CL.clCreateBuffer(clContext,
-					CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
-					Sizeof.cl_float * data.length,
-					dataPtr,
-					null);
+			final cl_mem inputMem = CL.clCreateBuffer(
+					clContext,
+						CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
+						Sizeof.cl_float * data.length,
+						dataPtr,
+						null);
 
 			return CLData.of(inputMem, Sizeof.cl_float, data.length);
 		};
@@ -43,11 +44,12 @@ public class DataLoaders {
 			logger.trace("Allocating memory on GPU for int[] of {} elements", data.length);
 
 			final Pointer dataPtr = Pointer.to(data);
-			final cl_mem inputMem = CL.clCreateBuffer(clContext,
-					CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
-					Sizeof.cl_int * data.length,
-					dataPtr,
-					null);
+			final cl_mem inputMem = CL.clCreateBuffer(
+					clContext,
+						CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
+						Sizeof.cl_int * data.length,
+						dataPtr,
+						null);
 
 			return CLData.of(inputMem, Sizeof.cl_int, data.length);
 		};
@@ -91,8 +93,7 @@ public class DataLoaders {
 		return (openCLExecutionContext, generation, genotypes) -> {
 			final var clContext = openCLExecutionContext.clContext();
 
-			final var firstchromosome = genotypes.get(0)
-					.getChromosome(chromosomeIndex, FloatChromosome.class);
+			final var firstchromosome = genotypes.get(0).getChromosome(chromosomeIndex, FloatChromosome.class);
 			final int chromosomeSize = firstchromosome.getSize();
 
 			final float[] data = new float[genotypes.size() * chromosomeSize];
@@ -131,8 +132,7 @@ public class DataLoaders {
 		return (openCLExecutionContext, generation, genotypes) -> {
 			final var clContext = openCLExecutionContext.clContext();
 
-			final var firstchromosome = genotypes.get(0)
-					.getChromosome(chromosomeIndex, DoubleChromosome.class);
+			final var firstchromosome = genotypes.get(0).getChromosome(chromosomeIndex, DoubleChromosome.class);
 			final int chromosomeSize = firstchromosome.getSize();
 
 			final double[] data = new double[genotypes.size() * chromosomeSize];

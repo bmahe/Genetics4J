@@ -36,27 +36,32 @@ public class FitnessComparisonHandlerTest {
 				3,
 				-10,
 				10,
-				List.of(Connection.of(0, 1, 0, false, 0),
-						Connection.of(0, 2, 0, false, 1),
-						Connection.of(0, 3, 0, false, 2),
-						Connection.of(0, 4, 0, false, 3)));
+				List.of(
+						Connection.of(0, 1, 0, false, 0),
+							Connection.of(0, 2, 0, false, 1),
+							Connection.of(0, 3, 0, false, 2),
+							Connection.of(0, 4, 0, false, 3)));
 
 		final var neatChromosomeB = new NeatChromosome(3,
 				3,
 				-10,
 				10,
-				List.of(Connection.of(0, 1, 0, false, 0),
-						Connection.of(0, 2, 0, false, 1),
-						Connection.of(0, 3, 0, false, 2),
-						Connection.of(1, 5, 0, false, 2),
-						Connection.of(0, 4, 0, false, 3)));
+				List.of(
+						Connection.of(0, 1, 0, false, 0),
+							Connection.of(0, 2, 0, false, 1),
+							Connection.of(0, 3, 0, false, 2),
+							Connection.of(1, 5, 0, false, 2),
+							Connection.of(0, 4, 0, false, 3)));
 
-		assertThrows(NullPointerException.class,
-				() -> fitnessComparisonHandler.compare(null, neatChromosomeA, neatChromosomeB, -1));
-		assertThrows(NullPointerException.class,
-				() -> fitnessComparisonHandler.compare(fitnessComparison, null, neatChromosomeB, -1));
-		assertThrows(NullPointerException.class,
-				() -> fitnessComparisonHandler.compare(fitnessComparison, neatChromosomeA, null, -1));
+		assertThrows(
+				NullPointerException.class,
+					() -> fitnessComparisonHandler.compare(null, neatChromosomeA, neatChromosomeB, -1));
+		assertThrows(
+				NullPointerException.class,
+					() -> fitnessComparisonHandler.compare(fitnessComparison, null, neatChromosomeB, -1));
+		assertThrows(
+				NullPointerException.class,
+					() -> fitnessComparisonHandler.compare(fitnessComparison, neatChromosomeA, null, -1));
 
 		final ChosenOtherChromosome compareLessThan = fitnessComparisonHandler
 				.compare(fitnessComparison, neatChromosomeA, neatChromosomeB, -1);

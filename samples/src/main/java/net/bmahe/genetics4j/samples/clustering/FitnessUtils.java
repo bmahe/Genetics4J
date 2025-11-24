@@ -102,8 +102,7 @@ public class FitnessUtils {
 		final int clusterI = closestClusterIndex[i];
 
 		double silhouetteScore = 0.0d;
-		if (clusterToMembers.getOrDefault(clusterI, Set.of())
-				.size() > 1) {
+		if (clusterToMembers.getOrDefault(clusterI, Set.of()).size() > 1) {
 			final double ai = a_i(data, distances, clusterToMembers, clusterI, i);
 			final double bi = b_i(data, distances, clusterToMembers, numClusters, clusterI, i);
 
@@ -189,11 +188,12 @@ public class FitnessUtils {
 				sum_si += computeSilhouetteScore(data, distances, numClusters, clusterToMembers, closestClusterIndex, i);
 			}
 
-			final double sumSquaredError = computeSumSquaredErrors(data,
-					distances,
-					clusters,
-					clusterToMembers,
-					closestClusterIndex);
+			final double sumSquaredError = computeSumSquaredErrors(
+					data,
+						distances,
+						clusters,
+						clusterToMembers,
+						closestClusterIndex);
 
 			return sum_si + (1.0 / sumSquaredError);
 		};

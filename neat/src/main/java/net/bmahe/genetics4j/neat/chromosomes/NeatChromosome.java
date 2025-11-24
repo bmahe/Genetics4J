@@ -50,8 +50,9 @@ import net.bmahe.genetics4j.neat.Connection;
  * 
  * <pre>{@code
  * // Create a basic NEAT chromosome
- * List<Connection> connections = List.of(Connection.of(0, 2, 0.5f, true, 0), // input 0 -> output 0
- * 		Connection.of(1, 3, -0.3f, true, 1) // input 1 -> output 1
+ * List<Connection> connections = List.of(
+ * 		Connection.of(0, 2, 0.5f, true, 0), // input 0 -> output 0
+ * 			Connection.of(1, 3, -0.3f, true, 1) // input 1 -> output 1
  * );
  * 
  * NeatChromosome chromosome = new NeatChromosome(2, // number of inputs
@@ -142,8 +143,11 @@ public class NeatChromosome implements Chromosome {
 	 * @throws IllegalArgumentException if numInputs &lt;= 0, numOutputs &lt;= 0, minWeightValue &gt;= maxWeightValue, or
 	 *                                  connections is null
 	 */
-	public NeatChromosome(final int _numInputs, final int _numOutputs, final float _minWeightValue,
-			final float _maxWeightValue, final List<Connection> _connections) {
+	public NeatChromosome(final int _numInputs,
+			final int _numOutputs,
+			final float _minWeightValue,
+			final float _maxWeightValue,
+			final List<Connection> _connections) {
 		Validate.isTrue(_numInputs > 0);
 		Validate.isTrue(_numOutputs > 0);
 		Validate.isTrue(_minWeightValue < _maxWeightValue);
@@ -266,9 +270,7 @@ public class NeatChromosome implements Chromosome {
 	 * @return set of input node indices (0 to numInputs-1)
 	 */
 	public Set<Integer> getInputNodeIndices() {
-		return IntStream.range(0, numInputs)
-				.boxed()
-				.collect(Collectors.toSet());
+		return IntStream.range(0, numInputs).boxed().collect(Collectors.toSet());
 	}
 
 	/**
@@ -288,9 +290,7 @@ public class NeatChromosome implements Chromosome {
 	 * @return set of output node indices (numInputs to numInputs+numOutputs-1)
 	 */
 	public Set<Integer> getOutputNodeIndices() {
-		return IntStream.range(numInputs, getNumInputs() + getNumOutputs())
-				.boxed()
-				.collect(Collectors.toSet());
+		return IntStream.range(numInputs, getNumInputs() + getNumOutputs()).boxed().collect(Collectors.toSet());
 	}
 
 	@Override

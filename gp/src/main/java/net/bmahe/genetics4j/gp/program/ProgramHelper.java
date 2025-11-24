@@ -26,27 +26,21 @@ public class ProgramHelper {
 
 	public OperationFactory pickRandomFunction(final Program program) {
 		Objects.requireNonNull(program);
-		Validate.isTrue(program.functions()
-				.size() > 0);
+		Validate.isTrue(program.functions().size() > 0);
 
 		final Set<OperationFactory> functions = program.functions();
-		return functions.stream()
-				.skip(randomGenerator.nextInt(functions.size()))
-				.findFirst()
-				.get();
+		return functions.stream().skip(randomGenerator.nextInt(functions.size())).findFirst().get();
 	}
 
 	public <T> OperationFactory pickRandomFunction(final Program program, final Class<T> requiredClass) {
 		Objects.requireNonNull(program);
 		Objects.requireNonNull(requiredClass);
-		Validate.isTrue(program.functions()
-				.size() > 0);
+		Validate.isTrue(program.functions().size() > 0);
 
 		final Set<OperationFactory> functions = program.functions();
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> candidates = functions.stream()
-				.filter((operationFactory) -> operationFactory.returnedType()
-						.isAssignableFrom(requiredClass))
+				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		if (candidates == null || candidates.isEmpty()) {
@@ -63,8 +57,7 @@ public class ProgramHelper {
 		final Set<OperationFactory> terminals = program.terminal();
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> candidates = terminals.stream()
-				.filter((operationFactory) -> operationFactory.returnedType()
-						.isAssignableFrom(requiredClass))
+				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		if (candidates == null || candidates.isEmpty()) {
@@ -78,8 +71,7 @@ public class ProgramHelper {
 		Objects.requireNonNull(program);
 
 		final Set<OperationFactory> terminals = program.terminal();
-		final List<OperationFactory> candidates = terminals.stream()
-				.collect(Collectors.toList());
+		final List<OperationFactory> candidates = terminals.stream().collect(Collectors.toList());
 
 		return candidates.get(randomGenerator.nextInt(candidates.size()));
 	}
@@ -94,9 +86,7 @@ public class ProgramHelper {
 		final Stream<OperationFactory> candidates = Stream.concat(terminals.stream(), functions.stream());
 		final int chosenCandidate = randomGenerator.nextInt(totalNumberCandidates);
 
-		return candidates.skip(chosenCandidate)
-				.findFirst()
-				.get();
+		return candidates.skip(chosenCandidate).findFirst().get();
 	}
 
 	public <T> OperationFactory pickRandomFunctionOrTerminal(final Program program, final Class<T> requiredClass) {
@@ -110,17 +100,15 @@ public class ProgramHelper {
 
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> filteredCandidates = candidates
-				.filter((operationFactory) -> operationFactory.returnedType()
-						.isAssignableFrom(requiredClass))
+				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		final int filteredCandidatesCount = filteredCandidates.size();
 		if (filteredCandidatesCount == 0) {
-			logger.error("No candidate terminals or functions found that can return an instance of class {}",
-					requiredClass);
-			logger.debug("\tKnown terminals: {}",
-					program.terminal()
-							.stream());
+			logger.error(
+					"No candidate terminals or functions found that can return an instance of class {}",
+						requiredClass);
+			logger.debug("\tKnown terminals: {}", program.terminal().stream());
 			logger.debug("\tKnown functions: {}", program.functions());
 
 			throw new IllegalArgumentException(
