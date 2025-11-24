@@ -1,7 +1,6 @@
 package net.bmahe.genetics4j.core.termination;
 
 import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -111,7 +110,7 @@ public class Terminations {
 
 		return new Termination<T>() {
 
-			private final long durationNanos = duration.get(ChronoUnit.NANOS);
+			private final long durationNanos = duration.toNanos();
 			private Long startTime = null;
 
 			@Override
@@ -125,7 +124,7 @@ public class Terminations {
 					startTime = nowNanos;
 				}
 
-				return nowNanos - startTime >= durationNanos;
+				return (nowNanos - startTime) >= durationNanos;
 			}
 		};
 	}
