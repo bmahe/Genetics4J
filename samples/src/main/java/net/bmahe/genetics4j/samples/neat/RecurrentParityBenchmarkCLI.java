@@ -19,10 +19,7 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "RecurrentParityBenchmarkCLI",
-		mixinStandardHelpOptions = true,
-		version = "0.1",
-		description = "Run benchmark for different hyperparameter values")
+@Command(name = "RecurrentParityBenchmarkCLI", mixinStandardHelpOptions = true, version = "0.1", description = "Run benchmark for different hyperparameter values")
 public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 	private static final Logger logger = LogManager.getLogger(RecurrentParityBenchmarkCLI.class);
 
@@ -74,10 +71,8 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 	@Option(names = "--count", description = "How many steps to try")
 	private int countExecs = 1;
 
-	@Option(names = { "-f", "--file" },
-			paramLabel = "FILE",
-			description = "Destination filename for generated csv data",
-			defaultValue = "recurrent_parity_benchmark.csv")
+	@Option(names = { "-f",
+			"--file" }, paramLabel = "FILE", description = "Destination filename for generated csv data", defaultValue = "recurrent_parity_benchmark.csv")
 	private String destinationFilename;
 
 	public static void main(String... args) {
@@ -95,17 +90,17 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 			printWriter.println(
 					String.join(
 							",",
-							"delete_connection",
-							"add_connection",
-							"delete_node",
-							"add_node",
-							"duration_ns",
-							"best_fitness",
-							"generation",
-							"num_connections",
-							"num_connections_enabled",
-							"num_connections_disabled",
-							"num_nodes"));
+								"delete_connection",
+								"add_connection",
+								"delete_node",
+								"add_node",
+								"duration_ns",
+								"best_fitness",
+								"generation",
+								"num_connections",
+								"num_connections_enabled",
+								"num_connections_disabled",
+								"num_nodes"));
 
 			final double deleteConnectionStep = (endDeleteConnectionProb - startDeleteConnectionProb)
 					/ countDeleteConnectionProb;
@@ -128,11 +123,11 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 								final long startTimeNs = System.nanoTime();
 								final EvolutionResult<Float> evolutionResult = recurrentParityExample.run(
 										randomWeightsProb,
-										switchMutationProb,
-										addNodeProb,
-										deleteNodeProb,
-										addConnectionProb,
-										deleteConnectionProb);
+											switchMutationProb,
+											addNodeProb,
+											deleteNodeProb,
+											addConnectionProb,
+											deleteConnectionProb);
 								final long endTimeNs = System.nanoTime();
 								final long durationNs = endTimeNs - startTimeNs;
 
@@ -154,17 +149,17 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 
 								final String csvRow = String.format(
 										"%f,%f,%f,%f,%d,%f,%d,%d,%d,%d,%d",
-										deleteConnectionProb,
-										addConnectionProb,
-										deleteNodeProb,
-										addNodeProb,
-										durationNs,
-										bestFitness,
-										generation,
-										connections.size(),
-										numEnabledConnections,
-										numDisabledConnections,
-										uniqueNodes.size());
+											deleteConnectionProb,
+											addConnectionProb,
+											deleteNodeProb,
+											addNodeProb,
+											durationNs,
+											bestFitness,
+											generation,
+											connections.size(),
+											numEnabledConnections,
+											numDisabledConnections,
+											uniqueNodes.size());
 								printWriter.println(csvRow);
 								printWriter.flush();
 							}

@@ -81,11 +81,11 @@ public final class RecurrentParityExample {
 
 		recurrentParityExample.run(
 				randomWeightsProb,
-				switchMutationProb,
-				addNodeProb,
-				deleteNodeProb,
-				addConnectionProb,
-				deleteConnectionProb);
+					switchMutationProb,
+					addNodeProb,
+					deleteNodeProb,
+					addConnectionProb,
+					deleteConnectionProb);
 	}
 
 	public EvolutionResult<Float> run(final double randomWeightsProb, final double switchMutationProb,
@@ -94,11 +94,11 @@ public final class RecurrentParityExample {
 
 		final List<MutationPolicy> mutations = buildMutations(
 				randomWeightsProb,
-				switchMutationProb,
-				addNodeProb,
-				deleteNodeProb,
-				addConnectionProb,
-				deleteConnectionProb);
+					switchMutationProb,
+					addNodeProb,
+					deleteNodeProb,
+					addConnectionProb,
+					deleteConnectionProb);
 
 		final EAConfiguration<Float> configuration = buildParityConfiguration(mutations);
 		final var executionContext = NeatEAExecutionContexts.<Float>standard()
@@ -129,9 +129,9 @@ public final class RecurrentParityExample {
 				.termination(
 						Terminations.<Float>or(
 								Terminations.ofMaxTime(Duration.ofMinutes(5)),
-								Terminations.ofStableFitness(200),
-								Terminations.ofMaxGeneration(2000),
-								Terminations.ofFitnessAtLeast(FITNESS_TERMINATION_THRESHOLD)));
+									Terminations.ofStableFitness(200),
+									Terminations.ofMaxGeneration(2000),
+									Terminations.ofFitnessAtLeast(FITNESS_TERMINATION_THRESHOLD)));
 		return builder.build();
 	}
 	// end::parity_configuration[]
@@ -154,14 +154,14 @@ public final class RecurrentParityExample {
 			final double deleteConnectionProb) {
 		return List.of(
 				RandomMutation.of(randomWeightsProb),
-				MultiMutations.of(
-						CreepMutation.of(0.85f, NormalDistribution.of(0.0, 0.333)),
-						NeatConnectionWeight.builder().populationMutationProbability(0.85f).build()),
-				SwitchStateMutation.of(switchMutationProb),
-				AddNode.of(addNodeProb),
-				DeleteNode.of(deleteNodeProb),
-				AddConnection.of(addConnectionProb),
-				DeleteConnection.of(deleteConnectionProb));
+					MultiMutations.of(
+							CreepMutation.of(0.85f, NormalDistribution.of(0.0, 0.333)),
+								NeatConnectionWeight.builder().populationMutationProbability(0.85f).build()),
+					SwitchStateMutation.of(switchMutationProb),
+					AddNode.of(addNodeProb),
+					DeleteNode.of(deleteNodeProb),
+					AddConnection.of(addConnectionProb),
+					DeleteConnection.of(deleteConnectionProb));
 	}
 	// end::config_mutation[]
 
@@ -206,7 +206,6 @@ public final class RecurrentParityExample {
 	}
 	// end::parity_fitness[]
 
-	
 	private RecurrentNetwork buildNetwork(final NeatChromosome chromosome) {
 		final Set<Integer> inputIndices = chromosome.getInputNodeIndices();
 		final Set<Integer> outputIndices = chromosome.getOutputNodeIndices();
