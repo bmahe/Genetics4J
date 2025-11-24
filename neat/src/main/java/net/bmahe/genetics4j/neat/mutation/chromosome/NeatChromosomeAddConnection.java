@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.neat.mutation.chromosome;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -123,8 +124,8 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	 */
 	public NeatChromosomeAddConnection(final RandomGenerator _randomGenerator,
 			final InnovationManager _innovationManager) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_innovationManager);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_innovationManager);
 
 		this.randomGenerator = _randomGenerator;
 		this.innovationManager = _innovationManager;
@@ -143,8 +144,8 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	 */
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof AddConnection && chromosome instanceof NeatChromosomeSpec;
 	}
@@ -173,8 +174,8 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 	 */
 	@Override
 	public NeatChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(AddConnection.class, mutationPolicy);
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 

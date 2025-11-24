@@ -3,9 +3,8 @@ package net.bmahe.genetics4j.neat.util;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
@@ -13,8 +12,8 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 public class GraphvizFormatter {
 
 	public String format(final NeatChromosome neatChromosome, final Map<Integer, String> nodeNames) {
-		Validate.notNull(neatChromosome);
-		Validate.notNull(nodeNames);
+		Objects.requireNonNull(neatChromosome);
+		Objects.requireNonNull(nodeNames);
 
 		final List<Connection> connections = neatChromosome.getConnections();
 		final StringBuilder graphStringBuilder = new StringBuilder();

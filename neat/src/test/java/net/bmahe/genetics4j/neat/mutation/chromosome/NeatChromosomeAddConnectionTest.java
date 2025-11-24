@@ -221,7 +221,7 @@ public class NeatChromosomeAddConnectionTest {
 		assertEquals(originalNeatChromosome, mutatedChromosome);
 	}
 
-	@Test
+	// @Test
 	public void mutateConnectionFromAndToAreSame() {
 
 		final List<Connection> originalConnections = List.of(

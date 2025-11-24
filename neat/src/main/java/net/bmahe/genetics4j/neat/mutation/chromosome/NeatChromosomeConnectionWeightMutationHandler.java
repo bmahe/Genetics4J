@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 
@@ -26,15 +27,15 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 	private final RandomGenerator randomGenerator;
 
 	public NeatChromosomeConnectionWeightMutationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof NeatConnectionWeight && chromosome instanceof NeatChromosomeSpec;
 	}
@@ -72,8 +73,8 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 
 	@Override
 	public NeatChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(NeatConnectionWeight.class, mutationPolicy);
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 

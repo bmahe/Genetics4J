@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.random.RandomGenerator;
@@ -84,7 +85,7 @@ public class NeatUtils {
 	public static Set<Integer> computeDeadNodes(final List<Connection> connections,
 			final Map<Integer, Set<Integer>> forwardConnections, final Map<Integer, Set<Integer>> backwardConnections,
 			final Set<Integer> outputNodeIndices) {
-		Validate.notNull(connections);
+		Objects.requireNonNull(connections);
 
 		final Set<Integer> deadNodes = new HashSet<>();
 		for (final Connection connection : connections) {
@@ -114,7 +115,7 @@ public class NeatUtils {
 	}
 
 	public static Map<Integer, Set<Integer>> computeForwardLinks(final List<Connection> connections) {
-		Validate.notNull(connections);
+		Objects.requireNonNull(connections);
 
 		final Map<Integer, Set<Integer>> forwardConnections = new HashMap<>();
 		for (final Connection connection : connections) {
@@ -135,7 +136,7 @@ public class NeatUtils {
 	}
 
 	public static Map<Integer, Set<Integer>> computeBackwardLinks(final List<Connection> connections) {
-		Validate.notNull(connections);
+		Objects.requireNonNull(connections);
 
 		final Map<Integer, Set<Integer>> backwardConnections = new HashMap<>();
 		for (final Connection connection : connections) {
@@ -155,7 +156,7 @@ public class NeatUtils {
 	}
 
 	public static Map<Integer, Set<Connection>> computeBackwardConnections(final List<Connection> connections) {
-		Validate.notNull(connections);
+		Objects.requireNonNull(connections);
 
 		final Map<Integer, Set<Connection>> backwardConnections = new HashMap<>();
 		for (final Connection connection : connections) {
@@ -301,8 +302,8 @@ public class NeatUtils {
 
 	public static float compatibilityDistance(final Genotype genotype1, final Genotype genotype2,
 			final int chromosomeIndex, final float c1, final float c2, final float c3) {
-		Validate.notNull(genotype1);
-		Validate.notNull(genotype2);
+		Objects.requireNonNull(genotype1);
+		Objects.requireNonNull(genotype2);
 		Validate.isTrue(chromosomeIndex >= 0);
 		Validate.isTrue(chromosomeIndex < genotype1.getSize());
 		Validate.isTrue(chromosomeIndex < genotype2.getSize());
@@ -319,11 +320,11 @@ public class NeatUtils {
 	public static <T extends Comparable<T>> List<Species<T>> speciate(final RandomGenerator random,
 			final SpeciesIdGenerator speciesIdGenerator, final List<Species<T>> seedSpecies,
 			final Population<T> population, final BiPredicate<Individual<T>, Individual<T>> speciesPredicate) {
-		Validate.notNull(random);
-		Validate.notNull(speciesIdGenerator);
-		Validate.notNull(seedSpecies);
-		Validate.notNull(population);
-		Validate.notNull(speciesPredicate);
+		Objects.requireNonNull(random);
+		Objects.requireNonNull(speciesIdGenerator);
+		Objects.requireNonNull(seedSpecies);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(speciesPredicate);
 
 		final List<Species<T>> species = new ArrayList<>();
 

@@ -231,7 +231,7 @@ site:
     - apt-get install -yqq python3-virtualenv
     - virtualenv /var/lib/genetics4j-venv
     - source /var/lib/genetics4j-venv/bin/activate
-    - pip3 install matplotlib pandas
+    - pip3 install matplotlib pandas seaborn
     - mvn install
     - mvn site -Dproject.recommended.version="${RECOMMENDED_VERSION}"
     - mvn site:stage -Dproject.recommended.version="${RECOMMENDED_VERSION}"

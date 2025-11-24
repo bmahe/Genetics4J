@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.neat.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.mutation.GenericMutatorImpl;
@@ -14,6 +13,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
 import net.bmahe.genetics4j.core.util.ChromosomeResolverUtils;
+import net.bmahe.genetics4j.neat.InnovationManager;
 import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 
 /**
@@ -112,7 +112,7 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	 * @throws IllegalArgumentException if randomGenerator is null
 	 */
 	public AddConnectionPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -131,8 +131,8 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof AddConnection;
 	}
@@ -162,10 +162,10 @@ public class AddConnectionPolicyHandler<T extends Comparable<T>> implements Muta
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
 
 		final AddConnection addConnectionMutationPolicy = (AddConnection) mutationPolicy;
 		final double populationMutationProbability = addConnectionMutationPolicy.populationMutationProbability();

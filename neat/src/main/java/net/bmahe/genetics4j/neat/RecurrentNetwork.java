@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -70,8 +71,8 @@ public class RecurrentNetwork {
 			final float _initialStateValue) {
 		Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
-		Validate.notNull(_connections);
-		Validate.notNull(_activationFunction);
+		Objects.requireNonNull(_connections);
+		Objects.requireNonNull(_activationFunction);
 		Validate.isTrue(_maxIterations > 0, "maxIterations must be strictly positive");
 		Validate.isTrue(_convergenceThreshold >= 0.0f, "convergenceThreshold must be non-negative");
 
@@ -109,7 +110,7 @@ public class RecurrentNetwork {
 	}
 
 	public Map<Integer, Float> step(final Map<Integer, Float> inputValues) {
-		Validate.notNull(inputValues);
+		Objects.requireNonNull(inputValues);
 		Validate.isTrue(
 				inputValues.size() == inputNodeIndices.size(),
 					"Missing input values: expected %d entries but found %d",
