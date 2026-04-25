@@ -78,7 +78,7 @@
 		<maven.asciidoctorj.diagram.plantuml.version>1.2025.3</maven.asciidoctorj.diagram.plantuml.version>
 		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
 		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
-		<maven.central.publishing.maven.plugin.version>0.9.0</maven.central.publishing.maven.plugin.version>
+		<maven.central.publishing.maven.plugin.version>0.10.0</maven.central.publishing.maven.plugin.version>
 		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
 		<maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
 		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
