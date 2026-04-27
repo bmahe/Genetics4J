@@ -78,48 +78,48 @@
 		<maven.asciidoctorj.diagram.plantuml.version>1.2025.3</maven.asciidoctorj.diagram.plantuml.version>
 		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
 		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
-		<maven.central.publishing.maven.plugin.version>0.9.0</maven.central.publishing.maven.plugin.version>
+		<maven.central.publishing.maven.plugin.version>0.10.0</maven.central.publishing.maven.plugin.version>
 		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
 		<maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
 		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
 		<maven.doxia.module.markdown.version>1.9</maven.doxia.module.markdown.version>
-		<maven.exec.plugin.version>3.1.1</maven.exec.plugin.version>
-		<maven.failsafe.plugin.version>3.5.3</maven.failsafe.plugin.version>
+		<maven.exec.plugin.version>3.6.3</maven.exec.plugin.version>
+		<maven.failsafe.plugin.version>3.5.5</maven.failsafe.plugin.version>
 		<maven.findbugs.version>3.0.5</maven.findbugs.version>
 		<maven.git.id.plugin.version>4.9.10</maven.git.id.plugin.version>
 		<maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
 		<maven.install.plugin.version>3.1.4</maven.install.plugin.version>
-		<maven.jacoco.plugin.version>0.8.13</maven.jacoco.plugin.version>
-		<maven.jar.plugin.verison>3.4.2</maven.jar.plugin.verison>
+		<maven.jacoco.plugin.version>0.8.14</maven.jacoco.plugin.version>
+		<maven.jar.plugin.verison>3.5.0</maven.jar.plugin.verison>
 		<maven.javadoc.plugin.version>3.12.0</maven.javadoc.plugin.version>
 		<maven.jxr.plugin.version>3.6.0</maven.jxr.plugin.version>
 		<maven.pmd.plugin>3.27.0</maven.pmd.plugin>
 		<maven.project.info.reports.plugin.version>3.9.0</maven.project.info.reports.plugin.version>
 		<maven.release.plugin.version>3.1.1</maven.release.plugin.version>
-		<maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
+		<maven.resources.plugin.version>3.5.0</maven.resources.plugin.version>
 		<maven.serviceloader.plugin>1.4.0</maven.serviceloader.plugin>
-		<maven.source.plugin.version>3.3.1</maven.source.plugin.version>
+		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
 		<maven.site.plugin.version>3.21.0</maven.site.plugin.version>
-		<maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
+		<maven.surefire.plugin.version>3.5.5</maven.surefire.plugin.version>
 		<maven.taglist.plugin>3.2.1</maven.taglist.plugin>
-		<maven.versions.plugin>2.19.1</maven.versions.plugin>
+		<maven.versions.plugin>2.21.0</maven.versions.plugin>
 		<umldoclet.version>2.2.2</umldoclet.version>
-		<pitest.plugin.version>1.20.3</pitest.plugin.version>
+		<pitest.plugin.version>1.23.1</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
 		<spotless.version>3.0.0</spotless.version>
 
-		<apache.commons.cli.version>1.10.0</apache.commons.cli.version>
+		<apache.commons.cli.version>1.11.0</apache.commons.cli.version>
 		<apache.commons.collections.version>4.5.0</apache.commons.collections.version>
-		<apache.commons.csv.version>1.11.0</apache.commons.csv.version>
-		<apache.commons.io.version>2.20.0</apache.commons.io.version>
-		<apache.commons.lang.version>3.18.0</apache.commons.lang.version>
+		<apache.commons.csv.version>1.14.1</apache.commons.csv.version>
+		<apache.commons.io.version>2.22.0</apache.commons.io.version>
+		<apache.commons.lang.version>3.20.0</apache.commons.lang.version>
 		<apache.commons.math.version>3.6.1</apache.commons.math.version>
 		<apache.log4j.version>2.25.1</apache.log4j.version>
-		<immutables.version>2.11.6</immutables.version>
+		<immutables.version>2.12.1</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
-		<jocl.version>2.0.5</jocl.version>
+		<jocl.version>2.0.6</jocl.version>
 		<junit.version>5.13.4</junit.version>
-		<mockito.version>5.19.0</mockito.version>
+		<mockito.version>5.23.0</mockito.version>
 		<picocli.version>4.7.7</picocli.version>
 
 		<eclipse.formatter.config>${maven.multiModuleProjectDirectory}/eclipse-formatter.xml</eclipse.formatter.config>
@@ -200,6 +200,12 @@
 				<groupId>org.apache.commons</groupId>
 				<artifactId>commons-collections4</artifactId>
 				<version>${apache.commons.collections.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-csv</artifactId>
+				<version>${apache.commons.csv.version}</version>
 			</dependency>
 
 			<dependency>
