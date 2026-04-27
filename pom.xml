@@ -114,7 +114,7 @@
 		<apache.commons.io.version>2.22.0</apache.commons.io.version>
 		<apache.commons.lang.version>3.20.0</apache.commons.lang.version>
 		<apache.commons.math.version>3.6.1</apache.commons.math.version>
-		<apache.log4j.version>2.25.1</apache.log4j.version>
+		<apache.log4j.version>2.25.4</apache.log4j.version>
 		<immutables.version>2.12.1</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
 		<jocl.version>2.0.6</jocl.version>
