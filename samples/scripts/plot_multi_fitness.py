@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 
 import argparse
-import logging
+import numpy
 import pandas
 
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-
-pandas.options.mode.use_inf_as_na = True
 
 
 def plot(execution_traces, names, destination, plot_min, plot_max, quantiles, logy, start_index, fitness_label='fitness'):
@@ -19,6 +17,8 @@ def plot(execution_traces, names, destination, plot_min, plot_max, quantiles, lo
 
     for execution_trace, name in zip(execution_traces, names):
         data = pandas.read_csv(execution_trace,)
+        data[fitness_label] = pandas.to_numeric(data[fitness_label], errors="coerce")
+        data[fitness_label] = data[fitness_label].replace([float("inf"), float("-inf")], numpy.nan)
 
         if plot_max:
             data_all[name +
