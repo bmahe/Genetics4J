@@ -73,14 +73,14 @@
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 
 		<maven.asciidoctor.maven.plugin>3.2.0</maven.asciidoctor.maven.plugin>
-		<maven.asciidoctorj.diagram.version>3.0.1</maven.asciidoctorj.diagram.version>
+		<maven.asciidoctorj.diagram.version>3.2.1</maven.asciidoctorj.diagram.version>
 		<maven.asciidoctorj.diagram.ditaamini.version>1.0.3</maven.asciidoctorj.diagram.ditaamini.version>
-		<maven.asciidoctorj.diagram.plantuml.version>1.2025.3</maven.asciidoctorj.diagram.plantuml.version>
+		<maven.asciidoctorj.diagram.plantuml.version>1.2026.2</maven.asciidoctorj.diagram.plantuml.version>
 		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
 		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
 		<maven.central.publishing.maven.plugin.version>0.10.0</maven.central.publishing.maven.plugin.version>
 		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
-		<maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+		<maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
 		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
 		<maven.doxia.module.markdown.version>1.9</maven.doxia.module.markdown.version>
 		<maven.exec.plugin.version>3.6.3</maven.exec.plugin.version>
@@ -93,20 +93,20 @@
 		<maven.jar.plugin.verison>3.5.0</maven.jar.plugin.verison>
 		<maven.javadoc.plugin.version>3.12.0</maven.javadoc.plugin.version>
 		<maven.jxr.plugin.version>3.6.0</maven.jxr.plugin.version>
-		<maven.pmd.plugin>3.27.0</maven.pmd.plugin>
+		<maven.pmd.plugin>3.28.0</maven.pmd.plugin>
 		<maven.project.info.reports.plugin.version>3.9.0</maven.project.info.reports.plugin.version>
-		<maven.release.plugin.version>3.1.1</maven.release.plugin.version>
+		<maven.release.plugin.version>3.3.1</maven.release.plugin.version>
 		<maven.resources.plugin.version>3.5.0</maven.resources.plugin.version>
 		<maven.serviceloader.plugin>1.4.0</maven.serviceloader.plugin>
 		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
 		<maven.site.plugin.version>3.21.0</maven.site.plugin.version>
 		<maven.surefire.plugin.version>3.5.5</maven.surefire.plugin.version>
-		<maven.taglist.plugin>3.2.1</maven.taglist.plugin>
+		<maven.taglist.plugin>3.2.2</maven.taglist.plugin>
 		<maven.versions.plugin>2.21.0</maven.versions.plugin>
 		<umldoclet.version>2.2.2</umldoclet.version>
 		<pitest.plugin.version>1.23.1</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
-		<spotless.version>3.0.0</spotless.version>
+		<spotless.version>3.4.0</spotless.version>
 
 		<apache.commons.cli.version>1.11.0</apache.commons.cli.version>
 		<apache.commons.collections.version>4.5.0</apache.commons.collections.version>
@@ -118,7 +118,7 @@
 		<immutables.version>2.12.1</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
 		<jocl.version>2.0.6</jocl.version>
-		<junit.version>5.13.4</junit.version>
+		<junit.version>5.14.4</junit.version>
 		<mockito.version>5.23.0</mockito.version>
 		<picocli.version>4.7.7</picocli.version>
 
