@@ -8,17 +8,20 @@ Genetics4j is a comprehensive Java library for Evolutionary Algorithms including
 
 ## Build Commands
 
+**Prerequisite:**
+- Java 21+
+
 **Core Development Commands:**
 - `mvn clean compile` - Compile all modules
 - `mvn test` - Run unit tests across all modules
-- `mvn verify` - Run tests + integration tests + mutation testing (PITest)
+- `mvn verify` - Run the full verification lifecycle, including unit tests, Failsafe verification, and mutation testing (PITest)
 - `mvn clean install` - Full build and install to local repository
 - `mvn site` - Generate project documentation and reports
 
 **Testing Commands:**
 - `mvn test -pl core` - Run tests for specific module (replace 'core' with target module)
 - `mvn verify -DskipPITests=true` - Skip mutation testing for faster builds
-- `mvn failsafe:integration-test` - Run integration tests only
+- `mvn failsafe:integration-test` - Run the Failsafe integration-test phase directly when integration tests are present
 
 **Quality Assurance:**
 - `mvn jacoco:report` - Generate code coverage reports
@@ -46,10 +49,12 @@ The project is structured as a Maven multi-module project with 7 modules:
 
 **Configuration-Driven Setup**: Use builders for EASystem configuration:
 ```java
-EAConfiguration<BitChromosome> config = EAConfigurationBuilder.<BitChromosome>builder()
+EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>()
     .chromosomeSpecs(chromosomeSpec)
     .parentSelectionPolicy(parentSelection)
-    .replacementStrategy(replacement)
+    .combinationPolicy(combinationPolicy)
+    .mutationPolicies(mutationPolicy)
+    .fitness(fitnessEvaluator)
     .build();
 ```
 
@@ -85,4 +90,3 @@ Commit messages must cover:
 - If helpful, references to issues/tickets or testing evidence (e.g., “Fixes #123” or “Tests: mvn test”).
 - Mention both code and documentation impact when applicable.
  
-
