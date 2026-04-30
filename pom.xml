@@ -4,7 +4,7 @@
 
 	<groupId>net.bmahe.genetics4j</groupId>
 	<artifactId>parent</artifactId>
-	<version>5.3-SNAPSHOT</version>
+	<version>5.3</version>
 	<packaging>pom</packaging>
 
 	<name>Genetics4j</name>
@@ -39,7 +39,7 @@
 	<scm>
 		<connection>scm:git:git@gitlab.com:bmahe/genetics4j.git</connection>
 		<developerConnection>scm:git:git@gitlab.com:bmahe/genetics4j.git</developerConnection>
-		<tag>HEAD</tag>
+		<tag>r5.3</tag>
 		<url>https://gitlab.com/bmahe/genetics4j</url>
 	</scm>
 
@@ -131,37 +131,37 @@
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>core</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>gp</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>gpu</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>moo</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>extras</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
 				<groupId>net.bmahe.genetics4j</groupId>
 				<artifactId>neat</artifactId>
-				<version>5.3-SNAPSHOT</version>
+				<version>5.3</version>
 			</dependency>
 
 			<dependency>
@@ -363,7 +363,7 @@
 
 						<asciidoc>
 							<attributes>
-								<stem/>
+								<stem />
 								<source-highlighter>coderay</source-highlighter>
 								<coderay-css>style</coderay-css>
 								<icons>font</icons>
@@ -475,7 +475,7 @@
 				<artifactId>serviceloader-maven-plugin</artifactId>
 				<!--Needs and empty configuration or else it crashes :( -->
 				<configuration>
-					<services/>
+					<services />
 				</configuration>
 				<executions>
 					<!-- Default services a module can export -->
@@ -502,7 +502,7 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>${maven.javadoc.plugin.version}</version>
-				<configuration/>
+				<configuration />
 				<executions>
 					<execution>
 						<id>attach-javadocs</id>
@@ -580,7 +580,7 @@
 								<include>.gitattributes</include>
 								<include>.gitignore</include>
 							</includes>
-							<trimTrailingWhitespace/>
+							<trimTrailingWhitespace />
 							<indent>
 								<tabs>true</tabs>
 							</indent>
@@ -676,14 +676,14 @@
 						<reports>
 							<report>javadoc</report>
 						</reports>
-						<configuration/>
+						<configuration />
 					</reportSet>
 					<reportSet>
 						<id>aggregate</id>
 						<reports>
 							<report>aggregate</report>
 						</reports>
-						<configuration/>
+						<configuration />
 					</reportSet>
 				</reportSets>
 			</plugin>

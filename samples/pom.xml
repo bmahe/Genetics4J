@@ -5,12 +5,12 @@
 	<parent>
 		<groupId>net.bmahe.genetics4j</groupId>
 		<artifactId>parent</artifactId>
-		<version>5.3-SNAPSHOT</version>
+		<version>5.3</version>
 	</parent>
 
 	<groupId>net.bmahe.genetics4j</groupId>
 	<artifactId>samples</artifactId>
-	<version>5.3-SNAPSHOT</version>
+	<version>5.3</version>
 	<packaging>jar</packaging>
 
 	<name>Samples</name>
@@ -1034,6 +1034,6 @@
 	</build>
 
 	<reporting>
-		<plugins/>
+		<plugins />
 	</reporting>
 </project>
