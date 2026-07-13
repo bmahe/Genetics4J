@@ -6,7 +6,7 @@ A practical and modern Java library for evolutionary computation
 
 [![pipeline status](https://gitlab.com/bmahe/genetics4j/badges/master/pipeline.svg)](https://gitlab.com/bmahe/genetics4j/-/commits/master)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Java](https://img.shields.io/badge/Java-21+-orange.svg)](https://openjdk.java.net/)
+[![Java](https://img.shields.io/badge/Java-25+-orange.svg)](https://openjdk.java.net/)
 [![Maven Central](https://img.shields.io/maven-central/v/net.bmahe.genetics4j/core)]()
 
 [Quick Start](https://genetics4j.org/docs/quickstart.html) • [Documentation](https://genetics4j.org) • [Examples](https://genetics4j.org/samples/) • [API Docs](https://genetics4j.org/apidocs/index.html)
