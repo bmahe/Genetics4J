@@ -82,8 +82,8 @@ public class Main {
 				logger.info("Evaluating chromosome: {}", neatChromosome);
 			}
 
-			final Set<Integer> inputNodeIndices = neatChromosome.getInputNodeIndices();
-			final Set<Integer> outputNodeIndices = neatChromosome.getOutputNodeIndices();
+			final Set<Integer> inputNodeIndices = Set.copyOf(neatChromosome.getInputNodeIds());
+			final Set<Integer> outputNodeIndices = Set.copyOf(neatChromosome.getOutputNodeIds());
 			final List<Connection> connections = neatChromosome.getConnections();
 
 			if (connections.size() == 0) {
@@ -242,8 +242,8 @@ public class Main {
 
 		final var bestOfTheBestChromosome = bestOfTheBest.getChromosome(0, NeatChromosome.class);
 		final List<List<Integer>> layersNodes = NeatUtils.partitionLayersNodes(
-				bestOfTheBestChromosome.getInputNodeIndices(),
-					bestOfTheBestChromosome.getOutputNodeIndices(),
+				Set.copyOf(bestOfTheBestChromosome.getInputNodeIds()),
+					Set.copyOf(bestOfTheBestChromosome.getOutputNodeIds()),
 					bestOfTheBestChromosome.getConnections());
 
 		logger.info("\tLayers: {}", layersNodes);

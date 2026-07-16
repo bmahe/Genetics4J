@@ -79,8 +79,6 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 
 		final var neatChromosome = (NeatChromosome) chromosome;
-		final var numInputs = neatChromosome.getNumInputs();
-		final var numOutputs = neatChromosome.getNumOutputs();
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();
 
@@ -106,6 +104,6 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 									maxValue))
 				.toList();
 
-		return new NeatChromosome(numInputs, numOutputs, minValue, maxValue, newConnections);
+		return new NeatChromosome(neatChromosome.getNodeLayout(), minValue, maxValue, newConnections);
 	}
 }

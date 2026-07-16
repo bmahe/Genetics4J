@@ -1,7 +1,7 @@
 package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
@@ -180,31 +180,30 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 
 		final var neatChromosome = (NeatChromosome) chromosome;
-		final var numInputs = neatChromosome.getNumInputs();
-		final var numOutputs = neatChromosome.getNumOutputs();
+		final var nodeLayout = neatChromosome.getNodeLayout();
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();
 
 		final var oldConnections = neatChromosome.getConnections();
 		final List<Connection> newConnections = new ArrayList<>(oldConnections);
 
-		final int maxNodeConnectionsValue = neatChromosome.getConnections()
-				.stream()
-				.map(connection -> Math.max(connection.fromNodeIndex(), connection.toNodeIndex()))
-				.max(Comparator.naturalOrder())
-				.orElse(0);
+		final var nodeIds = new LinkedHashSet<Integer>();
+		nodeIds.addAll(nodeLayout.inputNodeIds());
+		nodeIds.addAll(nodeLayout.outputNodeIds());
+		for (final Connection connection : oldConnections) {
+			nodeIds.add(connection.fromNodeIndex());
+			nodeIds.add(connection.toNodeIndex());
+		}
+		final List<Integer> nodeIdList = List.copyOf(nodeIds);
 
-		final int maxNodeValue = Math
-				.max(maxNodeConnectionsValue, neatChromosome.getNumInputs() + neatChromosome.getNumOutputs() - 1);
-
-		final int fromNode = randomGenerator.nextInt(maxNodeValue + 1);
-		final int toNode = randomGenerator.nextInt(maxNodeValue + 1);
+		final int fromNode = nodeIdList.get(randomGenerator.nextInt(nodeIdList.size()));
+		final int toNode = nodeIdList.get(randomGenerator.nextInt(nodeIdList.size()));
 
 		final boolean isConnectionExist = oldConnections.stream()
 				.anyMatch(connection -> connection.fromNodeIndex() == fromNode && connection.toNodeIndex() == toNode);
 
-		final boolean isFromNodeAnOutput = fromNode < numInputs + numOutputs && fromNode >= numInputs;
-		final boolean isToNodeAnInput = toNode < numInputs;
+		final boolean isFromNodeAnOutput = nodeLayout.isOutput(fromNode);
+		final boolean isToNodeAnInput = nodeLayout.isInput(toNode);
 
 		if (fromNode != toNode && isConnectionExist == false && isToNodeAnInput == false && isFromNodeAnOutput == false) {
 			final int innovation = innovationManager.computeNewId(fromNode, toNode);
@@ -220,6 +219,6 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 			newConnections.add(newConnection);
 		}
 
-		return new NeatChromosome(numInputs, numOutputs, minValue, maxValue, newConnections);
+		return new NeatChromosome(nodeLayout, minValue, maxValue, newConnections);
 	}
 }

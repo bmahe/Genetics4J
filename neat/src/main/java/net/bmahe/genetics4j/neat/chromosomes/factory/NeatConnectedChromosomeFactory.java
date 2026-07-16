@@ -30,8 +30,8 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
  * 
  * <p>Network topology structure:
  * <ul>
- * <li><strong>Input layer</strong>: Nodes 0 to (numInputs - 1)</li>
- * <li><strong>Output layer</strong>: Nodes numInputs to (numInputs + numOutputs - 1)</li>
+ * <li><strong>Input layer</strong>: Input IDs declared by the node layout</li>
+ * <li><strong>Output layer</strong>: Output IDs declared by the node layout</li>
  * <li><strong>Connections</strong>: numInputs × numOutputs fully-connected bipartite graph</li>
  * <li><strong>Enabled state</strong>: All initial connections are enabled</li>
  * </ul>
@@ -165,14 +165,13 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 		Validate.isInstanceOf(NeatChromosomeSpec.class, chromosomeSpec);
 
 		final NeatChromosomeSpec neatChromosomeSpec = (NeatChromosomeSpec) chromosomeSpec;
-		final int numInputs = neatChromosomeSpec.numInputs();
-		final int numOutputs = neatChromosomeSpec.numOutputs();
+		final var nodeLayout = neatChromosomeSpec.nodeLayout();
 		float minWeightValue = neatChromosomeSpec.minWeightValue();
 		float maxWeightValue = neatChromosomeSpec.maxWeightValue();
 
 		final List<Connection> connections = new ArrayList<>();
-		for (int inputIndex = 0; inputIndex < numInputs; inputIndex++) {
-			for (int outputIndex = numInputs; outputIndex < numInputs + numOutputs; outputIndex++) {
+		for (final int inputIndex : nodeLayout.inputNodeIds()) {
+			for (final int outputIndex : nodeLayout.outputNodeIds()) {
 
 				final int innovation = innovationManager.computeNewId(inputIndex, outputIndex);
 				final Connection connection = Connection.builder()
@@ -186,6 +185,6 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 			}
 		}
 
-		return new NeatChromosome(numInputs, numOutputs, minWeightValue, maxWeightValue, connections);
+		return new NeatChromosome(nodeLayout, minWeightValue, maxWeightValue, connections);
 	}
 }

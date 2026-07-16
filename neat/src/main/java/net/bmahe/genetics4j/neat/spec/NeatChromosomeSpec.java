@@ -7,165 +7,137 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 
 /**
  * Specification for NEAT (NeuroEvolution of Augmenting Topologies) neural network chromosomes.
- * 
- * <p>NeatChromosomeSpec defines the structural parameters and constraints for creating NEAT neural network chromosomes.
- * This specification is used by chromosome factories to generate initial network topologies and by genetic operators to
- * understand network boundaries and weight constraints.
- * 
- * <p>Key parameters:
- * <ul>
- * <li><strong>Network topology</strong>: Defines the number of input and output nodes</li>
- * <li><strong>Weight constraints</strong>: Specifies minimum and maximum connection weight values</li>
- * <li><strong>Network structure</strong>: Establishes the foundation for topology evolution</li>
- * <li><strong>Genetic boundaries</strong>: Provides constraints for mutation and crossover operations</li>
- * </ul>
- * 
- * <p>NEAT network architecture:
- * <ul>
- * <li><strong>Input layer</strong>: Fixed number of input nodes (indices 0 to numInputs-1)</li>
- * <li><strong>Output layer</strong>: Fixed number of output nodes (indices numInputs to numInputs+numOutputs-1)</li>
- * <li><strong>Hidden layers</strong>: Variable number of hidden nodes added through evolution</li>
- * <li><strong>Connections</strong>: Weighted links between nodes with enable/disable states</li>
- * </ul>
- * 
- * <p>Common usage patterns:
- * 
+ *
+ * <p>A specification defines the stable identities and vector order of the network's input and output nodes, the
+ * namespace available to hidden nodes, and the bounds applied to connection weights. Chromosome factories and genetic
+ * operators use the same {@link NeatNodeLayout} throughout an evolutionary run so structural mutations do not relabel
+ * existing nodes.
+ *
+ * <p>Contiguous layouts preserve the traditional NEAT numbering scheme. Inputs start at zero, outputs immediately
+ * follow the inputs, and hidden-node IDs start after the outputs:
+ *
  * <pre>{@code
- * // Simple XOR problem specification
  * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(
- * 		2, // 2 inputs (A, B)
- * 			1, // 1 output (A XOR B)
- * 			-1.0f, // minimum weight
- * 			1.0f // maximum weight
- * );
- * 
- * // Complex classification problem
- * NeatChromosomeSpec classificationSpec = NeatChromosomeSpec.of(
- * 		784, // 28x28 pixel inputs
- * 			10, // 10 class outputs
- * 			-2.0f, // wider weight range
- * 			2.0f);
- * 
- * // Builder pattern for complex construction
- * NeatChromosomeSpec spec = new NeatChromosomeSpec.Builder().numInputs(5)
- * 		.numOutputs(3)
- * 		.minWeightValue(-1.5f)
- * 		.maxWeightValue(1.5f)
+ * 		2, // input IDs [0, 1]
+ * 			1, // output ID [2]
+ * 			-1.0f, // minimum connection weight
+ * 			1.0f); // maximum connection weight
+ * }</pre>
+ *
+ * <p>Explicit layouts support stable, ordered, non-contiguous external IDs and a dedicated hidden-node range:
+ *
+ * <pre>{@code
+ * NeatNodeLayout layout = NeatNodeLayout.explicit(
+ * 		List.of(10, 1_000, 1_001), // ordered input IDs
+ * 			List.of(102_000), // ordered output IDs
+ * 			1_000_000, // hidden range start, inclusive
+ * 			2_000_000); // hidden range end, exclusive
+ *
+ * NeatChromosomeSpec sparseSpec = new NeatChromosomeSpec.Builder().nodeLayout(layout)
+ * 		.minWeightValue(-2.0f)
+ * 		.maxWeightValue(2.0f)
  * 		.build();
  * }</pre>
- * 
- * <p>Integration with NEAT ecosystem:
- * <ul>
- * <li><strong>Chromosome factories</strong>: Used by NeatConnectedChromosomeFactory for initial network generation</li>
- * <li><strong>Genetic operators</strong>: Provides constraints for weight mutations and structural changes</li>
- * <li><strong>Network evaluation</strong>: Defines input/output interfaces for fitness computation</li>
- * <li><strong>Evolution configuration</strong>: Establishes network parameters for entire evolutionary run</li>
- * </ul>
- * 
- * <p>Weight constraint management:
- * <ul>
- * <li><strong>Mutation boundaries</strong>: Weight mutations respect min/max bounds</li>
- * <li><strong>Initial generation</strong>: New connections use weights within specified range</li>
- * <li><strong>Crossover inheritance</strong>: Parent weights may be clipped to child bounds</li>
- * <li><strong>Network stability</strong>: Bounded weights help prevent gradient explosion/vanishing</li>
- * </ul>
- * 
- * <p>Validation and constraints:
- * <ul>
- * <li><strong>Positive node counts</strong>: Both input and output counts must be greater than zero</li>
- * <li><strong>Weight ordering</strong>: Minimum weight value should be less than maximum (not enforced)</li>
- * <li><strong>Reasonable bounds</strong>: Weight ranges should be appropriate for the problem domain</li>
- * <li><strong>Network capacity</strong>: Input/output counts should match problem requirements</li>
- * </ul>
- * 
- * <p>Problem domain considerations:
- * <ul>
- * <li><strong>Classification</strong>: Output count should match number of classes</li>
- * <li><strong>Regression</strong>: Single or multiple outputs for continuous value prediction</li>
- * <li><strong>Control problems</strong>: Outputs correspond to control signals or actions</li>
- * <li><strong>Feature extraction</strong>: Input count should match feature dimensionality</li>
- * </ul>
- * 
+ *
+ * <p>Declaration order is significant: it defines how input and output vectors map to node IDs. Node IDs themselves
+ * are opaque identities and need not be contiguous. A valid layout contains at least one input and one output, uses
+ * unique non-negative external IDs, keeps input and output IDs disjoint, and reserves a non-empty hidden-node range
+ * that does not overlap external IDs.
+ *
+ * <p>The minimum connection weight must be strictly less than the maximum. Factories use these bounds when creating
+ * initial connections, and mutation operators use them when changing connection weights.
+ *
+ * @see NeatNodeLayout
  * @see net.bmahe.genetics4j.neat.chromosomes.NeatChromosome
  * @see net.bmahe.genetics4j.neat.chromosomes.factory.NeatConnectedChromosomeFactory
  * @see net.bmahe.genetics4j.core.spec.EAConfiguration
- * @see ChromosomeSpec
  */
 @Value.Immutable
 public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 
 	/**
-	 * Returns the number of input nodes for the neural network.
-	 * 
-	 * <p>Input nodes receive external data and form the first layer of the network. They are assigned indices 0 through
-	 * numInputs-1 and do not apply activation functions to their values.
-	 * 
-	 * @return the number of input nodes (must be positive)
+	 * Returns the stable external node identities and hidden-node namespace for chromosomes created from this
+	 * specification.
+	 *
+	 * @return the node layout
 	 */
 	@Value.Parameter
-	public abstract int numInputs();
+	public abstract NeatNodeLayout nodeLayout();
 
 	/**
-	 * Returns the number of output nodes for the neural network.
-	 * 
-	 * <p>Output nodes produce the final results of network computation and form the last layer of the network. They are
-	 * assigned indices numInputs through numInputs+numOutputs-1 and apply activation functions to their weighted sums.
-	 * 
-	 * @return the number of output nodes (must be positive)
-	 */
-	@Value.Parameter
-	public abstract int numOutputs();
-
-	/**
-	 * Returns the minimum allowed connection weight value.
-	 * 
-	 * <p>This constraint is used by genetic operators to bound weight mutations and ensure network stability. New
-	 * connections and weight perturbations should respect this lower bound.
-	 * 
-	 * @return the minimum connection weight value
+	 * Returns the minimum allowed connection weight.
+	 *
+	 * @return the inclusive lower bound for connection weights
 	 */
 	@Value.Parameter
 	public abstract float minWeightValue();
 
 	/**
-	 * Returns the maximum allowed connection weight value.
-	 * 
-	 * <p>This constraint is used by genetic operators to bound weight mutations and ensure network stability. New
-	 * connections and weight perturbations should respect this upper bound.
-	 * 
-	 * @return the maximum connection weight value
+	 * Returns the maximum allowed connection weight.
+	 *
+	 * @return the inclusive upper bound for connection weights
 	 */
 	@Value.Parameter
 	public abstract float maxWeightValue();
 
-	@Value.Check
-	protected void check() {
-		Validate.isTrue(numInputs() > 0);
-		Validate.isTrue(numOutputs() > 0);
+	/**
+	 * Returns the number of input nodes declared by {@link #nodeLayout()}.
+	 *
+	 * @return the positive number of input nodes
+	 */
+	public int numInputs() {
+		return nodeLayout().numInputs();
 	}
 
+	/**
+	 * Returns the number of output nodes declared by {@link #nodeLayout()}.
+	 *
+	 * @return the positive number of output nodes
+	 */
+	public int numOutputs() {
+		return nodeLayout().numOutputs();
+	}
+
+	@Value.Check
+	protected void check() {
+		Validate.notNull(nodeLayout());
+		Validate.isTrue(minWeightValue() < maxWeightValue(), "Minimum weight must be less than maximum weight");
+	}
+
+	/** Builds immutable NEAT chromosome specifications. */
 	public static class Builder extends ImmutableNeatChromosomeSpec.Builder {
 	}
 
 	/**
-	 * Creates a new NEAT chromosome specification with the given parameters.
-	 * 
-	 * <p>This is a convenience factory method for creating chromosome specifications with all required parameters. The
-	 * specification will be validated to ensure positive input and output counts.
-	 * 
-	 * @param numInputs      number of input nodes (must be positive)
-	 * @param numOutputs     number of output nodes (must be positive)
+	 * Creates a specification using the supplied node layout and connection-weight bounds.
+	 *
+	 * @param nodeLayout     stable external IDs and hidden-node namespace
 	 * @param minWeightValue minimum allowed connection weight
 	 * @param maxWeightValue maximum allowed connection weight
-	 * @return a new chromosome specification with the specified parameters
-	 * @throws IllegalArgumentException if numInputs &lt;= 0 or numOutputs &lt;= 0
+	 * @return a validated immutable chromosome specification
+	 * @throws NullPointerException     if {@code nodeLayout} is {@code null}
+	 * @throws IllegalArgumentException if {@code minWeightValue} is not less than {@code maxWeightValue}
+	 */
+	public static NeatChromosomeSpec of(final NeatNodeLayout nodeLayout, final float minWeightValue,
+			final float maxWeightValue) {
+		return new Builder().nodeLayout(nodeLayout).minWeightValue(minWeightValue).maxWeightValue(maxWeightValue).build();
+	}
+
+	/**
+	 * Creates a specification using the traditional contiguous node layout.
+	 *
+	 * <p>Input IDs are {@code [0, numInputs)}, output IDs are {@code [numInputs, numInputs + numOutputs)}, and the
+	 * hidden-node namespace starts at {@code numInputs + numOutputs}.
+	 *
+	 * @param numInputs      number of input nodes; must be positive
+	 * @param numOutputs     number of output nodes; must be positive
+	 * @param minWeightValue minimum allowed connection weight
+	 * @param maxWeightValue maximum allowed connection weight
+	 * @return a validated immutable chromosome specification
+	 * @throws IllegalArgumentException if either node count is not positive or the weight bounds are not ordered
 	 */
 	public static NeatChromosomeSpec of(final int numInputs, final int numOutputs, final float minWeightValue,
 			final float maxWeightValue) {
-		return new Builder().numInputs(numInputs)
-				.numOutputs(numOutputs)
-				.minWeightValue(minWeightValue)
-				.maxWeightValue(maxWeightValue)
-				.build();
+		return of(NeatNodeLayout.contiguous(numInputs, numOutputs), minWeightValue, maxWeightValue);
 	}
 }

@@ -175,7 +175,7 @@ public final class RecurrentParityExample {
 			}
 
 			final RecurrentNetwork network = buildNetwork(chromosome);
-			final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
+			final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
 			float cumulativeError = 0f;
 			for (final List<Integer> sequence : TRAINING_SEQUENCES) {
@@ -207,8 +207,8 @@ public final class RecurrentParityExample {
 	// end::parity_fitness[]
 
 	private RecurrentNetwork buildNetwork(final NeatChromosome chromosome) {
-		final Set<Integer> inputIndices = chromosome.getInputNodeIndices();
-		final Set<Integer> outputIndices = chromosome.getOutputNodeIndices();
+		final Set<Integer> inputIndices = Set.copyOf(chromosome.getInputNodeIds());
+		final Set<Integer> outputIndices = Set.copyOf(chromosome.getOutputNodeIds());
 		final List<Connection> connections = chromosome.getConnections();
 
 		return new RecurrentNetwork(inputIndices, outputIndices, connections, Activations.tanhFloat, 12, 1e-4f, 0.0f);
@@ -225,7 +225,7 @@ public final class RecurrentParityExample {
 
 	private void describeBestChromosome(final NeatChromosome chromosome) {
 		final RecurrentNetwork network = buildNetwork(chromosome);
-		final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
+		final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
 		for (final List<Integer> sequence : TRAINING_SEQUENCES.subList(0, 10)) {
 			network.resetState();
