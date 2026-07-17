@@ -319,9 +319,9 @@ public class EASystemFactory {
 	/**
 	 * Creates an {@link EASystem} with virtual thread-based fitness evaluation.
 	 *
-	 * <p>This method leverages Java 21+ virtual threads to provide massive parallelism for fitness evaluation without
-	 * the overhead of traditional platform threads. Each genotype gets its own virtual thread, making this approach
-	 * ideal for I/O-bound fitness functions and large populations.
+	 * <p>This method leverages virtual threads to provide massive parallelism for fitness evaluation without the
+	 * overhead of traditional platform threads. Each genotype gets its own virtual thread, making this approach ideal
+	 * for I/O-bound fitness functions and large populations.
 	 *
 	 * <p>Virtual threads excel in scenarios involving:
 	 * <ul>
@@ -339,7 +339,7 @@ public class EASystemFactory {
 	 * <li><strong>Scalability</strong>: Can handle millions of concurrent virtual threads</li>
 	 * </ul>
 	 *
-	 * <p><strong>Requirements:</strong> Java 21+ with virtual threads enabled
+	 * <p><strong>Requirements:</strong> Java 25 or later
 	 *
 	 * @param <T>                 the type of fitness values, must be comparable for selection operations
 	 * @param eaConfigurationSync the synchronous EA configuration with a simple fitness function
