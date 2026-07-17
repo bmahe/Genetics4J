@@ -40,10 +40,17 @@ public class NeatChromosomeAddNodeMutationHandler extends AbstractNeatChromosome
 	protected List<Connection> mutateConnection(final AddNode mutationPolicy, final NeatChromosome neatChromosome,
 			final Connection oldConnection, final int i) {
 
+		/*
+		 * Add-node mutations split enabled connections only. A disabled connection may already have been split, so
+		 * splitting it again could recreate child links that use the same stable hidden-node ID.
+		 */
+		if (oldConnection.isEnabled() == false) {
+			return List.of(Connection.copyOf(oldConnection));
+		}
+
 		final List<Connection> connections = new ArrayList<>();
 
 		final var disabledConnection = Connection.builder().from(oldConnection).isEnabled(false).build();
-		connections.add(disabledConnection);
 
 		final var nodeIdManager = nodeIdManagerRegistry.managerFor(neatChromosome.getNodeLayout());
 		nodeIdManager.registerExistingNodeIds(
@@ -54,22 +61,38 @@ public class NeatChromosomeAddNodeMutationHandler extends AbstractNeatChromosome
 						.toList());
 		final int newNodeValue = nodeIdManager.nodeIdForSplit(oldConnection.innovation());
 
-		final int firstInnovation = innovationManager.computeNewId(oldConnection.fromNodeIndex(), newNodeValue);
-		final var firstConnection = Connection.builder()
-				.from(oldConnection)
-				.weight(1.0f)
-				.toNodeIndex(newNodeValue)
-				.innovation(firstInnovation)
-				.build();
-		connections.add(firstConnection);
+		connections.add(disabledConnection);
 
-		final int secondInnovation = innovationManager.computeNewId(newNodeValue, oldConnection.toNodeIndex());
-		final var secondConnection = Connection.builder()
-				.from(oldConnection)
-				.fromNodeIndex(newNodeValue)
-				.innovation(secondInnovation)
-				.build();
-		connections.add(secondConnection);
+		final boolean firstConnectionAlreadyExists = neatChromosome.getConnections()
+				.stream()
+				.anyMatch(
+						connection -> connection.fromNodeIndex() == oldConnection.fromNodeIndex()
+								&& connection.toNodeIndex() == newNodeValue);
+		if (firstConnectionAlreadyExists == false) {
+			final int firstInnovation = innovationManager.computeNewId(oldConnection.fromNodeIndex(), newNodeValue);
+			final var firstConnection = Connection.builder()
+					.from(oldConnection)
+					.weight(1.0f)
+					.toNodeIndex(newNodeValue)
+					.innovation(firstInnovation)
+					.build();
+			connections.add(firstConnection);
+		}
+
+		final boolean secondConnectionAlreadyExists = neatChromosome.getConnections()
+				.stream()
+				.anyMatch(
+						connection -> connection.fromNodeIndex() == newNodeValue
+								&& connection.toNodeIndex() == oldConnection.toNodeIndex());
+		if (secondConnectionAlreadyExists == false) {
+			final int secondInnovation = innovationManager.computeNewId(newNodeValue, oldConnection.toNodeIndex());
+			final var secondConnection = Connection.builder()
+					.from(oldConnection)
+					.fromNodeIndex(newNodeValue)
+					.innovation(secondInnovation)
+					.build();
+			connections.add(secondConnection);
+		}
 
 		return connections;
 	}

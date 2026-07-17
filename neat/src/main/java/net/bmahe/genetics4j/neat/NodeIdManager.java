@@ -76,11 +76,10 @@ public class NodeIdManager {
 		Validate.notNull(nodeIds);
 		for (final Integer nodeId : nodeIds) {
 			Validate.notNull(nodeId);
-			if (nodeLayout.isExternal(nodeId)) {
-				continue;
+			if (nodeLayout.isExternal(nodeId) == false) {
+				Validate.isTrue(nodeLayout.isHidden(nodeId), "Node ID %d is outside the layout namespaces", nodeId);
+				allocatedNodeIds.add(nodeId);
 			}
-			Validate.isTrue(nodeLayout.isHidden(nodeId), "Node ID %d is outside the layout namespaces", nodeId);
-			allocatedNodeIds.add(nodeId);
 		}
 	}
 
