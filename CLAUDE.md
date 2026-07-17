@@ -51,6 +51,10 @@ This file provides guidance when working with code in this repository.
 - `samples` is not only demo code; it is used heavily during `mvn site` to generate artifacts/plots for published docs.
 - Root `src/site` holds site-level documentation content and report integration.
 
+## Java code style
+- Avoid `continue` and `break` statements. Prefer structured conditionals, loop conditions, helper methods, or early
+  method returns where appropriate.
+
 ## Commit guidance used in this repository
 - Stage every file relevant to a logical change (avoid partial updates).
 - Prefer one commit per logical change.
