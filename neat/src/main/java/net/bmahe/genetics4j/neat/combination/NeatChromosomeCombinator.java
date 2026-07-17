@@ -259,6 +259,9 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 
 		final NeatChromosome firstNeatChromosome = (NeatChromosome) firstChromosome;
 		final NeatChromosome secondNeatChromosome = (NeatChromosome) secondChromosome;
+		Validate.isTrue(
+				firstNeatChromosome.getNodeLayout().isCompatibleWith(secondNeatChromosome.getNodeLayout()),
+					"Cannot combine NEAT chromosomes with incompatible node layouts");
 		final Comparator<T> fitnessComparator = eaConfiguration.fitnessComparator();
 		final double inheritanceThresold = neatCombination.inheritanceThresold();
 		final ParentComparisonPolicy parentComparisonPolicy = neatCombination.parentComparisonPolicy();
@@ -376,8 +379,7 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 		}
 
 		return List.of(
-				new NeatChromosome(bestChromosome.getNumInputs(),
-						bestChromosome.getNumOutputs(),
+				new NeatChromosome(bestChromosome.getNodeLayout(),
 						bestChromosome.getMinWeightValue(),
 						bestChromosome.getMaxWeightValue(),
 						combinedConnections));

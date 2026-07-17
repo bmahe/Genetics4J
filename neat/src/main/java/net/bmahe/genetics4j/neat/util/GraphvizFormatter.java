@@ -25,7 +25,7 @@ public class GraphvizFormatter {
 					end[style="invis"]
 				""");
 
-		final Set<Integer> inputNodeIndices = neatChromosome.getInputNodeIndices();
+		final Set<Integer> inputNodeIndices = Set.copyOf(neatChromosome.getInputNodeIds());
 		for (final Integer inputNodeIndex : inputNodeIndices) {
 			graphStringBuilder.append("\troot -> ")
 					.append(inputNodeIndex)
@@ -33,7 +33,7 @@ public class GraphvizFormatter {
 					.append(System.lineSeparator());
 		}
 
-		final Set<Integer> outputNodeIndices = neatChromosome.getOutputNodeIndices();
+		final Set<Integer> outputNodeIndices = Set.copyOf(neatChromosome.getOutputNodeIds());
 		for (final Integer outputNodeIndex : outputNodeIndices) {
 			graphStringBuilder.append("\t")
 					.append(outputNodeIndex)

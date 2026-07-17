@@ -21,9 +21,29 @@ import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.combination.parentcompare.ParentComparisonHandler;
 import net.bmahe.genetics4j.neat.combination.parentcompare.ParentComparisonHandlerLocator;
+import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 import net.bmahe.genetics4j.neat.spec.combination.NeatCombination;
 
 public class NeatChromosomeCombinatorTest {
+
+	@Test
+	void rejectsIncompatibleNodeLayouts() {
+		final var combinator = new NeatChromosomeCombinator<Integer>(RandomGenerator.getDefault(),
+				NeatCombination.build(),
+				mock(ParentComparisonHandler.class));
+		final var first = new NeatChromosome(NeatNodeLayout.explicit(List.of(10), List.of(20), 100, 200),
+				-1,
+				1,
+				List.of());
+		final var second = new NeatChromosome(NeatNodeLayout.explicit(List.of(11), List.of(20), 100, 200),
+				-1,
+				1,
+				List.of());
+
+		assertThrows(
+				IllegalArgumentException.class,
+					() -> combinator.combine(mock(AbstractEAConfiguration.class), first, 0, second, 0));
+	}
 
 	@Test
 	public void constructorNeedsRandom() {

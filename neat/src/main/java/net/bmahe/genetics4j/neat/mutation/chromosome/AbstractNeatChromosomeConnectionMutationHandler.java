@@ -110,8 +110,6 @@ public abstract class AbstractNeatChromosomeConnectionMutationHandler<T>
 
 		}
 
-		final var numInputs = neatChromosome.getNumInputs();
-		final var numOutputs = neatChromosome.getNumOutputs();
-		return new NeatChromosome(numInputs, numOutputs, minValue, maxValue, newConnections);
+		return new NeatChromosome(neatChromosome.getNodeLayout(), minValue, maxValue, newConnections);
 	}
 }

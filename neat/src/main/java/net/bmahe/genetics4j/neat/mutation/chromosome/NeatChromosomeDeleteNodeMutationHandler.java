@@ -48,16 +48,14 @@ public class NeatChromosomeDeleteNodeMutationHandler implements ChromosomeMutati
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 
 		final var neatChromosome = (NeatChromosome) chromosome;
-		final var numInputs = neatChromosome.getNumInputs();
-		final var numOutputs = neatChromosome.getNumOutputs();
 		final var minValue = neatChromosome.getMinWeightValue();
 		final var maxValue = neatChromosome.getMaxWeightValue();
 
 		final var oldConnections = neatChromosome.getConnections();
 
 		final Set<Integer> inoutNodes = new HashSet<>();
-		inoutNodes.addAll(neatChromosome.getInputNodeIndices());
-		inoutNodes.addAll(neatChromosome.getOutputNodeIndices());
+		inoutNodes.addAll(neatChromosome.getInputNodeIds());
+		inoutNodes.addAll(neatChromosome.getOutputNodeIds());
 
 		final List<Integer> allNodeValues = neatChromosome.getConnections()
 				.stream()
@@ -82,6 +80,6 @@ public class NeatChromosomeDeleteNodeMutationHandler implements ChromosomeMutati
 			}
 		};
 
-		return new NeatChromosome(numInputs, numOutputs, minValue, maxValue, newConnections);
+		return new NeatChromosome(neatChromosome.getNodeLayout(), minValue, maxValue, newConnections);
 	}
 }

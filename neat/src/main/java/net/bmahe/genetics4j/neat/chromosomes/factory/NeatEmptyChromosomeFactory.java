@@ -24,11 +24,10 @@ public class NeatEmptyChromosomeFactory implements ChromosomeFactory<NeatChromos
 		Validate.isInstanceOf(NeatChromosomeSpec.class, chromosomeSpec);
 
 		final NeatChromosomeSpec neatChromosomeSpec = (NeatChromosomeSpec) chromosomeSpec;
-		final int numInputs = neatChromosomeSpec.numInputs();
-		final int numOutputs = neatChromosomeSpec.numOutputs();
+		final var nodeLayout = neatChromosomeSpec.nodeLayout();
 		float minWeightValue = neatChromosomeSpec.minWeightValue();
 		float maxWeightValue = neatChromosomeSpec.maxWeightValue();
 
-		return new NeatChromosome(numInputs, numOutputs, minWeightValue, maxWeightValue, List.of());
+		return new NeatChromosome(nodeLayout, minWeightValue, maxWeightValue, List.of());
 	}
 }

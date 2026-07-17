@@ -115,7 +115,7 @@ public final class RecurrentControlExample {
 			}
 
 			final RecurrentNetwork network = buildNetwork(chromosome);
-			final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
+			final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
 			float cumulativeError = 0.0f;
 			for (final float startPosition : START_POSITIONS) {
@@ -156,8 +156,8 @@ public final class RecurrentControlExample {
 	}
 
 	private static RecurrentNetwork buildNetwork(final NeatChromosome chromosome) {
-		final Set<Integer> inputIndices = chromosome.getInputNodeIndices();
-		final Set<Integer> outputIndices = chromosome.getOutputNodeIndices();
+		final Set<Integer> inputIndices = Set.copyOf(chromosome.getInputNodeIds());
+		final Set<Integer> outputIndices = Set.copyOf(chromosome.getOutputNodeIds());
 		final List<Connection> connections = chromosome.getConnections();
 
 		return new RecurrentNetwork(inputIndices, outputIndices, connections, Activations.tanhFloat, 16, 1e-4f, 0.0f);
@@ -173,7 +173,7 @@ public final class RecurrentControlExample {
 
 	private static void describeBestController(final NeatChromosome chromosome) {
 		final RecurrentNetwork network = buildNetwork(chromosome);
-		final Integer outputNodeIndex = chromosome.getOutputNodeIndices().iterator().next();
+		final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
 		for (final float startPosition : START_POSITIONS) {
 			simulateEpisode(network, outputNodeIndex, startPosition, true);

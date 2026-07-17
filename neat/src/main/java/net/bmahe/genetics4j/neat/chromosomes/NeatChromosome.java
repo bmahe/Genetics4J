@@ -6,13 +6,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.neat.Connection;
+import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 
 /**
  * Represents a neural network chromosome in the NEAT (NeuroEvolution of Augmenting Topologies) algorithm.
@@ -40,9 +39,8 @@ import net.bmahe.genetics4j.neat.Connection;
  * 
  * <p>Network structure:
  * <ul>
- * <li><strong>Input nodes</strong>: Indices 0 to (numInputs - 1), receive external inputs</li>
- * <li><strong>Output nodes</strong>: Indices numInputs to (numInputs + numOutputs - 1), produce network outputs</li>
- * <li><strong>Hidden nodes</strong>: Indices starting from (numInputs + numOutputs), created by add-node mutations</li>
+ * <li><strong>Input and output nodes</strong>: Stable ordered IDs declared by the node layout</li>
+ * <li><strong>Hidden nodes</strong>: IDs allocated from the layout's hidden-node namespace</li>
  * <li><strong>Connections</strong>: Weighted links between nodes with enable/disable states and innovation numbers</li>
  * </ul>
  * 
@@ -63,13 +61,13 @@ import net.bmahe.genetics4j.neat.Connection;
  * 
  * // Access chromosome properties
  * int numAlleles = chromosome.getNumAlleles();
- * Set<Integer> inputNodes = chromosome.getInputNodeIndices();
- * Set<Integer> outputNodes = chromosome.getOutputNodeIndices();
+ * List<Integer> inputNodes = chromosome.getInputNodeIds();
+ * List<Integer> outputNodes = chromosome.getOutputNodeIds();
  * List<Connection> allConnections = chromosome.getConnections();
  * 
  * // Create feed-forward network for evaluation
- * FeedForwardNetwork network = new FeedForwardNetwork(chromosome.getInputNodeIndices(),
- * 		chromosome.getOutputNodeIndices(),
+ * FeedForwardNetwork network = new FeedForwardNetwork(Set.copyOf(chromosome.getInputNodeIds()),
+ * 		Set.copyOf(chromosome.getOutputNodeIds()),
  * 		chromosome.getConnections(),
  * 		Activations::sigmoid);
  * }</pre>
@@ -114,8 +112,7 @@ import net.bmahe.genetics4j.neat.Connection;
  */
 public class NeatChromosome implements Chromosome {
 
-	private final int numInputs;
-	private final int numOutputs;
+	private final NeatNodeLayout nodeLayout;
 	private final float minWeightValue;
 	private final float maxWeightValue;
 	private final List<Connection> connections;
@@ -129,38 +126,53 @@ public class NeatChromosome implements Chromosome {
 	 * 
 	 * <p>Network structure validation:
 	 * <ul>
-	 * <li>Input and output counts must be positive</li>
+	 * <li>The node layout must be valid</li>
 	 * <li>Weight bounds must be properly ordered (min &lt; max)</li>
 	 * <li>Connections list must not be null (but can be empty)</li>
-	 * <li>Connection endpoints should reference valid nodes (not enforced here)</li>
+	 * <li>Connection endpoints must belong to the external or hidden-node namespaces</li>
 	 * </ul>
 	 * 
-	 * @param _numInputs      number of input nodes in the network (must be positive)
-	 * @param _numOutputs     number of output nodes in the network (must be positive)
+	 * @param _nodeLayout     stable external IDs and hidden-node namespace
 	 * @param _minWeightValue minimum allowed connection weight value
 	 * @param _maxWeightValue maximum allowed connection weight value (must be &gt; minWeightValue)
 	 * @param _connections    list of network connections (will be copied and sorted by innovation number)
-	 * @throws IllegalArgumentException if numInputs &lt;= 0, numOutputs &lt;= 0, minWeightValue &gt;= maxWeightValue, or
-	 *                                  connections is null
+	 * @throws IllegalArgumentException if minWeightValue &gt;= maxWeightValue
 	 */
-	public NeatChromosome(final int _numInputs,
-			final int _numOutputs,
+	public NeatChromosome(final NeatNodeLayout _nodeLayout,
 			final float _minWeightValue,
 			final float _maxWeightValue,
 			final List<Connection> _connections) {
-		Validate.isTrue(_numInputs > 0);
-		Validate.isTrue(_numOutputs > 0);
+		Validate.notNull(_nodeLayout);
 		Validate.isTrue(_minWeightValue < _maxWeightValue);
 		Validate.notNull(_connections);
+		for (final Connection connection : _connections) {
+			Validate.notNull(connection);
+			Validate.isTrue(
+					_nodeLayout.isExternal(connection.fromNodeIndex()) || _nodeLayout.isHidden(connection.fromNodeIndex()),
+						"Connection source node %d is outside the node layout",
+						connection.fromNodeIndex());
+			Validate.isTrue(
+					_nodeLayout.isExternal(connection.toNodeIndex()) || _nodeLayout.isHidden(connection.toNodeIndex()),
+						"Connection target node %d is outside the node layout",
+						connection.toNodeIndex());
+		}
 
-		this.numInputs = _numInputs;
-		this.numOutputs = _numOutputs;
+		this.nodeLayout = _nodeLayout;
 		this.minWeightValue = _minWeightValue;
 		this.maxWeightValue = _maxWeightValue;
 
 		final List<Connection> copyOfConnections = new ArrayList<>(_connections);
 		Collections.sort(copyOfConnections, Comparator.comparing(Connection::innovation));
 		this.connections = Collections.unmodifiableList(copyOfConnections);
+	}
+
+	/** Convenience constructor for the traditional contiguous node layout. */
+	public NeatChromosome(final int numInputs,
+			final int numOutputs,
+			final float minWeightValue,
+			final float maxWeightValue,
+			final List<Connection> connections) {
+		this(NeatNodeLayout.contiguous(numInputs, numOutputs), minWeightValue, maxWeightValue, connections);
 	}
 
 	/**
@@ -180,31 +192,43 @@ public class NeatChromosome implements Chromosome {
 	 */
 	@Override
 	public int getNumAlleles() {
-		return numInputs + numOutputs + connections.size();
+		return nodeLayout.numInputs() + nodeLayout.numOutputs() + connections.size();
 	}
 
 	/**
 	 * Returns the number of input nodes in this neural network.
 	 * 
-	 * <p>Input nodes are the entry points for external data into the network. They are assigned node indices from 0 to
-	 * (numInputs - 1) and do not apply activation functions to their input values.
+	 * <p>Input nodes are the ordered entry points declared by the node layout.
 	 * 
 	 * @return the number of input nodes (always positive)
 	 */
 	public int getNumInputs() {
-		return numInputs;
+		return nodeLayout.numInputs();
 	}
 
 	/**
 	 * Returns the number of output nodes in this neural network.
 	 * 
-	 * <p>Output nodes produce the final results of network computation. They are assigned node indices from numInputs to
-	 * (numInputs + numOutputs - 1) and apply activation functions to their weighted input sums.
+	 * <p>Output nodes are the ordered result nodes declared by the node layout.
 	 * 
 	 * @return the number of output nodes (always positive)
 	 */
 	public int getNumOutputs() {
-		return numOutputs;
+		return nodeLayout.numOutputs();
+	}
+
+	public NeatNodeLayout getNodeLayout() {
+		return nodeLayout;
+	}
+
+	/** Returns input node IDs in their declared vector order. */
+	public List<Integer> getInputNodeIds() {
+		return nodeLayout.inputNodeIds();
+	}
+
+	/** Returns output node IDs in their declared vector order. */
+	public List<Integer> getOutputNodeIds() {
+		return nodeLayout.outputNodeIds();
 	}
 
 	/**
@@ -253,49 +277,30 @@ public class NeatChromosome implements Chromosome {
 	}
 
 	/**
-	 * Returns the set of input node indices for this neural network.
+	 * Returns the input IDs as a set, discarding declaration order.
 	 * 
-	 * <p>Input node indices are deterministically assigned as consecutive integers starting from 0. Input nodes receive
-	 * external data and do not apply activation functions to their values. These indices are used for network
-	 * construction and evaluation.
-	 * 
-	 * <p>Index assignment:
-	 * <ul>
-	 * <li><strong>Range</strong>: 0 to (numInputs - 1)</li>
-	 * <li><strong>Fixed assignment</strong>: Input indices never change during evolution</li>
-	 * <li><strong>External interface</strong>: These indices map to external input data</li>
-	 * <li><strong>No activation</strong>: Input nodes pass through their values unchanged</li>
-	 * </ul>
-	 * 
-	 * @return set of input node indices (0 to numInputs-1)
+	 * @return set of input node IDs
+	 * @deprecated use {@link #getInputNodeIds()} to preserve declaration order
 	 */
+	@Deprecated(forRemoval = false)
 	public Set<Integer> getInputNodeIndices() {
-		return IntStream.range(0, numInputs).boxed().collect(Collectors.toSet());
+		return Set.copyOf(nodeLayout.inputNodeIds());
 	}
 
 	/**
-	 * Returns the set of output node indices for this neural network.
+	 * Returns the output IDs as a set, discarding declaration order.
 	 * 
-	 * <p>Output node indices are deterministically assigned as consecutive integers starting immediately after the input
-	 * nodes. Output nodes apply activation functions to their weighted input sums and produce the final network results.
-	 * 
-	 * <p>Index assignment:
-	 * <ul>
-	 * <li><strong>Range</strong>: numInputs to (numInputs + numOutputs - 1)</li>
-	 * <li><strong>Fixed assignment</strong>: Output indices never change during evolution</li>
-	 * <li><strong>Network results</strong>: These nodes produce the final computational output</li>
-	 * <li><strong>Activation applied</strong>: Output nodes apply activation functions to their sums</li>
-	 * </ul>
-	 * 
-	 * @return set of output node indices (numInputs to numInputs+numOutputs-1)
+	 * @return set of output node IDs
+	 * @deprecated use {@link #getOutputNodeIds()} to preserve declaration order
 	 */
+	@Deprecated(forRemoval = false)
 	public Set<Integer> getOutputNodeIndices() {
-		return IntStream.range(numInputs, getNumInputs() + getNumOutputs()).boxed().collect(Collectors.toSet());
+		return Set.copyOf(nodeLayout.outputNodeIds());
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(connections, maxWeightValue, minWeightValue, numInputs, numOutputs);
+		return Objects.hash(connections, maxWeightValue, minWeightValue, nodeLayout);
 	}
 
 	@Override
@@ -310,12 +315,12 @@ public class NeatChromosome implements Chromosome {
 		return Objects.equals(connections, other.connections)
 				&& Float.floatToIntBits(maxWeightValue) == Float.floatToIntBits(other.maxWeightValue)
 				&& Float.floatToIntBits(minWeightValue) == Float.floatToIntBits(other.minWeightValue)
-				&& numInputs == other.numInputs && numOutputs == other.numOutputs;
+				&& nodeLayout.equals(other.nodeLayout);
 	}
 
 	@Override
 	public String toString() {
-		return "NeatChromosome [numInputs=" + numInputs + ", numOutputs=" + numOutputs + ", minWeightValue="
-				+ minWeightValue + ", maxWeightValue=" + maxWeightValue + ", connections=" + connections + "]";
+		return "NeatChromosome [nodeLayout=" + nodeLayout + ", minWeightValue=" + minWeightValue + ", maxWeightValue="
+				+ maxWeightValue + ", connections=" + connections + "]";
 	}
 }

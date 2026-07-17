@@ -89,4 +89,80 @@ public class NeatChromosomeAddNodeMutationHandlerTest {
 							.reduce(1.0, (acc, weight) -> acc * weight),
 					0.0001);
 	}
+
+	@Test
+	void doesNotSplitDisabledConnection() {
+		final var disabledConnection = Connection.of(0, 3, 0.5f, false, 0);
+		final var chromosome = new NeatChromosome(3, 1, -1, 1, List.of(disabledConnection));
+		final var handler = new NeatChromosomeAddNodeMutationHandler(RandomGenerator.getDefault(),
+				new InnovationManager(1));
+
+		final var mutatedConnections = handler.mutateConnection(AddNode.of(1.0), chromosome, disabledConnection, 0);
+
+		assertEquals(List.of(disabledConnection), mutatedConnections);
+	}
+
+	@Test
+	void doesNotDuplicateConnectionsWhenAnAlreadySplitGeneWasReenabled() {
+		final RandomGenerator randomGenerator = () -> 0;
+		final var handler = new NeatChromosomeAddNodeMutationHandler(randomGenerator, new InnovationManager(1));
+		final var ancestralConnection = Connection.of(0, 3, 0.5f, true, 0);
+		final var original = new NeatChromosome(3, 1, -1, 1, List.of(ancestralConnection));
+		final var firstSplit = handler.mutateConnection(AddNode.of(1.0), original, ancestralConnection, 0);
+		final var reenabledConnection = Connection.builder().from(firstSplit.get(0)).isEnabled(true).build();
+		final var chromosome = new NeatChromosome(3,
+				1,
+				-1,
+				1,
+				List.of(reenabledConnection, firstSplit.get(1), firstSplit.get(2)));
+
+		final var mutated = handler.mutate(AddNode.of(1.0), chromosome);
+
+		assertEquals(3, mutated.getConnections().size());
+		assertEquals(
+				1,
+					mutated.getConnections()
+							.stream()
+							.filter(
+									connection -> connection.fromNodeIndex() == firstSplit.get(1).fromNodeIndex()
+											&& connection.toNodeIndex() == firstSplit.get(1).toNodeIndex())
+							.count());
+		assertEquals(
+				1,
+					mutated.getConnections()
+							.stream()
+							.filter(
+									connection -> connection.fromNodeIndex() == firstSplit.get(2).fromNodeIndex()
+											&& connection.toNodeIndex() == firstSplit.get(2).toNodeIndex())
+							.count());
+	}
+
+	@Test
+	void restoresOnlyMissingConnectionWhenPartOfAnExistingSplitWasDeleted() {
+		final var handler = new NeatChromosomeAddNodeMutationHandler(RandomGenerator.getDefault(),
+				new InnovationManager(1));
+		final var ancestralConnection = Connection.of(0, 3, 0.5f, true, 0);
+		final var original = new NeatChromosome(3, 1, -1, 1, List.of(ancestralConnection));
+		final var firstSplit = handler.mutateConnection(AddNode.of(1.0), original, ancestralConnection, 0);
+		final var firstConnection = firstSplit.get(1);
+		final var secondConnection = firstSplit.get(2);
+
+		final var missingFirstConnection = new NeatChromosome(3,
+				1,
+				-1,
+				1,
+				List.of(ancestralConnection, secondConnection));
+		final var restoredFirst = handler
+				.mutateConnection(AddNode.of(1.0), missingFirstConnection, ancestralConnection, 0);
+		assertEquals(List.of(firstConnection), restoredFirst.stream().filter(Connection::isEnabled).toList());
+
+		final var missingSecondConnection = new NeatChromosome(3,
+				1,
+				-1,
+				1,
+				List.of(ancestralConnection, firstConnection));
+		final var restoredSecond = handler
+				.mutateConnection(AddNode.of(1.0), missingSecondConnection, ancestralConnection, 0);
+		assertEquals(List.of(secondConnection), restoredSecond.stream().filter(Connection::isEnabled).toList());
+	}
 }
