@@ -12,6 +12,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.neat.Connection;
+import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 
 public class NeatChromosomeTest {
 
@@ -69,19 +70,17 @@ public class NeatChromosomeTest {
 				assertEquals(10 + numOutput, neatChromosome.getMaxWeightValue(), 0.001);
 
 				assertEquals(numInput, neatChromosome.getNumInputs());
-				final Set<Integer> inputNodeIndices = neatChromosome.getInputNodeIndices();
-				assertEquals(numInput, inputNodeIndices.size());
+				final List<Integer> inputNodeIds = neatChromosome.getInputNodeIds();
+				assertEquals(numInput, inputNodeIds.size());
 				for (int i = 0; i < numInput; i++) {
-					assertTrue(inputNodeIndices.contains(i));
+					assertEquals(i, inputNodeIds.get(i).intValue());
 				}
 
 				assertEquals(numOutput, neatChromosome.getNumOutputs());
-				final Set<Integer> outputNodeIndices = neatChromosome.getOutputNodeIndices();
-				assertEquals(numOutput, outputNodeIndices.size());
+				final List<Integer> outputNodeIds = neatChromosome.getOutputNodeIds();
+				assertEquals(numOutput, outputNodeIds.size());
 				for (int i = 0; i < numOutput; i++) {
-					assertTrue(
-							outputNodeIndices.contains(numInput + i),
-								"Output " + i + " not found in output indices: " + outputNodeIndices);
+					assertEquals(numInput + i, outputNodeIds.get(i).intValue());
 				}
 
 				assertEquals(Set.copyOf(connections), Set.copyOf(neatChromosome.getConnections()));
@@ -131,5 +130,14 @@ public class NeatChromosomeTest {
 				}
 			}
 		}
+	}
+
+	@Test
+	void preservesExplicitNodeDeclarationOrder() {
+		final var nodeLayout = NeatNodeLayout.explicit(List.of(1_000, 10), List.of(42, 7), 2_000, 3_000);
+		final var neatChromosome = new NeatChromosome(nodeLayout, -10, 10, List.of());
+
+		assertEquals(List.of(1_000, 10), neatChromosome.getInputNodeIds());
+		assertEquals(List.of(42, 7), neatChromosome.getOutputNodeIds());
 	}
 }

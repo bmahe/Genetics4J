@@ -78,8 +78,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
-		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());
-		assertEquals(originalNeatChromosome.getOutputNodeIndices(), mutatedChromosome.getOutputNodeIndices());
+		assertEquals(originalNeatChromosome.getInputNodeIds(), mutatedChromosome.getInputNodeIds());
+		assertEquals(originalNeatChromosome.getOutputNodeIds(), mutatedChromosome.getOutputNodeIds());
 		assertEquals(originalNeatChromosome.getMinWeightValue(), mutatedChromosome.getMinWeightValue(), 0.0001);
 		assertEquals(originalNeatChromosome.getMaxWeightValue(), mutatedChromosome.getMaxWeightValue(), 0.0001);
 
@@ -115,8 +115,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
-		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());
-		assertEquals(originalNeatChromosome.getOutputNodeIndices(), mutatedChromosome.getOutputNodeIndices());
+		assertEquals(originalNeatChromosome.getInputNodeIds(), mutatedChromosome.getInputNodeIds());
+		assertEquals(originalNeatChromosome.getOutputNodeIds(), mutatedChromosome.getOutputNodeIds());
 		assertEquals(originalNeatChromosome.getMinWeightValue(), mutatedChromosome.getMinWeightValue(), 0.0001);
 		assertEquals(originalNeatChromosome.getMaxWeightValue(), mutatedChromosome.getMaxWeightValue(), 0.0001);
 
@@ -147,8 +147,8 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 				.mutate(DeleteNode.of(0.2), originalNeatChromosome);
 
 		assertNotNull(mutatedChromosome);
-		assertEquals(originalNeatChromosome.getInputNodeIndices(), mutatedChromosome.getInputNodeIndices());
-		assertEquals(originalNeatChromosome.getOutputNodeIndices(), mutatedChromosome.getOutputNodeIndices());
+		assertEquals(originalNeatChromosome.getInputNodeIds(), mutatedChromosome.getInputNodeIds());
+		assertEquals(originalNeatChromosome.getOutputNodeIds(), mutatedChromosome.getOutputNodeIds());
 		assertEquals(originalNeatChromosome.getMinWeightValue(), mutatedChromosome.getMinWeightValue(), 0.0001);
 		assertEquals(originalNeatChromosome.getMaxWeightValue(), mutatedChromosome.getMaxWeightValue(), 0.0001);
 

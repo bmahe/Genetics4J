@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
 
@@ -274,28 +273,6 @@ public class NeatChromosome implements Chromosome {
 	 */
 	public List<Connection> getConnections() {
 		return connections;
-	}
-
-	/**
-	 * Returns the input IDs as a set, discarding declaration order.
-	 * 
-	 * @return set of input node IDs
-	 * @deprecated use {@link #getInputNodeIds()} to preserve declaration order
-	 */
-	@Deprecated(forRemoval = false)
-	public Set<Integer> getInputNodeIndices() {
-		return Set.copyOf(nodeLayout.inputNodeIds());
-	}
-
-	/**
-	 * Returns the output IDs as a set, discarding declaration order.
-	 * 
-	 * @return set of output node IDs
-	 * @deprecated use {@link #getOutputNodeIds()} to preserve declaration order
-	 */
-	@Deprecated(forRemoval = false)
-	public Set<Integer> getOutputNodeIndices() {
-		return Set.copyOf(nodeLayout.outputNodeIds());
 	}
 
 	@Override
