@@ -30,13 +30,13 @@ public class NeatChromosomeDeleteConnectionTest {
 	public static final Logger logger = LogManager.getLogger(NeatChromosomeDeleteConnectionTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeDeleteConnection(null));
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
@@ -55,7 +55,7 @@ public class NeatChromosomeDeleteConnectionTest {
 	}
 
 	@Test
-	public void mutateConnectionExist() {
+	void mutateConnectionExist() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
@@ -102,7 +102,7 @@ public class NeatChromosomeDeleteConnectionTest {
 	}
 
 	@Test
-	public void mutateEmptyConnection() {
+	void mutateEmptyConnection() {
 
 		final List<Connection> originalConnections = List.of();
 

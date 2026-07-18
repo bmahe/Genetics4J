@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,10 +22,10 @@ import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 import net.bmahe.genetics4j.gp.spec.mutation.ImmutableRule;
 import net.bmahe.genetics4j.gp.spec.mutation.ProgramApplyRules;
 
-public class ProgramRulesApplicatorPolicyHandlerTest {
+class ProgramRulesApplicatorPolicyHandlerTest {
 
 	@Test
-	public void canHandleNoMutationPolicyHandlerResolver() {
+	void canHandleNoMutationPolicyHandlerResolver() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -39,7 +40,7 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandleNoMutationPolicy() {
+	void canHandleNoMutationPolicy() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -53,7 +54,7 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -71,7 +72,7 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -90,6 +91,6 @@ public class ProgramRulesApplicatorPolicyHandlerTest {
 					mockMutationPolicyHandlerResolver,
 					mutationPolicy);
 		assertNotNull(mutator);
-		assertTrue(mutator instanceof ProgramRulesApplicatorMutator);
+		assertInstanceOf(ProgramRulesApplicatorMutator.class, mutator);
 	}
 }

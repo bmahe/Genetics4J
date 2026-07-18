@@ -11,7 +11,7 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContexts;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder;
 import net.bmahe.genetics4j.neat.chromosomes.factory.NeatConnectedChromosomeFactory;
 
-public class NeatEAExecutionContextsTest {
+class NeatEAExecutionContextsTest {
 
 	private <T extends Number & Comparable<T>> void validate(AbstractEAExecutionContext<T> eaExecutionContext) {
 		assertNotNull(eaExecutionContext);
@@ -24,7 +24,7 @@ public class NeatEAExecutionContextsTest {
 	}
 
 	@Test
-	public void standard() {
+	void standard() {
 		final Builder<Integer> standardBuilder = NeatEAExecutionContexts.<Integer>standard();
 		EAExecutionContext<Integer> eaExecutionContext = standardBuilder.build();
 
@@ -32,7 +32,7 @@ public class NeatEAExecutionContextsTest {
 	}
 
 	@Test
-	public void enrichWithNeat() {
+	void enrichWithNeat() {
 		final Builder<Integer> builder = EAExecutionContexts.<Integer>forScalarFitness();
 		final Builder<Integer> neatBuilder = NeatEAExecutionContexts.enrichWithNeat(builder);
 

@@ -32,7 +32,7 @@ public class NodeReplacementMutatorTest {
 	final static public Logger logger = LogManager.getLogger(NodeReplacementMutatorTest.class);
 
 	@Test
-	public void noMutate() {
+	void noMutate() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
@@ -63,7 +63,7 @@ public class NodeReplacementMutatorTest {
 	}
 
 	@Test
-	public void findReplacementCandidates() {
+	void findReplacementCandidates() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
@@ -121,7 +121,7 @@ public class NodeReplacementMutatorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));

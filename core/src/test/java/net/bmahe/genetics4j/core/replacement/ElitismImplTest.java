@@ -39,7 +39,7 @@ public class ElitismImplTest {
 			.build();
 
 	@Test
-	public void ctorNoElitismSpec() {
+	void ctorNoElitismSpec() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -58,7 +58,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void ctorNoOffspringSelector() {
+	void ctorNoOffspringSelector() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -83,7 +83,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void ctorNoSurvivorSelector() {
+	void ctorNoSurvivorSelector() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -108,7 +108,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())
@@ -180,7 +180,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void atLeastSpecified() {
+	void atLeastSpecified() {
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())

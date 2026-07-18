@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.moo.nsga2.impl;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,7 +23,7 @@ import net.bmahe.genetics4j.core.termination.Terminations;
 import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableTournamentNSGA2Selection.Builder;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
-public class TournamentNSGA2SelectionPolicyHandlerTest {
+class TournamentNSGA2SelectionPolicyHandlerTest {
 	private final EAConfiguration<Integer> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Integer>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
@@ -32,12 +33,12 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 			.build();
 
 	@Test
-	public void ctorNullArg() {
+	void ctorNullArg() {
 		assertThrows(NullPointerException.class, () -> new TournamentNSGA2SelectionPolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleNullArg() {
+	void canHandleNullArg() {
 		final Random random = new Random();
 		final TournamentNSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<>(
 				random);
@@ -45,7 +46,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final Random random = new Random();
 		final TournamentNSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<>(
 				random);
@@ -63,7 +64,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoGSD() {
+	void resolveNoGSD() {
 		final Random random = new Random();
 
 		final TournamentNSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<>(
@@ -95,7 +96,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSpec() {
+	void resolveNoSpec() {
 		final Random random = new Random();
 
 		final TournamentNSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<>(
@@ -124,7 +125,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSHR() {
+	void resolveNoSHR() {
 		final Random random = new Random();
 
 		final TournamentNSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<>(
@@ -150,7 +151,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSelectionSpec() {
+	void resolveNoSelectionSpec() {
 		final Random random = new Random();
 
 		final var selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<Integer>(random);
@@ -175,7 +176,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveWrongSelectionSpec() {
+	void resolveWrongSelectionSpec() {
 		final Random random = new Random();
 
 		final var selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<Integer>(random);
@@ -197,7 +198,7 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolve() {
+	void resolve() {
 		final Random random = new Random();
 
 		final var selectionPolicyHandler = new TournamentNSGA2SelectionPolicyHandler<Integer>(random);
@@ -224,6 +225,6 @@ public class TournamentNSGA2SelectionPolicyHandlerTest {
 					nsga2Selection);
 
 		assertNotNull(selector);
-		assertTrue(selector instanceof TournamentNSGA2Selector<?>);
+		assertInstanceOf(TournamentNSGA2Selector.class, selector);
 	}
 }

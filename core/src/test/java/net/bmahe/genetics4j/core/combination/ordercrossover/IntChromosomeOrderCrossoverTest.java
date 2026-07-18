@@ -15,15 +15,15 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class IntChromosomeOrderCrossoverTest {
+class IntChromosomeOrderCrossoverTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new IntChromosomeOrderCrossover<Integer>(null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int rangeStart = 1;
@@ -52,7 +52,7 @@ public class IntChromosomeOrderCrossoverTest {
 	}
 
 	@Test
-	public void combineBoundsWrappingTest() {
+	void combineBoundsWrappingTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		// Select a large range from chromosome1, leaving few positions to fill This forces multiple iterations through

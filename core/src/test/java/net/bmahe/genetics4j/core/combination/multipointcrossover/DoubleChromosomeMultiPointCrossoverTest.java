@@ -17,17 +17,17 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 import net.bmahe.genetics4j.core.spec.combination.ImmutableMultiPointCrossover;
 
-public class DoubleChromosomeMultiPointCrossoverTest {
+class DoubleChromosomeMultiPointCrossoverTest {
 
 	private final static double EPSILON = 0.0001d;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeMultiPointCrossover<Integer>(null, null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));

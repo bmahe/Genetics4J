@@ -17,7 +17,7 @@ public class FitnessSharingTest {
 	final static public double EPSION = 0.001;
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final FitnessSharing<Double> fitnessSharing = FitnessSharing.ofStandard((g1, g2) -> {
 			final IntChromosome c1 = g1.getChromosome(0, IntChromosome.class);

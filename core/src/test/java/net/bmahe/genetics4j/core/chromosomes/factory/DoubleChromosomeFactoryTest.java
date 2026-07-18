@@ -1,7 +1,9 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -14,34 +16,34 @@ import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableDoubleChromosomeSpec;
 
-public class DoubleChromosomeFactoryTest {
+class DoubleChromosomeFactoryTest {
 
 	private final static double EPSILON = 0.0001d;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeFactory(null));
 	}
 
 	@Test
-	public void canHandleMissingParameter() {
+	void canHandleMissingParameter() {
 		final var doubleChromosomeFactory = new DoubleChromosomeFactory(new Random());
 		assertThrows(NullPointerException.class, () -> doubleChromosomeFactory.canHandle(null));
 	}
 
 	@Test
-	public void canHandleTest() {
+	void canHandleTest() {
 		final Random random = new Random();
 
 		final var doubleChromosomeFactory = new DoubleChromosomeFactory(random);
 
-		assertEquals(true, doubleChromosomeFactory.canHandle(ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
-		assertEquals(true, doubleChromosomeFactory.canHandle(ImmutableDoubleChromosomeSpec.of(100, 0, 5)));
-		assertEquals(false, doubleChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
+		assertTrue(doubleChromosomeFactory.canHandle(ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
+		assertTrue(doubleChromosomeFactory.canHandle(ImmutableDoubleChromosomeSpec.of(100, 0, 5)));
+		assertFalse(doubleChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
 	}
 
 	@Test
-	public void generateTest() {
+	void generateTest() {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		final double[] expectedValues = new double[] { 0.0d, 1.0d, 2.0d, 3.0d, 9.0d };
 		when(random.nextDouble())

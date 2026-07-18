@@ -34,7 +34,7 @@ import net.bmahe.genetics4j.core.spec.selection.RouletteWheel;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class MultiTournamentsSelectionPolicyHandlerTest {
+class MultiTournamentsSelectionPolicyHandlerTest {
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
@@ -45,12 +45,12 @@ public class MultiTournamentsSelectionPolicyHandlerTest {
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new MultiTournamentsSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final MultiTournamentsSelectionPolicyHandler<Double> selectionPolicyHandler = new MultiTournamentsSelectionPolicyHandler<>(
 				new Random());
 
@@ -58,7 +58,7 @@ public class MultiTournamentsSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final MultiTournamentsSelectionPolicyHandler<Double> selectionPolicyHandler = new MultiTournamentsSelectionPolicyHandler<>(
 				new Random());
 
@@ -69,7 +69,7 @@ public class MultiTournamentsSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaxThenMin() {
+	void selectMaxThenMin() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 

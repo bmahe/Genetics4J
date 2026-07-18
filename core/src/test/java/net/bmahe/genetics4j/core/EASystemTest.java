@@ -25,11 +25,11 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class EASystemTest {
+class EASystemTest {
 
 	@Test
 	@DisplayName("evolve() method should complete successfully with BitChromosome")
-	void testEvolveWithBitChromosome() {
+	void evolveWithBitChromosome() {
 
 		final int maxGeneration = 3;
 		final int populationSize = 20;
@@ -69,7 +69,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("evolve() method should complete immediately with termination")
-	void testEvolveWithImmediateTermination() {
+	void evolveWithImmediateTermination() {
 		// Configuration that terminates immediately
 		final EAConfiguration<Double> config = new EAConfiguration.Builder<Double>()
 				.chromosomeSpecs(BitChromosomeSpec.of(5))
@@ -96,7 +96,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("evaluateOnce() method should evaluate genotypes correctly")
-	void testEvaluateOnce() {
+	void evaluateOnce() {
 
 		// Create simple configuration
 		final EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>()
@@ -146,7 +146,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("evaluateOnce() method should work with different generation values")
-	void testEvaluateOnceWithDifferentGenerations() {
+	void evaluateOnceWithDifferentGenerations() {
 		EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>().chromosomeSpecs(BitChromosomeSpec.of(3))
 				.parentSelectionPolicy(Tournament.of(2))
 				.combinationPolicy(SinglePointCrossover.build())
@@ -181,7 +181,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("getters should return correct values")
-	void testGetterMethods() {
+	void getterMethods() {
 		EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>().chromosomeSpecs(BitChromosomeSpec.of(6))
 				.parentSelectionPolicy(Tournament.of(2))
 				.combinationPolicy(SinglePointCrossover.build())
@@ -203,7 +203,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("evolve() should work with IntChromosome")
-	void testEvolveWithIntChromosome() {
+	void evolveWithIntChromosome() {
 		// Test with integer chromosome for sum maximization
 		EAConfiguration<Double> config = new EAConfiguration.Builder<Double>()
 				.chromosomeSpecs(IntChromosomeSpec.of(3, 0, 10))
@@ -238,7 +238,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("System construction should work consistently")
-	void testSystemConstruction() {
+	void systemConstruction() {
 		EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>().chromosomeSpecs(BitChromosomeSpec.of(4))
 				.parentSelectionPolicy(Tournament.of(2))
 				.combinationPolicy(SinglePointCrossover.build())
@@ -269,7 +269,7 @@ public class EASystemTest {
 
 	@Test
 	@DisplayName("evolve() should work with post-evaluation processor")
-	void testEvolveWithPostEvaluationProcessor() {
+	void evolveWithPostEvaluationProcessor() {
 		// Create a post-evaluation processor that doubles fitness values
 		final PostEvaluationProcessor<Integer> postProcessor = (generation, population) -> {
 			List<Genotype> genotypes = population.getAllGenotypes();

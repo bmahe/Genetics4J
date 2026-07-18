@@ -23,10 +23,10 @@ import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.neat.SpeciesIdGenerator;
 import net.bmahe.genetics4j.neat.spec.selection.NeatSelection;
 
-public class NeatSelectionPolicyHandlerTest {
+class NeatSelectionPolicyHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final SpeciesIdGenerator speciesIdGenerator = new SpeciesIdGenerator();
 
@@ -36,7 +36,7 @@ public class NeatSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final SpeciesIdGenerator speciesIdGenerator = new SpeciesIdGenerator();
 
@@ -50,7 +50,7 @@ public class NeatSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolve() {
+	void resolve() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final SpeciesIdGenerator speciesIdGenerator = new SpeciesIdGenerator();

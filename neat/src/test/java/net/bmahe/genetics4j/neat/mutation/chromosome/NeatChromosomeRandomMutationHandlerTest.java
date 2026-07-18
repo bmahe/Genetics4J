@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
-public class NeatChromosomeRandomMutationHandlerTest {
+class NeatChromosomeRandomMutationHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeRandomMutationHandler(null));
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextFloat(anyFloat())).thenReturn(0.0f).thenReturn(20.0f);

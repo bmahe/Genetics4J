@@ -26,10 +26,10 @@ import net.bmahe.genetics4j.gp.program.ImmutableProgram.Builder;
 import net.bmahe.genetics4j.gp.program.Program;
 import net.bmahe.genetics4j.gp.program.ProgramHelper;
 
-public class ProgramRandomPruneMutatorTest {
+class ProgramRandomPruneMutatorTest {
 
 	@Test
-	public void noMutate() {
+	void noMutate() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
@@ -60,7 +60,7 @@ public class ProgramRandomPruneMutatorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));

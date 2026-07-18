@@ -13,17 +13,17 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 
-public class DoubleChromosomeSinglePointCrossoverTest {
+class DoubleChromosomeSinglePointCrossoverTest {
 
 	private final static double EPSILON = 0.0001d;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeSinglePointCrossover<Integer>(null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;

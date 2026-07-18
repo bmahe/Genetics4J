@@ -25,7 +25,7 @@ import net.bmahe.genetics4j.moo.FitnessVector;
 import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableTournamentNSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
-public class TournamentNSGA2SelectorTest {
+class TournamentNSGA2SelectorTest {
 	private final TournamentNSGA2Selection<FitnessVector<Integer>> SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC = ImmutableTournamentNSGA2Selection
 			.<FitnessVector<Integer>>of(
 					2,
@@ -42,24 +42,24 @@ public class TournamentNSGA2SelectorTest {
 			.build();
 
 	@Test
-	public void ctorAllNull() {
+	void ctorAllNull() {
 		assertThrows(NullPointerException.class, () -> new TournamentNSGA2Selector<>(null, null));
 	}
 
 	@Test
-	public void ctorNullRandom() {
+	void ctorNullRandom() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new TournamentNSGA2Selector<>(null, SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC));
 	}
 
 	@Test
-	public void ctorNullSelectionSpec() {
+	void ctorNullSelectionSpec() {
 		assertThrows(NullPointerException.class, () -> new TournamentNSGA2Selector<>(new Random(), null));
 	}
 
 	@Test
-	public void selectNullEaConfiguration() {
+	void selectNullEaConfiguration() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -70,7 +70,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullPopulation() {
+	void selectNullPopulation() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -81,7 +81,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullFitness() {
+	void selectNullFitness() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -92,7 +92,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNothing() {
+	void selectNothing() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -104,7 +104,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectPopulationFitnessDontMatch() {
+	void selectPopulationFitnessDontMatch() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -115,7 +115,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = mock(Random.class, withSettings().withoutAnnotations());
 		when(random.nextInt(anyInt())).thenReturn(0, 1, 0, 1, 0, 1, 0, 1, 0);
 

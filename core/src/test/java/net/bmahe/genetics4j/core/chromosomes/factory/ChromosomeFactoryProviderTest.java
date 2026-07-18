@@ -1,8 +1,9 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Random;
 
@@ -14,10 +15,10 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
 
-public class ChromosomeFactoryProviderTest {
+class ChromosomeFactoryProviderTest {
 
 	@Test
-	public void nullChromosomeSpec() {
+	void nullChromosomeSpec() {
 
 		final Random random = new Random();
 
@@ -29,7 +30,7 @@ public class ChromosomeFactoryProviderTest {
 	}
 
 	@Test
-	public void unknownChromosomeSpec() {
+	void unknownChromosomeSpec() {
 
 		final Random random = new Random();
 
@@ -44,7 +45,7 @@ public class ChromosomeFactoryProviderTest {
 	}
 
 	@Test
-	public void bitChromosomeSpec() {
+	void bitChromosomeSpec() {
 
 		final Random random = new Random();
 
@@ -55,11 +56,11 @@ public class ChromosomeFactoryProviderTest {
 		final ChromosomeFactory<? extends Chromosome> chromosomeFactory = chromosomeFactoryProvider
 				.provideChromosomeFactory(ImmutableBitChromosomeSpec.of(10));
 
-		assertTrue(chromosomeFactory instanceof BitChromosomeFactory);
+		assertInstanceOf(BitChromosomeFactory.class, chromosomeFactory);
 	}
 
 	@Test
-	public void intChromosomeSpec() {
+	void intChromosomeSpec() {
 
 		final Random random = new Random();
 
@@ -70,11 +71,11 @@ public class ChromosomeFactoryProviderTest {
 		final ChromosomeFactory<? extends Chromosome> chromosomeFactory = chromosomeFactoryProvider
 				.provideChromosomeFactory(ImmutableIntChromosomeSpec.of(10, 10, 10));
 
-		assertTrue(chromosomeFactory instanceof IntChromosomeFactory);
+		assertInstanceOf(IntChromosomeFactory.class, chromosomeFactory);
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final Random random = new Random();
 
@@ -82,7 +83,7 @@ public class ChromosomeFactoryProviderTest {
 		builder.randomGenerator(random);
 		final ChromosomeFactoryProvider chromosomeFactoryProvider = builder.build();
 
-		assertTrue(random == chromosomeFactoryProvider.randomGenerator());
+		assertSame(random, chromosomeFactoryProvider.randomGenerator());
 		assertNotNull(chromosomeFactoryProvider.chromosomeFactories());
 	}
 }

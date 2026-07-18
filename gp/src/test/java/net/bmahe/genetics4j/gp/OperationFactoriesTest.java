@@ -11,25 +11,25 @@ import java.util.function.Supplier;
 
 import org.junit.jupiter.api.Test;
 
-public class OperationFactoriesTest {
+class OperationFactoriesTest {
 
 	@Test
-	public void ofOperationSupplierNullAccept() {
+	void ofOperationSupplierNullAccept() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, (inputSpec) -> null));
 	}
 
 	@Test
-	public void ofOperationSupplierNullReturned() {
+	void ofOperationSupplierNullReturned() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, (inputSpec) -> null));
 	}
 
 	@Test
-	public void ofOperationSupplierNullFunction() {
+	void ofOperationSupplierNullFunction() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, Double.class, null));
 	}
 
 	@Test
-	public void ofOperationSupplier() {
+	void ofOperationSupplier() {
 
 		final Operation<String> operation = ImmutableOperation.of(
 				"operation",
@@ -50,22 +50,22 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofFunctionNullAccept() {
+	void ofFunctionNullAccept() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, (inputSpec) -> null));
 	}
 
 	@Test
-	public void ofFunctionNullReturned() {
+	void ofFunctionNullReturned() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, (inputSpec) -> null));
 	}
 
 	@Test
-	public void ofFunctionNullFunction() {
+	void ofFunctionNullFunction() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, Double.class, null));
 	}
 
 	@Test
-	public void ofFunction() {
+	void ofFunction() {
 
 		final Operation<String> operation = ImmutableOperation.of(
 				"operation",
@@ -86,7 +86,7 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBiFunctionNullName() {
+	void ofBiFunctionNullName() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories
@@ -94,7 +94,7 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBiFunctionEmptyName() {
+	void ofBiFunctionEmptyName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories
@@ -102,7 +102,7 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBiFunctionBlankName() {
+	void ofBiFunctionBlankName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories
@@ -110,14 +110,14 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBiFunctionNullAccept() {
+	void ofBiFunctionNullAccept() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.of("test", null, Double.class, (Object[] input, Object[] parameters) -> null));
 	}
 
 	@Test
-	public void ofBiFunctionNullReturned() {
+	void ofBiFunctionNullReturned() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories
@@ -125,12 +125,12 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBiFunctionNullFunction() {
+	void ofBiFunctionNullFunction() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.of("test", new Class[] {}, Double.class, null));
 	}
 
 	@Test
-	public void ofBiFunction() {
+	void ofBiFunction() {
 
 		final BiFunction<Object[], Object[], Object> compute = (Object[] str, Object[] obj) -> str[0].toString();
 
@@ -144,32 +144,32 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofTerminalNullName() {
+	void ofTerminalNullName() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.ofTerminal(null, Double.class, () -> null));
 	}
 
 	@Test
-	public void ofTerminalEmptyName() {
+	void ofTerminalEmptyName() {
 		assertThrows(IllegalArgumentException.class, () -> OperationFactories.ofTerminal("", Double.class, () -> null));
 	}
 
 	@Test
-	public void ofTerminalBlankName() {
+	void ofTerminalBlankName() {
 		assertThrows(IllegalArgumentException.class, () -> OperationFactories.ofTerminal("  ", Double.class, () -> null));
 	}
 
 	@Test
-	public void ofTerminalNullReturned() {
+	void ofTerminalNullReturned() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.ofTerminal("test", null, () -> null));
 	}
 
 	@Test
-	public void ofTerminalNullFunction() {
+	void ofTerminalNullFunction() {
 		assertThrows(NullPointerException.class, () -> OperationFactories.ofTerminal("test", Double.class, null));
 	}
 
 	@Test
-	public void ofTerminal() {
+	void ofTerminal() {
 
 		final String value = "This is a test";
 		final Supplier<String> compute = () -> value;
@@ -187,49 +187,49 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofUnaryNullName() {
+	void ofUnaryNullName() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofUnary(null, Double.class, Double.class, (p) -> null));
 	}
 
 	@Test
-	public void ofUnaryEmptyName() {
+	void ofUnaryEmptyName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories.ofUnary("", Double.class, Double.class, (p) -> null));
 	}
 
 	@Test
-	public void ofUnaryBlankName() {
+	void ofUnaryBlankName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories.ofUnary("  ", Double.class, Double.class, (p) -> null));
 	}
 
 	@Test
-	public void ofUnaryNullAccepted() {
+	void ofUnaryNullAccepted() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofUnary("test", null, Double.class, (p) -> null));
 	}
 
 	@Test
-	public void ofUnaryNullReturned() {
+	void ofUnaryNullReturned() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofUnary("test", Double.class, null, (p) -> null));
 	}
 
 	@Test
-	public void ofUnaryNullFunction() {
+	void ofUnaryNullFunction() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofUnary("test", Double.class, Double.class, null));
 	}
 
 	@Test
-	public void ofUnary() {
+	void ofUnary() {
 
 		final String value = "This is a test";
 		final Function<String, Integer> compute = (p) -> p.length();
@@ -249,56 +249,56 @@ public class OperationFactoriesTest {
 	}
 
 	@Test
-	public void ofBinaryNullName() {
+	void ofBinaryNullName() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofBinary(null, Double.class, Double.class, Double.class, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryEmptyName() {
+	void ofBinaryEmptyName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories.ofBinary("", Double.class, Double.class, Double.class, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryBlankName() {
+	void ofBinaryBlankName() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> OperationFactories.ofBinary("   ", Double.class, Double.class, Double.class, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryNullAccepted1() {
+	void ofBinaryNullAccepted1() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofBinary("test", null, Double.class, Double.class, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryNullAccepted2() {
+	void ofBinaryNullAccepted2() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofBinary("test", Double.class, null, Double.class, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryNullReturned() {
+	void ofBinaryNullReturned() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofBinary("test", Double.class, Double.class, null, (p, v) -> null));
 	}
 
 	@Test
-	public void ofBinaryNullFunction() {
+	void ofBinaryNullFunction() {
 		assertThrows(
 				NullPointerException.class,
 					() -> OperationFactories.ofBinary("test", Double.class, Double.class, Double.class, null));
 	}
 
 	@Test
-	public void ofBinary() {
+	void ofBinary() {
 
 		final String str = "2";
 		final int intValue = 3;

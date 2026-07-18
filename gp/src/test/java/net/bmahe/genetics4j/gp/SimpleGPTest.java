@@ -23,7 +23,7 @@ public class SimpleGPTest {
 	final static public Logger logger = LogManager.getLogger(SimpleGPTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final ProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);

@@ -10,34 +10,34 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-public class FitnessVectorTest {
+class FitnessVectorTest {
 
 	@Test
-	public void ctorNoArg() {
+	void ctorNoArg() {
 		assertThrows(NullPointerException.class, () -> new FitnessVector<Double>(null, null));
 	}
 
 	@Test
-	public void ctorNoComparatorArg() {
+	void ctorNoComparatorArg() {
 		assertThrows(NullPointerException.class, () -> new FitnessVector<Double>(List.of(2.0d), null));
 	}
 
 	@Test
-	public void ctorEmptyComparatorArg() {
+	void ctorEmptyComparatorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> new FitnessVector<Double>(List.of(2.0d), Collections.emptyList()));
 	}
 
 	@Test
-	public void ctorEmptyVectorArg() {
+	void ctorEmptyVectorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> new FitnessVector<Double>(Collections.emptyList(), List.of(Comparator.<Double>naturalOrder())));
 	}
 
 	@Test
-	public void ctorNotSameSizeComparatorArg() {
+	void ctorNotSameSizeComparatorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> new FitnessVector<Double>(List.of(2.0d),
@@ -45,31 +45,31 @@ public class FitnessVectorTest {
 	}
 
 	@Test
-	public void ctorNoArgArr() {
+	void ctorNoArgArr() {
 		assertThrows(NullPointerException.class, () -> new FitnessVector<Double>((Double) null));
 	}
 
 	@Test
-	public void ctorEmptyArg() {
+	void ctorEmptyArg() {
 		assertThrows(IllegalArgumentException.class, () -> new FitnessVector<Double>(Collections.emptyList()));
 	}
 
 	@Test
-	public void negativeGetIndex() {
+	void negativeGetIndex() {
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(1, 2, 3, 4);
 
 		assertThrows(IllegalArgumentException.class, () -> fv1.get(-10));
 	}
 
 	@Test
-	public void outOfBoundGetIndex() {
+	void outOfBoundGetIndex() {
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(1, 2, 3, 4);
 
 		assertThrows(IllegalArgumentException.class, () -> fv1.get(10));
 	}
 
 	@Test
-	public void negativeComparatorGetIndex() {
+	void negativeComparatorGetIndex() {
 		final Comparator<Integer> naturalOrder = Comparator.naturalOrder();
 
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(List.of(1, 2, 3, 4),
@@ -79,7 +79,7 @@ public class FitnessVectorTest {
 	}
 
 	@Test
-	public void outOfBoundComparatorGetIndex() {
+	void outOfBoundComparatorGetIndex() {
 		final Comparator<Integer> naturalOrder = Comparator.naturalOrder();
 
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(List.of(1, 2, 3, 4),
@@ -89,7 +89,7 @@ public class FitnessVectorTest {
 	}
 
 	@Test
-	public void comparatorGetIndex() {
+	void comparatorGetIndex() {
 		final Comparator<Integer> naturalOrder = Comparator.naturalOrder();
 
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(List.of(1, 2, 3, 4),
@@ -102,7 +102,7 @@ public class FitnessVectorTest {
 	}
 
 	@Test
-	public void simpleChecks() {
+	void simpleChecks() {
 		final FitnessVector<Integer> fv1 = new FitnessVector<>(1, 2, 3, 4);
 		assertEquals(4, fv1.dimensions());
 
@@ -114,13 +114,13 @@ public class FitnessVectorTest {
 		final FitnessVector<Integer> fv2 = new FitnessVector<>(1, 2, 3, 4);
 		assertEquals(0, fv1.compareTo(fv2));
 		assertEquals(fv1, fv2);
-		assertNotEquals(fv1, null);
+		assertNotEquals(null, fv1);
 		assertNotEquals(fv1, new FitnessVector<>(1, 2, 3, 4, 5));
 		assertNotEquals(fv1, new FitnessVector<>(1, 2, 3, 5));
 	}
 
 	@Test
-	public void dominanceChecks() {
+	void dominanceChecks() {
 		assertEquals(1, new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(0, 2)));
 		assertEquals(0, new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(1, 2)));
 		assertEquals(0, new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(0, 3)));
@@ -139,7 +139,7 @@ public class FitnessVectorTest {
 	}
 
 	@Test
-	public void dominanceCheckDifferentDimensions() {
+	void dominanceCheckDifferentDimensions() {
 		assertThrows(
 				IllegalArgumentException.class,
 					() -> new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(0, 2, 3)));

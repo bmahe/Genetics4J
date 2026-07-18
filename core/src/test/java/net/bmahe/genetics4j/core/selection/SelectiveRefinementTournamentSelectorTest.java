@@ -29,7 +29,7 @@ import net.bmahe.genetics4j.core.spec.selection.SelectiveRefinementTournament;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class SelectiveRefinementTournamentSelectorTest {
+class SelectiveRefinementTournamentSelectorTest {
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
@@ -40,7 +40,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 			.build();
 
 	@Test
-	public void constructorRequiresSelectiveRefinementTournament() {
+	void constructorRequiresSelectiveRefinementTournament() {
 		final RandomGenerator randomGenerator = new Random();
 		assertThrows(
 				NullPointerException.class,
@@ -48,7 +48,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void constructorRequiresRandomGenerator() {
+	void constructorRequiresRandomGenerator() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -60,7 +60,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void randomIndividualRequiresPopulation() {
+	void randomIndividualRequiresPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -75,7 +75,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void randomIndividualRequiresFitnessScore() {
+	void randomIndividualRequiresFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -90,7 +90,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void randomIndividualRequiresNonEmptyFitnessScore() {
+	void randomIndividualRequiresNonEmptyFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -106,7 +106,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void randomIndividualRequiresMatchingSizes() {
+	void randomIndividualRequiresMatchingSizes() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -122,7 +122,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void randomIndividualReturnsValidIndividual() {
+	void randomIndividualReturnsValidIndividual() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextInt(3)).thenReturn(1);
 
@@ -145,7 +145,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForFitnessRequiresNonNullPopulation() {
+	void selectForFitnessRequiresNonNullPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -164,7 +164,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForFitnessRequiresNonNullFitnessScore() {
+	void selectForFitnessRequiresNonNullFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -183,7 +183,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForFitnessRequiresNonEmptyFitnessScore() {
+	void selectForFitnessRequiresNonEmptyFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -207,7 +207,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForFitnessSelectsBestFromTournament() {
+	void selectForFitnessSelectsBestFromTournament() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextInt(anyInt())).thenReturn(1, 3); // Select indices 1 and 3 for tournament
 
@@ -233,7 +233,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementRequiresRefinementComparator() {
+	void selectForRefinementRequiresRefinementComparator() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -249,7 +249,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementRequiresCandidateA() {
+	void selectForRefinementRequiresCandidateA() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -267,7 +267,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementRequiresCandidateB() {
+	void selectForRefinementRequiresCandidateB() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -285,7 +285,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementSelectsCandidateAWhenBetter() {
+	void selectForRefinementSelectsCandidateAWhenBetter() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -304,7 +304,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementSelectsCandidateBWhenBetter() {
+	void selectForRefinementSelectsCandidateBWhenBetter() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -323,7 +323,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementRandomlySelectsWhenEqual() {
+	void selectForRefinementRandomlySelectsWhenEqual() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextFloat()).thenReturn(0.3f); // Less than 0.5, should select candidateA
 
@@ -345,7 +345,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectForRefinementRandomlySelectsWhenEqualHighValue() {
+	void selectForRefinementRandomlySelectsWhenEqualHighValue() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextFloat()).thenReturn(0.7f); // Greater than 0.5, should select candidateB
 
@@ -367,7 +367,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresNonNullEAConfiguration() {
+	void selectRequiresNonNullEAConfiguration() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -383,7 +383,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresNonNullPopulation() {
+	void selectRequiresNonNullPopulation() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -400,7 +400,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresNonNullFitnessScore() {
+	void selectRequiresNonNullFitnessScore() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -417,7 +417,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresNonNegativeGeneration() {
+	void selectRequiresNonNegativeGeneration() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -435,7 +435,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresPositiveNumIndividuals() {
+	void selectRequiresPositiveNumIndividuals() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -453,7 +453,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectRequiresMatchingPopulationAndFitnessSize() {
+	void selectRequiresMatchingPopulationAndFitnessSize() {
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
 				.refinementComparator(Comparator.comparing(Individual::fitness))
@@ -471,7 +471,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectWithRefinementApplied() {
+	void selectWithRefinementApplied() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections) Tournament
 		// 1: indices 1(20.0), 3(40.0) -> max is 40.0 Tournament 2: indices 2(30.0), 0(10.0) -> max is 30.0 Refinement
@@ -509,7 +509,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectWithoutRefinement() {
+	void selectWithoutRefinement() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		// Each tournament needs 2 random indices, we need 6 tournaments total (2 per selection, 3 selections) Tournament
 		// 1: indices 1(20.0), 3(40.0) -> max is 40.0 (fitness selection) Tournament 2: indices 2(30.0), 0(10.0) -> max is
@@ -548,7 +548,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 	}
 
 	@Test
-	public void selectWithMinimization() {
+	void selectWithMinimization() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		// Each tournament needs 2 random indices, we need 4 tournaments total (2 per selection, 2 selections) With
 		// MINIMIZE: fitness comparator is reversed, so lower fitness values win Tournament 1: indices 1(20.0), 3(40.0) ->

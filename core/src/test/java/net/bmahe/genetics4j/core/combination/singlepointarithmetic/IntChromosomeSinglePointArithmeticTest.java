@@ -13,15 +13,15 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class IntChromosomeSinglePointArithmeticTest {
+class IntChromosomeSinglePointArithmeticTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new IntChromosomeSinglePointArithmetic<Integer>(null, 0.5d));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;

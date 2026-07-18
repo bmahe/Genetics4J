@@ -28,7 +28,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	public static final Logger logger = LogManager.getLogger(AbstractNeatChromosomeConnectionMutationHandlerTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
 
 		assertThrows(NullPointerException.class, () -> {
@@ -56,7 +56,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
 
@@ -81,7 +81,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	}
 
 	@Test
-	public void mutate() {
+	void mutate() {
 
 		final List<Connection> connections = List.of(
 				Connection.of(0, 1, 0.2f, true, 0),

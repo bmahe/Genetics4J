@@ -16,7 +16,7 @@ public class ParetoUtilsTest {
 	final static public Logger logger = LogManager.getLogger(ParetoUtilsTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Comparator<FitnessVector<Integer>> dominance = Comparator.naturalOrder();
 
 		final FitnessVector<Integer> fv1 = new FitnessVector<Integer>(2, 4);
@@ -39,7 +39,7 @@ public class ParetoUtilsTest {
 	}
 
 	@Test
-	public void simple2() {
+	void simple2() {
 		final Comparator<FitnessVector<Float>> dominance = Comparator.naturalOrder();
 
 		final var fv1 = new FitnessVector<Float>(4f, 5.0201883f, 0.51985145f);

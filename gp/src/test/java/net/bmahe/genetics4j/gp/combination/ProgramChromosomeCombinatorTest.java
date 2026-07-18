@@ -21,15 +21,15 @@ import net.bmahe.genetics4j.gp.Operation;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class ProgramChromosomeCombinatorTest {
+class ProgramChromosomeCombinatorTest {
 
 	@Test
-	public void noRandomParameter() {
+	void noRandomParameter() {
 		assertThrows(NullPointerException.class, () -> new ProgramChromosomeCombinator<Integer>(null));
 	}
 
 	@Test
-	public void returnedTypeToNode() {
+	void returnedTypeToNode() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
@@ -57,7 +57,7 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void copyAndReplace() {
+	void copyAndReplace() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
@@ -90,7 +90,7 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void simpleCombine() {
+	void simpleCombine() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
@@ -129,7 +129,7 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void combineNoCommonTypes() {
+	void combineNoCommonTypes() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 

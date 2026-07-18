@@ -2,40 +2,40 @@ package net.bmahe.genetics4j.core.chromosomes;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-public class IntChromosomeTest {
+class IntChromosomeTest {
 
 	@Test
-	public void noValues() {
+	void noValues() {
 		assertThrows(NullPointerException.class, () -> new IntChromosome(10, 0, 10, null));
 	}
 
 	@Test
-	public void zeroSize() {
+	void zeroSize() {
 		assertThrows(IllegalArgumentException.class, () -> new IntChromosome(0, 0, 10, new int[2]));
 	}
 
 	@Test
-	public void negativeSize() {
+	void negativeSize() {
 		assertThrows(IllegalArgumentException.class, () -> new IntChromosome(-10, 0, 10, new int[2]));
 	}
 
 	@Test
-	public void minGreaterThanMax() {
+	void minGreaterThanMax() {
 		assertThrows(IllegalArgumentException.class, () -> new IntChromosome(10, 100, 10, new int[10]));
 	}
 
 	@Test
-	public void sizeAndValueLengthDontMatch() {
+	void sizeAndValueLengthDontMatch() {
 		assertThrows(IllegalArgumentException.class, () -> new IntChromosome(10, 100, 1000, new int[11]));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final int[] values = { 10, 2, 4, 3, 500, 21 };
 		final int minValue = 1;
@@ -45,8 +45,8 @@ public class IntChromosomeTest {
 		final IntChromosome intChromosome2 = new IntChromosome(values.length, minValue, maxValue, values);
 
 		assertEquals(intChromosome1, intChromosome2);
-		assertTrue(intChromosome1 != intChromosome2);
-		assertTrue(intChromosome1.getValues() != intChromosome2.getValues());
+		assertNotSame(intChromosome1, intChromosome2);
+		assertNotSame(intChromosome1.getValues(), intChromosome2.getValues());
 		assertArrayEquals(values, intChromosome1.getValues());
 		assertArrayEquals(values, intChromosome2.getValues());
 		assertEquals(values.length, intChromosome1.getNumAlleles());
@@ -62,7 +62,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testSum() {
+	void sum() {
 		final int[] values = { 1, 2, 3, 4, 5 };
 		final IntChromosome chromosome = new IntChromosome(values.length, 0, 10, values);
 
@@ -70,7 +70,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testSumWithNegativeValues() {
+	void sumWithNegativeValues() {
 		final int[] values = { -5, -2, 3, 4, 0 };
 		final IntChromosome chromosome = new IntChromosome(values.length, -10, 10, values);
 
@@ -78,7 +78,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testSumWithAllZeros() {
+	void sumWithAllZeros() {
 		final int[] values = { 0, 0, 0, 0 };
 		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
 
@@ -86,7 +86,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testSumSingleElement() {
+	void sumSingleElement() {
 		final int[] values = { 42 };
 		final IntChromosome chromosome = new IntChromosome(values.length, 0, 100, values);
 
@@ -94,7 +94,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testCountNonZeros() {
+	void countNonZeros() {
 		final int[] values = { 1, 0, 3, 0, 5 };
 		final IntChromosome chromosome = new IntChromosome(values.length, 0, 10, values);
 
@@ -102,7 +102,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testCountNonZerosWithAllZeros() {
+	void countNonZerosWithAllZeros() {
 		final int[] values = { 0, 0, 0, 0 };
 		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
 
@@ -110,7 +110,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testCountNonZerosWithNoZeros() {
+	void countNonZerosWithNoZeros() {
 		final int[] values = { 1, 2, 3, 4, 5 };
 		final IntChromosome chromosome = new IntChromosome(values.length, 1, 10, values);
 
@@ -118,7 +118,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testCountNonZerosWithNegativeValues() {
+	void countNonZerosWithNegativeValues() {
 		final int[] values = { -1, 0, -3, 4, 0 };
 		final IntChromosome chromosome = new IntChromosome(values.length, -10, 10, values);
 
@@ -126,7 +126,7 @@ public class IntChromosomeTest {
 	}
 
 	@Test
-	public void testCountNonZerosSingleElement() {
+	void countNonZerosSingleElement() {
 		final int[] values = { 0 };
 		final IntChromosome chromosome = new IntChromosome(values.length, -5, 5, values);
 

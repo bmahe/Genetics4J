@@ -30,7 +30,7 @@ import net.bmahe.genetics4j.core.spec.selection.RouletteWheel;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class RouletteWheelSelectionPolicyHandlerTest {
+class RouletteWheelSelectionPolicyHandlerTest {
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
@@ -40,12 +40,12 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new RouletteWheelSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				new Random());
 
@@ -53,7 +53,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				new Random());
 
@@ -63,7 +63,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximizing() {
+	void selectMaximizing() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);
@@ -106,7 +106,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMinimizing() {
+	void selectMinimizing() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);

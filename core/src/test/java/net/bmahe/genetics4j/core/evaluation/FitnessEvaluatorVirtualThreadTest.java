@@ -18,7 +18,7 @@ import net.bmahe.genetics4j.core.termination.Terminations;
 class FitnessEvaluatorVirtualThreadTest {
 
 	@Test
-	void testVirtualThreadFactory() {
+	void virtualThreadFactory() {
 		// Test the factory method using the same pattern as EASystemTest
 
 		final EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>()

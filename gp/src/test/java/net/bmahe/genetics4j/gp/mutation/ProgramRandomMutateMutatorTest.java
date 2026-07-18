@@ -27,10 +27,10 @@ import net.bmahe.genetics4j.gp.program.Program;
 import net.bmahe.genetics4j.gp.program.ProgramHelper;
 import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 
-public class ProgramRandomMutateMutatorTest {
+class ProgramRandomMutateMutatorTest {
 
 	@Test
-	public void noMutate() {
+	void noMutate() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -62,7 +62,7 @@ public class ProgramRandomMutateMutatorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);

@@ -30,7 +30,7 @@ import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class RandomSelectionPolicyHandlerTest {
+class RandomSelectionPolicyHandlerTest {
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
@@ -40,12 +40,12 @@ public class RandomSelectionPolicyHandlerTest {
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new RandomSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final RandomSelectionPolicyHandler<Double> selectionPolicyHandler = new RandomSelectionPolicyHandler<>(
 				new Random());
 
@@ -53,7 +53,7 @@ public class RandomSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final RandomSelectionPolicyHandler<Double> selectionPolicyHandler = new RandomSelectionPolicyHandler<>(
 				new Random());
 
@@ -62,7 +62,7 @@ public class RandomSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void select() {
+	void select() {
 
 		final int numRequestedSelection = 100;
 		final int evenIndex = 2;

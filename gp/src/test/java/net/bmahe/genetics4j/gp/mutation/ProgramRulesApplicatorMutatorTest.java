@@ -42,20 +42,20 @@ public class ProgramRulesApplicatorMutatorTest {
 	final static public Logger logger = LogManager.getLogger(ProgramRulesApplicatorMutatorTest.class);
 
 	@Test
-	public void ctorNoRules() {
+	void ctorNoRules() {
 		final EAConfiguration eaConfiguration = mock(EAConfiguration.class);
 		assertThrows(NullPointerException.class, () -> new ProgramRulesApplicatorMutator(null, eaConfiguration));
 	}
 
 	@Test
-	public void ctorEmptyRules() {
+	void ctorEmptyRules() {
 		final EAConfiguration eaConfiguration = mock(EAConfiguration.class);
 		final List<Rule> rules = Collections.emptyList();
 		assertThrows(IllegalArgumentException.class, () -> new ProgramRulesApplicatorMutator(rules, eaConfiguration));
 	}
 
 	@Test
-	public void dupplicateAndApplyNoApplicableRule() {
+	void dupplicateAndApplyNoApplicableRule() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -106,7 +106,7 @@ public class ProgramRulesApplicatorMutatorTest {
 	}
 
 	@Test
-	public void dupplicateAndApplyWithOneApplicableRule() {
+	void dupplicateAndApplyWithOneApplicableRule() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -162,7 +162,7 @@ public class ProgramRulesApplicatorMutatorTest {
 	}
 
 	@Test
-	public void mutateNoApplicableRule() {
+	void mutateNoApplicableRule() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -210,9 +210,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				.mutationPolicies(ProgramApplyRules.of(rules))
 				.optimization(Optimization.MINIMIZE)
 				.termination(Terminations.ofMaxGeneration(1000))
-				.fitness((genoType) -> {
-					return 0.0d;
-				});
+				.fitness((genoType) -> 0.0d);
 		final EAConfiguration eaConfiguration = eaConfigurationBuilder.build();
 
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,
@@ -230,7 +228,7 @@ public class ProgramRulesApplicatorMutatorTest {
 	}
 
 	@Test
-	public void mutateWithOneApplicableRule() {
+	void mutateWithOneApplicableRule() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -280,9 +278,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				.mutationPolicies(ProgramApplyRules.of(rules))
 				.optimization(Optimization.MINIMIZE)
 				.termination(Terminations.ofMaxGeneration(1000))
-				.fitness((genoType) -> {
-					return 0.0d;
-				});
+				.fitness((genoType) -> 0.0d);
 		final EAConfiguration eaConfiguration = eaConfigurationBuilder.build();
 
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,

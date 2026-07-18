@@ -15,31 +15,31 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class PopulationTest {
+class PopulationTest {
 
 	@Test
-	public void ctorNoGenotype() {
+	void ctorNoGenotype() {
 		assertThrows(NullPointerException.class, () -> new Population<Integer>(null, Collections.emptyList()));
 	}
 
 	@Test
-	public void ctorNoFitness() {
+	void ctorNoFitness() {
 		assertThrows(NullPointerException.class, () -> new Population<Integer>(Collections.emptyList(), null));
 	}
 
 	@Test
-	public void ctorDifferentSizes() {
+	void ctorDifferentSizes() {
 		assertThrows(IllegalArgumentException.class, () -> new Population<Integer>(Collections.emptyList(), List.of(1)));
 	}
 
 	@Test
-	public void empty() {
+	void empty() {
 		final Population<Integer> population = new Population<>();
 		assertTrue(population.isEmpty());
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final List<Genotype> initialGenotypes = new ArrayList<>();
 		final List<Integer> initialFitnesses = new ArrayList<>();

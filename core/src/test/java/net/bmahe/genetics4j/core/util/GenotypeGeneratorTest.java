@@ -32,7 +32,7 @@ public class GenotypeGeneratorTest {
 	public static final Logger logger = LogManager.getLogger(GenotypeGeneratorTest.class);
 
 	@Test
-	public void constructorArgsPresent() {
+	void constructorArgsPresent() {
 
 		final ChromosomeFactoryProvider chromosomeFactoryProvider = ChromosomeFactoryProvider.builder()
 				.randomGenerator(RandomGenerator.getDefault())
@@ -48,7 +48,7 @@ public class GenotypeGeneratorTest {
 	}
 
 	@Test
-	public void usingDefaultGenerator() {
+	void usingDefaultGenerator() {
 
 		final ChromosomeFactoryProvider chromosomeFactoryProvider = ChromosomeFactoryProvider.builder()
 				.randomGenerator(RandomGenerator.getDefault())
@@ -87,7 +87,7 @@ public class GenotypeGeneratorTest {
 	}
 
 	@Test
-	public void usingCustomGenerator() {
+	void usingCustomGenerator() {
 
 		final int SIZE = 10;
 

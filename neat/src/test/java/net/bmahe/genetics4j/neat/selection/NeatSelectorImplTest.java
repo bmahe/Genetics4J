@@ -40,7 +40,7 @@ public class NeatSelectorImplTest {
 	public static final Logger logger = LogManager.getLogger(NeatSelectorImplTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		final NeatSelection<Integer> neatSelection = NeatSelection.ofDefault();
@@ -106,7 +106,7 @@ public class NeatSelectorImplTest {
 	}
 
 	@Test
-	public void eliminateLowestPerformers() {
+	void eliminateLowestPerformers() {
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		final SpeciesIdGenerator speciesIdGenerator = new SpeciesIdGenerator();
 		final Selector<Integer> mockSelector = mock(Selector.class);
@@ -155,7 +155,7 @@ public class NeatSelectorImplTest {
 	}
 
 	@Test
-	public void select() {
+	void select() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		final SpeciesIdGenerator speciesIdGenerator = new SpeciesIdGenerator();
@@ -216,7 +216,7 @@ public class NeatSelectorImplTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final var randomGenerator = RandomGenerator.getDefault();
 		final var neatSelection = NeatSelection.<Integer>of((i1, i2) -> i1.fitness() < i2.fitness(), Tournament.of(1));

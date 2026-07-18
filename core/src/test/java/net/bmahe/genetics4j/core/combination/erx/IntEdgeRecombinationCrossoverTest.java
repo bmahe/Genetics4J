@@ -14,7 +14,7 @@ public class IntEdgeRecombinationCrossoverTest {
 	final static public Logger logger = LogManager.getLogger(IntEdgeRecombinationCrossoverTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final var intEdgeRecombinationCrossover = new IntEdgeRecombinationCrossover<Integer>(random);
 

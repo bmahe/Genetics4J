@@ -21,15 +21,15 @@ import net.bmahe.genetics4j.gp.OperationFactory;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class FullProgramGeneratorTest {
+class FullProgramGeneratorTest {
 
 	@Test
-	public void checkNoParamCtor() {
+	void checkNoParamCtor() {
 		assertThrows(NullPointerException.class, () -> new FullProgramGenerator(null));
 	}
 
 	@Test
-	public void generate() {
+	void generate() {
 		final Random random = new Random();
 
 		final Program mockProgram = mock(Program.class);
@@ -69,7 +69,7 @@ public class FullProgramGeneratorTest {
 	}
 
 	@Test
-	public void generateWithRootType() {
+	void generateWithRootType() {
 		final Random random = new Random();
 
 		final Program mockProgram = mock(Program.class);

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.neat.combination;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,15 +19,15 @@ import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.combination.NeatCombination;
 
-public class NeatCombinationHandlerTest {
+class NeatCombinationHandlerTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new NeatCombinationHandler<>(null));
 	}
 
 	@Test
-	public void canTest() {
+	void canTest() {
 		final RandomGenerator random = RandomGenerator.getDefault();
 		final NeatCombinationHandler<Integer> neatCombinationHandler = new NeatCombinationHandler<>(random);
 
@@ -75,7 +76,7 @@ public class NeatCombinationHandlerTest {
 	}
 
 	@Test
-	public void resolve() {
+	void resolve() {
 
 		final RandomGenerator random = RandomGenerator.getDefault();
 		final NeatCombinationHandler<Integer> neatCombinationHandler = new NeatCombinationHandler<>(random);
@@ -112,6 +113,6 @@ public class NeatCombinationHandlerTest {
 		final ChromosomeCombinator<Integer> chromosomeCombinator = neatCombinationHandler
 				.resolve(chromosomeCombinatorResolver, NeatCombination.build(), NeatChromosomeSpec.of(3, 5, -1.0f, 3.0f));
 		assertNotNull(chromosomeCombinator);
-		assertTrue(chromosomeCombinator instanceof NeatChromosomeCombinator);
+		assertInstanceOf(NeatChromosomeCombinator.class, chromosomeCombinator);
 	}
 }

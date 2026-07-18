@@ -2,37 +2,37 @@ package net.bmahe.genetics4j.core.chromosomes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.BitSet;
 
 import org.junit.jupiter.api.Test;
 
-public class BitChromosomeTest {
+class BitChromosomeTest {
 
 	@Test
-	public void noNegativeSize() {
+	void noNegativeSize() {
 		assertThrows(IllegalArgumentException.class, () -> new BitChromosome(-1, new BitSet()));
 	}
 
 	@Test
-	public void noZeroSize() {
+	void noZeroSize() {
 		assertThrows(IllegalArgumentException.class, () -> new BitChromosome(0, new BitSet()));
 	}
 
 	@Test
-	public void noNullBitSet() {
+	void noNullBitSet() {
 		assertThrows(NullPointerException.class, () -> new BitChromosome(10, null));
 	}
 
 	@Test
-	public void sizeAndBitSetMustMatch() {
+	void sizeAndBitSetMustMatch() {
 		assertThrows(IllegalArgumentException.class, () -> new BitChromosome(6005, new BitSet(5)));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final int numBits = 10;
 
 		final BitSet bitSet = new BitSet();
@@ -52,9 +52,9 @@ public class BitChromosomeTest {
 		/**
 		 * Bit values are copied and not pointing to the same reference
 		 */
-		assertTrue(bitChromosome1.getBitSet() != bitSet);
-		assertTrue(bitChromosome2.getBitSet() != bitSet);
-		assertTrue(bitChromosome1.getBitSet() != bitChromosome2.getBitSet());
+		assertNotSame(bitChromosome1.getBitSet(), bitSet);
+		assertNotSame(bitChromosome2.getBitSet(), bitSet);
+		assertNotSame(bitChromosome1.getBitSet(), bitChromosome2.getBitSet());
 
 		for (int i = 0; i < numBits; i++) {
 			final boolean expectedValue = i % 2 == 1;
@@ -65,7 +65,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countOnesEmpty() {
+	void countOnesEmpty() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 
@@ -75,7 +75,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countOnesAll() {
+	void countOnesAll() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 		bitSet.set(0, numBits);
@@ -86,7 +86,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countOnesPartial() {
+	void countOnesPartial() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 
@@ -102,7 +102,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countZerosEmpty() {
+	void countZerosEmpty() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 
@@ -112,7 +112,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countZerosAll() {
+	void countZerosAll() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 		bitSet.set(0, numBits);
@@ -123,7 +123,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countZerosPartial() {
+	void countZerosPartial() {
 		final int numBits = 10;
 		final BitSet bitSet = new BitSet(numBits);
 
@@ -139,7 +139,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countOnesAndZerosSumToTotal() {
+	void countOnesAndZerosSumToTotal() {
 		final int numBits = 15;
 		final BitSet bitSet = new BitSet(numBits);
 
@@ -160,7 +160,7 @@ public class BitChromosomeTest {
 	}
 
 	@Test
-	public void countSingleBit() {
+	void countSingleBit() {
 		final int numBits = 1;
 
 		final BitSet bitSetZero = new BitSet(numBits);

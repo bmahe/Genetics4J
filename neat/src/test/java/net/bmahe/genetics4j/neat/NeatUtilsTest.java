@@ -27,12 +27,12 @@ public class NeatUtilsTest {
 	/*******************************************************************************************************/
 
 	@Test
-	public void computeForwardLinksNotNullInput() {
+	void computeForwardLinksNotNullInput() {
 		assertThrows(NullPointerException.class, () -> NeatUtils.computeForwardLinks(null));
 	}
 
 	@Test
-	public void computeForwardLinksEmptyConnections() {
+	void computeForwardLinksEmptyConnections() {
 		final var forwardLinks = NeatUtils.computeForwardLinks(List.of());
 
 		assertNotNull(forwardLinks);
@@ -40,7 +40,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeForwardLinksDuplicateConnection() {
+	void computeForwardLinksDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
 					Connection.of(3, 4, -0.2f, true, 0),
@@ -53,7 +53,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeForwardLinks() {
+	void computeForwardLinks() {
 
 		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
@@ -97,12 +97,12 @@ public class NeatUtilsTest {
 	/*******************************************************************************************************/
 
 	@Test
-	public void computeBackwardLinksNotNullInput() {
+	void computeBackwardLinksNotNullInput() {
 		assertThrows(NullPointerException.class, () -> NeatUtils.computeBackwardLinks(null));
 	}
 
 	@Test
-	public void computeBackwardLinksEmptyConnections() {
+	void computeBackwardLinksEmptyConnections() {
 		final var backwardLinks = NeatUtils.computeBackwardLinks(List.of());
 
 		assertNotNull(backwardLinks);
@@ -110,7 +110,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeBackwardLinksDuplicateConnection() {
+	void computeBackwardLinksDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
 					Connection.of(3, 4, -0.2f, true, 0),
@@ -123,7 +123,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeBackwardLinks() {
+	void computeBackwardLinks() {
 
 		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
@@ -167,12 +167,12 @@ public class NeatUtilsTest {
 	/*******************************************************************************************************/
 
 	@Test
-	public void computeBackwardConnectionsNotNullInput() {
+	void computeBackwardConnectionsNotNullInput() {
 		assertThrows(NullPointerException.class, () -> NeatUtils.computeBackwardConnections(null));
 	}
 
 	@Test
-	public void computeBackwardConnectionsEmptyConnections() {
+	void computeBackwardConnectionsEmptyConnections() {
 		final var backwardConnections = NeatUtils.computeBackwardConnections(List.of());
 
 		assertNotNull(backwardConnections);
@@ -180,7 +180,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeBackwardConnectionsDuplicateConnection() {
+	void computeBackwardConnectionsDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
 					Connection.of(3, 4, -0.2f, true, 0),
@@ -193,7 +193,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void computeBackwardConnections() {
+	void computeBackwardConnections() {
 
 		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
@@ -237,12 +237,12 @@ public class NeatUtilsTest {
 	/*******************************************************************************************************/
 
 	@Test
-	public void computeDeadNodesNotNullInput() {
+	void computeDeadNodesNotNullInput() {
 		assertThrows(NullPointerException.class, () -> NeatUtils.computeDeadNodes(null, Map.of(), Map.of(), Set.of()));
 	}
 
 	@Test
-	public void computeDeadNodes() {
+	void computeDeadNodes() {
 
 		// _______-----> 9 ----> 10 _______| 0 ----| ______| ______3 -----> 4 ----> 2 1 ----| 5 ----> 6 <----
 
@@ -286,7 +286,7 @@ public class NeatUtilsTest {
 	/*******************************************************************************************************/
 
 	@Test
-	public void partitionLayersNodes() {
+	void partitionLayersNodes() {
 
 		// @formatter:off
 		//               <-----
@@ -336,7 +336,7 @@ public class NeatUtilsTest {
 
 	@Test
 	@DisplayName("Better Chromosome with both excess and disjoint genes")
-	public void compatibilityDistanceSame() {
+	void compatibilityDistanceSame() {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
@@ -377,7 +377,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void compatibilityDistanceExcessGenes() {
+	void compatibilityDistanceExcessGenes() {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
@@ -410,7 +410,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void compatibilityDistanceDisjointsGenes() {
+	void compatibilityDistanceDisjointsGenes() {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
@@ -465,7 +465,7 @@ public class NeatUtilsTest {
 	}
 
 	@Test
-	public void compatibilityDistanceWeight() {
+	void compatibilityDistanceWeight() {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),

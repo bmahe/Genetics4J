@@ -13,7 +13,7 @@ public class NSGA2UtilsTest {
 	final static public Logger logger = LogManager.getLogger(NSGA2UtilsTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 		final FitnessVector<Integer> fv1 = new FitnessVector<Integer>(5, 4);
 		final FitnessVector<Integer> fv2 = new FitnessVector<Integer>(3, 5);
 		final FitnessVector<Integer> fv3 = new FitnessVector<Integer>(4, 5);

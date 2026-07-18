@@ -18,15 +18,15 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 import net.bmahe.genetics4j.core.spec.combination.MultiPointArithmetic;
 
-public class IntChromosomeMultiPointArithmeticTest {
+class IntChromosomeMultiPointArithmeticTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new IntChromosomeMultiPointArithmetic<Integer>(null, null));
 	}
 
 	@Test
-	public void combinationPolicyIsRequired() {
+	void combinationPolicyIsRequired() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new IntChromosomeMultiPointArithmetic<Integer>(new Random(), null));
@@ -37,7 +37,7 @@ public class IntChromosomeMultiPointArithmeticTest {
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));

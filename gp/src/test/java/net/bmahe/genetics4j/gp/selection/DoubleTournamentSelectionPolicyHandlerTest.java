@@ -35,7 +35,7 @@ import net.bmahe.genetics4j.core.termination.Terminations;
 import net.bmahe.genetics4j.gp.spec.selection.DoubleTournament;
 import net.bmahe.genetics4j.gp.spec.selection.ImmutableDoubleTournament;
 
-public class DoubleTournamentSelectionPolicyHandlerTest {
+class DoubleTournamentSelectionPolicyHandlerTest {
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(BitChromosomeSpec.of(3))
@@ -46,12 +46,12 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleTournamentSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final DoubleTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new DoubleTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -59,7 +59,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final DoubleTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new DoubleTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -70,7 +70,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximize() {
+	void selectMaximize() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
@@ -113,7 +113,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximizeAndDoFitnessLast() {
+	void selectMaximizeAndDoFitnessLast() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
@@ -161,7 +161,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMinimize() {
+	void selectMinimize() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);

@@ -14,40 +14,40 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 
-public class NeatChromosomeTest {
+class NeatChromosomeTest {
 
 	@Test
-	public void noInput() {
+	void noInput() {
 		assertThrows(IllegalArgumentException.class, () -> new NeatChromosome(0, 1, -10, 10, List.of()));
 	}
 
 	@Test
-	public void negativeInput() {
+	void negativeInput() {
 		assertThrows(IllegalArgumentException.class, () -> new NeatChromosome(-2, 1, -10, 10, List.of()));
 	}
 
 	@Test
-	public void noOutput() {
+	void noOutput() {
 		assertThrows(IllegalArgumentException.class, () -> new NeatChromosome(1, 0, -10, 10, List.of()));
 	}
 
 	@Test
-	public void negativeOutput() {
+	void negativeOutput() {
 		assertThrows(IllegalArgumentException.class, () -> new NeatChromosome(2, -1, -10, 10, List.of()));
 	}
 
 	@Test
-	public void minWeightGreaterThanMaxWeight() {
+	void minWeightGreaterThanMaxWeight() {
 		assertThrows(IllegalArgumentException.class, () -> new NeatChromosome(2, 1, 10, -10, List.of()));
 	}
 
 	@Test
-	public void nullConnections() {
+	void nullConnections() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosome(2, 1, -10, 10, null));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		for (int numInput = 1; numInput < 5; numInput++) {
 			for (int numOutput = 1; numOutput < 5; numOutput++) {

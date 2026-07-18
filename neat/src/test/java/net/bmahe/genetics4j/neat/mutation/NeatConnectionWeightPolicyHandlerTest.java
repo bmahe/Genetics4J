@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight;
 
-public class NeatConnectionWeightPolicyHandlerTest {
+class NeatConnectionWeightPolicyHandlerTest {
 
 	@Test
-	public void constructorNullParam() {
+	void constructorNullParam() {
 		assertThrows(NullPointerException.class, () -> new NeatConnectionWeightPolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final NeatConnectionWeightPolicyHandler<Integer> neatConnectionWeightMutationPolicyHandler = new NeatConnectionWeightPolicyHandler<>(
 				RandomGenerator.getDefault());
 
@@ -45,7 +45,7 @@ public class NeatConnectionWeightPolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
 		final MutationPolicyHandlerResolver<Integer> mockMutationPolicyHandlerResolver = mock(

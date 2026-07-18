@@ -17,7 +17,7 @@ public class FeedForwardNetworkTest {
 	public static final Logger logger = LogManager.getLogger(FeedForwardNetworkTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 

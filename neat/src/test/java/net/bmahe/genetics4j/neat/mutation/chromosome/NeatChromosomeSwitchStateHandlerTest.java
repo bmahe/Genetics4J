@@ -13,15 +13,15 @@ import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.mutation.SwitchStateMutation;
 
-public class NeatChromosomeSwitchStateHandlerTest {
+class NeatChromosomeSwitchStateHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeSwitchStateHandler(null));
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final NeatChromosomeSwitchStateHandler neatChromosomeSwitchStateHandler = new NeatChromosomeSwitchStateHandler(

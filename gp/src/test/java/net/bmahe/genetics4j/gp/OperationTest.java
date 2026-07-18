@@ -10,10 +10,10 @@ import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
-public class OperationTest {
+class OperationTest {
 
 	@Test
-	public void checkTerminal() {
+	void checkTerminal() {
 		final Operation<String> operation = ImmutableOperation
 				.of("name", Collections.emptyList(), Double.class, (String[] str, Object[] obj) -> str[0].toLowerCase());
 
@@ -22,7 +22,7 @@ public class OperationTest {
 	}
 
 	@Test
-	public void checkNotTerminal() {
+	void checkNotTerminal() {
 		final Operation<String> operation = ImmutableOperation.of(
 				"name",
 					Collections.singletonList(Double.class),
@@ -34,7 +34,7 @@ public class OperationTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final Operation<String> operation = ImmutableOperation.of(
 				"name",

@@ -9,30 +9,30 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-public class TreeNodeTest {
+class TreeNodeTest {
 
 	@Test
-	public void staticFactoryAllNull() {
+	void staticFactoryAllNull() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(null, null));
 	}
 
 	@Test
-	public void staticFactoryNullData() {
+	void staticFactoryNullData() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(null, List.of(new TreeNode<>(2))));
 	}
 
 	@Test
-	public void staticFactoryNullChildren() {
+	void staticFactoryNullChildren() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(2, null));
 	}
 
 	@Test
-	public void staticFactoryEmptyChildren() {
+	void staticFactoryEmptyChildren() {
 		assertThrows(IllegalArgumentException.class, () -> TreeNode.of(2, Collections.emptyList()));
 	}
 
 	@Test
-	public void staticFactoryOneChild() {
+	void staticFactoryOneChild() {
 		final TreeNode<Integer> treeNode = TreeNode.of(2, List.of(new TreeNode<>(3)));
 
 		assertNotNull(treeNode);
@@ -46,7 +46,7 @@ public class TreeNodeTest {
 	}
 
 	@Test
-	public void staticFactoryMultipleChildren() {
+	void staticFactoryMultipleChildren() {
 		final TreeNode<Integer> treeNode = TreeNode.of(
 				2,
 					List.of(

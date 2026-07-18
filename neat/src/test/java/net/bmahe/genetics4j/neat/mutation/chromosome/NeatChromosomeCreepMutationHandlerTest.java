@@ -15,15 +15,15 @@ import net.bmahe.genetics4j.core.spec.mutation.CreepMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
-public class NeatChromosomeCreepMutationHandlerTest {
+class NeatChromosomeCreepMutationHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeCreepMutationHandler(null));
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextGaussian()).thenReturn(0.0);

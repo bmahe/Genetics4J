@@ -13,17 +13,17 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
-public class FloatChromosomeSinglePointCrossoverTest {
+class FloatChromosomeSinglePointCrossoverTest {
 
 	private final static float EPSILON = 0.0001f;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeSinglePointCrossover<Integer>(null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;

@@ -26,12 +26,12 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	private final static float EPSILON = 0.0001f;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeCreepMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -40,7 +40,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -49,7 +49,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertTrue(
@@ -89,7 +89,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIndex = 2;
 		final float minValue = -10.0f;
@@ -101,7 +101,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidateBelowMin() {
+	void mutateValidateBelowMin() {
 
 		final int flippedIndex = 0;
 		final float minValue = -10.0f;
@@ -116,7 +116,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidateAboveMax() {
+	void mutateValidateAboveMax() {
 
 		final int flippedIndex = 4;
 		final float minValue = -10.0f;

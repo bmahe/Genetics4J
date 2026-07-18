@@ -29,24 +29,24 @@ public class DeleteNLastImplTest {
 	final static public Logger logger = LogManager.getLogger(DeleteNLastImplTest.class);
 
 	@Test
-	public void ctorNullArgs() {
+	void ctorNullArgs() {
 		assertThrows(NullPointerException.class, () -> new DeleteNLastImpl<>(null, null));
 	}
 
 	@Test
-	public void ctorNullSpec() {
+	void ctorNullSpec() {
 		final Selector<Double> mockSelector = mock(Selector.class);
 		assertThrows(NullPointerException.class, () -> new DeleteNLastImpl<>(null, mockSelector));
 	}
 
 	@Test
-	public void ctorNullSelector() {
+	void ctorNullSelector() {
 		final DeleteNLast deleteNLast = DeleteNLast.of(0.2, RandomSelection.build());
 		assertThrows(NullPointerException.class, () -> new DeleteNLastImpl<>(deleteNLast, null));
 	}
 
 	@Test
-	public void select() {
+	void select() {
 		final Random random = new Random();
 		final DeleteNLast deleteNLast = DeleteNLast.of(0.2, RandomSelection.build());
 

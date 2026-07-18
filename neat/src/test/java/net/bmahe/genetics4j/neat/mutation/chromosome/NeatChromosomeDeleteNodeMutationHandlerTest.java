@@ -29,7 +29,7 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	public static final Logger logger = LogManager.getLogger(NeatChromosomeDeleteNodeMutationHandlerTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
@@ -38,7 +38,7 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
@@ -56,7 +56,7 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateConnectionOnlyOneNonInputOutputToNode() {
+	void mutateConnectionOnlyOneNonInputOutputToNode() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 1, 0.5f, true, 0),
@@ -93,7 +93,7 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateConnectionOnlyOneNonInputOutputFromNode() {
+	void mutateConnectionOnlyOneNonInputOutputFromNode() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 1, 0.5f, true, 0),
@@ -130,7 +130,7 @@ public class NeatChromosomeDeleteNodeMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateConnectionEmpty() {
+	void mutateConnectionEmpty() {
 
 		final List<Connection> originalConnections = List.of();
 
