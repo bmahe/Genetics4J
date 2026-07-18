@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.core.mutation;
 
 import java.util.List;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.EASystem;

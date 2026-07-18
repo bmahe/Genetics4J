@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 import org.jocl.CL;
 import org.jocl.Pointer;

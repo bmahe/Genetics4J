@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;

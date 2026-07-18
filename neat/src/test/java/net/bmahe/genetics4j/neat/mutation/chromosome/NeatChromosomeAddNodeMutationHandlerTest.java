@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.neat.Connection;
@@ -65,16 +64,20 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 				.max()
 				.getAsInt() + 1;
 
-		assertEquals(1, mutatedConnections.stream()
-				.filter(Connection::isEnabled)
-				.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
-				.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
-				.count());
-		assertEquals(1, mutatedConnections.stream()
-				.filter(Connection::isEnabled)
-				.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
-				.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
-				.count());
+		assertEquals(
+				1,
+					mutatedConnections.stream()
+							.filter(Connection::isEnabled)
+							.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
+							.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
+							.count());
+		assertEquals(
+				1,
+					mutatedConnections.stream()
+							.filter(Connection::isEnabled)
+							.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
+							.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
+							.count());
 
 		assertEquals(maxOriginalInnovation + 1, mutatedConnections.get(1).innovation());
 

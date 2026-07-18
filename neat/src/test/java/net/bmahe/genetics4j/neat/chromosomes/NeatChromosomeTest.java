@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.neat.Connection;

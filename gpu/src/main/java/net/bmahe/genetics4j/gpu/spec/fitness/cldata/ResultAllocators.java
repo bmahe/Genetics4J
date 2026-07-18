@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gpu.spec.fitness.cldata;
 
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 import org.jocl.CL;
 import org.jocl.Sizeof;

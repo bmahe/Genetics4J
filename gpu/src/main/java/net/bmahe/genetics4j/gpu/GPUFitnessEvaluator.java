@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
-
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
@@ -194,8 +193,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 		sources.addAll(programSpec.content());
 
-		programSpec.resources().stream().map(this::loadResource).forEach(program ->
-			sources.add(program));
+		programSpec.resources().stream().map(this::loadResource).forEach(program -> sources.add(program));
 
 		return sources;
 	}

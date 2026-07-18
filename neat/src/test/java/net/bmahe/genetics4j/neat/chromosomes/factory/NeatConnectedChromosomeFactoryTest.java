@@ -12,7 +12,6 @@ import static org.mockito.Mockito.verify;
 
 import java.util.random.RandomGenerator;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.spec.chromosome.DoubleChromosomeSpec;

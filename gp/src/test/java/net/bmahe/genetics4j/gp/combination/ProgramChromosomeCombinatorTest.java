@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -39,8 +38,7 @@ class ProgramChromosomeCombinatorTest {
 		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 
@@ -68,8 +66,7 @@ class ProgramChromosomeCombinatorTest {
 		final TreeNode<Operation<?>> piNode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(piNode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 
@@ -100,8 +97,7 @@ class ProgramChromosomeCombinatorTest {
 		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		final TreeChromosome<Operation<?>> chromosomeA = new TreeChromosome<>(root);
@@ -111,8 +107,7 @@ class ProgramChromosomeCombinatorTest {
 		final TreeNode<Operation<?>> rootB = new TreeNode<>(Functions.MUL.build(inputSpec));
 		rootB.addChild(new TreeNode<Operation<?>>(Terminals.E.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble2 = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble2 = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble2.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		rootB.addChild(nodeStrToDouble2);
 		final TreeChromosome<Operation<?>> chromosomeB = new TreeChromosome<>(rootB);

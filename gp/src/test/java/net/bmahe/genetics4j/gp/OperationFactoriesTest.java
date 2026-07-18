@@ -9,7 +9,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-
 import org.junit.jupiter.api.Test;
 
 class OperationFactoriesTest {
@@ -210,16 +209,12 @@ class OperationFactoriesTest {
 
 	@Test
 	void ofUnaryNullAccepted() {
-		assertThrows(
-				NullPointerException.class,
-					() -> OperationFactories.ofUnary("test", null, Double.class, p -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.ofUnary("test", null, Double.class, p -> null));
 	}
 
 	@Test
 	void ofUnaryNullReturned() {
-		assertThrows(
-				NullPointerException.class,
-					() -> OperationFactories.ofUnary("test", Double.class, null, p -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.ofUnary("test", Double.class, null, p -> null));
 	}
 
 	@Test

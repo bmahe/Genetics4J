@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.gp.spec;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
 import net.bmahe.genetics4j.core.chromosomes.factory.ImmutableChromosomeFactoryProvider;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder;

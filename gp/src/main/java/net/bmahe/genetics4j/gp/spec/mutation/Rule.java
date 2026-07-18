@@ -4,7 +4,6 @@ import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 
-
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeNode;

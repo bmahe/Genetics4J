@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.ServiceLoader;
 import java.util.random.RandomGenerator;
 
-
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;

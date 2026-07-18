@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gpu.spec.fitness.kernelcontext;
 
 import java.util.Optional;
 
-
 import org.immutables.value.Value;
 
 @Value.Immutable

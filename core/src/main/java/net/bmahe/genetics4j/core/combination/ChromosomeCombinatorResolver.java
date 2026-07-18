@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.combination;
 import java.util.List;
 import java.util.Objects;
 
-
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.CombinationPolicy;
@@ -24,8 +23,7 @@ public class ChromosomeCombinatorResolver<T extends Comparable<T>> {
 		Objects.requireNonNull(combinationPolicy);
 		Objects.requireNonNull(chromosome);
 
-		return chromosomeCombinatorHandlers.stream()
-				.anyMatch(cch -> cch.canHandle(this, combinationPolicy, chromosome));
+		return chromosomeCombinatorHandlers.stream().anyMatch(cch -> cch.canHandle(this, combinationPolicy, chromosome));
 
 	}
 

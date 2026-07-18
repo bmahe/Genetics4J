@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.neat.spec;
 
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 

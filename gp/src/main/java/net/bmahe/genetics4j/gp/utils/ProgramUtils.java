@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.gp.utils;
 import java.util.List;
 import java.util.Objects;
 
-
 import net.bmahe.genetics4j.core.chromosomes.TreeChromosome;
 import net.bmahe.genetics4j.core.chromosomes.TreeNode;
 import net.bmahe.genetics4j.gp.Operation;

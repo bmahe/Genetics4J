@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.moo.nsga2.impl;
 
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;

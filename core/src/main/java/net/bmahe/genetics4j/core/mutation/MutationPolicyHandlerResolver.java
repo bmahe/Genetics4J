@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.mutation;
 import java.util.List;
 import java.util.Objects;
 
-
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
 

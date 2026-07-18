@@ -16,7 +16,7 @@
 	<name>GPU</name>
 	<description>Library for supporting GPU based Genetic Algorithms</description>
 	<properties>
-		<argLine></argLine>
+		<argLine/>
 	</properties>
 
 	<dependencies>

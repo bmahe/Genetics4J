@@ -9,7 +9,6 @@ import static org.mockito.Mockito.mock;
 
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.mutation.MutationPolicyHandlerResolver;

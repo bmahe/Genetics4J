@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -87,8 +86,7 @@ public class ProgramRulesApplicatorMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
@@ -138,8 +136,7 @@ public class ProgramRulesApplicatorMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
@@ -194,8 +191,7 @@ public class ProgramRulesApplicatorMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
@@ -260,8 +256,7 @@ public class ProgramRulesApplicatorMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////

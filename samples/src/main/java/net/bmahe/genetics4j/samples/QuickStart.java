@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.samples;
 
 import static net.bmahe.genetics4j.core.termination.Terminations.or;
 
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

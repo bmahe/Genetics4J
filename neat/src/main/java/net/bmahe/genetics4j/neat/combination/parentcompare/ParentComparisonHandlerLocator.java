@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.ServiceLoader;
 import java.util.ServiceLoader.Provider;
 
-
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 
 public class ParentComparisonHandlerLocator {

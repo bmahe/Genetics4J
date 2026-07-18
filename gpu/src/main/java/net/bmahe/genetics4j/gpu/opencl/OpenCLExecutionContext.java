@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gpu.opencl;
 
 import java.util.Map;
 
-
 import org.immutables.value.Value;
 import org.jocl.cl_command_queue;
 import org.jocl.cl_context;

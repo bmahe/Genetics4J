@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Fitness;
@@ -69,8 +68,7 @@ public class FitnessUtils {
 	}
 	// end::b_i[]
 
-	public static int[] assignDataToClusters(final double[][] data, double[][] distances,
-			final double[][] clusters) {
+	public static int[] assignDataToClusters(final double[][] data, double[][] distances, final double[][] clusters) {
 
 		final double[] closestClusterDistance = new double[data.length];
 		final int[] closestClusterIndex = new int[data.length];
@@ -114,9 +112,8 @@ public class FitnessUtils {
 		return silhouetteScore;
 	}
 
-	public static double computeSumSquaredErrors(final double[][] data, double[][] distances,
-			final double[][] clusters, final Map<Integer, Set<Integer>> clusterToMembers,
-			final int[] closestClusterIndex) {
+	public static double computeSumSquaredErrors(final double[][] data, double[][] distances, final double[][] clusters,
+			final Map<Integer, Set<Integer>> clusterToMembers, final int[] closestClusterIndex) {
 
 		double sumSquareErrors = 0.0D;
 		for (int i = 0; i < data.length; i++) {
@@ -130,8 +127,8 @@ public class FitnessUtils {
 	}
 
 	// tag::fitness[]
-	public static Fitness<Double> computeFitness(final int numDataPoints, final double[][] data,
-			double[][] distances, final int numClusters) {
+	public static Fitness<Double> computeFitness(final int numDataPoints, final double[][] data, double[][] distances,
+			final int numClusters) {
 		Objects.requireNonNull(data);
 		Objects.requireNonNull(distances);
 		Validate.isTrue(numDataPoints > 0);

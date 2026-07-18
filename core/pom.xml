@@ -16,7 +16,7 @@
 	<name>Core</name>
 	<description>Core classes</description>
 	<properties>
-		<argLine></argLine>
+		<argLine/>
 	</properties>
 
 	<dependencies>

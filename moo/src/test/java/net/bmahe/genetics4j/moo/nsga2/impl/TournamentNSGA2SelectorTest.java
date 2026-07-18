@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -28,11 +27,7 @@ import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
 class TournamentNSGA2SelectorTest {
 	private final TournamentNSGA2Selection<FitnessVector<Integer>> SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC = ImmutableTournamentNSGA2Selection
-			.of(
-					2,
-						m -> (a, b) -> Double.compare(a.get(m), b.get(m)),
-						(a, b, m) -> b.get(m) - a.get(m),
-						3);
+			.of(2, m -> (a, b) -> Double.compare(a.get(m), b.get(m)), (a, b, m) -> b.get(m) - a.get(m), 3);
 
 	private final EAConfiguration<FitnessVector<Integer>> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<FitnessVector<Integer>>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))

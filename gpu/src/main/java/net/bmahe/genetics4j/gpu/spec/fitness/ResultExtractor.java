@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.gpu.spec.fitness;
 import java.util.Map;
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

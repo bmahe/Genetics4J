@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.core.evaluation;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.EASystemFactory;

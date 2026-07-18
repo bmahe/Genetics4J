@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.util;
 import java.util.List;
 import java.util.Objects;
 
-
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandler;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;

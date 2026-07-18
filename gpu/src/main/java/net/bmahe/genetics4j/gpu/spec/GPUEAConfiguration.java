@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gpu.spec;
 
 import java.util.Arrays;
 
-
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;

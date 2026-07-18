@@ -10,7 +10,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
-
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.math3.distribution.MultivariateNormalDistribution;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -271,8 +270,7 @@ public class MooGPU {
 				gsd -> new NSGA2SelectionPolicyHandler<>(),
 					gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
 
-		eaExecutionContextBuilder
-				.addReplacementStrategyHandlerFactories(gsd -> new SPEA2ReplacementStrategyHandler<>());
+		eaExecutionContextBuilder.addReplacementStrategyHandlerFactories(gsd -> new SPEA2ReplacementStrategyHandler<>());
 
 		final var eaExecutionContext = eaExecutionContextBuilder.build();
 		// end::moo_gpu_eaexeccontext[]

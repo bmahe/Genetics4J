@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.factory.ChromosomeFactory;

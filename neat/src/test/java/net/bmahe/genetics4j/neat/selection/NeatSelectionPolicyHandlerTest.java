@@ -11,7 +11,6 @@ import static org.mockito.Mockito.when;
 
 import java.util.random.RandomGenerator;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;

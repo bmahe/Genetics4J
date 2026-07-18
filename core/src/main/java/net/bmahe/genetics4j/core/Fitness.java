@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core;
 import java.util.Objects;
 import java.util.function.Function;
 
-
 import org.apache.commons.lang3.Validate;
 
 /**

@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
-
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 

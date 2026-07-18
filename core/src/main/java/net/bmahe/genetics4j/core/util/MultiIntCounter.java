@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.util;
 import java.util.Arrays;
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 
 public class MultiIntCounter {

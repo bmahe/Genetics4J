@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.spec.mutation.ImmutableCreepMutation;

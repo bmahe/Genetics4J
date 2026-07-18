@@ -10,7 +10,6 @@ import static org.mockito.Mockito.mock;
 import java.util.List;
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.mutation.MutationPolicyHandlerResolver;
@@ -33,8 +32,7 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 
 		final ProgramRulesApplicatorPolicyHandler programRulesApplicatorPolicyHandler = new ProgramRulesApplicatorPolicyHandler();
 
-		final ProgramApplyRules mutationPolicy = ProgramApplyRules
-				.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
+		final ProgramApplyRules mutationPolicy = ProgramApplyRules.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
 		assertThrows(
 				NullPointerException.class,
 					() -> programRulesApplicatorPolicyHandler.canHandle(null, mutationPolicy));
@@ -60,8 +58,7 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
 
-		final ProgramApplyRules mutationPolicy = ProgramApplyRules
-				.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
+		final ProgramApplyRules mutationPolicy = ProgramApplyRules.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
 		final ProgramRulesApplicatorPolicyHandler programRulesApplicatorPolicyHandler = new ProgramRulesApplicatorPolicyHandler();
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
@@ -78,8 +75,7 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
 
-		final ProgramApplyRules mutationPolicy = ProgramApplyRules
-				.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
+		final ProgramApplyRules mutationPolicy = ProgramApplyRules.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
 		final ProgramRulesApplicatorPolicyHandler programRulesApplicatorPolicyHandler = new ProgramRulesApplicatorPolicyHandler();
 
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);

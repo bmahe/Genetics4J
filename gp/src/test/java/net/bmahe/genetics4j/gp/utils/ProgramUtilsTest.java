@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import java.util.Objects;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeChromosome;
@@ -27,8 +26,7 @@ public class ProgramUtilsTest {
 	public static final OperationFactory OR = OperationFactories
 			.ofBinary("OR", Boolean.class, Boolean.class, Boolean.class, (a, b) -> a || b);
 
-	public static final OperationFactory NOT = OperationFactories
-			.ofUnary("NOT", Boolean.class, Boolean.class, a -> !a);
+	public static final OperationFactory NOT = OperationFactories.ofUnary("NOT", Boolean.class, Boolean.class, a -> !a);
 
 	public static final OperationFactory TRUE = OperationFactories.ofTerminal("True", Boolean.class, () -> true);
 	public static final OperationFactory FALSE = OperationFactories.ofTerminal("False", Boolean.class, () -> false);

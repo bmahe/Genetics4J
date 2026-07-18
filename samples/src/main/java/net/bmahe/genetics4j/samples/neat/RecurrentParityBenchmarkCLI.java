@@ -8,7 +8,6 @@ import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import picocli.CommandLine;
@@ -139,9 +138,7 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 								final NeatChromosome chromosome = genotype.getChromosome(0, NeatChromosome.class);
 								final List<Connection> connections = chromosome.getConnections();
 
-								final long numEnabledConnections = connections.stream()
-										.filter(Connection::isEnabled)
-										.count();
+								final long numEnabledConnections = connections.stream().filter(Connection::isEnabled).count();
 								final long numDisabledConnections = connections.size() - numEnabledConnections;
 
 								final Set<Integer> uniqueNodes = connections.stream()

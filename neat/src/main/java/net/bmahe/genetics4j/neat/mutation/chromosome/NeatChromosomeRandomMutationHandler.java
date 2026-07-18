@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;

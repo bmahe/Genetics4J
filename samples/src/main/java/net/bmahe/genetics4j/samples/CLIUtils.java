@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.samples;
 
 import java.util.Objects;
 
-
 import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Options;
 import org.apache.commons.lang3.StringUtils;

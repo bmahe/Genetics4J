@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gp.spec.selection;
 
 import java.util.Comparator;
 
-
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 

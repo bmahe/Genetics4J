@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.mutation;
 import java.util.Arrays;
 import java.util.Objects;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Genotype;

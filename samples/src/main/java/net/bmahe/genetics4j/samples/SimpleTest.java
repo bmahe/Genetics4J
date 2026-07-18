@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.samples;
 import java.util.Comparator;
 import java.util.random.RandomGenerator;
 
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -45,7 +44,9 @@ public class SimpleTest {
 
 					return denominator;
 				})
-				.termination((eaConfiguration, generation, population, fitness) -> fitness.stream().min(Comparator.naturalOrder()).orElseThrow() < 0.0001);
+				.termination(
+						(eaConfiguration, generation, population,
+								fitness) -> fitness.stream().min(Comparator.naturalOrder()).orElseThrow() < 0.0001);
 		final EAConfiguration<Double> eaConfiguration = eaConfigurationBuilder.build();
 
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 
 /**

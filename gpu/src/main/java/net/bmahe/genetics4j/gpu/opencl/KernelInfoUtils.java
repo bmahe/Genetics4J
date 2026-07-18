@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.gpu.opencl;
 
 import java.util.Objects;
 
-
 import org.jocl.CL;
 import org.jocl.Pointer;
 import org.jocl.Sizeof;

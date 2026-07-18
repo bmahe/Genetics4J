@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;

@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -485,11 +484,8 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer
-																																					// lower
-																																					// fitness
-																																					// for
-																																					// refinement
+				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer lower fitness
+																																// for refinement
 				.refinementRatio(1.0f) // Always apply refinement
 				.build();
 		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
@@ -524,11 +520,8 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer
-																																					// lower
-																																					// fitness
-																																					// for
-																																					// refinement
+				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer lower fitness
+																																// for refinement
 				.refinementRatio(0.5f) // 50% chance of refinement
 				.build();
 		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(

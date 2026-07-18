@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.evolutionlisteners;
 import java.util.Comparator;
 import java.util.function.Function;
 
-
 import org.apache.logging.log4j.Logger;
 
 import net.bmahe.genetics4j.core.Genotype;

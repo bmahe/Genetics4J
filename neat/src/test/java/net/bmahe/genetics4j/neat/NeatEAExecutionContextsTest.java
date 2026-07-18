@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.neat;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;

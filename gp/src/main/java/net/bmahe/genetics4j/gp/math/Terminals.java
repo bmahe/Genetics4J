@@ -6,7 +6,6 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.gp.OperationFactories;

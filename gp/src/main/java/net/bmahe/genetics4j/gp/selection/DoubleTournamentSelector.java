@@ -7,7 +7,6 @@ import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
-
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -106,7 +105,7 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 		Validate.isTrue(
 				(doFitnessFirst && parsimonyTournamentSize <= 2.0 && parsimonyTournamentSize >= 0.0)
 						|| doFitnessFirst == false,
-				"Parsimony tournament size must be between 0.0 and 2.0 when doing parsimony first");
+					"Parsimony tournament size must be between 0.0 and 2.0 when doing parsimony first");
 
 		final Comparator<Individual<T>> fitnessComparator = IndividualUtils.fitnessBasedComparator(eaConfiguration);
 
@@ -151,9 +150,7 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 					candidatesFitness.add(selected);
 				}
 
-				final Individual<T> selected = candidatesFitness.stream()
-						.max(fitnessComparator::compare)
-						.get();
+				final Individual<T> selected = candidatesFitness.stream().max(fitnessComparator::compare).get();
 
 				selectedIndividuals.add(selected.genotype(), selected.fitness());
 			}

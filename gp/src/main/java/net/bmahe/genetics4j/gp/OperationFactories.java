@@ -6,7 +6,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.gp.math.ImmutableCoefficientOperation;

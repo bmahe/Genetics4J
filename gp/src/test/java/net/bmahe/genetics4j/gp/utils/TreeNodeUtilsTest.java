@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Arrays;
 import java.util.List;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeNode;
@@ -29,42 +28,43 @@ class TreeNodeUtilsTest {
 		assertTrue(TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("test")));
 		assertFalse(TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("tesbt")));
 
-		assertTrue(TreeNodeUtils.areSame(
-				TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C"))),
-				TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
-		assertFalse(TreeNodeUtils.areSame(
-				TreeNode.of("A", List.of(new TreeNode<>("d"), new TreeNode<>("C"))),
-				TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertTrue(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(new TreeNode<>("d"), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
 
-		assertTrue(TreeNodeUtils.areSame(
-				TreeNode
-						.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-				TreeNode.of(
-						"A",
-						List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C")))));
+		assertTrue(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of(
+									"A",
+										List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C")))));
 
-		assertFalse(TreeNodeUtils.areSame(
-				TreeNode
-						.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-				TreeNode.of(
-						"A",
-						List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode
+									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
 
-		assertFalse(TreeNodeUtils.areSame(
-				TreeNode
-						.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-				TreeNode.of(
-						"A",
-						List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("cat")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of(
+									"A",
+										List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("cat")))));
 
-		assertFalse(TreeNodeUtils.areSame(
-				TreeNode
-						.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-				TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
-		assertFalse(TreeNodeUtils.areSame(
-				TreeNode
-						.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-				TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
 
 	}
 

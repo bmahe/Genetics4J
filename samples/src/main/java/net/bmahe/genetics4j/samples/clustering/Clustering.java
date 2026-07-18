@@ -9,7 +9,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 
-
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -211,8 +210,7 @@ public class Clustering {
 																.of("combination_crossover", evolutionStep -> combinationCrossover),
 														ColumnExtractor
 																.of("random_mutation_rate", evolutionStep -> randomMutationRate),
-														ColumnExtractor
-																.of("creep_mutation_mean", evolutionStep -> creepMutationMean),
+														ColumnExtractor.of("creep_mutation_mean", evolutionStep -> creepMutationMean),
 														ColumnExtractor
 																.of("creep_mutation_stddev", evolutionStep -> creepMutationStdDev),
 														ColumnExtractor
@@ -257,9 +255,7 @@ public class Clustering {
 
 		logger.info("Running kmeans");
 
-		final KMeansPlusPlusClusterer<LocationWrapper> clusterer = new KMeansPlusPlusClusterer<>(
-				numClusters,
-				10_000);
+		final KMeansPlusPlusClusterer<LocationWrapper> clusterer = new KMeansPlusPlusClusterer<>(numClusters, 10_000);
 		final List<CentroidCluster<LocationWrapper>> clusterResults = clusterer.cluster(clusterInput);
 
 		final long durationMs = System.currentTimeMillis() - startTs;
@@ -466,8 +462,7 @@ public class Clustering {
 		final int k = numClusters;
 		final var fitnessFunction = FitnessUtils.computeFitness(numDataPoints, data, distances, k);
 
-		final var terminations = paramFixedTermination
-				.map(Terminations::<Double>ofMaxGeneration)
+		final var terminations = paramFixedTermination.map(Terminations::<Double>ofMaxGeneration)
 				.orElseGet(() -> or(Terminations.<Double>ofMaxGeneration(500), Terminations.<Double>ofStableFitness(50)));
 
 		logger.info("Terminations: {}", paramFixedTermination);

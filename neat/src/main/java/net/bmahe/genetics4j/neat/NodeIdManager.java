@@ -6,7 +6,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;

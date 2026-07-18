@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 

@@ -10,7 +10,6 @@ import static org.mockito.Mockito.mock;
 import java.util.List;
 import java.util.Random;
 
-
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -40,8 +39,7 @@ class ProgramRandomPruneMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
@@ -91,8 +89,7 @@ class ProgramRandomPruneMutatorTest {
 		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////

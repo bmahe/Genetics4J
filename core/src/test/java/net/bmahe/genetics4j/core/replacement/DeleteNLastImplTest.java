@@ -12,7 +12,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -56,8 +55,7 @@ public class DeleteNLastImplTest {
 			@Override
 			public Population<Integer> select(AbstractEAConfiguration<Integer> eaConfiguration, final long generation,
 					int numIndividuals, List<Genotype> population, List<Integer> fitnessScore) {
-				return new Population<>(population.subList(0, numIndividuals),
-						fitnessScore.subList(0, numIndividuals));
+				return new Population<>(population.subList(0, numIndividuals), fitnessScore.subList(0, numIndividuals));
 			}
 		});
 
