@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.opencl;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -113,7 +114,7 @@ public class PlatformUtils {
 	 * @throws IllegalArgumentException if platformId is null
 	 */
 	public static String getStringParameter(final cl_platform_id platformId, final int platformName) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 
 		final long[] parameterSize = new long[1];
 		CL.clGetPlatformInfo(platformId, platformName, 0, null, parameterSize);
@@ -133,7 +134,7 @@ public class PlatformUtils {
 	 * @throws IllegalArgumentException if platformId is null
 	 */
 	public static int numDevices(final cl_platform_id platformId, final long deviceType) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 
 		int[] numDevices = new int[1];
 		CL.clGetDeviceIDs(platformId, deviceType, 0, null, numDevices);
@@ -152,7 +153,7 @@ public class PlatformUtils {
 	 * @throws IllegalArgumentException if platformId is null
 	 */
 	public static int numDevices(final cl_platform_id platformId) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 
 		return numDevices(platformId, CL.CL_DEVICE_TYPE_ALL);
 	}

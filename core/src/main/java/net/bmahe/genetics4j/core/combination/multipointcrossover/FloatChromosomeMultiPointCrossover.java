@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.combination.multipointcrossover;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -20,8 +21,8 @@ public class FloatChromosomeMultiPointCrossover<T extends Comparable<T>> impleme
 
 	public FloatChromosomeMultiPointCrossover(final RandomGenerator _randomGenerator,
 			final MultiPointCrossover _multiPointCrossoverPolicy) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_multiPointCrossoverPolicy);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_multiPointCrossoverPolicy);
 
 		this.randomGenerator = _randomGenerator;
 		this.multiPointCrossoverPolicy = _multiPointCrossoverPolicy;
@@ -30,8 +31,8 @@ public class FloatChromosomeMultiPointCrossover<T extends Comparable<T>> impleme
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 			final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-		Validate.notNull(chromosome1);
-		Validate.notNull(chromosome2);
+		Objects.requireNonNull(chromosome1);
+		Objects.requireNonNull(chromosome2);
 		Validate.isInstanceOf(FloatChromosome.class, chromosome1);
 		Validate.isInstanceOf(FloatChromosome.class, chromosome2);
 		Validate.isTrue(chromosome1.getNumAlleles() == chromosome2.getNumAlleles());

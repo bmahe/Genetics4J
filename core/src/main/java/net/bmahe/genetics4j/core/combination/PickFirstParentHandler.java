@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.core.combination;
 
 import java.util.List;
+import java.util.Objects;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
@@ -16,7 +15,7 @@ public class PickFirstParentHandler<T extends Comparable<T>> implements Chromoso
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(combinationPolicy);
+		Objects.requireNonNull(combinationPolicy);
 
 		return combinationPolicy instanceof PickFirstParent;
 
@@ -31,7 +30,7 @@ public class PickFirstParentHandler<T extends Comparable<T>> implements Chromoso
 			@Override
 			public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 					final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-				Validate.notNull(chromosome1);
+				Objects.requireNonNull(chromosome1);
 
 				return List.of(chromosome1);
 			}

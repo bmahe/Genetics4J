@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 
@@ -101,7 +102,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if data is null
 	 */
 	public TreeNode(final T _data) {
-		Validate.notNull(_data);
+		Objects.requireNonNull(_data);
 
 		this.data = _data;
 		this.children = new ArrayList<>();
@@ -169,7 +170,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if childData is null
 	 */
 	public void addChild(final TreeNode<T> childData) {
-		Validate.notNull(childData);
+		Objects.requireNonNull(childData);
 
 		children.add(childData);
 	}
@@ -184,7 +185,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if childrenNodes is null or empty
 	 */
 	public void addChildren(final Collection<TreeNode<T>> childrenNodes) {
-		Validate.notNull(childrenNodes);
+		Objects.requireNonNull(childrenNodes);
 		Validate.isTrue(childrenNodes.isEmpty() == false);
 
 		children.addAll(childrenNodes);
@@ -270,8 +271,8 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if data is null, children is null, or children is empty
 	 */
 	public static <U> TreeNode<U> of(final U data, final Collection<TreeNode<U>> children) {
-		Validate.notNull(data);
-		Validate.notNull(children);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(children);
 		Validate.isTrue(children.isEmpty() == false);
 
 		final TreeNode<U> rootNode = new TreeNode<>(data);

@@ -1,5 +1,8 @@
 package net.bmahe.genetics4j.neat.spec;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -100,7 +103,7 @@ public abstract class NeatChromosomeSpec implements ChromosomeSpec {
 
 	@Value.Check
 	protected void check() {
-		Validate.notNull(nodeLayout());
+		Objects.requireNonNull(nodeLayout());
 		Validate.isTrue(minWeightValue() < maxWeightValue(), "Minimum weight must be less than maximum weight");
 	}
 

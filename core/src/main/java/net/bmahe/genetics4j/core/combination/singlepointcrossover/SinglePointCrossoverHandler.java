@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.combination.singlepointcrossover;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -21,7 +22,7 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	private final RandomGenerator randomGenerator;
 
 	public SinglePointCrossoverHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -29,9 +30,9 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof SinglePointCrossover
 				&& (chromosome instanceof BitChromosomeSpec || chromosome instanceof IntChromosomeSpec
@@ -41,9 +42,9 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(SinglePointCrossover.class, combinationPolicy);
 
 		if (chromosome instanceof BitChromosomeSpec) {

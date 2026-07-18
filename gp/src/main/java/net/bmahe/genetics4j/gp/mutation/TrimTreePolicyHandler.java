@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.gp.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -23,8 +24,8 @@ public class TrimTreePolicyHandler<T extends Comparable<T>> implements MutationP
 	final ProgramGenerator programGenerator;
 
 	public TrimTreePolicyHandler(final RandomGenerator _randomGenerator, final ProgramGenerator _programGenerator) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_programGenerator);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_programGenerator);
 
 		this.randomGenerator = _randomGenerator;
 		this.programGenerator = _programGenerator;
@@ -33,8 +34,8 @@ public class TrimTreePolicyHandler<T extends Comparable<T>> implements MutationP
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof TrimTree;
 	}
@@ -43,10 +44,10 @@ public class TrimTreePolicyHandler<T extends Comparable<T>> implements MutationP
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(TrimTree.class, mutationPolicy);
 
 		final TrimTree trimTree = (TrimTree) mutationPolicy;

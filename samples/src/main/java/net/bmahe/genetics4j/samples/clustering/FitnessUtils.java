@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.samples.clustering;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 
@@ -15,9 +16,9 @@ public class FitnessUtils {
 	// tag::a_i[]
 	private static double aI(final double[][] data, final double[][] distances,
 			final Map<Integer, Set<Integer>> clusterToMembers, final int clusterIndex, final int i) {
-		Validate.notNull(data);
-		Validate.notNull(distances);
-		Validate.notNull(clusterToMembers);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(distances);
+		Objects.requireNonNull(clusterToMembers);
 
 		final var members = clusterToMembers.get(clusterIndex);
 
@@ -36,9 +37,9 @@ public class FitnessUtils {
 	private static double bI(final double[][] data, final double[][] distances,
 			final Map<Integer, Set<Integer>> clusterToMembers, final int numClusters, final int clusterIndex,
 			final int i) {
-		Validate.notNull(data);
-		Validate.notNull(distances);
-		Validate.notNull(clusterToMembers);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(distances);
+		Objects.requireNonNull(clusterToMembers);
 		Validate.isTrue(numClusters > 0);
 		Validate.inclusiveBetween(0, numClusters - 1, clusterIndex);
 
@@ -131,8 +132,8 @@ public class FitnessUtils {
 	// tag::fitness[]
 	public static Fitness<Double> computeFitness(final int numDataPoints, final double[][] data,
 			double[][] distances, final int numClusters) {
-		Validate.notNull(data);
-		Validate.notNull(distances);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(distances);
 		Validate.isTrue(numDataPoints > 0);
 		Validate.isTrue(numDataPoints == data.length);
 		Validate.isTrue(numDataPoints == distances.length);
@@ -164,8 +165,8 @@ public class FitnessUtils {
 	// Copy/pasted for the Clustering doc tag::fitness_with_sse[]
 	public static Fitness<Double> computeFitnessWithSSE(final int numDataPoints, final double[][] data,
 			double[][] distances, final int numClusters) {
-		Validate.notNull(data);
-		Validate.notNull(distances);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(distances);
 		Validate.isTrue(numDataPoints > 0);
 		Validate.isTrue(numDataPoints == data.length);
 		Validate.isTrue(numDataPoints == distances.length);

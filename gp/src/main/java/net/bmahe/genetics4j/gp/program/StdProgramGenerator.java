@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.gp.program;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -38,8 +39,8 @@ public class StdProgramGenerator implements ProgramGenerator {
 	}
 
 	public StdProgramGenerator(final ProgramHelper _programHelper, final RandomGenerator _randomGenerator) {
-		Validate.notNull(_programHelper);
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_programHelper);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.programHelper = _programHelper;
 		this.randomGenerator = _randomGenerator;
@@ -48,7 +49,7 @@ public class StdProgramGenerator implements ProgramGenerator {
 	@SuppressWarnings("rawtypes")
 	@Override
 	public TreeNode<Operation<?>> generate(final Program program, final int maxDepth) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 		Validate.isTrue(maxDepth > 0);
 
 		final OperationFactory currentNode = randomGenerator.nextDouble() < 0.98
@@ -77,8 +78,8 @@ public class StdProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public <T, U> TreeNode<Operation<T>> generate(final Program program, final int maxDepth, final Class<U> rootType) {
-		Validate.notNull(program);
-		Validate.notNull(rootType);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(rootType);
 		Validate.isTrue(maxDepth > 0);
 
 		return generate(program, rootType, maxDepth, 0);

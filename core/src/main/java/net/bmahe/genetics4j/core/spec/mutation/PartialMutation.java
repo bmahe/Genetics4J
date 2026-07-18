@@ -1,5 +1,8 @@
 package net.bmahe.genetics4j.core.spec.mutation;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -15,7 +18,7 @@ public abstract class PartialMutation implements MutationPolicy {
 	@Value.Check
 	protected void check() {
 		Validate.isTrue(chromosomeIndex() >= 0);
-		Validate.notNull(mutationPolicy());
+		Objects.requireNonNull(mutationPolicy());
 	}
 
 	public static PartialMutation of(final int chromosomeIndex, final MutationPolicy mutationPolicy) {

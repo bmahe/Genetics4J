@@ -1,5 +1,8 @@
 package net.bmahe.genetics4j.core.spec.chromosome;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -47,7 +50,7 @@ public abstract class DoubleChromosomeSpec implements ChromosomeSpec {
 
 	public static DoubleChromosomeSpec of(final int size, final double minValue, final double maxValue,
 			final Distribution distribution) {
-		Validate.notNull(distribution);
+		Objects.requireNonNull(distribution);
 
 		final var doubleChromosomeSpecBuilder = new ImmutableDoubleChromosomeSpec.Builder();
 

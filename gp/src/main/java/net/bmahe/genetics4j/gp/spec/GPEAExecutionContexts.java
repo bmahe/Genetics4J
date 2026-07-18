@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.gp.spec;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.factory.ImmutableChromosomeFactoryProvider;
 import net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext;
@@ -40,9 +39,9 @@ public class GPEAExecutionContexts {
 	 */
 	public static <T extends Comparable<T>> Builder<T> forGP(final RandomGenerator randomGenerator,
 			final ProgramHelper programHelper, final ProgramGenerator programGenerator) {
-		Validate.notNull(randomGenerator);
-		Validate.notNull(programHelper);
-		Validate.notNull(programGenerator);
+		Objects.requireNonNull(randomGenerator);
+		Objects.requireNonNull(programHelper);
+		Objects.requireNonNull(programGenerator);
 
 		final var builder = ImmutableEAExecutionContext.<T>builder();
 		builder.randomGenerator(randomGenerator);
@@ -75,7 +74,7 @@ public class GPEAExecutionContexts {
 	 * @return A new instance of a EAExecutionContext
 	 */
 	public static <T extends Comparable<T>> Builder<T> forGP(final RandomGenerator randomGenerator) {
-		Validate.notNull(randomGenerator);
+		Objects.requireNonNull(randomGenerator);
 
 		final var programHelper = new ProgramHelper(randomGenerator);
 		final var programGenerator = new RampedHalfAndHalfProgramGenerator(randomGenerator, programHelper);

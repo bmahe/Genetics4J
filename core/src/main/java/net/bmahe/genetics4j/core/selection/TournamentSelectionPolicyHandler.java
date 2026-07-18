@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.selection;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -18,14 +19,14 @@ public class TournamentSelectionPolicyHandler<T extends Comparable<T>> implement
 	private final RandomGenerator randomGenerator;
 
 	public TournamentSelectionPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 
 		return selectionPolicy instanceof Tournament;
 	}
@@ -35,7 +36,7 @@ public class TournamentSelectionPolicyHandler<T extends Comparable<T>> implement
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(Tournament.class, selectionPolicy);
 
 		return new TournamentSelector<>(selectionPolicy, randomGenerator);

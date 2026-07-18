@@ -2,9 +2,9 @@ package net.bmahe.genetics4j.core.spec.mutation;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 
-import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 /**
@@ -19,7 +19,7 @@ public abstract class MultiMutations implements MutationPolicy {
 
 	@Value.Check
 	protected void check() {
-		Validate.notNull(mutationPolicies());
+		Objects.requireNonNull(mutationPolicies());
 	}
 
 	public static MultiMutations of(final List<MutationPolicy> mutationPolicies) {

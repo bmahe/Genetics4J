@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.moo;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -49,9 +50,9 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	 * @throws IllegalArgumentException if vectors are null, empty, or have different sizes
 	 */
 	public FitnessVector(final Collection<T> _vector, final Collection<Comparator<T>> _comparators) {
-		Validate.notNull(_vector);
+		Objects.requireNonNull(_vector);
 		Validate.isTrue(_vector.isEmpty() == false, "Fitness vector must not be empty");
-		Validate.notNull(_comparators);
+		Objects.requireNonNull(_comparators);
 		Validate.isTrue(_vector.size() == _comparators.size());
 
 		fitnesses = List.copyOf(_vector);
@@ -184,8 +185,8 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	 * @throws IllegalArgumentException if vectors are null or have different dimensions
 	 */
 	public static <U extends Comparable<U>> int compare(final FitnessVector<U> fv1, final FitnessVector<U> fv2) {
-		Validate.notNull(fv1);
-		Validate.notNull(fv2);
+		Objects.requireNonNull(fv1);
+		Objects.requireNonNull(fv2);
 
 		if (fv1.dimensions() != fv2.dimensions()) {
 			throw new IllegalArgumentException("Can't compare FitnessVector with different dimensions");

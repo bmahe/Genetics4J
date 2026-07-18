@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.core.combination;
 
 import java.util.List;
+import java.util.Objects;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
@@ -15,15 +14,15 @@ public class ChromosomeCombinatorResolver<T extends Comparable<T>> {
 	private final List<ChromosomeCombinatorHandler<T>> chromosomeCombinatorHandlers;
 
 	public ChromosomeCombinatorResolver(final AbstractEAExecutionContext<T> _eaExecutionContext) {
-		Validate.notNull(_eaExecutionContext);
+		Objects.requireNonNull(_eaExecutionContext);
 
 		this.eaExecutionContext = _eaExecutionContext;
 		this.chromosomeCombinatorHandlers = eaExecutionContext.chromosomeCombinatorHandlers();
 	}
 
 	public boolean canHandle(final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return chromosomeCombinatorHandlers.stream()
 				.anyMatch(cch -> cch.canHandle(this, combinationPolicy, chromosome));
@@ -31,8 +30,8 @@ public class ChromosomeCombinatorResolver<T extends Comparable<T>> {
 	}
 
 	public ChromosomeCombinator<T> resolve(final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return chromosomeCombinatorHandlers.stream()
 				.dropWhile(cch -> cch.canHandle(this, combinationPolicy, chromosome) == false)

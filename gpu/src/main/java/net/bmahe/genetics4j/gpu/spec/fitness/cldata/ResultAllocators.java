@@ -1,5 +1,8 @@
 package net.bmahe.genetics4j.gpu.spec.fitness.cldata;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.Validate;
 import org.jocl.CL;
 import org.jocl.Sizeof;
@@ -41,7 +44,7 @@ public class ResultAllocators {
 	}
 
 	public static ResultAllocator ofMultiplePopulationSizeFloat(final MultipleComputer multipleComputer) {
-		Validate.notNull(multipleComputer);
+		Objects.requireNonNull(multipleComputer);
 
 		return (openCLExecutionContext, kernelExecutionContext, generation, genotypes) -> {
 

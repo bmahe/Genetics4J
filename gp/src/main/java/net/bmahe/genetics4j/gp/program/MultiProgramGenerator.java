@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gp.program;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -19,8 +20,8 @@ public class MultiProgramGenerator implements ProgramGenerator {
 
 	public MultiProgramGenerator(final RandomGenerator _randomGenerator,
 			final Collection<ProgramGenerator> _programGenerators) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_programGenerators);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_programGenerators);
 		Validate.isTrue(_programGenerators.isEmpty() == false, "At least one program generator must be provided");
 
 		this.randomGenerator = _randomGenerator;
@@ -35,7 +36,7 @@ public class MultiProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public TreeNode<Operation<?>> generate(final Program program) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 
 		final ProgramGenerator programGenerator = pickProgramGenerator();
 		return programGenerator.generate(program);
@@ -43,7 +44,7 @@ public class MultiProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public <T> TreeNode<Operation<T>> generate(final Program program, final int maxDepth) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 		Validate.isTrue(maxDepth > 0);
 
 		final ProgramGenerator programGenerator = pickProgramGenerator();
@@ -52,9 +53,9 @@ public class MultiProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public <T, U> TreeNode<Operation<T>> generate(final Program program, final int maxDepth, final Class<U> rootType) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 		Validate.isTrue(maxDepth > 0);
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 
 		final ProgramGenerator programGenerator = pickProgramGenerator();
 		return programGenerator.generate(program, maxDepth, rootType);

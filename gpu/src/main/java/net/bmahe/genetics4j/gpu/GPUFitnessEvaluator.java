@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -163,9 +164,9 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	public GPUFitnessEvaluator(final GPUEAExecutionContext<T> _gpuEAExecutionContext,
 			final GPUEAConfiguration<T> _gpuEAConfiguration,
 			final ExecutorService _executorService) {
-		Validate.notNull(_gpuEAExecutionContext);
-		Validate.notNull(_gpuEAConfiguration);
-		Validate.notNull(_executorService);
+		Objects.requireNonNull(_gpuEAExecutionContext);
+		Objects.requireNonNull(_gpuEAConfiguration);
+		Objects.requireNonNull(_executorService);
 
 		this.gpuEAExecutionContext = _gpuEAExecutionContext;
 		this.gpuEAConfiguration = _gpuEAConfiguration;
@@ -318,7 +319,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 				logger.info("\tCreate kernel {}", kernelName);
 				final cl_kernel kernel = CL.clCreateKernel(program, kernelName, null);
-				Validate.notNull(kernel);
+				Objects.requireNonNull(kernel);
 
 				kernels.put(kernelName, kernel);
 

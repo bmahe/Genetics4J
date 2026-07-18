@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.neat.chromosomes.factory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -115,8 +116,8 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	 */
 	public NeatConnectedChromosomeFactory(final RandomGenerator _randomGenerator,
 			final InnovationManager _innovationManager) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_innovationManager);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_innovationManager);
 
 		this.randomGenerator = _randomGenerator;
 		this.innovationManager = _innovationManager;
@@ -134,7 +135,7 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	 */
 	@Override
 	public boolean canHandle(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 
 		return chromosomeSpec instanceof NeatChromosomeSpec;
 	}
@@ -162,7 +163,7 @@ public class NeatConnectedChromosomeFactory implements ChromosomeFactory<NeatChr
 	 */
 	@Override
 	public NeatChromosome generate(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(NeatChromosomeSpec.class, chromosomeSpec);
 
 		final NeatChromosomeSpec neatChromosomeSpec = (NeatChromosomeSpec) chromosomeSpec;

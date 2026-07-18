@@ -1,10 +1,9 @@
 package net.bmahe.genetics4j.neat;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
 
@@ -35,7 +34,7 @@ public class NodeIdManagerRegistry {
 	 * @throws NullPointerException if {@code nodeLayout} is {@code null}
 	 */
 	public NodeIdManager managerFor(final NeatNodeLayout nodeLayout) {
-		Validate.notNull(nodeLayout);
+		Objects.requireNonNull(nodeLayout);
 		return managers.computeIfAbsent(new LayoutKey(nodeLayout), ignored -> new NodeIdManager(nodeLayout));
 	}
 }

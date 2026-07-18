@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -25,23 +26,23 @@ public class NeatChromosomeDeleteConnection implements ChromosomeMutationHandler
 	private final RandomGenerator randomGenerator;
 
 	public NeatChromosomeDeleteConnection(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof DeleteConnection && chromosome instanceof NeatChromosomeSpec;
 	}
 
 	@Override
 	public NeatChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(DeleteConnection.class, mutationPolicy);
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 

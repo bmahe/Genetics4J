@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.combination.singlepointcrossover;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -16,7 +17,7 @@ public class DoubleChromosomeSinglePointCrossover<T extends Comparable<T>> imple
 	private final RandomGenerator randomGenerator;
 
 	public DoubleChromosomeSinglePointCrossover(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -24,8 +25,8 @@ public class DoubleChromosomeSinglePointCrossover<T extends Comparable<T>> imple
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 			final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-		Validate.notNull(chromosome1);
-		Validate.notNull(chromosome2);
+		Objects.requireNonNull(chromosome1);
+		Objects.requireNonNull(chromosome2);
 		Validate.isInstanceOf(DoubleChromosome.class, chromosome1);
 		Validate.isInstanceOf(DoubleChromosome.class, chromosome2);
 		Validate.isTrue(chromosome1.getNumAlleles() == chromosome2.getNumAlleles());

@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 
@@ -16,21 +17,21 @@ public class DoubleChromosomeFactory implements ChromosomeFactory<DoubleChromoso
 	private final RandomGenerator randomGenerator;
 
 	public DoubleChromosomeFactory(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 
 		return chromosomeSpec instanceof DoubleChromosomeSpec;
 	}
 
 	@Override
 	public DoubleChromosome generate(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(DoubleChromosomeSpec.class, chromosomeSpec);
 
 		final DoubleChromosomeSpec doubleChromosomeSpec = (DoubleChromosomeSpec) chromosomeSpec;

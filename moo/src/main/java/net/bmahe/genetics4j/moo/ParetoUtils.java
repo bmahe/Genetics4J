@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 
@@ -18,8 +19,8 @@ public class ParetoUtils {
 	}
 
 	public static <T> List<Set<Integer>> rankedPopulation(final Comparator<T> dominance, final List<T> fitnessScore) {
-		Validate.notNull(dominance);
-		Validate.notNull(fitnessScore);
+		Objects.requireNonNull(dominance);
+		Objects.requireNonNull(fitnessScore);
 		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list must not be empty");
 
 		final Map<Integer, Set<Integer>> dominating = new HashMap<>();

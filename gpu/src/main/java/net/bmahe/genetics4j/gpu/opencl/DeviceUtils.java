@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.opencl;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -78,7 +79,7 @@ public class DeviceUtils {
 	 * @throws IllegalArgumentException if platformId is null
 	 */
 	public static int numDevices(final cl_platform_id platformId, final long deviceType) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 
 		final int[] numDevices = new int[1];
 		CL.clGetDeviceIDs(platformId, deviceType, 0, null, numDevices);
@@ -111,7 +112,7 @@ public class DeviceUtils {
 	 */
 	public static List<cl_device_id> getDeviceIds(final cl_platform_id platformId, final int numDevices,
 			final long deviceType) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 		Validate.isTrue(numDevices > 0);
 
 		cl_device_id[] deviceIds = new cl_device_id[numDevices];
@@ -147,7 +148,7 @@ public class DeviceUtils {
 	 * @throws IllegalArgumentException if deviceId is null
 	 */
 	public static String getDeviceInfoString(final cl_device_id deviceId, final int parameter) {
-		Validate.notNull(deviceId);
+		Objects.requireNonNull(deviceId);
 
 		final long[] size = new long[1];
 		CL.clGetDeviceInfo(deviceId, parameter, 0, null, size);
@@ -171,7 +172,7 @@ public class DeviceUtils {
 	 * @throws IllegalArgumentException if deviceId is null or size is not positive
 	 */
 	public static long[] getDeviceInfoLongArray(final cl_device_id deviceId, final int parameter, final int size) {
-		Validate.notNull(deviceId);
+		Objects.requireNonNull(deviceId);
 		Validate.isTrue(size > 0);
 
 		final long[] values = new long[size];
@@ -192,7 +193,7 @@ public class DeviceUtils {
 	 * @throws IllegalArgumentException if deviceId is null
 	 */
 	public static long getDeviceInfoLong(final cl_device_id deviceId, final int parameter) {
-		Validate.notNull(deviceId);
+		Objects.requireNonNull(deviceId);
 
 		final long[] values = getDeviceInfoLongArray(deviceId, parameter, 1);
 
@@ -211,7 +212,7 @@ public class DeviceUtils {
 	 * @throws IllegalArgumentException if deviceId is null
 	 */
 	public static int getDeviceInfoInt(final cl_device_id deviceId, final int parameter) {
-		Validate.notNull(deviceId);
+		Objects.requireNonNull(deviceId);
 
 		final int[] values = new int[1];
 		CL.clGetDeviceInfo(deviceId, parameter, Sizeof.cl_int, Pointer.to(values), null);

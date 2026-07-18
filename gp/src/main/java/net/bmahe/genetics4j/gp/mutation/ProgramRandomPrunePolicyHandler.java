@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.gp.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -20,8 +21,8 @@ public class ProgramRandomPrunePolicyHandler<T extends Comparable<T>> implements
 	final ProgramHelper programHelper;
 
 	public ProgramRandomPrunePolicyHandler(final RandomGenerator _randomGenerator, final ProgramHelper _programHelper) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_programHelper);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_programHelper);
 
 		this.randomGenerator = _randomGenerator;
 		this.programHelper = _programHelper;
@@ -30,8 +31,8 @@ public class ProgramRandomPrunePolicyHandler<T extends Comparable<T>> implements
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof ProgramRandomPrune;
 	}
@@ -40,10 +41,10 @@ public class ProgramRandomPrunePolicyHandler<T extends Comparable<T>> implements
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(ProgramRandomPrune.class, mutationPolicy);
 
 		final ProgramRandomPrune programRandomPrune = (ProgramRandomPrune) mutationPolicy;

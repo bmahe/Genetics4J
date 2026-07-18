@@ -81,7 +81,7 @@ public class FloatChromosome implements Chromosome {
 	public FloatChromosome(final int _size, final float _minValue, final float _maxValue, final float[] _values) {
 		Validate.isTrue(_size > 0);
 		Validate.isTrue(_minValue <= _maxValue);
-		Validate.notNull(_values);
+		Objects.requireNonNull(_values);
 		Validate.isTrue(_size == _values.length, "Provided size does not match the size of the content");
 
 		this.size = _size;

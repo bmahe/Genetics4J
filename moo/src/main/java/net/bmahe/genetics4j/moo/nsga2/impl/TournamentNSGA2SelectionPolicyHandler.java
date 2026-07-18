@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.moo.nsga2.impl;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -18,14 +19,14 @@ public class TournamentNSGA2SelectionPolicyHandler<T extends Comparable<T>> impl
 	private final RandomGenerator randomGenerator;
 
 	public TournamentNSGA2SelectionPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		return selectionPolicy instanceof TournamentNSGA2Selection<?>;
 	}
 
@@ -34,10 +35,10 @@ public class TournamentNSGA2SelectionPolicyHandler<T extends Comparable<T>> impl
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(EASystemDescriptor);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(selectionPolicyHandlerResolver);
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(EASystemDescriptor);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(selectionPolicyHandlerResolver);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(TournamentNSGA2Selection.class, selectionPolicy);
 
 		final TournamentNSGA2Selection<T> tournamentNsga2Spec = (TournamentNSGA2Selection<T>) selectionPolicy;

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.util;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -11,7 +12,7 @@ public class MultiIntCounter {
 	final int[] maxIndices;
 
 	public MultiIntCounter(final int... maxIndices) {
-		Validate.notNull(maxIndices);
+		Objects.requireNonNull(maxIndices);
 		Validate.isTrue(maxIndices.length > 0);
 
 		for (int i = 0; i < maxIndices.length; i++) {

@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
+import java.util.Objects;
 
 
-import org.apache.commons.lang3.Validate;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeChromosome;
@@ -35,7 +35,7 @@ public class ProgramUtilsTest {
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static <T> OperationFactory Input(final int inputIdx, final Class<T> clazz) {
-		Validate.notNull(clazz);
+		Objects.requireNonNull(clazz);
 
 		return OperationFactories.of(new Class[] {}, clazz, inputSpec -> {
 			final List<Class> types = inputSpec.types();

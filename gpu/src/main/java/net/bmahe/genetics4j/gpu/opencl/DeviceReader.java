@@ -1,7 +1,9 @@
 package net.bmahe.genetics4j.gpu.opencl;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jocl.CL;
@@ -15,8 +17,8 @@ public class DeviceReader {
 	public static final Logger logger = LogManager.getLogger(DeviceReader.class);
 
 	public Device read(final cl_platform_id platformId, final cl_device_id deviceId) {
-		Validate.notNull(platformId);
-		Validate.notNull(deviceId);
+		Objects.requireNonNull(platformId);
+		Objects.requireNonNull(deviceId);
 
 		final var deviceBuilder = Device.builder();
 		deviceBuilder.deviceId(deviceId);

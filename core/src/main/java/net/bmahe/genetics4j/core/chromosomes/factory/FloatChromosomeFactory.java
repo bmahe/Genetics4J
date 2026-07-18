@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 
@@ -16,21 +17,21 @@ public class FloatChromosomeFactory implements ChromosomeFactory<FloatChromosome
 	private final RandomGenerator randomGenerator;
 
 	public FloatChromosomeFactory(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 
 		return chromosomeSpec instanceof FloatChromosomeSpec;
 	}
 
 	@Override
 	public FloatChromosome generate(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(FloatChromosomeSpec.class, chromosomeSpec);
 
 		final FloatChromosomeSpec floatChromosomeSpec = (FloatChromosomeSpec) chromosomeSpec;

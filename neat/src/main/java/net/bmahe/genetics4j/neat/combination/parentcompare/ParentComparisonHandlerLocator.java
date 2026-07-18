@@ -1,11 +1,10 @@
 package net.bmahe.genetics4j.neat.combination.parentcompare;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.ServiceLoader;
 import java.util.ServiceLoader.Provider;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 
@@ -19,7 +18,7 @@ public class ParentComparisonHandlerLocator {
 	}
 
 	public Optional<ParentComparisonHandler> find(final ParentComparisonPolicy parentComparisonPolicy) {
-		Validate.notNull(parentComparisonPolicy);
+		Objects.requireNonNull(parentComparisonPolicy);
 
 		return parentComparisonHandlerServices.stream()
 				.map(Provider::get)

@@ -1,6 +1,6 @@
 package net.bmahe.genetics4j.core.chromosomes;
 
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 /**
  * A chromosome implementation that represents genetic information as a tree structure.
@@ -54,7 +54,7 @@ public class TreeChromosome<T> implements Chromosome {
 	 * @throws IllegalArgumentException if root is null
 	 */
 	public TreeChromosome(final TreeNode<T> _root) {
-		Validate.notNull(_root);
+		Objects.requireNonNull(_root);
 
 		this.root = _root;
 	}

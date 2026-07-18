@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
@@ -187,7 +188,7 @@ public class ClusteringUtils {
 	public static Map<Integer, Individual<FitnessVector<Float>>> groupByNumClusters(final double[][] samplesDouble,
 			final EvolutionResult<FitnessVector<Float>> evolutionResult) {
 		Validate.notEmpty(samplesDouble);
-		Validate.notNull(evolutionResult);
+		Objects.requireNonNull(evolutionResult);
 
 		final Map<Integer, Individual<FitnessVector<Float>>> groups = new TreeMap<>();
 
@@ -214,7 +215,7 @@ public class ClusteringUtils {
 			final EvolutionResult<FitnessVector<Float>> evolutionResult, final String baseDir, final String type)
 			throws IOException {
 		Validate.notEmpty(samplesDouble);
-		Validate.notNull(evolutionResult);
+		Objects.requireNonNull(evolutionResult);
 		Validate.notBlank(baseDir);
 		Validate.notBlank(type);
 
@@ -249,7 +250,7 @@ public class ClusteringUtils {
 			throws IOException {
 		Validate.notBlank(filename);
 		Validate.isTrue(generations > 0);
-		Validate.notNull(value);
+		Objects.requireNonNull(value);
 
 		final var csvPrinter = CSVFormat.DEFAULT.withAutoFlush(true)
 				.withHeader("generation", "fitness")

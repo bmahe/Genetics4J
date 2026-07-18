@@ -2,10 +2,9 @@ package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.InnovationManager;
@@ -28,9 +27,9 @@ public class NeatChromosomeAddNodeMutationHandler extends AbstractNeatChromosome
 			final InnovationManager _innovationManager,
 			final NodeIdManagerRegistry _nodeIdManagerRegistry) {
 		super(AddNode.class, _randomGenerator);
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_innovationManager);
-		Validate.notNull(_nodeIdManagerRegistry);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_innovationManager);
+		Objects.requireNonNull(_nodeIdManagerRegistry);
 
 		this.randomGenerator = _randomGenerator;
 		this.innovationManager = _innovationManager;

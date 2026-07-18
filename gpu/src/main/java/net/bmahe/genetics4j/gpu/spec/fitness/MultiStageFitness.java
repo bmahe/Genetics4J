@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,7 +13,6 @@ import java.util.concurrent.ExecutorService;
 
 
 import org.apache.commons.collections4.MapUtils;
-import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jocl.CL;
@@ -172,8 +172,8 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 
 	protected void prepareStaticData(final OpenCLExecutionContext openCLExecutionContext,
 			final StageDescriptor stageDescriptor) {
-		Validate.notNull(openCLExecutionContext);
-		Validate.notNull(stageDescriptor);
+		Objects.requireNonNull(openCLExecutionContext);
+		Objects.requireNonNull(stageDescriptor);
 
 		final var device = openCLExecutionContext.device();
 
@@ -205,9 +205,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 
 	private void allocateLocalMemory(OpenCLExecutionContext openCLExecutionContext, StageDescriptor stageDescriptor,
 			long generation, List<Genotype> genotypes, final KernelExecutionContext kernelExecutionContext) {
-		Validate.notNull(openCLExecutionContext);
-		Validate.notNull(stageDescriptor);
-		Validate.notNull(kernelExecutionContext);
+		Objects.requireNonNull(openCLExecutionContext);
+		Objects.requireNonNull(stageDescriptor);
+		Objects.requireNonNull(kernelExecutionContext);
 
 		final var device = openCLExecutionContext.device();
 
@@ -235,9 +235,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 
 	protected void loadData(final OpenCLExecutionContext openCLExecutionContext, final StageDescriptor stageDescriptor,
 			final Map<Integer, CLData> data, final long generation, final List<Genotype> genotypes) {
-		Validate.notNull(openCLExecutionContext);
-		Validate.notNull(stageDescriptor);
-		Validate.notNull(data);
+		Objects.requireNonNull(openCLExecutionContext);
+		Objects.requireNonNull(stageDescriptor);
+		Objects.requireNonNull(data);
 
 		final var device = openCLExecutionContext.device();
 
@@ -303,8 +303,8 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 	 */
 	public MultiStageFitness(final MultiStageDescriptor _multiStageDescriptor,
 			final FitnessExtractor<T> _fitnessExtractor) {
-		Validate.notNull(_multiStageDescriptor);
-		Validate.notNull(_fitnessExtractor);
+		Objects.requireNonNull(_multiStageDescriptor);
+		Objects.requireNonNull(_fitnessExtractor);
 
 		this.multiStageDescriptor = _multiStageDescriptor;
 		this.fitnessExtractor = _fitnessExtractor;
@@ -313,7 +313,7 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 	@Override
 	public CompletableFuture<List<T>> compute(final OpenCLExecutionContext openCLExecutionContext,
 			final ExecutorService executorService, final long generation, final List<Genotype> genotypes) {
-		Validate.notNull(openCLExecutionContext);
+		Objects.requireNonNull(openCLExecutionContext);
 
 		return CompletableFuture.supplyAsync(() -> {
 
@@ -559,8 +559,8 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 	 */
 	public static <U extends Comparable<U>> MultiStageFitness<U> of(final MultiStageDescriptor multiStageDescriptor,
 			final FitnessExtractor<U> fitnessExtractor) {
-		Validate.notNull(multiStageDescriptor);
-		Validate.notNull(fitnessExtractor);
+		Objects.requireNonNull(multiStageDescriptor);
+		Objects.requireNonNull(fitnessExtractor);
 
 		return new MultiStageFitness<>(multiStageDescriptor, fitnessExtractor);
 	}

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.List;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -22,8 +23,8 @@ public class ProgramRulesApplicatorPolicyHandler<T extends Comparable<T>> implem
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof ProgramApplyRules;
 	}
@@ -32,10 +33,10 @@ public class ProgramRulesApplicatorPolicyHandler<T extends Comparable<T>> implem
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(ProgramApplyRules.class, mutationPolicy);
 
 		final ProgramApplyRules programApplyRules = (ProgramApplyRules) mutationPolicy;

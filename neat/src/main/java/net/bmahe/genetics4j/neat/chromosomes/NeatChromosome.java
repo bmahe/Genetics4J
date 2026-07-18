@@ -142,11 +142,11 @@ public class NeatChromosome implements Chromosome {
 			final float _minWeightValue,
 			final float _maxWeightValue,
 			final List<Connection> _connections) {
-		Validate.notNull(_nodeLayout);
+		Objects.requireNonNull(_nodeLayout);
 		Validate.isTrue(_minWeightValue < _maxWeightValue);
-		Validate.notNull(_connections);
+		Objects.requireNonNull(_connections);
 		for (final Connection connection : _connections) {
-			Validate.notNull(connection);
+			Objects.requireNonNull(connection);
 			Validate.isTrue(
 					_nodeLayout.isExternal(connection.fromNodeIndex()) || _nodeLayout.isHidden(connection.fromNodeIndex()),
 						"Connection source node %d is outside the node layout",

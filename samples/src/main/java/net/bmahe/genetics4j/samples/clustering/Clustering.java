@@ -5,6 +5,7 @@ import static net.bmahe.genetics4j.core.termination.Terminations.or;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 
@@ -132,7 +133,7 @@ public class Clustering {
 	// tag::cluster_generation[]
 	public static double[][] generateClusters(final Random random, final int numClusters, final double minX,
 			final double maxX, final double minY, final double maxY) {
-		Validate.notNull(random);
+		Objects.requireNonNull(random);
 		Validate.isTrue(numClusters > 0);
 		Validate.isTrue(minX <= maxX);
 		Validate.isTrue(minY <= maxY);
@@ -152,8 +153,8 @@ public class Clustering {
 	// tag::data_generation[]
 	public static double[][] generateDataPoints(final Random random, final double[][] clusters, final int numDataPoints,
 			final double radius) {
-		Validate.notNull(random);
-		Validate.notNull(clusters);
+		Objects.requireNonNull(random);
+		Objects.requireNonNull(clusters);
 		Validate.isTrue(clusters.length > 0);
 
 		final int numClusters = clusters.length;

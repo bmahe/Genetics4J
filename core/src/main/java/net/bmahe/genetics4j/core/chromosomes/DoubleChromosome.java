@@ -74,7 +74,7 @@ public class DoubleChromosome implements Chromosome {
 	public DoubleChromosome(final int _size, final double _minValue, final double _maxValue, final double[] _values) {
 		Validate.isTrue(_size > 0);
 		Validate.isTrue(_minValue <= _maxValue);
-		Validate.notNull(_values);
+		Objects.requireNonNull(_values);
 		Validate.isTrue(_size == _values.length, "Provided size does not match the size of the content");
 
 		this.size = _size;

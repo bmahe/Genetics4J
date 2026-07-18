@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -18,7 +19,7 @@ public class SwapMutationPolicyHandler<T extends Comparable<T>> implements Mutat
 	private final RandomGenerator randomGenerator;
 
 	public SwapMutationPolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -26,7 +27,7 @@ public class SwapMutationPolicyHandler<T extends Comparable<T>> implements Mutat
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof SwapMutation;
 	}
@@ -35,10 +36,10 @@ public class SwapMutationPolicyHandler<T extends Comparable<T>> implements Mutat
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 		Validate.isInstanceOf(SwapMutation.class, mutationPolicy);
 
 		final SwapMutation swapMutation = (SwapMutation) mutationPolicy;

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation.chromosome.randommutation;
 
 import java.util.BitSet;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -19,23 +20,23 @@ public class BitChromosomeRandomMutationHandler implements ChromosomeMutationHan
 	private final RandomGenerator randomGenerator;
 
 	public BitChromosomeRandomMutationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof RandomMutation && chromosome instanceof BitChromosomeSpec;
 	}
 
 	@Override
 	public BitChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(RandomMutation.class, mutationPolicy);
 		Validate.isInstanceOf(BitChromosome.class, chromosome);
 

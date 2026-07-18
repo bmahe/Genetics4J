@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.neat.chromosomes.factory;
 
 import java.util.List;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -14,14 +15,14 @@ public class NeatEmptyChromosomeFactory implements ChromosomeFactory<NeatChromos
 
 	@Override
 	public boolean canHandle(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 
 		return chromosomeSpec instanceof NeatChromosomeSpec;
 	}
 
 	@Override
 	public NeatChromosome generate(ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(NeatChromosomeSpec.class, chromosomeSpec);
 
 		final NeatChromosomeSpec neatChromosomeSpec = (NeatChromosomeSpec) chromosomeSpec;

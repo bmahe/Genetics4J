@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.combination.multicombinations;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 
@@ -19,7 +20,7 @@ public class MultiCombinationsHandler<T extends Comparable<T>> implements Chromo
 	private final RandomGenerator randomGenerator;
 
 	public MultiCombinationsHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -27,9 +28,9 @@ public class MultiCombinationsHandler<T extends Comparable<T>> implements Chromo
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		final boolean isMultiCombinationPolicy = combinationPolicy instanceof MultiCombinations;
 
@@ -47,9 +48,9 @@ public class MultiCombinationsHandler<T extends Comparable<T>> implements Chromo
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(MultiCombinations.class, combinationPolicy);
 
 		final MultiCombinations multiCombinations = (MultiCombinations) combinationPolicy;

@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec.fitness.multistage;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 
 import org.apache.commons.lang3.Validate;
@@ -18,7 +19,7 @@ public interface MultiStageDescriptor {
 
 	@Value.Check
 	default void check() {
-		Validate.notNull(stageDescriptors());
+		Objects.requireNonNull(stageDescriptors());
 		Validate.isTrue(stageDescriptors().isEmpty() == false, "At least one stage descriptor must be specified");
 	}
 

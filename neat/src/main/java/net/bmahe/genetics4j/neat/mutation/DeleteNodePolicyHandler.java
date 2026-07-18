@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.neat.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.mutation.GenericMutatorImpl;
@@ -22,7 +21,7 @@ public class DeleteNodePolicyHandler<T extends Comparable<T>> implements Mutatio
 	private final RandomGenerator randomGenerator;
 
 	public DeleteNodePolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -30,8 +29,8 @@ public class DeleteNodePolicyHandler<T extends Comparable<T>> implements Mutatio
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof DeleteNode;
 	}
@@ -40,10 +39,10 @@ public class DeleteNodePolicyHandler<T extends Comparable<T>> implements Mutatio
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
 
 		final DeleteNode deleteNodeMutationPolicy = (DeleteNode) mutationPolicy;
 		final double populationMutationProbability = deleteNodeMutationPolicy.populationMutationProbability();

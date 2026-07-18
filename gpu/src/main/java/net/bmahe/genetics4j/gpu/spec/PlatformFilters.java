@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -91,7 +92,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if platformProfile is null
 	 */
 	public static Predicate<Platform> ofProfile(final PlatformProfile platformProfile) {
-		Validate.notNull(platformProfile);
+		Objects.requireNonNull(platformProfile);
 
 		return platform -> platformProfile.equals(platform.profile());
 	}
@@ -117,7 +118,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if extensions is null
 	 */
 	public static Predicate<Platform> ofExtensions(final Set<String> extensions) {
-		Validate.notNull(extensions);
+		Objects.requireNonNull(extensions);
 
 		return platform -> CollectionUtils.containsAll(platform.extensions(), extensions);
 	}
@@ -130,7 +131,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Platform> or(@SuppressWarnings("unchecked") final Predicate<Platform>... predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
 		return platform -> Arrays.stream(predicates).anyMatch(predicate -> predicate.test(platform));
@@ -144,7 +145,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Platform> or(final Collection<Predicate<Platform>> predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.isEmpty() == false);
 
 		return platform -> predicates.stream().anyMatch(predicate -> predicate.test(platform));
@@ -158,7 +159,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Platform> and(@SuppressWarnings("unchecked") final Predicate<Platform>... predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
 		return platform -> Arrays.stream(predicates).allMatch(predicate -> predicate.test(platform));
@@ -172,7 +173,7 @@ public class PlatformFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Platform> and(final Collection<Predicate<Platform>> predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.isEmpty() == false);
 
 		return platform -> predicates.stream().allMatch(predicate -> predicate.test(platform));

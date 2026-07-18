@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -116,8 +117,8 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	public void onEvolution(final long generation, final List<Genotype> population, final List<T> fitness,
 			final boolean isDone) {
 		Validate.isTrue(generation >= 0);
-		Validate.notNull(population);
-		Validate.notNull(fitness);
+		Objects.requireNonNull(population);
+		Objects.requireNonNull(fitness);
 		Validate.isTrue(population.isEmpty() == false, "Population cannot be empty");
 		Validate.isTrue(population.size() == fitness.size());
 

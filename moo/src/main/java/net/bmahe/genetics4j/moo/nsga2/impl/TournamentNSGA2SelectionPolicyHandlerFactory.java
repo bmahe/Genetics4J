@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.moo.nsga2.impl;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
@@ -15,7 +14,7 @@ public class TournamentNSGA2SelectionPolicyHandlerFactory<T extends Comparable<T
 
 	@Override
 	public SelectionPolicyHandler<T> apply(final AbstractEAExecutionContext<T> abstractEAExecutionContext) {
-		Validate.notNull(abstractEAExecutionContext);
+		Objects.requireNonNull(abstractEAExecutionContext);
 
 		final RandomGenerator randomGenerator = abstractEAExecutionContext.randomGenerator();
 		return new TournamentNSGA2SelectionPolicyHandler<>(randomGenerator);

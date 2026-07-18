@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 
@@ -91,7 +92,7 @@ public class DeviceFilters {
 	 * @throws IllegalArgumentException if deviceType is null
 	 */
 	public static Predicate<Device> ofType(final DeviceType deviceType) {
-		Validate.notNull(deviceType);
+		Objects.requireNonNull(deviceType);
 
 		return device -> device.deviceType().contains(deviceType);
 	}
@@ -126,7 +127,7 @@ public class DeviceFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Device> or(@SuppressWarnings("unchecked") final Predicate<Device>... predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
 		return device -> Arrays.stream(predicates).anyMatch(predicate -> predicate.test(device));
@@ -140,7 +141,7 @@ public class DeviceFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Device> or(final Collection<Predicate<Device>> predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.isEmpty() == false);
 
 		return device -> predicates.stream().anyMatch(predicate -> predicate.test(device));
@@ -155,7 +156,7 @@ public class DeviceFilters {
 	 */
 	@SafeVarargs
 	public static Predicate<Device> and(final Predicate<Device>... predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.length > 0);
 
 		return device -> Arrays.stream(predicates).allMatch(predicate -> predicate.test(device));
@@ -169,7 +170,7 @@ public class DeviceFilters {
 	 * @throws IllegalArgumentException if predicates is null or empty
 	 */
 	public static Predicate<Device> and(final Collection<Predicate<Device>> predicates) {
-		Validate.notNull(predicates);
+		Objects.requireNonNull(predicates);
 		Validate.isTrue(predicates.isEmpty() == false);
 
 		return device -> predicates.stream().allMatch(predicate -> predicate.test(device));

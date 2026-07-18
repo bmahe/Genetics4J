@@ -1,6 +1,6 @@
 package net.bmahe.genetics4j.neat.combination.parentcompare;
 
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessComparison;
@@ -10,7 +10,7 @@ public class FitnessComparisonHandler implements ParentComparisonHandler {
 
 	@Override
 	public boolean canHandle(final ParentComparisonPolicy parentComparisonPolicy) {
-		Validate.notNull(parentComparisonPolicy);
+		Objects.requireNonNull(parentComparisonPolicy);
 
 		return parentComparisonPolicy instanceof FitnessComparison;
 	}
@@ -18,9 +18,9 @@ public class FitnessComparisonHandler implements ParentComparisonHandler {
 	@Override
 	public ChosenOtherChromosome compare(final ParentComparisonPolicy parentComparisonPolicy, final NeatChromosome first,
 			final NeatChromosome second, final int fitnessComparison) {
-		Validate.notNull(parentComparisonPolicy);
-		Validate.notNull(first);
-		Validate.notNull(second);
+		Objects.requireNonNull(parentComparisonPolicy);
+		Objects.requireNonNull(first);
+		Objects.requireNonNull(second);
 
 		if (fitnessComparison < 0) {
 			return new ChosenOtherChromosome(second, first);

@@ -1,5 +1,8 @@
 package net.bmahe.genetics4j.gp.program;
 
+import java.util.Objects;
+
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeNode;
@@ -33,7 +36,7 @@ public class FullProgramGenerator implements ProgramGenerator {
 	}
 
 	public FullProgramGenerator(final ProgramHelper _programHelper) {
-		Validate.notNull(_programHelper);
+		Objects.requireNonNull(_programHelper);
 
 		this.programHelper = _programHelper;
 	}
@@ -46,7 +49,7 @@ public class FullProgramGenerator implements ProgramGenerator {
 	@SuppressWarnings("rawtypes")
 	@Override
 	public TreeNode<Operation<?>> generate(final Program program, final int maxDepth) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 		Validate.isTrue(maxDepth > 0);
 
 		final OperationFactory currentNode = programHelper.pickRandomFunction(program);
@@ -68,8 +71,8 @@ public class FullProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public <T, U> TreeNode<Operation<T>> generate(final Program program, final int maxDepth, final Class<U> rootType) {
-		Validate.notNull(program);
-		Validate.notNull(rootType);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(rootType);
 		Validate.isTrue(maxDepth > 0);
 
 		return generate(program, rootType, maxDepth, 0);

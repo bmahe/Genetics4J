@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.combination.singlepointarithmetic;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 
@@ -22,7 +23,7 @@ public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>>
 	private final RandomGenerator randomGenerator;
 
 	public SinglePointArithmeticCombinationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -30,9 +31,9 @@ public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>>
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof SinglePointArithmetic && (chromosome instanceof IntChromosomeSpec
 				|| chromosome instanceof DoubleChromosomeSpec || chromosome instanceof FloatChromosomeSpec);
@@ -41,9 +42,9 @@ public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>>
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(SinglePointArithmetic.class, combinationPolicy);
 
 		final var singlePointArithmeticRecombination = (SinglePointArithmetic) combinationPolicy;
