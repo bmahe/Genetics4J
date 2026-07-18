@@ -92,6 +92,6 @@ public abstract class SelectiveRefinementTournament<T extends Comparable<T>> imp
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 }

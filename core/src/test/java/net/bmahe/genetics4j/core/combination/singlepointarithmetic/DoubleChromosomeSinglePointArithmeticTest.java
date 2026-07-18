@@ -13,23 +13,23 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 
-public class DoubleChromosomeSinglePointArithmeticTest {
+class DoubleChromosomeSinglePointArithmeticTest {
 
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeSinglePointArithmetic<Integer>(null, 0.5d));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;
 		when(mockRandom.nextInt(anyInt())).thenReturn(splitIndex);
 
-		final double alpha = 0.2d;
+		final double alpha = 0.2D;
 		final var doubleChromosomeSinglePointArithmetic = new DoubleChromosomeSinglePointArithmetic<Integer>(mockRandom,
 				alpha);
 
@@ -41,7 +41,7 @@ public class DoubleChromosomeSinglePointArithmeticTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var combinedFirstChromosome = (DoubleChromosome) combinedChromosomes.get(0);
+		final var combinedFirstChromosome = (DoubleChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

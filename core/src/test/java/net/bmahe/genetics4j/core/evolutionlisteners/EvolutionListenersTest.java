@@ -1,7 +1,7 @@
 package net.bmahe.genetics4j.core.evolutionlisteners;
 
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.function.Function;
 
@@ -9,54 +9,54 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
 
-public class EvolutionListenersTest {
+class EvolutionListenersTest {
 
 	@Test
-	public void testOfDefaultBasic() {
+	void ofDefaultBasic() {
 		EvolutionListener<Double> listener = EvolutionListeners.ofDefault();
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithSkipN() {
+	void ofDefaultWithSkipN() {
 		EvolutionListener<Double> listener = EvolutionListeners.ofDefault(5);
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithTopNAndSkipN() {
+	void ofDefaultWithTopNAndSkipN() {
 		EvolutionListener<Double> listener = EvolutionListeners.ofDefault(3, 5);
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithPrettyPrinter() {
+	void ofDefaultWithPrettyPrinter() {
 		Function<Genotype, String> prettyPrinter = genotype -> "Test: " + genotype.toString();
 		EvolutionListener<Double> listener = EvolutionListeners.ofDefault(2, prettyPrinter);
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithAllParameters() {
+	void ofDefaultWithAllParameters() {
 		Function<Genotype, String> prettyPrinter = genotype -> "Custom: " + genotype.toString();
 		EvolutionListener<Double> listener = EvolutionListeners.ofDefault(3, 5, prettyPrinter);
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithStringFitness() {
+	void ofDefaultWithStringFitness() {
 		EvolutionListener<String> listener = EvolutionListeners.ofDefault();
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 
 	@Test
-	public void testOfDefaultWithCustomComparableFitness() {
+	void ofDefaultWithCustomComparableFitness() {
 		class CustomFitness implements Comparable<CustomFitness> {
 			private final int value;
 
@@ -72,6 +72,6 @@ public class EvolutionListenersTest {
 
 		EvolutionListener<CustomFitness> listener = EvolutionListeners.ofDefault();
 		assertNotNull(listener);
-		assertTrue(listener instanceof DefaultEvolutionListener);
+		assertInstanceOf(DefaultEvolutionListener.class, listener);
 	}
 }

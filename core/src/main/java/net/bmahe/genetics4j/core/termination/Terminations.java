@@ -81,7 +81,7 @@ public class Terminations {
 	public static <T extends Comparable<T>> Termination<T> ofMaxGeneration(final long maxGeneration) {
 		Validate.isTrue(maxGeneration > 0);
 
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
@@ -108,10 +108,10 @@ public class Terminations {
 	public static <T extends Comparable<T>> Termination<T> ofMaxTime(final Duration duration) {
 		Objects.requireNonNull(duration);
 
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			private final long durationNanos = duration.toNanos();
-			private Long startTime = null;
+			private Long startTime;
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
@@ -146,13 +146,13 @@ public class Terminations {
 		Objects.requireNonNull(terminations);
 		Validate.isTrue(terminations.length > 0);
 
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
 					final List<Genotype> population, final List<T> fitness) {
 				return Arrays.stream(terminations)
-						.allMatch((termination) -> termination.isDone(eaConfiguration, generation, population, fitness));
+						.allMatch(termination -> termination.isDone(eaConfiguration, generation, population, fitness));
 			}
 
 		};
@@ -175,13 +175,13 @@ public class Terminations {
 		Objects.requireNonNull(terminations);
 		Validate.isTrue(terminations.length > 0);
 
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
 					final List<Genotype> population, final List<T> fitness) {
 				return Arrays.stream(terminations)
-						.anyMatch((termination) -> termination.isDone(eaConfiguration, generation, population, fitness));
+						.anyMatch(termination -> termination.isDone(eaConfiguration, generation, population, fitness));
 			}
 
 		};
@@ -201,14 +201,14 @@ public class Terminations {
 	 */
 	public static <T extends Comparable<T>> Termination<T> ofFitnessAtLeast(final T threshold) {
 		Objects.requireNonNull(threshold);
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
 					final List<Genotype> population, final List<T> fitness) {
 				Validate.isTrue(generation >= 0);
 
-				return fitness.stream().anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) <= 0);
+				return fitness.stream().anyMatch(fitnessValue -> threshold.compareTo(fitnessValue) <= 0);
 			}
 		};
 	}
@@ -227,14 +227,14 @@ public class Terminations {
 	 */
 	public static <T extends Comparable<T>> Termination<T> ofFitnessAtMost(final T threshold) {
 		Objects.requireNonNull(threshold);
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			@Override
 			public boolean isDone(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
 					final List<Genotype> population, final List<T> fitness) {
 				Validate.isTrue(generation >= 0);
 
-				return fitness.stream().anyMatch((fitnessValue) -> threshold.compareTo(fitnessValue) >= 0);
+				return fitness.stream().anyMatch(fitnessValue -> threshold.compareTo(fitnessValue) >= 0);
 			}
 		};
 	}
@@ -261,7 +261,7 @@ public class Terminations {
 	public static <T extends Comparable<T>> Termination<T> ofStableFitness(final int stableGenerationsCount) {
 		Validate.isTrue(stableGenerationsCount > 0);
 
-		return new Termination<T>() {
+		return new Termination<>() {
 
 			private long lastImprovedGeneration = -1;
 			private T lastBestFitness = null;
@@ -281,11 +281,7 @@ public class Terminations {
 					lastImprovedGeneration = generation;
 					lastBestFitness = bestFitnessOpt.get();
 				}
-
-				if (generation - lastImprovedGeneration > stableGenerationsCount) {
-					return true;
-				}
-				return false;
+				return generation - lastImprovedGeneration > stableGenerationsCount;
 			}
 		};
 	}

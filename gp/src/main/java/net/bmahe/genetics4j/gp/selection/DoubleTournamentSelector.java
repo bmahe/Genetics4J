@@ -22,7 +22,7 @@ import net.bmahe.genetics4j.core.util.IndividualUtils;
 import net.bmahe.genetics4j.gp.spec.selection.DoubleTournament;
 
 public class DoubleTournamentSelector<T extends Comparable<T>> implements Selector<T> {
-	final static public Logger logger = LogManager.getLogger(DoubleTournamentSelector.class);
+	public static final Logger logger = LogManager.getLogger(DoubleTournamentSelector.class);
 
 	private final SelectionPolicy selectionPolicy;
 	private final RandomGenerator randomGenerator;
@@ -39,7 +39,7 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 	protected Individual<T> randomIndividual(final List<Genotype> population, final List<T> fitnessScore) {
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
-		Validate.isTrue(fitnessScore.size() > 0);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list cannot be empty");
 		Validate.isTrue(population.size() == fitnessScore.size());
 
 		final int candidateIndex = randomGenerator.nextInt(fitnessScore.size());
@@ -52,12 +52,12 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 			final List<T> fitnessScore) {
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
-		Validate.isTrue(fitnessScore.isEmpty() == false);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list cannot be empty");
 
 		return IntStream.range(0, numCandidates)
 				.boxed()
 				.map(i -> randomIndividual(population, fitnessScore))
-				.max((a, b) -> fitnessComparator.compare(a, b))
+				.max(fitnessComparator::compare)
 				.get();
 
 	}
@@ -104,7 +104,8 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 
 		Validate.isTrue(
 				(doFitnessFirst && parsimonyTournamentSize <= 2.0 && parsimonyTournamentSize >= 0.0)
-						|| doFitnessFirst == false);
+						|| doFitnessFirst == false,
+					"Parsimony tournament size must be between 0.0 and 2.0 when doing parsimony first");
 
 		final Comparator<Individual<T>> fitnessComparator = IndividualUtils.fitnessBasedComparator(eaConfiguration);
 
@@ -149,9 +150,7 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 					candidatesFitness.add(selected);
 				}
 
-				final Individual<T> selected = candidatesFitness.stream()
-						.max((a, b) -> fitnessComparator.compare(a, b))
-						.get();
+				final Individual<T> selected = candidatesFitness.stream().max(fitnessComparator::compare).get();
 
 				selectedIndividuals.add(selected.genotype(), selected.fitness());
 			}

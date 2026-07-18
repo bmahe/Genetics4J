@@ -29,13 +29,13 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 		Objects.requireNonNull(mutationPolicyHandlerResolver);
 		Objects.requireNonNull(mutationPolicy);
 
-		if (mutationPolicy instanceof MultiMutations == false) {
+		if ((mutationPolicy instanceof MultiMutations) == false) {
 			return false;
 		}
 
 		final MultiMutations multiMutations = (MultiMutations) mutationPolicy;
 
-		return multiMutations.mutationPolicies().stream().allMatch((mp) -> mutationPolicyHandlerResolver.canHandle(mp));
+		return multiMutations.mutationPolicies().stream().allMatch(mutationPolicyHandlerResolver::canHandle);
 	}
 
 	@Override
@@ -50,7 +50,7 @@ public class MultiMutationsPolicyHandler<T extends Comparable<T>> implements Mut
 
 		final MultiMutations multiMutations = (MultiMutations) mutationPolicy;
 
-		final List<Mutator> mutators = multiMutations.mutationPolicies().stream().map((mp) -> {
+		final List<Mutator> mutators = multiMutations.mutationPolicies().stream().map(mp -> {
 
 			final MutationPolicyHandler<T> mutationPolicyHandler = mutationPolicyHandlerResolver.resolve(mp);
 

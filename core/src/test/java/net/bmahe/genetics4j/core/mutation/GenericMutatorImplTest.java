@@ -19,10 +19,10 @@ import net.bmahe.genetics4j.core.mutation.chromosome.creepmutation.IntChromosome
 import net.bmahe.genetics4j.core.spec.mutation.MutationPolicy;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 
-public class GenericMutatorImplTest {
+class GenericMutatorImplTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		final var randomGenerator = RandomGenerator.getDefault();
 		final ChromosomeMutationHandler[] chromosomeMutationHandlers = {
 				new IntChromosomeCreepMutationHandler(randomGenerator) };
@@ -43,7 +43,7 @@ public class GenericMutatorImplTest {
 	}
 
 	@Test
-	public void mutateNull() {
+	void mutateNull() {
 		final var randomGenerator = RandomGenerator.getDefault();
 		final var mockChromosomeMutationHandler = mock(ChromosomeMutationHandler.class);
 
@@ -59,8 +59,8 @@ public class GenericMutatorImplTest {
 	}
 
 	@Test
-	public void mutate() {
-		final double RANDOM_VALUE = 0.5d;
+	void mutate() {
+		final double RANDOM_VALUE = 0.5D;
 		final var randomGenerator = RandomGenerator.getDefault();
 		final var mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextDouble()).thenReturn(RANDOM_VALUE);

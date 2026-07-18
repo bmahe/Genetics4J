@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gpu.spec.fitness;
 
 import java.util.Map;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
@@ -94,7 +95,7 @@ public class ResultExtractor {
 	 *                                  not found
 	 */
 	protected CLData extractClData(final Device device, final int argumentIndex) {
-		Validate.notNull(device);
+		Objects.requireNonNull(device);
 		Validate.isTrue(argumentIndex >= 0);
 
 		if (resultData.containsKey(device) == false) {
@@ -107,8 +108,7 @@ public class ResultExtractor {
 			throw new IllegalArgumentException("No data defined for argument " + argumentIndex);
 		}
 
-		final var clData = deviceResults.get(argumentIndex);
-		return clData;
+		return deviceResults.get(argumentIndex);
 	}
 
 	/**

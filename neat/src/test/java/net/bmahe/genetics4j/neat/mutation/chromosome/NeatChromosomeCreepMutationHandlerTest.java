@@ -15,15 +15,15 @@ import net.bmahe.genetics4j.core.spec.mutation.CreepMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
-public class NeatChromosomeCreepMutationHandlerTest {
+class NeatChromosomeCreepMutationHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeCreepMutationHandler(null));
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextGaussian()).thenReturn(0.0);
@@ -48,7 +48,7 @@ public class NeatChromosomeCreepMutationHandlerTest {
 				.mutateConnection(CreepMutation.ofNormal(0, negativeMean, 0), originalChromosome, connectionA, 1);
 		assertNotNull(mutatedConnectionA);
 		assertEquals(1, mutatedConnectionA.size());
-		assertEquals(-10, mutatedConnectionA.get(0).weight(), 0.001);
+		assertEquals(-10, mutatedConnectionA.getFirst().weight(), 0.001);
 
 		// Stay within min value
 		final Connection connectionB = originalConnections.get(2);
@@ -56,7 +56,7 @@ public class NeatChromosomeCreepMutationHandlerTest {
 				.mutateConnection(CreepMutation.ofNormal(0, negativeMean, 0), originalChromosome, connectionB, 2);
 		assertNotNull(mutatedConnectionB);
 		assertEquals(1, mutatedConnectionB.size());
-		assertEquals(connectionB.weight() + negativeMean, mutatedConnectionB.get(0).weight(), 0.001);
+		assertEquals(connectionB.weight() + negativeMean, mutatedConnectionB.getFirst().weight(), 0.001);
 
 		final double positiveMean = 5.25;
 		// Go above max value
@@ -65,7 +65,7 @@ public class NeatChromosomeCreepMutationHandlerTest {
 				.mutateConnection(CreepMutation.ofNormal(0, positiveMean, 0), originalChromosome, connectionC, 3);
 		assertNotNull(mutatedConnectionC);
 		assertEquals(1, mutatedConnectionC.size());
-		assertEquals(10, mutatedConnectionC.get(0).weight(), 0.001);
+		assertEquals(10, mutatedConnectionC.getFirst().weight(), 0.001);
 
 		// Stay within max value
 		final Connection connectionD = originalConnections.get(4);
@@ -73,6 +73,6 @@ public class NeatChromosomeCreepMutationHandlerTest {
 				.mutateConnection(CreepMutation.ofNormal(0, positiveMean, 0), originalChromosome, connectionD, 4);
 		assertNotNull(mutatedConnectionD);
 		assertEquals(1, mutatedConnectionD.size());
-		assertEquals(connectionD.weight() + positiveMean, mutatedConnectionD.get(0).weight(), 0.001);
+		assertEquals(connectionD.weight() + positiveMean, mutatedConnectionD.getFirst().weight(), 0.001);
 	}
 }

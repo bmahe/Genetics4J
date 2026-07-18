@@ -1,7 +1,9 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -18,7 +20,7 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
 public class BitChromosomeFactoryTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new BitChromosomeFactory(null));
 	}
 
@@ -28,18 +30,18 @@ public class BitChromosomeFactoryTest {
 	}
 
 	@Test
-	public void canHandleTest() {
+	void canHandleTest() {
 		final Random random = new Random();
 
 		final BitChromosomeFactory bitChromosomeFactory = new BitChromosomeFactory(random);
 
-		assertEquals(true, bitChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
-		assertEquals(true, bitChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(100)));
-		assertEquals(false, bitChromosomeFactory.canHandle(ImmutableIntChromosomeSpec.of(10, 0, 100)));
+		assertTrue(bitChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
+		assertTrue(bitChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(100)));
+		assertFalse(bitChromosomeFactory.canHandle(ImmutableIntChromosomeSpec.of(10, 0, 100)));
 	}
 
 	@Test
-	public void generateTest() {
+	void generateTest() {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextBoolean()).thenReturn(true, false, true, false);
 
@@ -50,9 +52,9 @@ public class BitChromosomeFactoryTest {
 
 		final BitChromosome bitChromosome = bitChromosomeFactory.generate(bitChromosomeSpec);
 		assertEquals(bitChromosomeSize, bitChromosome.getNumAlleles());
-		assertEquals(true, bitChromosome.getBit(0));
-		assertEquals(false, bitChromosome.getBit(1));
-		assertEquals(true, bitChromosome.getBit(2));
-		assertEquals(false, bitChromosome.getBit(3));
+		assertTrue(bitChromosome.getBit(0));
+		assertFalse(bitChromosome.getBit(1));
+		assertTrue(bitChromosome.getBit(2));
+		assertFalse(bitChromosome.getBit(3));
 	}
 }

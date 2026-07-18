@@ -10,14 +10,14 @@ import java.util.stream.Stream;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.spec.EvolutionResult;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
-import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
 
 @Command(name = "RecurrentParityBenchmarkCLI", mixinStandardHelpOptions = true, version = "0.1", description = "Run benchmark for different hyperparameter values")
 public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
@@ -138,9 +138,7 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 								final NeatChromosome chromosome = genotype.getChromosome(0, NeatChromosome.class);
 								final List<Connection> connections = chromosome.getConnections();
 
-								final long numEnabledConnections = connections.stream()
-										.filter(connection -> connection.isEnabled())
-										.count();
+								final long numEnabledConnections = connections.stream().filter(Connection::isEnabled).count();
 								final long numDisabledConnections = connections.size() - numEnabledConnections;
 
 								final Set<Integer> uniqueNodes = connections.stream()

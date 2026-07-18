@@ -37,6 +37,6 @@ public class DoubleTournamentSelectionPolicyHandler<T extends Comparable<T>> imp
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(DoubleTournament.class, selectionPolicy);
 
-		return new DoubleTournamentSelector<T>(selectionPolicy, randomGenerator);
+		return new DoubleTournamentSelector<>(selectionPolicy, randomGenerator);
 	}
 }

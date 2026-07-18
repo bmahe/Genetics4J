@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.Validate;
@@ -88,7 +89,7 @@ public class TreeNode<T> {
 
 	private final T data;
 
-	private ArrayList<TreeNode<T>> children;
+	private final ArrayList<TreeNode<T>> children;
 
 	/**
 	 * Constructs a new tree node with the specified data and no children.
@@ -100,7 +101,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if data is null
 	 */
 	public TreeNode(final T _data) {
-		Validate.notNull(_data);
+		Objects.requireNonNull(_data);
 
 		this.data = _data;
 		this.children = new ArrayList<>();
@@ -168,7 +169,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if childData is null
 	 */
 	public void addChild(final TreeNode<T> childData) {
-		Validate.notNull(childData);
+		Objects.requireNonNull(childData);
 
 		children.add(childData);
 	}
@@ -183,7 +184,7 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if childrenNodes is null or empty
 	 */
 	public void addChildren(final Collection<TreeNode<T>> childrenNodes) {
-		Validate.notNull(childrenNodes);
+		Objects.requireNonNull(childrenNodes);
 		Validate.isTrue(childrenNodes.isEmpty() == false);
 
 		children.addAll(childrenNodes);
@@ -217,30 +218,36 @@ public class TreeNode<T> {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((children == null) ? 0 : children.hashCode());
-		result = prime * result + ((data == null) ? 0 : data.hashCode());
-		return result;
+		result = prime * result + (children == null ? 0 : children.hashCode());
+		return prime * result + (data == null ? 0 : data.hashCode());
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		TreeNode other = (TreeNode) obj;
 		if (data == null) {
-			if (other.data != null)
+			if (other.data != null) {
 				return false;
-		} else if (!data.equals(other.data))
+			}
+		} else if (!data.equals(other.data)) {
 			return false;
+		}
 		if (children == null) {
-			if (other.children != null)
+			if (other.children != null) {
 				return false;
-		} else if (!children.equals(other.children))
+			}
+		} else if (!children.equals(other.children)) {
 			return false;
+		}
 
 		return true;
 	}
@@ -263,9 +270,9 @@ public class TreeNode<T> {
 	 * @throws IllegalArgumentException if data is null, children is null, or children is empty
 	 */
 	public static <U> TreeNode<U> of(final U data, final Collection<TreeNode<U>> children) {
-		Validate.notNull(data);
-		Validate.notNull(children);
-		Validate.isTrue(children.size() > 0);
+		Objects.requireNonNull(data);
+		Objects.requireNonNull(children);
+		Validate.isTrue(children.isEmpty() == false);
 
 		final TreeNode<U> rootNode = new TreeNode<>(data);
 		for (TreeNode<U> childNode : children) {

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -15,74 +16,61 @@ import net.bmahe.genetics4j.gp.Operation;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class TreeNodeUtilsTest {
+class TreeNodeUtilsTest {
 
 	@Test
-	public void areSame() {
+	void areSame() {
 
-		assertEquals(true, TreeNodeUtils.areSame(null, null));
-		assertEquals(false, TreeNodeUtils.areSame(null, new TreeNode<>("test")));
-		assertEquals(false, TreeNodeUtils.areSame(new TreeNode<>("test"), null));
+		assertTrue(TreeNodeUtils.areSame(null, null));
+		assertFalse(TreeNodeUtils.areSame(null, new TreeNode<>("test")));
+		assertFalse(TreeNodeUtils.areSame(new TreeNode<>("test"), null));
 
-		assertEquals(true, TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("test")));
-		assertEquals(false, TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("tesbt")));
+		assertTrue(TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("test")));
+		assertFalse(TreeNodeUtils.areSame(new TreeNode<>("test"), new TreeNode<>("tesbt")));
 
-		assertEquals(
-				true,
-					TreeNodeUtils.areSame(
-							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
-		assertEquals(
-				false,
-					TreeNodeUtils.areSame(
-							TreeNode.of("A", List.of(new TreeNode<>("d"), new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertTrue(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(new TreeNode<>("d"), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
 
-		assertEquals(
-				true,
-					TreeNodeUtils.areSame(
+		assertTrue(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of(
+									"A",
+										List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C")))));
+
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
 							TreeNode
-									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-								TreeNode.of(
-										"A",
-											List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C")))));
+									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
 
-		assertEquals(
-				false,
-					TreeNodeUtils.areSame(
-							TreeNode
-									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-								TreeNode.of(
-										"A",
-											List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of(
+									"A",
+										List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("cat")))));
 
-		assertEquals(
-				false,
-					TreeNodeUtils.areSame(
-							TreeNode
-									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-								TreeNode.of(
-										"A",
-											List.of(TreeNode.of("inner", List.of(new TreeNode<>("C"))), new TreeNode<>("cat")))));
-
-		assertEquals(
-				false,
-					TreeNodeUtils.areSame(
-							TreeNode
-									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
-		assertEquals(
-				false,
-					TreeNodeUtils.areSame(
-							TreeNode
-									.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
-								TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("C"), new TreeNode<>("B")))));
+		assertFalse(
+				TreeNodeUtils.areSame(
+						TreeNode.of("A", List.of(TreeNode.of("inner", List.of(new TreeNode<>("cat"))), new TreeNode<>("C"))),
+							TreeNode.of("A", List.of(new TreeNode<>("B"), new TreeNode<>("C")))));
 
 	}
 
 	@SuppressWarnings("unchecked")
 	@Test
-	public void compare() {
+	void compare() {
 		final InputSpec inputSpec = ImmutableInputSpec.of(Arrays.asList(Double.class, String.class));
 
 		assertEquals(0, TreeNodeUtils.compare(null, null));

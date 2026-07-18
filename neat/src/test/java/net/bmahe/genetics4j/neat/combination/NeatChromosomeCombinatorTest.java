@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.neat.combination;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -46,7 +45,7 @@ public class NeatChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void constructorNeedsRandom() {
+	void constructorNeedsRandom() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new NeatChromosomeCombinator<>(null,
@@ -55,7 +54,7 @@ public class NeatChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void constructorNeedsCombinationPolicy() {
+	void constructorNeedsCombinationPolicy() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new NeatChromosomeCombinator<>(RandomGenerator.getDefault(),
@@ -84,20 +83,20 @@ public class NeatChromosomeCombinatorTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeCombinator.shouldReEnable(connectionDisabled, null));
 		assertThrows(NullPointerException.class, () -> neatChromosomeCombinator.shouldReEnable(null, connectionDisabled));
 
-		assertTrue(neatChromosomeCombinator.shouldReEnable(connectionDisabled, connectionDisabled) == false);
-		assertTrue(neatChromosomeCombinator.shouldReEnable(connectionDisabled, connectionEnabled) == expectEnable);
-		assertTrue(neatChromosomeCombinator.shouldReEnable(connectionEnabled, connectionDisabled) == false);
-		assertTrue(neatChromosomeCombinator.shouldReEnable(connectionEnabled, connectionEnabled) == false);
+		assertEquals(false, neatChromosomeCombinator.shouldReEnable(connectionDisabled, connectionDisabled));
+		assertEquals(neatChromosomeCombinator.shouldReEnable(connectionDisabled, connectionEnabled), expectEnable);
+		assertEquals(false, neatChromosomeCombinator.shouldReEnable(connectionEnabled, connectionDisabled));
+		assertEquals(false, neatChromosomeCombinator.shouldReEnable(connectionEnabled, connectionEnabled));
 	}
 
 	@Test
-	public void shouldNeverReEnable() {
+	void shouldNeverReEnable() {
 
 		shouldReEnable(false);
 	}
 
 	@Test
-	public void shouldAlwaysReEnable() {
+	void shouldAlwaysReEnable() {
 
 		shouldReEnable(true);
 	}
@@ -148,8 +147,8 @@ public class NeatChromosomeCombinatorTest {
 				.combine(eaConfiguration, neatChromosomeA, 0, neatChromosomeB, 0);
 
 		assertNotNull(combined);
-		assertTrue(combined.size() == 1);
-		final NeatChromosome combinedNeat = (NeatChromosome) combined.get(0);
+		assertEquals(1, combined.size());
+		final NeatChromosome combinedNeat = (NeatChromosome) combined.getFirst();
 
 		final List<Connection> baseExpected = pickBest ? neatChromosomeB.getConnections()
 				: neatChromosomeA.getConnections();
@@ -182,8 +181,8 @@ public class NeatChromosomeCombinatorTest {
 				.combine(eaConfiguration, neatChromosomeB, 0, neatChromosomeA, 0);
 
 		assertNotNull(combined2);
-		assertTrue(combined2.size() == 1);
-		final NeatChromosome combinedNeat2 = (NeatChromosome) combined2.get(0);
+		assertEquals(1, combined2.size());
+		final NeatChromosome combinedNeat2 = (NeatChromosome) combined2.getFirst();
 
 		final List<Connection> baseExpected2 = pickBest ? neatChromosomeA.getConnections()
 				: neatChromosomeB.getConnections();
@@ -211,28 +210,28 @@ public class NeatChromosomeCombinatorTest {
 									.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
 									.build())
 					.collect(Collectors.toCollection(() -> new ArrayList<>()));
-			expected2.add(0, neatChromosomeA.getConnections().get(0));
+			expected2.addFirst(neatChromosomeA.getConnections().getFirst());
 		}
 		assertEquals(expected2, combinedNeat2.getConnections());
 	}
 
 	@Test
-	public void combinePickWorstNoReEnable() {
+	void combinePickWorstNoReEnable() {
 		combine(false, false);
 	}
 
 	@Test
-	public void combinePickBestNoReEnable() {
+	void combinePickBestNoReEnable() {
 		combine(true, false);
 	}
 
 	@Test
-	public void combinePickWorstReEnable() {
+	void combinePickWorstReEnable() {
 		combine(false, true);
 	}
 
 	@Test
-	public void combinePickBestReEnable() {
+	void combinePickBestReEnable() {
 		combine(true, true);
 	}
 }

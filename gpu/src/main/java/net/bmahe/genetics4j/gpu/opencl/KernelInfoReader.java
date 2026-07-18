@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.gpu.opencl;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -13,8 +15,8 @@ public class KernelInfoReader {
 	public static final Logger logger = LogManager.getLogger(KernelInfoReader.class);
 
 	public KernelInfo read(final cl_device_id deviceId, final cl_kernel kernel, final String kernelName) {
-		Validate.notNull(deviceId);
-		Validate.notNull(kernel);
+		Objects.requireNonNull(deviceId);
+		Objects.requireNonNull(kernel);
 		Validate.notBlank(kernelName);
 
 		final var kernelInfoBuilder = KernelInfo.builder();

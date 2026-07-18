@@ -3,7 +3,7 @@
 This file provides guidance when working with code in this repository.
 
 ## Toolchain and build system
-- Java 21 is required (`pom.xml` sets `<java.version>21</java.version>`).
+- Java 25 is required (`pom.xml` sets `<java.version>25</java.version>`).
 - Root project is a Maven multi-module build (`pom.xml`) with modules: `core`, `gp`, `moo`, `samples`, `extras`, `gpu`, `neat`.
 
 ## Commands used in day-to-day development
@@ -44,7 +44,7 @@ This file provides guidance when working with code in this repository.
 ### Fitness evaluation modes
 - Synchronous evaluator: `EASystemFactory.from(EAConfiguration, EAExecutionContext, ...)`
 - Bulk async evaluator for batched/external compute: `from(EAConfigurationBulkAsync, ...)`
-- Virtual-thread evaluator (Java 21+): `fromWithVirtualThreads(...)`
+- Virtual-thread evaluator (Java 25+): `fromWithVirtualThreads(...)`
 - Pick the mode before touching operator code; evaluator choice affects expected threading and performance behavior.
 
 ## Docs and examples pipeline

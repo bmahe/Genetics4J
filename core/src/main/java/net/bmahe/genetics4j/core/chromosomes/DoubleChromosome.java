@@ -73,7 +73,7 @@ public class DoubleChromosome implements Chromosome {
 	public DoubleChromosome(final int _size, final double _minValue, final double _maxValue, final double[] _values) {
 		Validate.isTrue(_size > 0);
 		Validate.isTrue(_minValue <= _maxValue);
-		Validate.notNull(_values);
+		Objects.requireNonNull(_values);
 		Validate.isTrue(_size == _values.length, "Provided size does not match the size of the content");
 
 		this.size = _size;
@@ -143,18 +143,20 @@ public class DoubleChromosome implements Chromosome {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Arrays.hashCode(values);
-		result = prime * result + Objects.hash(maxValue, minValue, size);
-		return result;
+		return prime * result + Objects.hash(maxValue, minValue, size);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		DoubleChromosome other = (DoubleChromosome) obj;
 		return Double.doubleToLongBits(maxValue) == Double.doubleToLongBits(other.maxValue)
 				&& Double.doubleToLongBits(minValue) == Double.doubleToLongBits(other.minValue) && size == other.size

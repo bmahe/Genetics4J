@@ -39,7 +39,7 @@ public class RouletteWheelSelectionPolicyHandler<T extends Number & Comparable<T
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(RouletteWheel.class, selectionPolicy);
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,

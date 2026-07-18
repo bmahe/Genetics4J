@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 
 public class ActivationsTest {
 
-	public final static double EPSILON = 0.0001d;
+	public static final double EPSILON = 0.0001D;
 
 	@Test
-	public void verifyNotNull() {
+	void verifyNotNull() {
 
 		assertNotNull(Activations.identity);
 		assertNotNull(Activations.identityFloat);
@@ -38,7 +38,7 @@ public class ActivationsTest {
 	}
 
 	@Test
-	public void verifyIdentity() {
+	void verifyIdentity() {
 
 		for (int i = -100; i < 222; i++) {
 			final double iDouble = (double) (i / 100.0d) * (i % 2 == 0 ? 12345.0d : 1.0d);
@@ -50,7 +50,7 @@ public class ActivationsTest {
 	}
 
 	@Test
-	public void verifyTanh() {
+	void verifyTanh() {
 
 		for (int i = -100; i < 222; i++) {
 			final double iDouble = (double) (i / 100.0d) * (i % 2 == 0 ? 12345.0d : 1.0d);
@@ -65,7 +65,7 @@ public class ActivationsTest {
 	}
 
 	@Test
-	public void verifyNeatSigmoid() {
+	void verifyNeatSigmoid() {
 
 		for (int i = -100; i < 222; i++) {
 			final double iDouble = (double) (i / 100.0d) * (i % 2 == 0 ? 12345.0d : 1.0d);
@@ -80,7 +80,7 @@ public class ActivationsTest {
 	}
 
 	@Test
-	public void verifyLinear() {
+	void verifyLinear() {
 
 		for (int i = -100; i < 222; i++) {
 			final double iDouble = (double) (i / 100.0d) * (i % 2 == 0 ? 12345.0d : 1.0d);

@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.program;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -17,8 +18,8 @@ public class RampedHalfAndHalfProgramGenerator implements ProgramGenerator {
 
 	public RampedHalfAndHalfProgramGenerator(final RandomGenerator _randomGenerator,
 			final ProgramHelper _programHelper) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_programHelper);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_programHelper);
 
 		this.randomGenerator = _randomGenerator;
 		this.programHelper = _programHelper;
@@ -32,14 +33,14 @@ public class RampedHalfAndHalfProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public TreeNode<Operation<?>> generate(final Program program) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 
 		return programGenerator.generate(program);
 	}
 
 	@Override
 	public <T> TreeNode<Operation<T>> generate(final Program program, final int maxDepth) {
-		Validate.notNull(program);
+		Objects.requireNonNull(program);
 		Validate.isTrue(maxDepth > 0);
 
 		final int newMaxDepth = 1 + randomGenerator.nextInt(maxDepth);
@@ -48,8 +49,8 @@ public class RampedHalfAndHalfProgramGenerator implements ProgramGenerator {
 
 	@Override
 	public <T, U> TreeNode<Operation<T>> generate(final Program program, final int maxDepth, final Class<U> rootType) {
-		Validate.notNull(program);
-		Validate.notNull(rootType);
+		Objects.requireNonNull(program);
+		Objects.requireNonNull(rootType);
 		Validate.isTrue(maxDepth > 0);
 
 		final int newMaxDepth = 1 + randomGenerator.nextInt(maxDepth);

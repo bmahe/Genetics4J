@@ -39,7 +39,7 @@ public class FitnessEvaluatorBulkAsync<T extends Comparable<T>> implements Fitne
 	public List<T> evaluate(final long generation, final List<Genotype> genotypes) {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(genotypes);
-		Validate.isTrue(genotypes.size() > 0);
+		Validate.isTrue(genotypes.isEmpty() == false, "genotypes cannot be empty");
 
 		final FitnessBulkAsync<T> fitnessBulkAsync = eaConfigurationBulkAsync.fitness();
 

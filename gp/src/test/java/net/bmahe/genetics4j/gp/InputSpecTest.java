@@ -5,10 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
-public class InputSpecTest {
+class InputSpecTest {
 
 	@Test
-	public void inputSizeValidation() {
+	void inputSizeValidation() {
 		final InputSpec inputSpec = InputSpec.of(Double.class, String.class);
 		assertNotNull(inputSpec);
 		assertNotNull(inputSpec.types());

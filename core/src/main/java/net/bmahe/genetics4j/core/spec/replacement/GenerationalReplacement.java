@@ -2,7 +2,6 @@ package net.bmahe.genetics4j.core.spec.replacement;
 
 import org.immutables.value.Value;
 
-import net.bmahe.genetics4j.core.spec.replacement.ImmutableGenerationalReplacement;
 import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 /**

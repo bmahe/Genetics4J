@@ -36,13 +36,13 @@ public class MultiSelectionsPolicyHandler<T extends Comparable<T>> implements Se
 		final List<SelectionPolicy> selectionPolicies = multiSelections.selectionPolicies();
 		Validate.isTrue(selectionPolicies.isEmpty() == false);
 
-		final List<Selector<T>> selectors = selectionPolicies.stream().map((sp) -> {
+		final List<Selector<T>> selectors = selectionPolicies.stream().map(sp -> {
 
 			final SelectionPolicyHandler<T> spHandler = selectionPolicyHandlerResolver.resolve(sp);
 			return spHandler.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, sp);
 		}).collect(Collectors.toList());
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,

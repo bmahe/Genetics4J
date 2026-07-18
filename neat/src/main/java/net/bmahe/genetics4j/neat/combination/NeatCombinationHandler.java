@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.neat.combination;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.random.RandomGenerator;
 
@@ -111,7 +112,7 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	 * @throws IllegalArgumentException if randomGenerator is null
 	 */
 	public NeatCombinationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 		this.parentComparisonHandlerLocator = new ParentComparisonHandlerLocator();
@@ -132,9 +133,9 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof NeatCombination && chromosome instanceof NeatChromosomeSpec;
 	}
@@ -164,9 +165,9 @@ public class NeatCombinationHandler<T extends Comparable<T>> implements Chromoso
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(NeatCombination.class, combinationPolicy);
 		Validate.isInstanceOf(NeatChromosomeSpec.class, chromosome);
 

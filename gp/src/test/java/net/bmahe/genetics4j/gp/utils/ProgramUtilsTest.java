@@ -1,13 +1,13 @@
 package net.bmahe.genetics4j.gp.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Objects;
 
-import org.apache.commons.lang3.Validate;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeChromosome;
@@ -21,22 +21,21 @@ import net.bmahe.genetics4j.gp.math.ImmutableInputOperation;
 
 public class ProgramUtilsTest {
 
-	final public static OperationFactory AND = OperationFactories
+	public static final OperationFactory AND = OperationFactories
 			.ofBinary("AND", Boolean.class, Boolean.class, Boolean.class, (a, b) -> a && b);
-	final public static OperationFactory OR = OperationFactories
+	public static final OperationFactory OR = OperationFactories
 			.ofBinary("OR", Boolean.class, Boolean.class, Boolean.class, (a, b) -> a || b);
 
-	final public static OperationFactory NOT = OperationFactories
-			.ofUnary("NOT", Boolean.class, Boolean.class, (a) -> !a);
+	public static final OperationFactory NOT = OperationFactories.ofUnary("NOT", Boolean.class, Boolean.class, a -> !a);
 
-	final public static OperationFactory TRUE = OperationFactories.ofTerminal("True", Boolean.class, () -> true);
-	final public static OperationFactory FALSE = OperationFactories.ofTerminal("False", Boolean.class, () -> false);
+	public static final OperationFactory TRUE = OperationFactories.ofTerminal("True", Boolean.class, () -> true);
+	public static final OperationFactory FALSE = OperationFactories.ofTerminal("False", Boolean.class, () -> false);
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static <T> OperationFactory Input(final int inputIdx, final Class<T> clazz) {
-		Validate.notNull(clazz);
+		Objects.requireNonNull(clazz);
 
-		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
+		return OperationFactories.of(new Class[] {}, clazz, inputSpec -> {
 			final List<Class> types = inputSpec.types();
 
 			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx).isAssignableFrom(clazz) == false) {
@@ -52,7 +51,7 @@ public class ProgramUtilsTest {
 	}
 
 	@Test
-	public void simpleTerminal() {
+	void simpleTerminal() {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Boolean.class, Boolean.class, String.class));
 
 		final TreeNode<Operation<?>> treeNode = new TreeNode<>(TRUE.build(inputSpec));
@@ -60,12 +59,12 @@ public class ProgramUtilsTest {
 
 		final Object outputChromosome = ProgramUtils.execute(treeChromosome, new Object[] { true, true, "toto" });
 		assertNotNull(outputChromosome);
-		assertTrue(outputChromosome instanceof Boolean);
+		assertInstanceOf(Boolean.class, outputChromosome);
 		assertEquals(true, (Boolean) outputChromosome);
 
 		final Object output = ProgramUtils.execute(treeNode, new Object[] { false, false, "toto" });
 		assertNotNull(output);
-		assertTrue(output instanceof Boolean);
+		assertInstanceOf(Boolean.class, output);
 		assertEquals(true, (Boolean) output);
 	}
 
@@ -77,17 +76,17 @@ public class ProgramUtilsTest {
 
 		final Object outputChromosome = ProgramUtils.execute(treeChromosome, new Object[] { value0, value1, "toto" });
 		assertNotNull(outputChromosome);
-		assertTrue(outputChromosome instanceof Boolean);
+		assertInstanceOf(Boolean.class, outputChromosome);
 		assertEquals(inputIdx == 0 ? value0 : value1, (Boolean) outputChromosome);
 
 		final Object output = ProgramUtils.execute(treeNode, new Object[] { value0, value1, "toto" });
 		assertNotNull(output);
-		assertTrue(output instanceof Boolean);
+		assertInstanceOf(Boolean.class, output);
 		assertEquals(inputIdx == 0 ? value0 : value1, (Boolean) output);
 	}
 
 	@Test
-	public void checkInput() {
+	void checkInput() {
 		simpleInput(0, false, true);
 		simpleInput(1, false, true);
 		simpleInput(0, true, true);
@@ -99,7 +98,7 @@ public class ProgramUtilsTest {
 	}
 
 	@Test
-	public void incompatibleInput() {
+	void incompatibleInput() {
 		assertThrows(IllegalArgumentException.class, () -> simpleInput(2, false, true));
 	}
 
@@ -117,17 +116,17 @@ public class ProgramUtilsTest {
 
 		final Object outputChromosome = ProgramUtils.execute(treeChromosome, new Object[] { value0, value1, "toto" });
 		assertNotNull(outputChromosome);
-		assertTrue(outputChromosome instanceof Boolean);
+		assertInstanceOf(Boolean.class, outputChromosome);
 		assertEquals(outputValue, (Boolean) outputChromosome);
 
 		final Object output = ProgramUtils.execute(treeNode, new Object[] { value0, value1, "toto" });
 		assertNotNull(output);
-		assertTrue(output instanceof Boolean);
+		assertInstanceOf(Boolean.class, output);
 		assertEquals(outputValue, (Boolean) output);
 	}
 
 	@Test
-	public void complexTest() {
+	void complexTest() {
 		complexOperators(false, false, false);
 		complexOperators(false, true, true);
 		complexOperators(true, false, false);

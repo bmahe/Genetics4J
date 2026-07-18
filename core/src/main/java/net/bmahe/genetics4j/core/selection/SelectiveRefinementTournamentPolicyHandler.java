@@ -35,7 +35,7 @@ public class SelectiveRefinementTournamentPolicyHandler<T extends Comparable<T>>
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(SelectiveRefinementTournament.class, selectionPolicy);
 
-		return new SelectiveRefinementTournamentSelector<T>((SelectiveRefinementTournament<T>) selectionPolicy,
+		return new SelectiveRefinementTournamentSelector<>((SelectiveRefinementTournament<T>) selectionPolicy,
 				randomGenerator);
 	}
 }

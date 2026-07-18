@@ -21,7 +21,7 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
 import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 
-public class TerminationsTest {
+class TerminationsTest {
 
 	private final int CHROMOSOME_SIZE = 3;
 
@@ -29,7 +29,7 @@ public class TerminationsTest {
 			.addChromosomeSpecs(ImmutableIntChromosomeSpec.of(CHROMOSOME_SIZE, 0, 10))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
@@ -37,7 +37,7 @@ public class TerminationsTest {
 			.addChromosomeSpecs(ImmutableIntChromosomeSpec.of(CHROMOSOME_SIZE, 0, 10))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.optimization(Optimization.MINIMIZE)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
@@ -72,13 +72,13 @@ public class TerminationsTest {
 
 	@Test
 	@DisplayName("Max generation must be strictly positive")
-	public void ofMaxGenerationInvalid() {
+	void ofMaxGenerationInvalid() {
 		assertThrows(IllegalArgumentException.class, () -> Terminations.ofMaxGeneration(-10));
 		assertThrows(IllegalArgumentException.class, () -> Terminations.ofMaxGeneration(0));
 	}
 
 	@Test
-	public void ofMaxGeneration() {
+	void ofMaxGeneration() {
 		final var maxGenerationValue = 10;
 
 		final int populationSize = 20;
@@ -100,14 +100,14 @@ public class TerminationsTest {
 
 	@Test
 	@DisplayName("Stable fitness - Max generation must be strictly positive")
-	public void ofStableFitnessInvalid() {
+	void ofStableFitnessInvalid() {
 
 		assertThrows(IllegalArgumentException.class, () -> Terminations.ofStableFitness(-10));
 		assertThrows(IllegalArgumentException.class, () -> Terminations.ofStableFitness(0));
 	}
 
 	@Test
-	public void ofStableFitnessNoImprovement() {
+	void ofStableFitnessNoImprovement() {
 		final int stableGenerationCount = 10;
 
 		final int populationSize = 20;
@@ -128,7 +128,7 @@ public class TerminationsTest {
 	}
 
 	@Test
-	public void ofStableFitnessWithImprovement() {
+	void ofStableFitnessWithImprovement() {
 		final int stableGenerationCount = 10;
 
 		final int populationSize = 20;
@@ -246,7 +246,7 @@ public class TerminationsTest {
 	}
 
 	@Test
-	void ofMaxTimeStopsAfterDuration() throws InterruptedException {
+	void ofMaxTimeStopsAfterDuration() throws Exception {
 		final var population = generatePopulation(3);
 		final var fitness = generateFitness(3);
 

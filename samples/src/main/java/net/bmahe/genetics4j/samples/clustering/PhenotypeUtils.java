@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.samples.clustering;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -9,7 +11,7 @@ public class PhenotypeUtils {
 
 	// tag::to_phenotype[]
 	public static double[][] toPhenotype(final Genotype genotype) {
-		Validate.notNull(genotype);
+		Objects.requireNonNull(genotype);
 		Validate.isTrue(genotype.getSize() > 0);
 
 		final var doubleChromosome = genotype.getChromosome(0, DoubleChromosome.class);

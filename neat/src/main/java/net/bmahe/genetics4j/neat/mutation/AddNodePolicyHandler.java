@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.neat.mutation;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.mutation.GenericMutatorImpl;
@@ -113,7 +112,7 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	 * @throws IllegalArgumentException if randomGenerator is null
 	 */
 	public AddNodePolicyHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -132,8 +131,8 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	@Override
 	public boolean canHandle(final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(mutationPolicyHandlerResolver);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(mutationPolicy);
 
 		return mutationPolicy instanceof AddNode;
 	}
@@ -163,10 +162,10 @@ public class AddNodePolicyHandler<T extends Comparable<T>> implements MutationPo
 	public Mutator createMutator(final AbstractEAExecutionContext<T> eaExecutionContext,
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicyHandlerResolver<T> mutationPolicyHandlerResolver, MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(mutationPolicyHandlerResolver);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(mutationPolicyHandlerResolver);
 
 		final AddNode addNodeMutationPolicy = (AddNode) mutationPolicy;
 		final double populationMutationProbability = addNodeMutationPolicy.populationMutationProbability();

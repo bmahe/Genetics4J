@@ -10,7 +10,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 public class SelectionPolicyHandlerResolver<T extends Comparable<T>> {
-	public final static Logger logger = LogManager.getLogger(SelectionPolicyHandlerResolver.class);
+	public static final Logger logger = LogManager.getLogger(SelectionPolicyHandlerResolver.class);
 
 	private final AbstractEAExecutionContext<T> eaExecutionContext;
 
@@ -27,7 +27,7 @@ public class SelectionPolicyHandlerResolver<T extends Comparable<T>> {
 		Objects.requireNonNull(selectionPolicy);
 
 		return selectionPolicyHandlers.stream()
-				.dropWhile((sph) -> sph.canHandle(selectionPolicy) == false)
+				.dropWhile(sph -> sph.canHandle(selectionPolicy) == false)
 				.findFirst()
 				.orElseThrow(() -> {
 

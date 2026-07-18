@@ -31,15 +31,15 @@ import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 import net.bmahe.genetics4j.gp.spec.chromosome.ProgramTreeChromosomeSpec;
 import net.bmahe.genetics4j.gp.spec.combination.ProgramRandomCombine;
 
-public class ProgramRandomCombineHandlerTest {
+class ProgramRandomCombineHandlerTest {
 
 	@Test
-	public void noRandomParameter() {
+	void noRandomParameter() {
 		assertThrows(NullPointerException.class, () -> new ProgramRandomCombineHandler<Integer>(null));
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -106,7 +106,7 @@ public class ProgramRandomCombineHandlerTest {
 	}
 
 	@Test
-	public void resolve() {
+	void resolve() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -162,7 +162,7 @@ public class ProgramRandomCombineHandlerTest {
 	}
 
 	@Test
-	public void resolveNoResolver() {
+	void resolveNoResolver() {
 		final Random random = new Random();
 
 		final Builder programBuilder = ImmutableProgram.builder();
@@ -185,7 +185,7 @@ public class ProgramRandomCombineHandlerTest {
 	}
 
 	@Test
-	public void resolveNoCombinationPolicy() {
+	void resolveNoCombinationPolicy() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -229,7 +229,7 @@ public class ProgramRandomCombineHandlerTest {
 	}
 
 	@Test
-	public void resolveNoChromosomeSpec() {
+	void resolveNoChromosomeSpec() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);

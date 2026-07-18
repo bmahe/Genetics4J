@@ -15,15 +15,15 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class IntChromosomeSinglePointCrossoverTest {
+class IntChromosomeSinglePointCrossoverTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new IntChromosomeSinglePointCrossover<Integer>(null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;
@@ -38,7 +38,7 @@ public class IntChromosomeSinglePointCrossoverTest {
 				.combine(null, chromosome1, 1, chromosome2, 1);
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
-		final IntChromosome combinedFirstChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final IntChromosome combinedFirstChromosome = (IntChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

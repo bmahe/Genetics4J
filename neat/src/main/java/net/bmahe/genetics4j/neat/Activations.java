@@ -94,7 +94,7 @@ public class Activations {
 	 * @return a linear activation function
 	 */
 	public static Function<Float, Float> linearFloat(final float a, final float b) {
-		return (x) -> a * x + b;
+		return x -> a * x + b;
 	}
 
 	/**
@@ -107,7 +107,7 @@ public class Activations {
 	 * @return a linear activation function
 	 */
 	public static Function<Double, Double> linear(final double a, final double b) {
-		return (x) -> a * x + b;
+		return x -> a * x + b;
 	}
 
 	/**
@@ -120,7 +120,7 @@ public class Activations {
 	 * @return a sigmoid activation function
 	 */
 	public static Function<Float, Float> sigmoidFloat(final float a) {
-		return (x) -> 1.0f / (1.0f + (float) Math.exp(-a * x));
+		return x -> 1.0f / (1.0f + (float) Math.exp(-a * x));
 	}
 
 	/**
@@ -133,7 +133,7 @@ public class Activations {
 	 * @return a sigmoid activation function
 	 */
 	public static Function<Double, Double> sigmoid(final double a) {
-		return (x) -> 1.0d / (1.0d + Math.exp(-a * x));
+		return x -> 1.0d / (1.0d + Math.exp(-a * x));
 	}
 
 	/** Standard sigmoid activation function for float values (steepness = 1.0). */
@@ -149,10 +149,10 @@ public class Activations {
 	public static Function<Double, Double> identity = linear(1.0d, 0.0d);
 
 	/** Hyperbolic tangent activation function for float values. Output range: (-1, 1). */
-	public static Function<Float, Float> tanhFloat = (x) -> (float) Math.tanh(x);
+	public static Function<Float, Float> tanhFloat = x -> (float) Math.tanh(x);
 
 	/** Hyperbolic tangent activation function for double values. Output range: (-1, 1). */
-	public static Function<Double, Double> tanh = (x) -> Math.tanh(x);
+	public static Function<Double, Double> tanh = Math::tanh;
 
 	/** Sigmoid activation function with steepness 4.9 as used in the original NEAT paper (float version). */
 	public static Function<Float, Float> neatPaperFloat = sigmoidFloat(4.9f);

@@ -19,8 +19,8 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 /**
  * Virtual thread-based fitness evaluator that creates one virtual thread per individual evaluation.
  *
- * <p>This evaluator leverages Java 21+ virtual threads to provide massive parallelism for fitness evaluation without
- * the overhead of traditional platform threads. Each genotype gets its own virtual thread, making this approach
+ * <p>This evaluator leverages virtual threads to provide massive parallelism for fitness evaluation without the
+ * overhead of traditional platform threads. Each genotype gets its own virtual thread, making this approach
  * particularly suitable for:
  *
  * <ul>
@@ -97,9 +97,8 @@ public class FitnessEvaluatorVirtualThread<T extends Comparable<T>> implements F
 
 		// Create one virtual thread task per genotype - no partitioning needed
 		for (final Genotype genotype : population) {
-			final CompletableFuture<T> evaluationTask = CompletableFuture.supplyAsync(() -> {
-				return fitness.compute(genotype);
-			}, virtualThreadExecutor);
+			final CompletableFuture<T> evaluationTask = CompletableFuture
+					.supplyAsync(() -> fitness.compute(genotype), virtualThreadExecutor);
 
 			evaluationTasks.add(evaluationTask);
 		}

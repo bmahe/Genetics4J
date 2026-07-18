@@ -24,15 +24,15 @@ import net.bmahe.genetics4j.core.spec.statistics.distributions.UniformDistributi
 
 public class DoubleChromosomeCreepMutationHandlerTest {
 
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeCreepMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final var doubleChromosomeCreepMutationHandler = new DoubleChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -41,7 +41,7 @@ public class DoubleChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final var doubleChromosomeCreepMutationHandler = new DoubleChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -50,7 +50,7 @@ public class DoubleChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var doubleChromosomeCreepMutationHandler = new DoubleChromosomeCreepMutationHandler(new Random());
 
 		assertTrue(
@@ -86,24 +86,24 @@ public class DoubleChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIndex = 2;
 		final double minValue = -10.0d;
-		final double maxValue = 10.0d;
-		final double flippedValue = 0.05d;
+		final double maxValue = 10.0D;
+		final double flippedValue = 0.05D;
 
 		final double expectedFlippedValue = minValue + flippedValue * (maxValue - minValue) + flippedIndex - 2.5;
 		mutateValidate(flippedIndex, flippedValue, expectedFlippedValue, minValue, maxValue);
 	}
 
 	@Test
-	public void mutateValidateBelowMin() {
+	void mutateValidateBelowMin() {
 
 		final int flippedIndex = 0;
 		final double minValue = -10.0d;
-		final double maxValue = 10.0d;
-		final double flippedValue = 0.0d;
+		final double maxValue = 10.0D;
+		final double flippedValue = 0.0D;
 
 		/**
 		 * Will end up -12.5 which is less than the minValue
@@ -113,12 +113,12 @@ public class DoubleChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidateAboveMax() {
+	void mutateValidateAboveMax() {
 
 		final int flippedIndex = 4;
 		final double minValue = -10.0d;
-		final double maxValue = 10.0d;
-		final double flippedValue = 1.0d;
+		final double maxValue = 10.0D;
+		final double flippedValue = 1.0D;
 
 		/**
 		 * Will end up 11 which is more than the maxValue

@@ -28,18 +28,18 @@ import net.bmahe.genetics4j.core.spec.selection.SelectAll;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
 public class ElitismImplTest {
-	final static public Logger logger = LogManager.getLogger(ElitismImplTest.class);
+	public static final Logger logger = LogManager.getLogger(ElitismImplTest.class);
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void ctorNoElitismSpec() {
+	void ctorNoElitismSpec() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -58,7 +58,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void ctorNoOffspringSelector() {
+	void ctorNoOffspringSelector() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -83,7 +83,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void ctorNoSurvivorSelector() {
+	void ctorNoSurvivorSelector() {
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()
 				.populationSize(100)
 				.build();
@@ -108,7 +108,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())
@@ -130,10 +130,10 @@ public class ElitismImplTest {
 					SelectAll.build());
 
 		final int populationSize = 20;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
-		final List<Genotype> offsprings = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> offsprings = new ArrayList<>(populationSize);
 		final List<Double> offspringsFitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -180,7 +180,7 @@ public class ElitismImplTest {
 	}
 
 	@Test
-	public void atLeastSpecified() {
+	void atLeastSpecified() {
 
 		final var elitismSpec = Elitism.builder()
 				.offspringSelectionPolicy(SelectAll.build())
@@ -204,10 +204,10 @@ public class ElitismImplTest {
 					SelectAll.build());
 
 		final int populationSize = 20;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
-		final List<Genotype> offsprings = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> offsprings = new ArrayList<>(populationSize);
 		final List<Double> offspringsFitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {

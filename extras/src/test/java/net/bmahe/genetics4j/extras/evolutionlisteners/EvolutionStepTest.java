@@ -4,10 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-public class EvolutionStepTest {
+class EvolutionStepTest {
 
 	@Test
-	public void validConstructor() {
+	void validConstructor() {
 		assertThrows(NullPointerException.class, () -> EvolutionStep.of(null, 0, 0, null, null, false));
 	}
 }

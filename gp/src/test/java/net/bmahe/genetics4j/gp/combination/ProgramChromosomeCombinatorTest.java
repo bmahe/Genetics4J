@@ -21,25 +21,24 @@ import net.bmahe.genetics4j.gp.Operation;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class ProgramChromosomeCombinatorTest {
+class ProgramChromosomeCombinatorTest {
 
 	@Test
-	public void noRandomParameter() {
+	void noRandomParameter() {
 		assertThrows(NullPointerException.class, () -> new ProgramChromosomeCombinator<Integer>(null));
 	}
 
 	@Test
-	public void returnedTypeToNode() {
+	void returnedTypeToNode() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		// =======================
 
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 
@@ -57,24 +56,23 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void copyAndReplace() {
+	void copyAndReplace() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		// =======================
 
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> piNode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> piNode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(piNode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 
 		// =======================
 
-		final TreeNode<Operation<?>> rootReplacement = new TreeNode<Operation<?>>(Terminals.E.build(inputSpec));
+		final TreeNode<Operation<?>> rootReplacement = new TreeNode<>(Terminals.E.build(inputSpec));
 
 		// =======================
 
@@ -90,28 +88,26 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void simpleCombine() {
+	void simpleCombine() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		// =======================
 
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		final TreeChromosome<Operation<?>> chromosomeA = new TreeChromosome<>(root);
 
 		// =======================
 
-		final TreeNode<Operation<?>> rootB = new TreeNode<Operation<?>>(Functions.MUL.build(inputSpec));
+		final TreeNode<Operation<?>> rootB = new TreeNode<>(Functions.MUL.build(inputSpec));
 		rootB.addChild(new TreeNode<Operation<?>>(Terminals.E.build(inputSpec)));
 
-		final TreeNode<Operation<?>> nodeStrToDouble2 = new TreeNode<Operation<?>>(
-				Functions.STR_TO_DOUBLE.build(inputSpec));
+		final TreeNode<Operation<?>> nodeStrToDouble2 = new TreeNode<>(Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble2.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		rootB.addChild(nodeStrToDouble2);
 		final TreeChromosome<Operation<?>> chromosomeB = new TreeChromosome<>(rootB);
@@ -129,13 +125,13 @@ public class ProgramChromosomeCombinatorTest {
 	}
 
 	@Test
-	public void combineNoCommonTypes() {
+	void combineNoCommonTypes() {
 		final Random random = new Random();
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		// =======================
 
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec)));
 		root.addChild(new TreeNode<Operation<?>>(Terminals.E.build(inputSpec)));
 
@@ -143,7 +139,7 @@ public class ProgramChromosomeCombinatorTest {
 
 		// =======================
 
-		final TreeNode<Operation<?>> rootB = new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec));
+		final TreeNode<Operation<?>> rootB = new TreeNode<>(Terminals.InputString(random).build(inputSpec));
 		final TreeChromosome<Operation<?>> chromosomeB = new TreeChromosome<>(rootB);
 
 		// =======================

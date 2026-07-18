@@ -4,7 +4,7 @@ import org.apache.commons.math3.ml.clustering.Clusterable;
 
 public class LocationWrapper implements Clusterable {
 
-	private double[] points;
+	private final double[] points;
 
 	public LocationWrapper(double[] _points) {
 		this.points = new double[2];

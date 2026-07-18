@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation.chromosome.randommutation;
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -18,23 +19,23 @@ public class DoubleChromosomeRandomMutationHandler implements ChromosomeMutation
 	private final RandomGenerator randomGenerator;
 
 	public DoubleChromosomeRandomMutationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof RandomMutation && chromosome instanceof DoubleChromosomeSpec;
 	}
 
 	@Override
 	public DoubleChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(RandomMutation.class, mutationPolicy);
 		Validate.isInstanceOf(DoubleChromosome.class, chromosome);
 

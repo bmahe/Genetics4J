@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.combination.singlepointarithmetic;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -16,7 +17,7 @@ public class FloatChromosomeSinglePointArithmetic<T extends Comparable<T>> imple
 	private final float alpha;
 
 	public FloatChromosomeSinglePointArithmetic(final RandomGenerator _randomGenerator, final float _alpha) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 		Validate.inclusiveBetween(0.0d, 1.0d, _alpha);
 
 		this.randomGenerator = _randomGenerator;
@@ -26,8 +27,8 @@ public class FloatChromosomeSinglePointArithmetic<T extends Comparable<T>> imple
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 			final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-		Validate.notNull(chromosome1);
-		Validate.notNull(chromosome2);
+		Objects.requireNonNull(chromosome1);
+		Objects.requireNonNull(chromosome2);
 		Validate.isInstanceOf(FloatChromosome.class, chromosome1);
 		Validate.isInstanceOf(FloatChromosome.class, chromosome2);
 		Validate.isTrue(chromosome1.getNumAlleles() == chromosome2.getNumAlleles());

@@ -96,7 +96,7 @@ public class NeatUtils {
 
 		final Set<Integer> visited = new HashSet<>();
 		final Deque<Integer> toVisit = new ArrayDeque<>(outputNodeIndices);
-		while (toVisit.size() > 0) {
+		while (toVisit.isEmpty() == false) {
 			final Integer currentNode = toVisit.poll();
 
 			deadNodes.remove(currentNode);
@@ -105,7 +105,7 @@ public class NeatUtils {
 				visited.add(currentNode);
 
 				final var next = backwardConnections.getOrDefault(currentNode, Set.of());
-				if (next.size() > 0) {
+				if (next.isEmpty() == false) {
 					toVisit.addAll(next);
 				}
 			}
@@ -202,7 +202,7 @@ public class NeatUtils {
 				final var key = entry.getKey();
 				final var values = entry.getValue();
 
-				if (processedSet.contains(key) == true) {
+				if (processedSet.contains(key)) {
 					for (final Integer candidate : values) {
 						if (deadNodes.contains(candidate) == false && processedSet.contains(candidate) == false
 								&& outputNodeIndices.contains(candidate) == false) {
@@ -227,7 +227,7 @@ public class NeatUtils {
 				}
 			}
 
-			if (layer.size() == 0) {
+			if (layer.isEmpty()) {
 				done = true;
 				layer.addAll(outputNodeIndices);
 			} else {

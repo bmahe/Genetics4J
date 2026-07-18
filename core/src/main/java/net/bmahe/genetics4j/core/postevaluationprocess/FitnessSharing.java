@@ -40,7 +40,7 @@ public abstract class FitnessSharing<T extends Comparable<T>> implements PostEva
 			final Genotype genotypeI = population.getGenotype(i);
 			final Individual<T> individual = population.getIndividual(i);
 
-			double sumSharing = 0.0d;
+			double sumSharing = 0.0D;
 			for (int j = 0; j < population.size(); j++) {
 				final Genotype genotypeJ = population.getGenotype(j);
 
@@ -53,7 +53,7 @@ public abstract class FitnessSharing<T extends Comparable<T>> implements PostEva
 			newFitness.add(newFitnessI);
 		}
 
-		return Population.<T>of(population.getAllGenotypes(), newFitness);
+		return Population.of(population.getAllGenotypes(), newFitness);
 	}
 
 	public static FitnessSharing<Double> of(final BiFunction<Genotype, Genotype, Double> distance,
@@ -64,7 +64,7 @@ public abstract class FitnessSharing<T extends Comparable<T>> implements PostEva
 
 	public static FitnessSharing<Double> ofStandard(final BiFunction<Genotype, Genotype, Double> distance,
 			final double sigma) {
-		return FitnessSharing.of(distance, (d) -> {
+		return FitnessSharing.of(distance, d -> {
 			if (d < 0.0 || d > sigma) {
 				return 0.0;
 			}
@@ -75,7 +75,7 @@ public abstract class FitnessSharing<T extends Comparable<T>> implements PostEva
 
 	public static FitnessSharing<Double> ofStandard(final BiFunction<Genotype, Genotype, Double> distance,
 			final double sigma, final double alpha) {
-		return FitnessSharing.of(distance, (d) -> {
+		return FitnessSharing.of(distance, d -> {
 			if (d < 0.0 || d > sigma) {
 				return 0.0;
 			}

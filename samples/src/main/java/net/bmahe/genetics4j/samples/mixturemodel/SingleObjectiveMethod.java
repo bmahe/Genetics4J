@@ -42,7 +42,7 @@ import net.bmahe.genetics4j.extras.evolutionlisteners.CSVEvolutionListener;
 import net.bmahe.genetics4j.extras.evolutionlisteners.ColumnExtractor;
 
 public class SingleObjectiveMethod {
-	final static public Logger logger = LogManager.getLogger(SingleObjectiveMethod.class);
+	public static final Logger logger = LogManager.getLogger(SingleObjectiveMethod.class);
 
 	private final int distributionNumParameters;
 	private final String baseDir;
@@ -59,13 +59,13 @@ public class SingleObjectiveMethod {
 
 	// tag::som_fitness[]
 	public Fitness<Double> fitnessCPU(final int numDistributions, final double[][] samples) {
-		return (genotype) -> {
+		return genotype -> {
 			final var fChromosome = genotype.getChromosome(0, DoubleChromosome.class);
 
 			/**
 			 * Normalize alpha
 			 */
-			double sumAlpha = 0.0f;
+			double sumAlpha = 0.0F;
 			int k = 0;
 			while (k < fChromosome.getSize()) {
 				sumAlpha += fChromosome.getAllele(k);
@@ -98,7 +98,7 @@ public class SingleObjectiveMethod {
 				i += distributionNumParameters;
 			}
 
-			double sumLogs = 0.0f;
+			double sumLogs = 0.0F;
 			for (int j = 0; j < samples.length; j++) {
 				sumLogs += Math.log(likelyhoods[j]);
 			}

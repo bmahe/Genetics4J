@@ -2,53 +2,53 @@ package net.bmahe.genetics4j.core.chromosomes;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-public class FloatChromosomeTest {
+class FloatChromosomeTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void noValues() {
+	void noValues() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosome(10, 0.0f, 10.0f, null));
 	}
 
 	@Test
-	public void zeroSize() {
+	void zeroSize() {
 		assertThrows(IllegalArgumentException.class, () -> new FloatChromosome(0, 0, 10, new float[2]));
 	}
 
 	@Test
-	public void negativeSize() {
+	void negativeSize() {
 		assertThrows(IllegalArgumentException.class, () -> new FloatChromosome(-10, 0, 10, new float[2]));
 	}
 
 	@Test
-	public void minGreaterThanMax() {
+	void minGreaterThanMax() {
 		assertThrows(IllegalArgumentException.class, () -> new FloatChromosome(10, 100, 10, new float[10]));
 	}
 
 	@Test
-	public void sizeAndValueLengthDontMatch() {
+	void sizeAndValueLengthDontMatch() {
 		assertThrows(IllegalArgumentException.class, () -> new FloatChromosome(10, 100, 1000, new float[11]));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final float[] values = { 10.0f, 2, 4, 3, 500, 21 };
-		final float minValue = 1.0f;
-		final float maxValue = 1000.0f;
+		final float minValue = 1.0F;
+		final float maxValue = 1000.0F;
 
 		final FloatChromosome floatChromosome1 = new FloatChromosome(values.length, minValue, maxValue, values);
 		final FloatChromosome floatChromosome2 = new FloatChromosome(values.length, minValue, maxValue, values);
 
 		assertEquals(floatChromosome1, floatChromosome2);
-		assertTrue(floatChromosome1 != floatChromosome2);
-		assertTrue(floatChromosome1.getValues() != floatChromosome2.getValues());
+		assertNotSame(floatChromosome1, floatChromosome2);
+		assertNotSame(floatChromosome1.getValues(), floatChromosome2.getValues());
 		assertArrayEquals(values, floatChromosome1.getValues(), EPSILON);
 		assertArrayEquals(values, floatChromosome2.getValues(), EPSILON);
 		assertEquals(values.length, floatChromosome1.getNumAlleles());

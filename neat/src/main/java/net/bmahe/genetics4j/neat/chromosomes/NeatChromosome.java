@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 import org.apache.commons.lang3.Validate;
 
@@ -142,11 +141,11 @@ public class NeatChromosome implements Chromosome {
 			final float _minWeightValue,
 			final float _maxWeightValue,
 			final List<Connection> _connections) {
-		Validate.notNull(_nodeLayout);
+		Objects.requireNonNull(_nodeLayout);
 		Validate.isTrue(_minWeightValue < _maxWeightValue);
-		Validate.notNull(_connections);
+		Objects.requireNonNull(_connections);
 		for (final Connection connection : _connections) {
-			Validate.notNull(connection);
+			Objects.requireNonNull(connection);
 			Validate.isTrue(
 					_nodeLayout.isExternal(connection.fromNodeIndex()) || _nodeLayout.isHidden(connection.fromNodeIndex()),
 						"Connection source node %d is outside the node layout",
@@ -276,28 +275,6 @@ public class NeatChromosome implements Chromosome {
 		return connections;
 	}
 
-	/**
-	 * Returns the input IDs as a set, discarding declaration order.
-	 * 
-	 * @return set of input node IDs
-	 * @deprecated use {@link #getInputNodeIds()} to preserve declaration order
-	 */
-	@Deprecated(forRemoval = false)
-	public Set<Integer> getInputNodeIndices() {
-		return Set.copyOf(nodeLayout.inputNodeIds());
-	}
-
-	/**
-	 * Returns the output IDs as a set, discarding declaration order.
-	 * 
-	 * @return set of output node IDs
-	 * @deprecated use {@link #getOutputNodeIds()} to preserve declaration order
-	 */
-	@Deprecated(forRemoval = false)
-	public Set<Integer> getOutputNodeIndices() {
-		return Set.copyOf(nodeLayout.outputNodeIds());
-	}
-
 	@Override
 	public int hashCode() {
 		return Objects.hash(connections, maxWeightValue, minWeightValue, nodeLayout);
@@ -305,12 +282,15 @@ public class NeatChromosome implements Chromosome {
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		NeatChromosome other = (NeatChromosome) obj;
 		return Objects.equals(connections, other.connections)
 				&& Float.floatToIntBits(maxWeightValue) == Float.floatToIntBits(other.maxWeightValue)

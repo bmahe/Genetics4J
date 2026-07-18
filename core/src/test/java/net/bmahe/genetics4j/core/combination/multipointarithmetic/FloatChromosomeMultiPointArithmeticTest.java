@@ -18,17 +18,17 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 import net.bmahe.genetics4j.core.spec.combination.MultiPointArithmetic;
 
-public class FloatChromosomeMultiPointArithmeticTest {
+class FloatChromosomeMultiPointArithmeticTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeMultiPointArithmetic<Integer>(null, null));
 	}
 
 	@Test
-	public void combinationPolicyIsRequired() {
+	void combinationPolicyIsRequired() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new FloatChromosomeMultiPointArithmetic<Integer>(new Random(), null));
@@ -39,12 +39,12 @@ public class FloatChromosomeMultiPointArithmeticTest {
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));
 
-		final float alpha = 0.8f;
+		final float alpha = 0.8F;
 		final var floatChromosomeMultiPointArithmetic = new FloatChromosomeMultiPointArithmetic<Integer>(mockRandom,
 				MultiPointArithmetic.of(3, alpha));
 
@@ -56,7 +56,7 @@ public class FloatChromosomeMultiPointArithmeticTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.get(0);
+		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

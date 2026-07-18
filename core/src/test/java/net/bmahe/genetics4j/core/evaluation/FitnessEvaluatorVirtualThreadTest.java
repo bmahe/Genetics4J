@@ -5,21 +5,20 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.EASystemFactory;
+import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.spec.EAConfiguration;
 import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.EAExecutionContexts;
 import net.bmahe.genetics4j.core.spec.chromosome.BitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.combination.SinglePointCrossover;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
-import net.bmahe.genetics4j.core.spec.replacement.Elitism;
-import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
 class FitnessEvaluatorVirtualThreadTest {
 
 	@Test
-	void testVirtualThreadFactory() {
+	void virtualThreadFactory() {
 		// Test the factory method using the same pattern as EASystemTest
 
 		final EAConfiguration<Integer> config = new EAConfiguration.Builder<Integer>()

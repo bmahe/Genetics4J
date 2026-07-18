@@ -10,7 +10,7 @@ public class SPEA2ReplacementStrategyHandlerFactory<T extends Comparable<T>>
 
 	@Override
 	public ReplacementStrategyHandler<T> apply(final AbstractEAExecutionContext<T> abstractEAExecutionContext) {
-		return new SPEA2ReplacementStrategyHandler<T>();
+		return new SPEA2ReplacementStrategyHandler<>();
 	}
 
 }

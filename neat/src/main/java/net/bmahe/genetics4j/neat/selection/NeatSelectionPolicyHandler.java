@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.neat.selection;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -119,8 +120,8 @@ public class NeatSelectionPolicyHandler<T extends Number & Comparable<T>> implem
 	 */
 	public NeatSelectionPolicyHandler(final RandomGenerator _randomGenerator,
 			final SpeciesIdGenerator _speciesIdGenerator) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_speciesIdGenerator);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_speciesIdGenerator);
 
 		this.randomGenerator = _randomGenerator;
 		this.speciesIdGenerator = _speciesIdGenerator;
@@ -138,7 +139,7 @@ public class NeatSelectionPolicyHandler<T extends Number & Comparable<T>> implem
 	 */
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 
 		return selectionPolicy instanceof NeatSelection;
 	}
@@ -170,7 +171,7 @@ public class NeatSelectionPolicyHandler<T extends Number & Comparable<T>> implem
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(NeatSelection.class, selectionPolicy);
 
 		final NeatSelection<T> neatSelection = (NeatSelection<T>) selectionPolicy;

@@ -23,15 +23,15 @@ import net.bmahe.genetics4j.gp.program.ProgramHelper;
 import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 import net.bmahe.genetics4j.gp.spec.chromosome.ProgramTreeChromosomeSpec;
 
-public class ProgramTreeChromosomeFactoryTest {
+class ProgramTreeChromosomeFactoryTest {
 
 	@Test
-	public void mustHaveAProgramGenerator() {
+	void mustHaveAProgramGenerator() {
 		assertThrows(NullPointerException.class, () -> new ProgramTreeChromosomeFactory(null));
 	}
 
 	@Test
-	public void mustHaveASpecForCanHandle() {
+	void mustHaveASpecForCanHandle() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator stdProgramGenerator = new StdProgramGenerator(programHelper, random);
@@ -43,7 +43,7 @@ public class ProgramTreeChromosomeFactoryTest {
 	}
 
 	@Test
-	public void mustHandleProgramTreeChromosomeSpec() {
+	void mustHandleProgramTreeChromosomeSpec() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator stdProgramGenerator = new StdProgramGenerator(programHelper, random);
@@ -78,7 +78,7 @@ public class ProgramTreeChromosomeFactoryTest {
 	}
 
 	@Test
-	public void generateSimple() {
+	void generateSimple() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator stdProgramGenerator = new StdProgramGenerator(programHelper, random);

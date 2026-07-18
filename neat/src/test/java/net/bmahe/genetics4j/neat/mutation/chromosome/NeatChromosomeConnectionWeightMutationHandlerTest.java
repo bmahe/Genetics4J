@@ -17,7 +17,6 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
-import net.bmahe.genetics4j.core.spec.statistics.distributions.Distribution;
 import net.bmahe.genetics4j.core.spec.statistics.distributions.NormalDistribution;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
@@ -25,17 +24,17 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
 import net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight;
 
-public class NeatChromosomeConnectionWeightMutationHandlerTest {
+class NeatChromosomeConnectionWeightMutationHandlerTest {
 	private static final Logger logger = LogManager.getLogger(NeatChromosomeConnectionWeightMutationHandlerTest.class);
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeConnectionWeightMutationHandler(null));
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final var neatChromosomeConnectionWeightMutation = new NeatChromosomeConnectionWeightMutationHandler(
@@ -60,7 +59,7 @@ public class NeatChromosomeConnectionWeightMutationHandlerTest {
 	}
 
 	@Test
-	public void perturbateWeight() {
+	void perturbateWeight() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final var neatChromosomeConnectionWeightMutation = new NeatChromosomeConnectionWeightMutationHandler(
@@ -77,7 +76,7 @@ public class NeatChromosomeConnectionWeightMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextDouble()).thenReturn(0.5);
 
@@ -87,7 +86,7 @@ public class NeatChromosomeConnectionWeightMutationHandlerTest {
 		final Connection connection = Connection.of(4, 6, 0.25f, true, 12);
 
 		final float minValue = -10f;
-		final float maxValue = 10f;
+		final float maxValue = 10F;
 
 		assertTrue(
 				neatChromosomeConnectionWeightMutation
@@ -120,7 +119,7 @@ public class NeatChromosomeConnectionWeightMutationHandlerTest {
 	}
 
 	@Test
-	public void mutate() {
+	void mutate() {
 
 		final RandomGenerator mockZeroRandomGenerator = mock(RandomGenerator.class);
 		when(mockZeroRandomGenerator.nextDouble()).thenReturn(0.0);

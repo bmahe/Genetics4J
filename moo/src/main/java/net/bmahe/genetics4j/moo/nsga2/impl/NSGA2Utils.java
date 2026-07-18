@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.moo.nsga2.impl;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
@@ -18,10 +19,10 @@ public class NSGA2Utils {
 	public static <T> double[] crowdingDistanceAssignment(final int numberObjectives, final List<T> fitnessScore,
 			final Function<Integer, Comparator<T>> objectiveComparator, final ObjectiveDistance<T> objectiveDistance) {
 		Validate.isTrue(numberObjectives > 0);
-		Validate.notNull(fitnessScore);
-		Validate.isTrue(fitnessScore.isEmpty() == false);
-		Validate.notNull(objectiveComparator);
-		Validate.notNull(objectiveDistance);
+		Objects.requireNonNull(fitnessScore);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list must not be empty");
+		Objects.requireNonNull(objectiveComparator);
+		Objects.requireNonNull(objectiveDistance);
 
 		final double[] distances = new double[fitnessScore.size()];
 
@@ -31,7 +32,7 @@ public class NSGA2Utils {
 			final int[] sortedIndexes = IntStream.range(0, fitnessScore.size())
 					.boxed()
 					.sorted((a, b) -> objective.compare(fitnessScore.get(a), fitnessScore.get(b)))
-					.mapToInt((e) -> e)
+					.mapToInt(e -> e)
 					.toArray();
 
 			distances[sortedIndexes[0]] = Double.POSITIVE_INFINITY;

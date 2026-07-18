@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
@@ -28,7 +29,7 @@ import net.bmahe.genetics4j.core.spec.EvolutionResult;
 import net.bmahe.genetics4j.moo.FitnessVector;
 
 public class ClusteringUtils {
-	final static public Logger logger = LogManager.getLogger(ClusteringUtils.class);
+	public static final Logger logger = LogManager.getLogger(ClusteringUtils.class);
 
 	public static int[] assignClustersDoubleChromosome(final int distributionNumParameters, final double[][] samples,
 			final Genotype genotype) {
@@ -42,7 +43,7 @@ public class ClusteringUtils {
 			bestProb[c] = Double.MIN_VALUE;
 		}
 
-		double sumAlpha = 0.0f;
+		double sumAlpha = 0.0F;
 		int k = 0;
 		while (k < fChromosome.getSize()) {
 			sumAlpha += fChromosome.getAllele(k);
@@ -92,7 +93,7 @@ public class ClusteringUtils {
 			bestProb[c] = Double.MIN_VALUE;
 		}
 
-		double sumAlpha = 0.0f;
+		double sumAlpha = 0.0F;
 		int k = 0;
 		while (k < fChromosome.getSize()) {
 			sumAlpha += fChromosome.getAllele(k);
@@ -186,7 +187,7 @@ public class ClusteringUtils {
 	public static Map<Integer, Individual<FitnessVector<Float>>> groupByNumClusters(final double[][] samplesDouble,
 			final EvolutionResult<FitnessVector<Float>> evolutionResult) {
 		Validate.notEmpty(samplesDouble);
-		Validate.notNull(evolutionResult);
+		Objects.requireNonNull(evolutionResult);
 
 		final Map<Integer, Individual<FitnessVector<Float>>> groups = new TreeMap<>();
 
@@ -213,7 +214,7 @@ public class ClusteringUtils {
 			final EvolutionResult<FitnessVector<Float>> evolutionResult, final String baseDir, final String type)
 			throws IOException {
 		Validate.notEmpty(samplesDouble);
-		Validate.notNull(evolutionResult);
+		Objects.requireNonNull(evolutionResult);
 		Validate.notBlank(baseDir);
 		Validate.notBlank(type);
 
@@ -248,7 +249,7 @@ public class ClusteringUtils {
 			throws IOException {
 		Validate.notBlank(filename);
 		Validate.isTrue(generations > 0);
-		Validate.notNull(value);
+		Objects.requireNonNull(value);
 
 		final var csvPrinter = CSVFormat.DEFAULT.withAutoFlush(true)
 				.withHeader("generation", "fitness")

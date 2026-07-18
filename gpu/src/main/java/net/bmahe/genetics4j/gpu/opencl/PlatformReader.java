@@ -1,7 +1,8 @@
 package net.bmahe.genetics4j.gpu.opencl;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jocl.CL;
@@ -17,7 +18,7 @@ public class PlatformReader {
 	public static final String PROFILE_EMBEDDED = "EMBEDDED_PROFILE";
 
 	public Platform read(final cl_platform_id platformId) {
-		Validate.notNull(platformId);
+		Objects.requireNonNull(platformId);
 
 		final var platformBuilder = Platform.builder();
 

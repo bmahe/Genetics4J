@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gp.utils;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 
@@ -112,8 +113,8 @@ public class TreeNodeUtils {
 	}
 
 	public static <T> int compare(final Genotype genotypeA, final Genotype genotypeB, final int chromosomeIndex) {
-		Validate.notNull(genotypeA);
-		Validate.notNull(genotypeB);
+		Objects.requireNonNull(genotypeA);
+		Objects.requireNonNull(genotypeB);
 		Validate.isTrue(chromosomeIndex >= 0);
 		Validate.isTrue(chromosomeIndex < genotypeA.getSize());
 		Validate.isTrue(chromosomeIndex < genotypeB.getSize());
@@ -165,8 +166,8 @@ public class TreeNodeUtils {
 	}
 
 	public static <T> boolean areSame(final Genotype genotypeA, final Genotype genotypeB, final int chromosomeIndex) {
-		Validate.notNull(genotypeA);
-		Validate.notNull(genotypeB);
+		Objects.requireNonNull(genotypeA);
+		Objects.requireNonNull(genotypeB);
 		Validate.isTrue(chromosomeIndex >= 0);
 		Validate.isTrue(chromosomeIndex < genotypeA.getSize());
 		Validate.isTrue(chromosomeIndex < genotypeB.getSize());
@@ -183,7 +184,7 @@ public class TreeNodeUtils {
 	}
 
 	public static String toStringTreeNode(final TreeNode<Operation<?>> node) {
-		Validate.notNull(node);
+		Objects.requireNonNull(node);
 
 		final Operation<?> operation = node.getData();
 		final List<TreeNode<Operation<?>>> children = node.getChildren();
@@ -211,7 +212,7 @@ public class TreeNodeUtils {
 	}
 
 	public static String toStringTreeNode(final Genotype genotype, final int chromosomeIndex) {
-		Validate.notNull(genotype);
+		Objects.requireNonNull(genotype);
 		Validate.isTrue(chromosomeIndex >= 0);
 		Validate.isTrue(chromosomeIndex < genotype.getSize());
 

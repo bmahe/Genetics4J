@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.moo.spea2.replacement;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.replacement.ReplacementStrategyHandler;
@@ -14,7 +16,7 @@ public class SPEA2ReplacementStrategyHandler<T extends Comparable<T>> implements
 
 	@Override
 	public boolean canHandle(final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(replacementStrategy);
 
 		return replacementStrategy instanceof SPEA2Replacement;
 	}
@@ -24,16 +26,16 @@ public class SPEA2ReplacementStrategyHandler<T extends Comparable<T>> implements
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(selectionPolicyHandlerResolver);
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(selectionPolicyHandlerResolver);
+		Objects.requireNonNull(replacementStrategy);
 		Validate.isInstanceOf(SPEA2Replacement.class, replacementStrategy);
 
 		@SuppressWarnings("unchecked")
 		final SPEA2Replacement<T> spea2Replacement = (SPEA2Replacement<T>) replacementStrategy;
 
-		return new SPEA2ReplacementStrategyImplementor<T>(spea2Replacement);
+		return new SPEA2ReplacementStrategyImplementor<>(spea2Replacement);
 	}
 
 }

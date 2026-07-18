@@ -60,7 +60,7 @@ import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 import net.bmahe.genetics4j.moo.spea2.replacement.SPEA2ReplacementStrategyHandler;
 
 public class MooGPU {
-	final static public Logger logger = LogManager.getLogger(MooGPU.class);
+	public static final Logger logger = LogManager.getLogger(MooGPU.class);
 
 	private final int distributionNumParameters;
 	private final Comparator<Genotype> deduplicator;
@@ -109,7 +109,7 @@ public class MooGPU {
 						final Set<Integer> uniqueAssigned = new HashSet<>();
 						uniqueAssigned.addAll(IntStream.of(assignedClusters).boxed().toList());
 
-						if (notFiniteCount > 0 || notFiniteCount == samples.length || uniqueAssigned.size() == 0) {
+						if (notFiniteCount > 0 || notFiniteCount == samples.length || uniqueAssigned.isEmpty()) {
 							return new FitnessVector<>(-100_000_000f, -100f);
 						}
 
@@ -267,11 +267,10 @@ public class MooGPU {
 		 * TODO should be in the library
 		 */
 		eaExecutionContextBuilder.addSelectionPolicyHandlerFactories(
-				(gsd) -> new NSGA2SelectionPolicyHandler<>(),
+				gsd -> new NSGA2SelectionPolicyHandler<>(),
 					gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
 
-		eaExecutionContextBuilder
-				.addReplacementStrategyHandlerFactories((gsd) -> new SPEA2ReplacementStrategyHandler<>());
+		eaExecutionContextBuilder.addReplacementStrategyHandlerFactories(gsd -> new SPEA2ReplacementStrategyHandler<>());
 
 		final var eaExecutionContext = eaExecutionContextBuilder.build();
 		// end::moo_gpu_eaexeccontext[]

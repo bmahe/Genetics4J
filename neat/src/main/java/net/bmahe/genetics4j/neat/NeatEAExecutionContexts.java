@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.neat;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.factory.ChromosomeFactoryProvider;
 import net.bmahe.genetics4j.core.chromosomes.factory.ImmutableChromosomeFactoryProvider;
@@ -120,7 +119,7 @@ public class NeatEAExecutionContexts {
 	 * @throws IllegalArgumentException if builder is null
 	 */
 	public static <T extends Number & Comparable<T>> Builder<T> enrichWithNeat(final Builder<T> builder) {
-		Validate.notNull(builder);
+		Objects.requireNonNull(builder);
 
 		final var innovationManager = new InnovationManager();
 		final var speciesIdGenerator = new SpeciesIdGenerator();
@@ -164,11 +163,11 @@ public class NeatEAExecutionContexts {
 	public static <T extends Number & Comparable<T>> Builder<T> enrichWithNeat(final Builder<T> builder,
 			final InnovationManager innovationManager, final SpeciesIdGenerator speciesIdGenerator,
 			final NodeIdManagerRegistry nodeIdManagerRegistry, final ChromosomeFactoryProvider chromosomeFactoryProvider) {
-		Validate.notNull(builder);
-		Validate.notNull(innovationManager);
-		Validate.notNull(speciesIdGenerator);
-		Validate.notNull(nodeIdManagerRegistry);
-		Validate.notNull(chromosomeFactoryProvider);
+		Objects.requireNonNull(builder);
+		Objects.requireNonNull(innovationManager);
+		Objects.requireNonNull(speciesIdGenerator);
+		Objects.requireNonNull(nodeIdManagerRegistry);
+		Objects.requireNonNull(chromosomeFactoryProvider);
 
 		builder.chromosomeFactoryProvider(chromosomeFactoryProvider)
 				.addSelectionPolicyHandlerFactories(

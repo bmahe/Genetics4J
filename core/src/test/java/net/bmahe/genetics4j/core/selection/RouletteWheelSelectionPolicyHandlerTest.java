@@ -30,22 +30,22 @@ import net.bmahe.genetics4j.core.spec.selection.RouletteWheel;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class RouletteWheelSelectionPolicyHandlerTest {
+class RouletteWheelSelectionPolicyHandlerTest {
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new RouletteWheelSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				new Random());
 
@@ -53,7 +53,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final RouletteWheelSelectionPolicyHandler<Double> selectionPolicyHandler = new RouletteWheelSelectionPolicyHandler<>(
 				new Random());
 
@@ -63,13 +63,13 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximizing() {
+	void selectMaximizing() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -106,13 +106,13 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMinimizing() {
+	void selectMinimizing() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -145,7 +145,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 
 		assertNotNull(selected);
 		assertEquals(3, selected.size());
-		assertEquals(population.get(0), selected.getGenotype(0));
+		assertEquals(population.getFirst(), selected.getGenotype(0));
 		assertEquals(population.get(1), selected.getGenotype(1));
 		assertEquals(population.get(2), selected.getGenotype(2));
 	}

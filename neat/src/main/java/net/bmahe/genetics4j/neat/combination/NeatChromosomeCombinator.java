@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
@@ -142,8 +143,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	 */
 	private boolean linksCacheContainsConnection(final Map<Integer, Set<Integer>> linksCache,
 			final Connection connection) {
-		Validate.notNull(linksCache);
-		Validate.notNull(connection);
+		Objects.requireNonNull(linksCache);
+		Objects.requireNonNull(connection);
 
 		final int fromNodeIndex = connection.fromNodeIndex();
 		final int toNodeIndex = connection.toNodeIndex();
@@ -163,8 +164,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	 * @throws IllegalArgumentException if linksCache or connection is null
 	 */
 	private void insertInlinksCache(final Map<Integer, Set<Integer>> linksCache, final Connection connection) {
-		Validate.notNull(linksCache);
-		Validate.notNull(connection);
+		Objects.requireNonNull(linksCache);
+		Objects.requireNonNull(connection);
 
 		final int fromNodeIndex = connection.fromNodeIndex();
 		final int toNodeIndex = connection.toNodeIndex();
@@ -185,8 +186,8 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	 * @throws IllegalArgumentException if either connection is null
 	 */
 	protected boolean shouldReEnable(final Connection chosenParent, final Connection otherParent) {
-		Validate.notNull(chosenParent);
-		Validate.notNull(otherParent);
+		Objects.requireNonNull(chosenParent);
+		Objects.requireNonNull(otherParent);
 
 		boolean shouldReEnable = false;
 		if (chosenParent.isEnabled() == false && otherParent.isEnabled() == true) {
@@ -212,9 +213,9 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	public NeatChromosomeCombinator(final RandomGenerator _randomGenerator,
 			final NeatCombination _neatCombination,
 			final ParentComparisonHandler _parentComparisonHandler) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_neatCombination);
-		Validate.notNull(_parentComparisonHandler);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_neatCombination);
+		Objects.requireNonNull(_parentComparisonHandler);
 
 		this.randomGenerator = _randomGenerator;
 		this.neatCombination = _neatCombination;
@@ -249,12 +250,12 @@ public class NeatChromosomeCombinator<T extends Comparable<T>> implements Chromo
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome firstChromosome,
 			final T firstParentFitness, final Chromosome secondChromosome, final T secondParentFitness) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(firstChromosome);
-		Validate.notNull(firstParentFitness);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(firstChromosome);
+		Objects.requireNonNull(firstParentFitness);
 		Validate.isInstanceOf(NeatChromosome.class, firstChromosome);
-		Validate.notNull(secondChromosome);
-		Validate.notNull(secondParentFitness);
+		Objects.requireNonNull(secondChromosome);
+		Objects.requireNonNull(secondParentFitness);
 		Validate.isInstanceOf(NeatChromosome.class, secondChromosome);
 
 		final NeatChromosome firstNeatChromosome = (NeatChromosome) firstChromosome;

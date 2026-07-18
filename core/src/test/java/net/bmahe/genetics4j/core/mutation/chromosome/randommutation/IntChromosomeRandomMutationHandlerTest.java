@@ -19,15 +19,15 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableIntChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.mutation.ImmutableRandomMutation;
 
-public class IntChromosomeRandomMutationHandlerTest {
+class IntChromosomeRandomMutationHandlerTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new IntChromosomeRandomMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
@@ -37,7 +37,7 @@ public class IntChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
@@ -47,7 +47,7 @@ public class IntChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final IntChromosomeRandomMutationHandler intChromosomeRandomMutationHandler = new IntChromosomeRandomMutationHandler(
 				new Random());
 
@@ -60,7 +60,7 @@ public class IntChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIntIndex = 2;
 		final int flippedValue = -1;

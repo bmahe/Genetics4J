@@ -11,10 +11,10 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
 public class IntEdgeRecombinationCrossoverTest {
-	final static public Logger logger = LogManager.getLogger(IntEdgeRecombinationCrossoverTest.class);
+	public static final Logger logger = LogManager.getLogger(IntEdgeRecombinationCrossoverTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 		final var intEdgeRecombinationCrossover = new IntEdgeRecombinationCrossover<Integer>(random);
 

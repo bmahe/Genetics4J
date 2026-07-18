@@ -19,14 +19,14 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.core.spec.mutation.SwapMutation;
 import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 
-public class SupersimpleTest {
+class SupersimpleTest {
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final var eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
 		eaConfigurationBuilder.chromosomeSpecs(BitChromosomeSpec.of(5), IntChromosomeSpec.of(6, 10, 100))
-				.fitness((genotype) -> 1.0)
+				.fitness(genotype -> 1.0)
 				.termination(
 						(AbstractEAConfiguration<Double> eaConfiguration, long generation, List<Genotype> population,
 								List<Double> fitness) -> true)

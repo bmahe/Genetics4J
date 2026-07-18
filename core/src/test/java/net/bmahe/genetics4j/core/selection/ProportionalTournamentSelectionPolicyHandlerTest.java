@@ -37,23 +37,23 @@ import net.bmahe.genetics4j.core.spec.selection.RouletteWheel;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.termination.Terminations;
 
-public class ProportionalTournamentSelectionPolicyHandlerTest {
+class ProportionalTournamentSelectionPolicyHandlerTest {
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(BitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new ProportionalTournamentSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final ProportionalTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new ProportionalTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -61,7 +61,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final ProportionalTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new ProportionalTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -78,7 +78,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximize() {
+	void selectMaximize() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
 		when(mockRandom.nextDouble()).thenReturn(0.1, 0.8);
@@ -88,7 +88,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 				.thenReturn(IntStream.of(1, 3));
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -123,20 +123,20 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(2), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected2);
 		assertEquals(2, selected2.size());
-		assertEquals(population.get(0), selected2.getGenotype(0));
+		assertEquals(population.getFirst(), selected2.getGenotype(0));
 		assertEquals(population.get(1), selected2.getGenotype(1));
 
 	}
 
 	@Test
-	public void selectMinimize() {
+	void selectMinimize() {
 
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextDouble()).thenReturn(0.1, 0.8);
@@ -146,7 +146,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 				.thenReturn(IntStream.of(1, 3));
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -185,7 +185,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(1), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);

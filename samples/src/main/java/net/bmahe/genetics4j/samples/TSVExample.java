@@ -61,7 +61,7 @@ public class TSVExample {
 		final int numCities = cities.size();
 
 		// @formatter:off
-		final Builder<Double> eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
+		final Builder<Double> eaConfigurationBuilder = new EAConfiguration.Builder<>();
 		eaConfigurationBuilder.chromosomeSpecs(IntChromosomeSpec.of(numCities, 0, numCities))
 				.parentSelectionPolicy(
 						MultiSelections.of(RouletteWheel.build(), Tournament.of(5)))
@@ -103,6 +103,6 @@ public class TSVExample {
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
 
 		final EvolutionResult<Double> evolutionResult = eaSystem.evolve();
-		System.out.println("Best genotype: " + evolutionResult.bestGenotype());
+		IO.println("Best genotype: " + evolutionResult.bestGenotype());
 	}
 }

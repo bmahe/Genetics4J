@@ -31,7 +31,7 @@ public class NeatChromosomeAddConnectionTest {
 	public static final Logger logger = LogManager.getLogger(NeatChromosomeAddConnectionTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final InnovationManager innovationManager = new InnovationManager();
@@ -42,7 +42,7 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 		final InnovationManager innovationManager = new InnovationManager();
@@ -61,7 +61,7 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
-	public void mutate() {
+	void mutate() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
@@ -105,7 +105,7 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
-	public void mutateConnectionExist() {
+	void mutateConnectionExist() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
@@ -144,7 +144,7 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
-	public void mutateConnectionFromOutput() {
+	void mutateConnectionFromOutput() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
@@ -183,7 +183,7 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
-	public void mutateConnectionToInput() {
+	void mutateConnectionToInput() {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),

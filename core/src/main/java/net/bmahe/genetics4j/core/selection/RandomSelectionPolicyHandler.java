@@ -37,7 +37,7 @@ public class RandomSelectionPolicyHandler<T extends Comparable<T>> implements Se
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(RandomSelection.class, selectionPolicy);
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
@@ -47,8 +47,8 @@ public class RandomSelectionPolicyHandler<T extends Comparable<T>> implements Se
 				Objects.requireNonNull(fitnessScore);
 				Validate.isTrue(generation >= 0);
 				Validate.isTrue(numIndividuals > 0);
-				Validate.isTrue(population.size() > 0);
-				Validate.isTrue(fitnessScore.size() > 0);
+				Validate.isTrue(population.isEmpty() == false, "population cannot be empty");
+				Validate.isTrue(fitnessScore.isEmpty() == false, "fitnessScore cannot be empty");
 				Validate.isTrue(fitnessScore.size() == population.size());
 
 				final Population<T> selected = new Population<>();

@@ -35,7 +35,7 @@ public abstract class EvolutionResult<T extends Comparable<T>> {
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitness);
 		Validate.isTrue(population.size() == fitness.size());
-		Validate.isTrue(population.size() > 0);
+		Validate.isTrue(population.isEmpty() == false, "population cannot be empty");
 
 		final Comparator<T> comparator = eaConfiguration().fitnessComparator();
 

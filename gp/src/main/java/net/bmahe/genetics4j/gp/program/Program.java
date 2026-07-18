@@ -28,9 +28,9 @@ public abstract class Program {
 	@Value.Check
 	protected void check() {
 		Objects.requireNonNull(functions());
-		Validate.isTrue(functions().size() > 0);
+		Validate.isTrue(functions().isEmpty() == false, "Function set cannot be empty");
 
 		Objects.requireNonNull(terminal());
-		Validate.isTrue(terminal().size() > 0);
+		Validate.isTrue(terminal().isEmpty() == false, "Terminal set cannot be empty");
 	}
 }

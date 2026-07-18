@@ -19,7 +19,7 @@ import net.bmahe.genetics4j.core.spec.selection.Tournament;
 import net.bmahe.genetics4j.core.util.IndividualUtils;
 
 public class SelectiveRefinementTournamentSelector<T extends Comparable<T>> implements Selector<T> {
-	final static public Logger logger = LogManager.getLogger(SelectiveRefinementTournamentSelector.class);
+	public static final Logger logger = LogManager.getLogger(SelectiveRefinementTournamentSelector.class);
 
 	private final SelectiveRefinementTournament<T> selectiveRefinementTournament;
 	private final RandomGenerator randomGenerator;
@@ -36,7 +36,7 @@ public class SelectiveRefinementTournamentSelector<T extends Comparable<T>> impl
 	protected Individual<T> randomIndividual(final List<Genotype> population, final List<T> fitnessScore) {
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
-		Validate.isTrue(fitnessScore.size() > 0);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "fitnessScore cannot be empty");
 		Validate.isTrue(population.size() == fitnessScore.size());
 
 		final int candidateIndex = randomGenerator.nextInt(fitnessScore.size());
@@ -49,12 +49,12 @@ public class SelectiveRefinementTournamentSelector<T extends Comparable<T>> impl
 			final List<T> fitnessScore) {
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
-		Validate.isTrue(fitnessScore.isEmpty() == false);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "fitnessScore cannot be empty");
 
 		return IntStream.range(0, numCandidates)
 				.boxed()
 				.map(i -> randomIndividual(population, fitnessScore))
-				.max((a, b) -> fitnessComparator.compare(a, b))
+				.max(fitnessComparator::compare)
 				.get();
 	}
 

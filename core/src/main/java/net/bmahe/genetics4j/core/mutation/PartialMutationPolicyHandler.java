@@ -20,7 +20,7 @@ public class PartialMutationPolicyHandler<T extends Comparable<T>> implements Mu
 		Objects.requireNonNull(mutationPolicyHandlerResolver);
 		Objects.requireNonNull(mutationPolicy);
 
-		if (mutationPolicy instanceof PartialMutation == false) {
+		if ((mutationPolicy instanceof PartialMutation) == false) {
 			return false;
 		}
 

@@ -21,7 +21,7 @@ import net.bmahe.genetics4j.moo.ParetoUtils;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
 public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selector<T> {
-	final static public Logger logger = LogManager.getLogger(TournamentNSGA2Selector.class);
+	public static final Logger logger = LogManager.getLogger(TournamentNSGA2Selector.class);
 
 	private final TournamentNSGA2Selection<T> tournamentNSGA2Selection;
 	private final RandomGenerator randomGenerator;
@@ -82,7 +82,7 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 
 		final Function<Integer, Comparator<T>> objectiveComparator = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> tournamentNSGA2Selection.objectiveComparator();
-			case MINIMIZE -> (m) -> tournamentNSGA2Selection.objectiveComparator().apply(m).reversed();
+			case MINIMIZE -> m -> tournamentNSGA2Selection.objectiveComparator().apply(m).reversed();
 		};
 
 		final ObjectiveDistance<T> objectiveDistance = tournamentNSGA2Selection.distance();

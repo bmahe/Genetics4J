@@ -107,28 +107,30 @@ public class BitChromosome implements Chromosome {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((bitSet == null) ? 0 : bitSet.hashCode());
-		result = prime * result + numBits;
-		return result;
+		result = prime * result + (bitSet == null ? 0 : bitSet.hashCode());
+		return prime * result + numBits;
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		BitChromosome other = (BitChromosome) obj;
 		if (bitSet == null) {
-			if (other.bitSet != null)
+			if (other.bitSet != null) {
 				return false;
-		} else if (!bitSet.equals(other.bitSet))
+			}
+		} else if (!bitSet.equals(other.bitSet)) {
 			return false;
-		if (numBits != other.numBits)
-			return false;
-		return true;
+		}
+		return !(numBits != other.numBits);
 	}
 
 	@Override

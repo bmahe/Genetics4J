@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.spec.mutation.DeleteNode;
 
-public class DeleteNodePolicyHandlerTest {
+class DeleteNodePolicyHandlerTest {
 
 	@Test
-	public void constructorNullParam() {
+	void constructorNullParam() {
 		assertThrows(NullPointerException.class, () -> new DeleteNodePolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final DeleteNodePolicyHandler<Integer> deleteNodeMutationPolicyHandler = new DeleteNodePolicyHandler<>(
 				RandomGenerator.getDefault());
 
@@ -42,7 +42,7 @@ public class DeleteNodePolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
 		final MutationPolicyHandlerResolver<Integer> mockMutationPolicyHandlerResolver = mock(

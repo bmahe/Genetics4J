@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gp.mutation;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,15 +20,15 @@ import net.bmahe.genetics4j.gp.program.ProgramHelper;
 import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 import net.bmahe.genetics4j.gp.spec.mutation.ProgramRandomMutate;
 
-public class ProgramRandomMutatePolicyHandlerTest {
+class ProgramRandomMutatePolicyHandlerTest {
 
 	@Test
-	public void noCtorArguments() {
+	void noCtorArguments() {
 		assertThrows(NullPointerException.class, () -> new ProgramRandomMutatePolicyHandler(null, null));
 	}
 
 	@Test
-	public void noRandomCtorArguments() {
+	void noRandomCtorArguments() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -35,12 +36,12 @@ public class ProgramRandomMutatePolicyHandlerTest {
 	}
 
 	@Test
-	public void noProgramGeneratorCtorArguments() {
+	void noProgramGeneratorCtorArguments() {
 		assertThrows(NullPointerException.class, () -> new ProgramRandomMutatePolicyHandler(new Random(), null));
 	}
 
 	@Test
-	public void canHandleNoMutationPolicyHandlerResolver() {
+	void canHandleNoMutationPolicyHandlerResolver() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -55,7 +56,7 @@ public class ProgramRandomMutatePolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandleNoMutationPolicy() {
+	void canHandleNoMutationPolicy() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -71,7 +72,7 @@ public class ProgramRandomMutatePolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -90,7 +91,7 @@ public class ProgramRandomMutatePolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
 		final StdProgramGenerator programGenerator = new StdProgramGenerator(programHelper, random);
@@ -110,6 +111,6 @@ public class ProgramRandomMutatePolicyHandlerTest {
 					mockMutationPolicyHandlerResolver,
 					mutationPolicy);
 		assertNotNull(mutator);
-		assertTrue(mutator instanceof ProgramRandomMutateMutator);
+		assertInstanceOf(ProgramRandomMutateMutator.class, mutator);
 	}
 }

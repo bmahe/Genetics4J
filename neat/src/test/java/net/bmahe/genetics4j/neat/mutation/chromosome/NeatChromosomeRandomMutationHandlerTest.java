@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
-public class NeatChromosomeRandomMutationHandlerTest {
+class NeatChromosomeRandomMutationHandlerTest {
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		assertThrows(NullPointerException.class, () -> new NeatChromosomeRandomMutationHandler(null));
 	}
 
 	@Test
-	public void mutateConnection() {
+	void mutateConnection() {
 
 		final RandomGenerator mockRandomGenerator = mock(RandomGenerator.class);
 		when(mockRandomGenerator.nextFloat(anyFloat())).thenReturn(0.0f).thenReturn(20.0f);
@@ -47,7 +47,7 @@ public class NeatChromosomeRandomMutationHandlerTest {
 				.mutateConnection(RandomMutation.of(0.2), originalChromosome, connectionA, 1);
 		assertNotNull(mutatedConnectionA);
 		assertEquals(1, mutatedConnectionA.size());
-		assertEquals(originalChromosome.getMinWeightValue(), mutatedConnectionA.get(0).weight(), 0.001);
+		assertEquals(originalChromosome.getMinWeightValue(), mutatedConnectionA.getFirst().weight(), 0.001);
 
 		// max value
 		final Connection connectionB = originalConnections.get(2);
@@ -55,6 +55,6 @@ public class NeatChromosomeRandomMutationHandlerTest {
 				.mutateConnection(RandomMutation.of(0.2), originalChromosome, connectionB, 2);
 		assertNotNull(mutatedConnectionB);
 		assertEquals(1, mutatedConnectionB.size());
-		assertEquals(originalChromosome.getMaxWeightValue(), mutatedConnectionB.get(0).weight(), 0.001);
+		assertEquals(originalChromosome.getMaxWeightValue(), mutatedConnectionB.getFirst().weight(), 0.001);
 	}
 }

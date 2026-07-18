@@ -14,7 +14,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 import net.bmahe.genetics4j.core.spec.replacement.Elitism;
 
 public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategyImplementor<T> {
-	final static public Logger logger = LogManager.getLogger(ElitismImpl.class);
+	public static final Logger logger = LogManager.getLogger(ElitismImpl.class);
 
 	private final Elitism elitismSpec;
 	private final Selector<T> offspringSelector;

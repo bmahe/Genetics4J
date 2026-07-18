@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.combination.erx;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -17,7 +18,7 @@ public class EdgeRecombinationCrossoverHandler<T extends Comparable<T>> implemen
 	private final RandomGenerator randomGenerator;
 
 	public EdgeRecombinationCrossoverHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -25,8 +26,8 @@ public class EdgeRecombinationCrossoverHandler<T extends Comparable<T>> implemen
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof EdgeRecombinationCrossover && chromosome instanceof IntChromosomeSpec;
 	}
@@ -34,11 +35,11 @@ public class EdgeRecombinationCrossoverHandler<T extends Comparable<T>> implemen
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isTrue(canHandle(chromosomeCombinatorResolver, combinationPolicy, chromosome));
 
-		return new IntEdgeRecombinationCrossover<T>(randomGenerator);
+		return new IntEdgeRecombinationCrossover<>(randomGenerator);
 	}
 }

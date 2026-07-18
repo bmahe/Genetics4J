@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -10,21 +11,20 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class PopulationIteratorTest {
+class PopulationIteratorTest {
 
 	private List<Genotype> testGenotypes;
 	private List<Integer> testFitnesses;
 	private Population<Integer> testPopulation;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		testGenotypes = new ArrayList<>();
 		testFitnesses = new ArrayList<>();
 		for (int i = 0; i < 5; i++) {
@@ -36,18 +36,18 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void constructorWithNullPopulation() {
+	void constructorWithNullPopulation() {
 		assertThrows(NullPointerException.class, () -> new PopulationIterator<Integer>(null));
 	}
 
 	@Test
-	public void constructorWithValidPopulation() {
+	void constructorWithValidPopulation() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 		assertNotNull(iterator);
 	}
 
 	@Test
-	public void hasNextOnEmptyPopulation() {
+	void hasNextOnEmptyPopulation() {
 		final Population<Integer> emptyPopulation = new Population<Integer>(Collections.emptyList(),
 				Collections.emptyList());
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(emptyPopulation);
@@ -56,14 +56,14 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void hasNextOnNonEmptyPopulation() {
+	void hasNextOnNonEmptyPopulation() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		assertTrue(iterator.hasNext());
 	}
 
 	@Test
-	public void hasNextMultipleCalls() {
+	void hasNextMultipleCalls() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		// Multiple calls to hasNext should not advance the iterator
@@ -73,12 +73,12 @@ public class PopulationIteratorTest {
 
 		// First call to next should still return first element
 		final Individual<Integer> first = iterator.next();
-		assertEquals(testGenotypes.get(0), first.genotype());
-		assertEquals(testFitnesses.get(0), first.fitness());
+		assertEquals(testGenotypes.getFirst(), first.genotype());
+		assertEquals(testFitnesses.getFirst(), first.fitness());
 	}
 
 	@Test
-	public void nextOnEmptyPopulation() {
+	void nextOnEmptyPopulation() {
 		final Population<Integer> emptyPopulation = new Population<Integer>(Collections.emptyList(),
 				Collections.emptyList());
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(emptyPopulation);
@@ -88,24 +88,24 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void nextReturnsCorrectIndividual() {
+	void nextReturnsCorrectIndividual() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		final Individual<Integer> individual = iterator.next();
 
 		assertNotNull(individual);
-		assertEquals(testGenotypes.get(0), individual.genotype());
-		assertEquals(testFitnesses.get(0), individual.fitness());
+		assertEquals(testGenotypes.getFirst(), individual.genotype());
+		assertEquals(testFitnesses.getFirst(), individual.fitness());
 	}
 
 	@Test
-	public void nextAdvancesIterator() {
+	void nextAdvancesIterator() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		// Get first individual
 		final Individual<Integer> first = iterator.next();
-		assertEquals(testGenotypes.get(0), first.genotype());
-		assertEquals(testFitnesses.get(0), first.fitness());
+		assertEquals(testGenotypes.getFirst(), first.genotype());
+		assertEquals(testFitnesses.getFirst(), first.fitness());
 
 		// Get second individual
 		final Individual<Integer> second = iterator.next();
@@ -114,7 +114,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void completeIteration() {
+	void completeIteration() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		for (int i = 0; i < testPopulation.size(); i++) {
@@ -128,7 +128,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void nextAfterIterationComplete() {
+	void nextAfterIterationComplete() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		// Exhaust the iterator
@@ -141,7 +141,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void iteratorIntegrationWithEnhancedForLoop() {
+	void iteratorIntegrationWithEnhancedForLoop() {
 		final List<Individual<Integer>> iteratedIndividuals = new ArrayList<>();
 
 		for (Individual<Integer> individual : testPopulation) {
@@ -156,7 +156,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void iteratorIntegrationWithWhileLoop() {
+	void iteratorIntegrationWithWhileLoop() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 		final List<Individual<Integer>> iteratedIndividuals = new ArrayList<>();
 
@@ -172,7 +172,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void multipleIteratorsOnSamePopulation() {
+	void multipleIteratorsOnSamePopulation() {
 		final PopulationIterator<Integer> iterator1 = new PopulationIterator<>(testPopulation);
 		final PopulationIterator<Integer> iterator2 = new PopulationIterator<>(testPopulation);
 
@@ -193,7 +193,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void singleElementPopulation() {
+	void singleElementPopulation() {
 		final Genotype singleGenotype = new Genotype(new IntChromosome(1, 0, 100, new int[] { 42 }));
 		final Population<Integer> singlePopulation = new Population<>(List.of(singleGenotype), List.of(100));
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(singlePopulation);
@@ -208,7 +208,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void iteratorWithDifferentGeneticTypes() {
+	void iteratorWithDifferentGeneticTypes() {
 		// Test with Double fitness type
 		final List<Genotype> doubleGenotypes = new ArrayList<>();
 		final List<Double> doubleFitnesses = new ArrayList<>();
@@ -233,7 +233,7 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void iteratorStateConsistency() {
+	void iteratorStateConsistency() {
 		final PopulationIterator<Integer> iterator = new PopulationIterator<>(testPopulation);
 
 		// Verify initial state
@@ -257,11 +257,11 @@ public class PopulationIteratorTest {
 	}
 
 	@Test
-	public void iteratorWithJavaIteratorInterface() {
+	void iteratorWithJavaIteratorInterface() {
 		final Iterator<Individual<Integer>> iterator = testPopulation.iterator();
 
 		assertNotNull(iterator);
-		assertTrue(iterator instanceof PopulationIterator);
+		assertInstanceOf(PopulationIterator.class, iterator);
 
 		final List<Individual<Integer>> collected = new ArrayList<>();
 		iterator.forEachRemaining(collected::add);

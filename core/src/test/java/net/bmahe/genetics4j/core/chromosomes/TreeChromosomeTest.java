@@ -8,15 +8,15 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-public class TreeChromosomeTest {
+class TreeChromosomeTest {
 
 	@Test
-	public void nullRootCtor() {
+	void nullRootCtor() {
 		assertThrows(NullPointerException.class, () -> new TreeChromosome<>(null));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final TreeNode<Integer> treeNode = TreeNode.of(6, List.of(new TreeNode<>(2), new TreeNode<>(3)));
 		final TreeChromosome<Integer> treeChromosome = new TreeChromosome<>(treeNode);

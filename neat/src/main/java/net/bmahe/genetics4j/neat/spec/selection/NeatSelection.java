@@ -203,7 +203,7 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 
 	/**

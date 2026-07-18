@@ -50,9 +50,7 @@ public class DeleteNLastImpl<T extends Comparable<T>> implements ReplacementStra
 				.boxed()
 				.sorted((a, b) -> populationComparator.compare(populationScores.get(a), populationScores.get(b)))
 				.skip(weakestN)
-				.forEach(index -> {
-					selected.add(population.get(index), populationScores.get(index));
-				});
+				.forEach(index -> selected.add(population.get(index), populationScores.get(index)));
 
 		final Population<T> selectedOffspring = offspringSelector
 				.select(eaConfiguration, generation, weakestN, offsprings, offspringScores);

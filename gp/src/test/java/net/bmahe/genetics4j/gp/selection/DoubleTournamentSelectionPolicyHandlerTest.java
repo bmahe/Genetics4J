@@ -35,23 +35,23 @@ import net.bmahe.genetics4j.core.termination.Terminations;
 import net.bmahe.genetics4j.gp.spec.selection.DoubleTournament;
 import net.bmahe.genetics4j.gp.spec.selection.ImmutableDoubleTournament;
 
-public class DoubleTournamentSelectionPolicyHandlerTest {
+class DoubleTournamentSelectionPolicyHandlerTest {
 
 	private final EAConfiguration<Double> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Double>()
 			.addChromosomeSpecs(BitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleTournamentSelectionPolicyHandler<Double>(null));
 	}
 
 	@Test
-	public void canHandleRequireSelection() {
+	void canHandleRequireSelection() {
 		final DoubleTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new DoubleTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -59,7 +59,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final DoubleTournamentSelectionPolicyHandler<Double> selectionPolicyHandler = new DoubleTournamentSelectionPolicyHandler<>(
 				new Random());
 
@@ -70,7 +70,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximize() {
+	void selectMaximize() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
@@ -78,7 +78,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		// tournament of 2 candidates
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -113,7 +113,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMaximizeAndDoFitnessLast() {
+	void selectMaximizeAndDoFitnessLast() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
@@ -121,7 +121,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		// tournament of 2 candidates
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -161,7 +161,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void selectMinimize() {
+	void selectMinimize() {
 
 		final RandomGenerator random = mock(RandomGenerator.class);
 		when(random.nextDouble()).thenReturn(0.0);
@@ -169,7 +169,7 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		// tournament of 2 candidates
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -210,6 +210,6 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(1), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 	}
 }

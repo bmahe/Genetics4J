@@ -12,12 +12,12 @@ import net.bmahe.genetics4j.core.Population;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
 public class FitnessSharingTest {
-	final static public Logger logger = LogManager.getLogger(FitnessSharingTest.class);
+	public static final Logger logger = LogManager.getLogger(FitnessSharingTest.class);
 
-	final static public double EPSION = 0.001;
+	public static final double EPSION = 0.001;
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final FitnessSharing<Double> fitnessSharing = FitnessSharing.ofStandard((g1, g2) -> {
 			final IntChromosome c1 = g1.getChromosome(0, IntChromosome.class);

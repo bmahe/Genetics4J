@@ -5,8 +5,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
-import org.apache.commons.lang3.Validate;
-
 import net.bmahe.genetics4j.core.Individual;
 
 /**
@@ -115,7 +113,7 @@ public class Species<T extends Comparable<T>> {
 	 * @throws IllegalArgumentException if ancestors is null
 	 */
 	public Species(final int _id, final List<Individual<T>> _ancestors) {
-		Validate.notNull(_ancestors);
+		Objects.requireNonNull(_ancestors);
 
 		this.id = _id;
 		ancestors.addAll(_ancestors);
@@ -131,7 +129,7 @@ public class Species<T extends Comparable<T>> {
 	 * @throws IllegalArgumentException if individual is null
 	 */
 	public void addAncestor(final Individual<T> individual) {
-		Validate.notNull(individual);
+		Objects.requireNonNull(individual);
 
 		ancestors.add(individual);
 	}
@@ -146,7 +144,7 @@ public class Species<T extends Comparable<T>> {
 	 * @throws IllegalArgumentException if individual is null
 	 */
 	public void addMember(final Individual<T> individual) {
-		Validate.notNull(individual);
+		Objects.requireNonNull(individual);
 		members.add(individual);
 	}
 
@@ -160,7 +158,7 @@ public class Species<T extends Comparable<T>> {
 	 * @throws IllegalArgumentException if individuals is null
 	 */
 	public void addAllMembers(final Collection<Individual<T>> individuals) {
-		Validate.notNull(individuals);
+		Objects.requireNonNull(individuals);
 
 		members.addAll(individuals);
 	}
@@ -233,12 +231,15 @@ public class Species<T extends Comparable<T>> {
 	// Should it be id only?
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		Species other = (Species) obj;
 		return Objects.equals(ancestors, other.ancestors) && id == other.id && Objects.equals(members, other.members);
 	}

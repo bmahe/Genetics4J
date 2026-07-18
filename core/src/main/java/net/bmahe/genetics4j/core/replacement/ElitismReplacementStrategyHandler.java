@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.core.replacement;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
@@ -15,7 +17,7 @@ public class ElitismReplacementStrategyHandler<T extends Comparable<T>> implemen
 
 	@Override
 	public boolean canHandle(final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(replacementStrategy);
 
 		return replacementStrategy instanceof Elitism;
 	}
@@ -25,10 +27,10 @@ public class ElitismReplacementStrategyHandler<T extends Comparable<T>> implemen
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(selectionPolicyHandlerResolver);
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(selectionPolicyHandlerResolver);
+		Objects.requireNonNull(replacementStrategy);
 		Validate.isInstanceOf(Elitism.class, replacementStrategy);
 
 		final Elitism elitism = (Elitism) replacementStrategy;
@@ -45,6 +47,6 @@ public class ElitismReplacementStrategyHandler<T extends Comparable<T>> implemen
 		final Selector<T> survivorSelector = survivorSelectionPolicyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, survivorSelectionPolicy);
 
-		return new ElitismImpl<T>(elitism, offspringSelector, survivorSelector);
+		return new ElitismImpl<>(elitism, offspringSelector, survivorSelector);
 	}
 }

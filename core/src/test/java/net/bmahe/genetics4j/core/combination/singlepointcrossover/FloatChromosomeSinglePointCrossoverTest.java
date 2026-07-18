@@ -13,17 +13,17 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
-public class FloatChromosomeSinglePointCrossoverTest {
+class FloatChromosomeSinglePointCrossoverTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeSinglePointCrossover<Integer>(null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		final int splitIndex = 2;
@@ -38,7 +38,7 @@ public class FloatChromosomeSinglePointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var combinedFirstChromosome = (FloatChromosome) combinedChromosomes.get(0);
+		final var combinedFirstChromosome = (FloatChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

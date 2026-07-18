@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.gpu.spec;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -130,8 +131,8 @@ public abstract class Program {
 
 	@Value.Check
 	protected void check() {
-		Validate.notNull(kernelNames());
-		Validate.isTrue(kernelNames().isEmpty() == false);
+		Objects.requireNonNull(kernelNames());
+		Validate.isTrue(kernelNames().isEmpty() == false, "At least one kernel name must be specified");
 	}
 
 	/**

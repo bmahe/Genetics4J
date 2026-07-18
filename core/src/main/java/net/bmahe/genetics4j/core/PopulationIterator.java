@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.core;
 
 import java.util.Iterator;
-
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 /**
  * Iterator implementation for traversing individuals in a population during evolutionary algorithms.
@@ -81,7 +80,7 @@ public class PopulationIterator<T extends Comparable<T>> implements Iterator<Ind
 	 * @throws IllegalArgumentException if the population is null
 	 */
 	public PopulationIterator(final Population<T> _population) {
-		Validate.notNull(_population);
+		Objects.requireNonNull(_population);
 
 		this.population = _population;
 	}

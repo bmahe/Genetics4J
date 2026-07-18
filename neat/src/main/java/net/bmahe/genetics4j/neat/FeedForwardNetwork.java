@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.neat;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -135,7 +136,7 @@ public class FeedForwardNetwork {
 		Validate.isTrue(CollectionUtils.isNotEmpty(_inputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_outputNodeIndices));
 		Validate.isTrue(CollectionUtils.isNotEmpty(_connections));
-		Validate.notNull(_activationFunction);
+		Objects.requireNonNull(_activationFunction);
 
 		this.inputNodeIndices = _inputNodeIndices;
 		this.outputNodeIndices = _outputNodeIndices;
@@ -169,7 +170,7 @@ public class FeedForwardNetwork {
 	 * @throws IllegalArgumentException if inputValues is null, has wrong size, or missing required inputs
 	 */
 	public Map<Integer, Float> compute(final Map<Integer, Float> inputValues) {
-		Validate.notNull(inputValues);
+		Objects.requireNonNull(inputValues);
 		Validate.isTrue(inputValues.size() == inputNodeIndices.size());
 
 		final Map<Integer, Float> nodeValues = new HashMap<>();
@@ -190,7 +191,7 @@ public class FeedForwardNetwork {
 			if (CollectionUtils.isNotEmpty(layer)) {
 
 				for (Integer nodeIndex : layer) {
-					float sum = 0.0f;
+					float sum = 0.0F;
 					final var incomingNodes = backwardConnections.getOrDefault(nodeIndex, Set.of());
 					for (final Connection incomingConnection : incomingNodes) {
 						if (incomingConnection.toNodeIndex() != nodeIndex) {

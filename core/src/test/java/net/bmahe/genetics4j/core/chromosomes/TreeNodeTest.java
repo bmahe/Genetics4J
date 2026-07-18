@@ -9,30 +9,30 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-public class TreeNodeTest {
+class TreeNodeTest {
 
 	@Test
-	public void staticFactoryAllNull() {
+	void staticFactoryAllNull() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(null, null));
 	}
 
 	@Test
-	public void staticFactoryNullData() {
+	void staticFactoryNullData() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(null, List.of(new TreeNode<>(2))));
 	}
 
 	@Test
-	public void staticFactoryNullChildren() {
+	void staticFactoryNullChildren() {
 		assertThrows(NullPointerException.class, () -> TreeNode.of(2, null));
 	}
 
 	@Test
-	public void staticFactoryEmptyChildren() {
+	void staticFactoryEmptyChildren() {
 		assertThrows(IllegalArgumentException.class, () -> TreeNode.of(2, Collections.emptyList()));
 	}
 
 	@Test
-	public void staticFactoryOneChild() {
+	void staticFactoryOneChild() {
 		final TreeNode<Integer> treeNode = TreeNode.of(2, List.of(new TreeNode<>(3)));
 
 		assertNotNull(treeNode);
@@ -42,11 +42,11 @@ public class TreeNodeTest {
 		assertNotNull(treeNode.getChildren());
 		assertNotNull(treeNode.getChild(0));
 		assertEquals(Integer.valueOf(3), treeNode.getChild(0).getData());
-		assertEquals(Integer.valueOf(3), treeNode.getChildren().get(0).getData());
+		assertEquals(Integer.valueOf(3), treeNode.getChildren().getFirst().getData());
 	}
 
 	@Test
-	public void staticFactoryMultipleChildren() {
+	void staticFactoryMultipleChildren() {
 		final TreeNode<Integer> treeNode = TreeNode.of(
 				2,
 					List.of(
@@ -65,8 +65,8 @@ public class TreeNodeTest {
 		assertEquals(1, treeNode.getChild(0).getChild(0).getDepth());
 		assertEquals(3, treeNode.getChild(0).getSize());
 		assertEquals(1, treeNode.getChild(0).getChild(0).getSize());
-		assertEquals(Integer.valueOf(6), treeNode.getChildren().get(0).getChild(0).getData());
-		assertEquals(Integer.valueOf(6), treeNode.getChildren().get(0).getChild(0).getData());
+		assertEquals(Integer.valueOf(6), treeNode.getChildren().getFirst().getChild(0).getData());
+		assertEquals(Integer.valueOf(6), treeNode.getChildren().getFirst().getChild(0).getData());
 		assertEquals(Integer.valueOf(9), treeNode.getChildren().get(1).getChild(0).getData());
 
 	}

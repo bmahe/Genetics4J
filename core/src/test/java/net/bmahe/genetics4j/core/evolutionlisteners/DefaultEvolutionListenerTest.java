@@ -19,23 +19,22 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
-import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
-public class DefaultEvolutionListenerTest {
+class DefaultEvolutionListenerTest {
 
 	private PrintStream originalOut;
 	private ByteArrayOutputStream capturedOutput;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		originalOut = System.out;
 		capturedOutput = new ByteArrayOutputStream();
 		System.setOut(new PrintStream(capturedOutput));
 	}
 
 	@AfterEach
-	public void tearDown() {
+	void tearDown() {
 		System.setOut(originalOut);
 	}
 
@@ -62,7 +61,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testConstructorValidation() {
+	void constructorValidation() {
 		assertThrows(IllegalArgumentException.class, () -> new DefaultEvolutionListener<Double>(-1));
 		assertThrows(IllegalArgumentException.class, () -> new DefaultEvolutionListener<Double>(0));
 		assertThrows(IllegalArgumentException.class, () -> new DefaultEvolutionListener<Double>(1, -1));
@@ -74,7 +73,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testBasicFunctionality() {
+	void basicFunctionality() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -92,7 +91,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testTopNFunctionality() {
+	void topNFunctionality() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(2);
 		setupMockConfig(listener);
 
@@ -116,7 +115,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testGenerationSkipping() {
+	void generationSkipping() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, 2);
 		setupMockConfig(listener);
 
@@ -148,7 +147,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testCustomPrettyPrinter() {
+	void customPrettyPrinter() {
 		Function<Genotype, String> prettyPrinter = genotype -> "Custom: " + genotype.toString();
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, prettyPrinter);
 		setupMockConfig(listener);
@@ -163,7 +162,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testCustomComparator() {
+	void customComparator() {
 		// Reverse comparator for minimum fitness instead of maximum
 		Comparator<Double> reverseComparator = Comparator.reverseOrder();
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(1, 0, reverseComparator, null);
@@ -181,13 +180,13 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testPreEvaluationNullValidation() {
+	void preEvaluationNullValidation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		assertThrows(NullPointerException.class, () -> listener.preEvaluation(null));
 	}
 
 	@Test
-	public void testOnEvolutionWithoutPreEvaluation() {
+	void onEvolutionWithoutPreEvaluation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
@@ -198,7 +197,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testThreadNameInOutput() {
+	void threadNameInOutput() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -213,7 +212,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testTimestampInOutput() {
+	void timestampInOutput() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -228,7 +227,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testStringFitnessType() {
+	void stringFitnessType() {
 		DefaultEvolutionListener<String> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -244,7 +243,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testEmptyPopulation() {
+	void emptyPopulation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -260,7 +259,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testCompletionStatus() {
+	void completionStatus() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 		setupMockConfig(listener);
 
@@ -286,7 +285,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testNullParameterValidation() {
+	void nullParameterValidation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
@@ -297,7 +296,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testTopNLargerThanPopulation() {
+	void topNLargerThanPopulation() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>(10); // topN = 10
 		setupMockConfig(listener);
 
@@ -314,7 +313,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testCustomFitnessType() {
+	void customFitnessType() {
 		// Test with a custom comparable class
 		class CustomFitness implements Comparable<CustomFitness> {
 			private final int value;
@@ -349,7 +348,7 @@ public class DefaultEvolutionListenerTest {
 
 	@Test
 	@SuppressWarnings("unchecked")
-	public void testPreEvaluationConfiguresComparator() {
+	void preEvaluationConfiguresComparator() {
 		DefaultEvolutionListener<Double> listener = new DefaultEvolutionListener<>();
 
 		// Mock EA configuration
@@ -372,7 +371,7 @@ public class DefaultEvolutionListenerTest {
 	}
 
 	@Test
-	public void testWithAllConstructorParameters() {
+	void withAllConstructorParameters() {
 		Comparator<Double> customComparator = Double::compareTo;
 		Function<Genotype, String> customPrinter = genotype -> "CUSTOM_" + genotype.toString();
 

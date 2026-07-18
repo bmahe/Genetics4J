@@ -6,5 +6,5 @@ public enum DeviceType {
 	GPU,
 	ACCELERATOR,
 	CUSTOM,
-	ALL;
+	ALL
 }

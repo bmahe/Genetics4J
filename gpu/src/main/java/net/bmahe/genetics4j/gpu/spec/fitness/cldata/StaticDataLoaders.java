@@ -23,7 +23,7 @@ public class StaticDataLoaders {
 		}
 		final long fBufferFlags = bufferFlags;
 
-		return (openCLExecutionContext) -> {
+		return openCLExecutionContext -> {
 			final var clContext = openCLExecutionContext.clContext();
 
 			final cl_mem dataMem = CL.clCreateBuffer(clContext, fBufferFlags, dataType * dataLength, dataPtr, null);
@@ -197,7 +197,7 @@ public class StaticDataLoaders {
 		}
 		final long fBufferFlags = bufferFlags;
 
-		return (openCLExecutionContext) -> {
+		return openCLExecutionContext -> {
 			final var clContext = openCLExecutionContext.clContext();
 			final var clCommandQueue = openCLExecutionContext.clCommandQueue();
 

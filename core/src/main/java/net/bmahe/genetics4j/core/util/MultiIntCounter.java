@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.util;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 
@@ -10,7 +11,7 @@ public class MultiIntCounter {
 	final int[] maxIndices;
 
 	public MultiIntCounter(final int... maxIndices) {
-		Validate.notNull(maxIndices);
+		Objects.requireNonNull(maxIndices);
 		Validate.isTrue(maxIndices.length > 0);
 
 		for (int i = 0; i < maxIndices.length; i++) {
@@ -98,24 +99,25 @@ public class MultiIntCounter {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Arrays.hashCode(indices);
-		result = prime * result + Arrays.hashCode(maxIndices);
-		return result;
+		return prime * result + Arrays.hashCode(maxIndices);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		MultiIntCounter other = (MultiIntCounter) obj;
-		if (!Arrays.equals(indices, other.indices))
+		if (!Arrays.equals(indices, other.indices)) {
 			return false;
-		if (!Arrays.equals(maxIndices, other.maxIndices))
-			return false;
-		return true;
+		}
+		return Arrays.equals(maxIndices, other.maxIndices);
 	}
 
 	@Override

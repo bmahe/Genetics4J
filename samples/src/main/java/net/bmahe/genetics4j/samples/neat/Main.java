@@ -61,21 +61,21 @@ import net.bmahe.genetics4j.samples.CLIUtils;
 public class Main {
 	public static final Logger logger = LogManager.getLogger(Main.class);
 
-	final static public String PARAM_FILENAME_BEST_NETWORK = "s";
-	final static public String LONG_PARAM_FILENAME_BEST_NETWORK = "save";
+	public static final String PARAM_FILENAME_BEST_NETWORK = "s";
+	public static final String LONG_PARAM_FILENAME_BEST_NETWORK = "save";
 
-	final static public String PARAM_DEST_CSV = "d";
-	final static public String LONG_PARAM_DEST_CSV = "csv-dest";
+	public static final String PARAM_DEST_CSV = "d";
+	public static final String LONG_PARAM_DEST_CSV = "csv-dest";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String DEFAULT_DEST_CSV = "neat-xor.csv";
+	public static final String DEFAULT_DEST_CSV = "neat-xor.csv";
 
-	final static public int DEFAULT_POPULATION_SIZE = 500;
+	public static final int DEFAULT_POPULATION_SIZE = 500;
 
 	public static Fitness<Float> fitnessNEAT(final boolean print) {
-		return (genotype) -> {
+		return genotype -> {
 			final NeatChromosome neatChromosome = genotype.getChromosome(0, NeatChromosome.class);
 
 			if (print) {
@@ -86,7 +86,7 @@ public class Main {
 			final Set<Integer> outputNodeIndices = Set.copyOf(neatChromosome.getOutputNodeIds());
 			final List<Connection> connections = neatChromosome.getConnections();
 
-			if (connections.size() == 0) {
+			if (connections.isEmpty()) {
 				return 0f;
 			}
 
@@ -194,7 +194,7 @@ public class Main {
 																.getChromosome(0, NeatChromosome.class)
 																.getConnections()
 																.stream()
-																.filter(connection -> connection.isEnabled())
+																.filter(Connection::isEnabled)
 																.count()),
 											ColumnExtractor.of(
 													"individual_num_connections_disabled",

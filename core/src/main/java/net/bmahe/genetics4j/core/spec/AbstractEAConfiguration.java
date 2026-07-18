@@ -164,7 +164,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 	 */
 	@Value.Check
 	protected void check() {
-		Validate.isTrue(chromosomeSpecs().size() > 0, "No chromosomes were specified");
+		Validate.isTrue(chromosomeSpecs().isEmpty() == false, "No chromosomes were specified");
 		Validate.inclusiveBetween(0.0d, 1.0d, offspringGeneratedRatio());
 	}
 

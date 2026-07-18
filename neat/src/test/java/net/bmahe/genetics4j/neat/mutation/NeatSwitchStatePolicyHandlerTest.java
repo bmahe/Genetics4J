@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.spec.mutation.SwitchStateMutation;
 
-public class NeatSwitchStatePolicyHandlerTest {
+class NeatSwitchStatePolicyHandlerTest {
 
 	@Test
-	public void constructorNullParam() {
+	void constructorNullParam() {
 		assertThrows(NullPointerException.class, () -> new NeatSwitchStatePolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final NeatSwitchStatePolicyHandler<Integer> neatSwitchStateMutationPolicyHandler = new NeatSwitchStatePolicyHandler<>(
 				RandomGenerator.getDefault());
 
@@ -44,7 +44,7 @@ public class NeatSwitchStatePolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
 		final MutationPolicyHandlerResolver<Integer> mockMutationPolicyHandlerResolver = mock(

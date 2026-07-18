@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.util;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,10 +12,10 @@ public class MultiIntCounterTest {
 	public static final Logger logger = LogManager.getLogger(MultiIntCounterTest.class);
 
 	@Test
-	public void basicValidation() {
+	void basicValidation() {
 		final MultiIntCounter multiIntCounter = new MultiIntCounter(2, 3, 2);
 		assertArrayEquals(new int[] { 0, 0, 0 }, multiIntCounter.getIndices());
-		assertEquals(true, multiIntCounter.hasNext());
+		assertTrue(multiIntCounter.hasNext());
 
 		int count = 0;
 		while (multiIntCounter.hasNext()) {

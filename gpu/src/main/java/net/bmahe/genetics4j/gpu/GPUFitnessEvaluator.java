@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -162,9 +163,9 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 	public GPUFitnessEvaluator(final GPUEAExecutionContext<T> _gpuEAExecutionContext,
 			final GPUEAConfiguration<T> _gpuEAConfiguration,
 			final ExecutorService _executorService) {
-		Validate.notNull(_gpuEAExecutionContext);
-		Validate.notNull(_gpuEAConfiguration);
-		Validate.notNull(_executorService);
+		Objects.requireNonNull(_gpuEAExecutionContext);
+		Objects.requireNonNull(_gpuEAConfiguration);
+		Objects.requireNonNull(_executorService);
 
 		this.gpuEAExecutionContext = _gpuEAExecutionContext;
 		this.gpuEAConfiguration = _gpuEAConfiguration;
@@ -192,9 +193,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 		sources.addAll(programSpec.content());
 
-		programSpec.resources().stream().map(resource -> loadResource(resource)).forEach(program -> {
-			sources.add(program);
-		});
+		programSpec.resources().stream().map(this::loadResource).forEach(program -> sources.add(program));
 
 		return sources;
 	}
@@ -276,7 +275,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			logger.trace("============================");
 		}
 
-		Validate.isTrue(selectedPlatformToDevice.size() > 0);
+		Validate.isTrue(selectedPlatformToDevice.isEmpty() == false, "No compatible devices found for the given filters");
 
 		final List<String> programs = grabProgramSources();
 		final String[] programsArr = programs.toArray(new String[programs.size()]);
@@ -318,7 +317,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 				logger.info("\tCreate kernel {}", kernelName);
 				final cl_kernel kernel = CL.clCreateKernel(program, kernelName, null);
-				Validate.notNull(kernel);
+				Objects.requireNonNull(kernel);
 
 				kernels.put(kernelName, kernel);
 
@@ -420,7 +419,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			fitness.beforeEvaluation(openCLExecutionContext, executorService, generation, subGenotype);
 
 			final var resultsCF = fitness.compute(openCLExecutionContext, executorService, generation, subGenotype)
-					.thenApply((results) -> {
+					.thenApply(results -> {
 
 						fitness.afterEvaluation(openCLExecutionContext, executorService, generation, subGenotype);
 						fitness.afterEvaluation(generation, subGenotype);

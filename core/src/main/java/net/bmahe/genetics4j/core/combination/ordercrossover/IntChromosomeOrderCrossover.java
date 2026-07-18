@@ -44,7 +44,7 @@ public class IntChromosomeOrderCrossover<T extends Comparable<T>> implements Chr
 		final int rangeStart = Math.min(random1, random2);
 		final int rangeEnd = Math.max(random1, random2);
 
-		final Set<Integer> valuesInRange = new HashSet<Integer>();
+		final Set<Integer> valuesInRange = new HashSet<>();
 		for (int i = rangeStart; i < rangeEnd; i++) {
 			valuesInRange.add(intChromosome1.getAllele(i));
 		}

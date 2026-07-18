@@ -21,17 +21,17 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableDoubleChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.mutation.ImmutableRandomMutation;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 
-public class DoubleChromosomeRandomMutationHandlerTest {
+class DoubleChromosomeRandomMutationHandlerTest {
 
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new DoubleChromosomeRandomMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
 		assertThrows(
@@ -40,7 +40,7 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
 		assertThrows(
@@ -49,7 +49,7 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var doubleChromosomeRandomMutationHandler = new DoubleChromosomeRandomMutationHandler(new Random());
 
 		assertTrue(
@@ -59,7 +59,7 @@ public class DoubleChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIndex = 2;
 		final double flippedValue = -1.01d;

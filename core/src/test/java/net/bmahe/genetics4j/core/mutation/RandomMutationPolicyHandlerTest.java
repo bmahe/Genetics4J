@@ -9,22 +9,22 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.spec.mutation.ImmutableRandomMutation;
 
-public class RandomMutationPolicyHandlerTest {
+class RandomMutationPolicyHandlerTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new RandomMutationPolicyHandler(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final RandomMutationPolicyHandler randomMutationPolicyHandler = new RandomMutationPolicyHandler(new Random());
 
 		assertThrows(NullPointerException.class, () -> randomMutationPolicyHandler.canHandle(null, null));
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final RandomMutationPolicyHandler randomMutationPolicyHandler = new RandomMutationPolicyHandler(new Random());
 
 		assertTrue(randomMutationPolicyHandler.canHandle(null, ImmutableRandomMutation.of(0.1)));

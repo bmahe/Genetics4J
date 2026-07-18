@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 
-public class AddConnectionPolicyHandlerTest {
+class AddConnectionPolicyHandlerTest {
 
 	@Test
-	public void constructorNullParam() {
+	void constructorNullParam() {
 		assertThrows(NullPointerException.class, () -> new AddConnectionPolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final AddConnectionPolicyHandler<Integer> randomMutationPolicyHandler = new AddConnectionPolicyHandler<>(
 				RandomGenerator.getDefault());
 
@@ -42,7 +42,7 @@ public class AddConnectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
 		final MutationPolicyHandlerResolver<Integer> mockMutationPolicyHandlerResolver = mock(

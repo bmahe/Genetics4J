@@ -16,15 +16,15 @@ import net.bmahe.genetics4j.core.spec.EAExecutionContext;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.spec.mutation.DeleteConnection;
 
-public class DeleteConnectionPolicyHandlerTest {
+class DeleteConnectionPolicyHandlerTest {
 
 	@Test
-	public void constructorNullParam() {
+	void constructorNullParam() {
 		assertThrows(NullPointerException.class, () -> new DeleteConnectionPolicyHandler<>(null));
 	}
 
 	@Test
-	public void canHandleRequireMutation() {
+	void canHandleRequireMutation() {
 		final DeleteConnectionPolicyHandler<Integer> randomMutationPolicyHandler = new DeleteConnectionPolicyHandler<>(
 				RandomGenerator.getDefault());
 
@@ -42,7 +42,7 @@ public class DeleteConnectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void createMutator() {
+	void createMutator() {
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
 		final MutationPolicyHandlerResolver<Integer> mockMutationPolicyHandlerResolver = mock(

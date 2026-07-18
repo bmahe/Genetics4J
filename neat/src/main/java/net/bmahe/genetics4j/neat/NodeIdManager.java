@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.neat;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -39,7 +40,7 @@ public class NodeIdManager {
 	 * @throws NullPointerException if {@code _nodeLayout} is {@code null}
 	 */
 	public NodeIdManager(final NeatNodeLayout _nodeLayout) {
-		nodeLayout = Validate.notNull(_nodeLayout);
+		nodeLayout = Objects.requireNonNull(_nodeLayout);
 		nextNodeId = new AtomicLong(nodeLayout.hiddenNodeIdStartInclusive());
 	}
 
@@ -73,9 +74,9 @@ public class NodeIdManager {
 	 * @throws IllegalArgumentException if an ID is outside the layout namespaces
 	 */
 	public synchronized void registerExistingNodeIds(final Collection<Integer> nodeIds) {
-		Validate.notNull(nodeIds);
+		Objects.requireNonNull(nodeIds);
 		for (final Integer nodeId : nodeIds) {
-			Validate.notNull(nodeId);
+			Objects.requireNonNull(nodeId);
 			if (nodeLayout.isExternal(nodeId) == false) {
 				Validate.isTrue(nodeLayout.isHidden(nodeId), "Node ID %d is outside the layout namespaces", nodeId);
 				allocatedNodeIds.add(nodeId);

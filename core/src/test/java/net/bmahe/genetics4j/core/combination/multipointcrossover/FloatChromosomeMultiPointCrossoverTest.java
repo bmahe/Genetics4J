@@ -17,17 +17,17 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 import net.bmahe.genetics4j.core.spec.combination.ImmutableMultiPointCrossover;
 
-public class FloatChromosomeMultiPointCrossoverTest {
+class FloatChromosomeMultiPointCrossoverTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeMultiPointCrossover<Integer>(null, null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));
@@ -43,7 +43,7 @@ public class FloatChromosomeMultiPointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.get(0);
+		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

@@ -36,7 +36,7 @@ public class SimpleTest {
 
 	@Test
 	@Disabled("Need to fix Gitlab runner environment")
-	public void simple() {
+	void simple() {
 
 		final int chromosomeSize = 10;
 

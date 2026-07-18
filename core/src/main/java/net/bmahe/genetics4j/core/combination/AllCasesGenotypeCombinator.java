@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.combination;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.commons.lang3.Validate;
 
@@ -22,8 +23,8 @@ public class AllCasesGenotypeCombinator implements GenotypeCombinator {
 	@Override
 	public List<Genotype> combine(final AbstractEAConfiguration eaConfiguration,
 			final List<List<Chromosome>> chromosomes) {
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(chromosomes);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(chromosomes);
 		Validate.isTrue(eaConfiguration.chromosomeSpecs().size() == chromosomes.size());
 
 		boolean hasChild = true;

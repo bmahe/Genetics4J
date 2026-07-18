@@ -3,12 +3,12 @@ package net.bmahe.genetics4j.gpu.spec.fitness;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 
 import org.apache.commons.collections4.MapUtils;
-import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jocl.CL;
@@ -162,8 +162,8 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 	 */
 	public SingleKernelFitness(final SingleKernelFitnessDescriptor _singleKernelFitnessDescriptor,
 			final FitnessExtractor<T> _fitnessExtractor) {
-		Validate.notNull(_singleKernelFitnessDescriptor);
-		Validate.notNull(_fitnessExtractor);
+		Objects.requireNonNull(_singleKernelFitnessDescriptor);
+		Objects.requireNonNull(_fitnessExtractor);
 
 		this.singleKernelFitnessDescriptor = _singleKernelFitnessDescriptor;
 		this.fitnessExtractor = _fitnessExtractor;
@@ -372,8 +372,8 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 	public static <U extends Comparable<U>> SingleKernelFitness<U> of(
 			final SingleKernelFitnessDescriptor singleKernelFitnessDescriptor,
 			final FitnessExtractor<U> fitnessExtractor) {
-		Validate.notNull(singleKernelFitnessDescriptor);
-		Validate.notNull(fitnessExtractor);
+		Objects.requireNonNull(singleKernelFitnessDescriptor);
+		Objects.requireNonNull(fitnessExtractor);
 
 		return new SingleKernelFitness<>(singleKernelFitnessDescriptor, fitnessExtractor);
 	}

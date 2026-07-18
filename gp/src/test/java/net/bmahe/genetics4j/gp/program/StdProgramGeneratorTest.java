@@ -21,16 +21,16 @@ import net.bmahe.genetics4j.gp.OperationFactory;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class StdProgramGeneratorTest {
+class StdProgramGeneratorTest {
 
 	@Test
-	public void checkNoParamCtor() {
+	void checkNoParamCtor() {
 
 		assertThrows(NullPointerException.class, () -> new StdProgramGenerator(null, null));
 	}
 
 	@Test
-	public void generate() {
+	void generate() {
 		final Random random = new Random();
 
 		final Program mockProgram = mock(Program.class);
@@ -70,7 +70,7 @@ public class StdProgramGeneratorTest {
 	}
 
 	@Test
-	public void generateWithRootType() {
+	void generateWithRootType() {
 		final Random random = new Random();
 
 		final Program mockProgram = mock(Program.class);
@@ -84,7 +84,7 @@ public class StdProgramGeneratorTest {
 		functions.add(Functions.COS);
 		functions.add(Functions.SIN);
 		functions.add(Functions.EXP);
-		functions.add(OperationFactories.ofUnary("toString", Double.class, String.class, (d) -> Double.toString(d)));
+		functions.add(OperationFactories.ofUnary("toString", Double.class, String.class, d -> Double.toString(d)));
 		when(mockProgram.functions()).thenReturn(functions);
 
 		final OperationFactory spaceStringTerminalFactory = OperationFactories

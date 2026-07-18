@@ -97,7 +97,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				.load(ChromosomeCombinatorHandlerFactory.class);
 
 		serviceLoader.stream()
-				.map(provider -> provider.get())
+				.map(ServiceLoader.Provider::get)
 				.map(factory -> (ChromosomeCombinatorHandler<T>) factory.apply(this))
 				.forEach(cch -> chromosomeCombinatorHandlers.add(cch));
 
@@ -143,7 +143,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				.load(SelectionPolicyHandlerFactory.class);
 
 		serviceLoader.stream()
-				.map(provider -> provider.get())
+				.map(ServiceLoader.Provider::get)
 				.map(factory -> (SelectionPolicyHandler<T>) factory.apply(this))
 				.forEach(cch -> selectionPolicyHandlers.add(cch));
 
@@ -187,7 +187,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				.load(MutationPolicyHandlerFactory.class);
 
 		serviceLoader.stream()
-				.map(provider -> provider.get())
+				.map(ServiceLoader.Provider::get)
 				.map(factory -> (MutationPolicyHandler<T>) factory.apply(this))
 				.forEach(cch -> mutationPolicyHandlers.add(cch));
 
@@ -237,7 +237,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				.load(ChromosomeMutationHandlerFactory.class);
 
 		serviceLoader.stream()
-				.map(provider -> provider.get())
+				.map(ServiceLoader.Provider::get)
 				.map(factory -> (ChromosomeMutationHandler<? extends Chromosome>) factory.apply(this))
 				.forEach(cch -> chromosomeMutationPolicyHandlers.add(cch));
 
@@ -275,7 +275,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 				.load(ReplacementStrategyHandlerFactory.class);
 
 		serviceLoader.stream()
-				.map(provider -> provider.get())
+				.map(ServiceLoader.Provider::get)
 				.map(factory -> (ReplacementStrategyHandler<T>) factory.apply(this))
 				.forEach(cch -> replacementStrategyHandlers.add(cch));
 

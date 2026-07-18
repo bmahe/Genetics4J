@@ -12,10 +12,10 @@ import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class FitnessTest {
+class FitnessTest {
 
 	@Test
-	public void forChromosome_validSingleChromosome() {
+	void forChromosome_validSingleChromosome() {
 		// Create a genotype with a single BitChromosome
 		final BitSet bitSet = new BitSet(5);
 		bitSet.set(0);
@@ -25,7 +25,7 @@ public class FitnessTest {
 		final Genotype genotype = new Genotype(bitChromosome);
 
 		// Create fitness function that counts set bits
-		final Function<BitChromosome, Integer> countSetBits = chromosome -> chromosome.countOnes();
+		final Function<BitChromosome, Integer> countSetBits = BitChromosome::countOnes;
 		final Fitness<Integer> fitness = Fitness.forChromosome(0, countSetBits);
 
 		// Test
@@ -34,7 +34,7 @@ public class FitnessTest {
 	}
 
 	@Test
-	public void forChromosome_validMultipleChromosomes() {
+	void forChromosome_validMultipleChromosomes() {
 		// Create a genotype with multiple chromosomes
 		final BitSet bitSet = new BitSet(3);
 		bitSet.set(1);
@@ -58,19 +58,19 @@ public class FitnessTest {
 	}
 
 	@Test
-	public void forChromosome_negativeIndex() {
+	void forChromosome_negativeIndex() {
 		final Function<Chromosome, Integer> dummyFunction = chromosome -> 1;
 
 		assertThrows(IllegalArgumentException.class, () -> Fitness.forChromosome(-1, dummyFunction));
 	}
 
 	@Test
-	public void forChromosome_nullFunction() {
+	void forChromosome_nullFunction() {
 		assertThrows(NullPointerException.class, () -> Fitness.forChromosome(0, null));
 	}
 
 	@Test
-	public void forChromosome_indexOutOfBounds() {
+	void forChromosome_indexOutOfBounds() {
 		// Create genotype with single chromosome
 		final BitChromosome bitChromosome = new BitChromosome(3, new BitSet());
 		final Genotype genotype = new Genotype(bitChromosome);
@@ -84,13 +84,13 @@ public class FitnessTest {
 	}
 
 	@Test
-	public void forChromosome_classCastException() {
+	void forChromosome_classCastException() {
 		// Create genotype with BitChromosome
 		final BitChromosome bitChromosome = new BitChromosome(3, new BitSet());
 		final Genotype genotype = new Genotype(bitChromosome);
 
 		// Create fitness function expecting IntChromosome but will get BitChromosome
-		final Function<IntChromosome, Integer> intFunction = chromosome -> chromosome.getSize();
+		final Function<IntChromosome, Integer> intFunction = IntChromosome::getSize;
 		final Fitness<Integer> fitness = Fitness.forChromosome(0, intFunction);
 
 		// Test that ClassCastException occurs when types don't match
@@ -98,7 +98,7 @@ public class FitnessTest {
 	}
 
 	@Test
-	public void forChromosome_zeroIndexValid() {
+	void forChromosome_zeroIndexValid() {
 		// Test that index 0 works correctly
 		final IntChromosome intChromosome = new IntChromosome(1, 0, 100, new int[] { 42 });
 		final Genotype genotype = new Genotype(intChromosome);

@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.moo.nsga2.impl;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
@@ -14,7 +16,7 @@ public class NSGA2SelectionPolicyHandler<T extends Comparable<T>> implements Sel
 
 	@Override
 	public boolean canHandle(final SelectionPolicy selectionPolicy) {
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(selectionPolicy);
 		return selectionPolicy instanceof NSGA2Selection<?>;
 	}
 
@@ -23,14 +25,14 @@ public class NSGA2SelectionPolicyHandler<T extends Comparable<T>> implements Sel
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final SelectionPolicy selectionPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(selectionPolicyHandlerResolver);
-		Validate.notNull(selectionPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(selectionPolicyHandlerResolver);
+		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(NSGA2Selection.class, selectionPolicy);
 
 		final NSGA2Selection<T> nsga2Spec = (NSGA2Selection<T>) selectionPolicy;
 
-		return new NSGA2Selector<T>(nsga2Spec);
+		return new NSGA2Selector<>(nsga2Spec);
 	}
 }

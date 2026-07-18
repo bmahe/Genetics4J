@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.combination.singlepointcrossover;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -20,7 +21,7 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	private final RandomGenerator randomGenerator;
 
 	public SinglePointCrossoverHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -28,9 +29,9 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof SinglePointCrossover
 				&& (chromosome instanceof BitChromosomeSpec || chromosome instanceof IntChromosomeSpec
@@ -40,25 +41,25 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(SinglePointCrossover.class, combinationPolicy);
 
 		if (chromosome instanceof BitChromosomeSpec) {
-			return new BitChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new BitChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new IntChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new DoubleChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new FloatChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

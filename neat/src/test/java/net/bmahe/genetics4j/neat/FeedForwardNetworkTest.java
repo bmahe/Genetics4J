@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -16,7 +17,7 @@ public class FeedForwardNetworkTest {
 	public static final Logger logger = LogManager.getLogger(FeedForwardNetworkTest.class);
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		// 0 ----| ______3 -----> 4 ----> 2 1 ----|
 
@@ -32,15 +33,15 @@ public class FeedForwardNetworkTest {
 							Connection.of(0, 2, -1f, false, 0)));
 
 		final List<List<Integer>> layers = NeatUtils.partitionLayersNodes(
-				neatChromosome.getInputNodeIndices(),
-					neatChromosome.getOutputNodeIndices(),
+				Set.copyOf(neatChromosome.getInputNodeIds()),
+					Set.copyOf(neatChromosome.getOutputNodeIds()),
 					neatChromosome.getConnections());
 
 		logger.info("Chromosome: {}", neatChromosome);
 		logger.info("layers: {}", layers);
 
-		final var feedForwardNetwork = new FeedForwardNetwork(neatChromosome.getInputNodeIndices(),
-				neatChromosome.getOutputNodeIndices(),
+		final var feedForwardNetwork = new FeedForwardNetwork(Set.copyOf(neatChromosome.getInputNodeIds()),
+				Set.copyOf(neatChromosome.getOutputNodeIds()),
 				neatChromosome.getConnections(),
 				v -> (float) Math.tanh(v));
 

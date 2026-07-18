@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
 import java.util.BitSet;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -14,21 +15,21 @@ public class BitChromosomeFactory implements ChromosomeFactory<BitChromosome> {
 	private final RandomGenerator randomGenerator;
 
 	public BitChromosomeFactory(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 
 		return chromosomeSpec instanceof BitChromosomeSpec;
 	}
 
 	@Override
 	public BitChromosome generate(final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(BitChromosomeSpec.class, chromosomeSpec);
 
 		final BitChromosomeSpec bitChromosomeSpec = (BitChromosomeSpec) chromosomeSpec;

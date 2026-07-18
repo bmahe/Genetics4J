@@ -51,17 +51,17 @@ import net.bmahe.genetics4j.gp.utils.ProgramUtils;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class SymbolicRegressionWithSRT {
-	final static public Logger logger = LogManager.getLogger(SymbolicRegressionWithSRT.class);
+	public static final Logger logger = LogManager.getLogger(SymbolicRegressionWithSRT.class);
 
-	final static public String PARAM_DEST_CSV = "d";
-	final static public String LONG_PARAM_DEST_CSV = "csv-dest";
+	public static final String PARAM_DEST_CSV = "d";
+	public static final String LONG_PARAM_DEST_CSV = "csv-dest";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String DEFAULT_DEST_CSV = SymbolicRegressionWithSRT.class.getSimpleName() + ".csv";
+	public static final String DEFAULT_DEST_CSV = SymbolicRegressionWithSRT.class.getSimpleName() + ".csv";
 
-	final static public int DEFAULT_POPULATION_SIZE = 500;
+	public static final int DEFAULT_POPULATION_SIZE = 500;
 
 	public static void cliError(final Options options, final String errorMessage) {
 		final HelpFormatter formatter = new HelpFormatter();
@@ -85,7 +85,7 @@ public class SymbolicRegressionWithSRT {
 			inputs[i][0] = (i - 50) * 1.2;
 		}
 
-		final Fitness<Double> computeFitness = (genoType) -> {
+		final Fitness<Double> computeFitness = genoType -> {
 			final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genoType.getChromosome(0);
 
 			double mse = 0;
@@ -151,7 +151,7 @@ public class SymbolicRegressionWithSRT {
 		eaExecutionContextBuilder.numberOfPartitions(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
 
 		eaExecutionContextBuilder.addEvolutionListeners(
-				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), (genotype) -> {
+				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), genotype -> {
 					final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genotype.getChromosome(0);
 					final TreeNode<Operation<?>> root = chromosome.getRoot();
 

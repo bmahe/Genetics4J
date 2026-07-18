@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.neat.mutation.chromosome;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.Connection;
@@ -20,9 +19,9 @@ public class NeatChromosomeRandomMutationHandler
 	@Override
 	protected List<Connection> mutateConnection(final RandomMutation randomMutation, final NeatChromosome neatChromosome,
 			final Connection oldConnection, final int i) {
-		Validate.notNull(randomMutation);
-		Validate.notNull(neatChromosome);
-		Validate.notNull(oldConnection);
+		Objects.requireNonNull(randomMutation);
+		Objects.requireNonNull(neatChromosome);
+		Objects.requireNonNull(oldConnection);
 
 		final var connectionBuilder = Connection.builder().from(oldConnection);
 

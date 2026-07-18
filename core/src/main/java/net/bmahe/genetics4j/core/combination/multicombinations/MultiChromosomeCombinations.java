@@ -1,9 +1,8 @@
 package net.bmahe.genetics4j.core.combination.multicombinations;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
-
-import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -16,8 +15,8 @@ public class MultiChromosomeCombinations<T extends Comparable<T>> implements Chr
 
 	public MultiChromosomeCombinations(final RandomGenerator _randomGenerator,
 			final List<ChromosomeCombinator<T>> _chromosomeCombinators) {
-		Validate.notNull(_randomGenerator);
-		Validate.notNull(_chromosomeCombinators);
+		Objects.requireNonNull(_randomGenerator);
+		Objects.requireNonNull(_chromosomeCombinators);
 
 		this.randomGenerator = _randomGenerator;
 		this.chromosomeCombinators = _chromosomeCombinators;

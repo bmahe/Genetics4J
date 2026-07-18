@@ -111,7 +111,7 @@ import net.bmahe.genetics4j.core.util.GenotypeGenerator;
  * @see Termination
  */
 public class EASystem<T extends Comparable<T>> {
-	final static public Logger logger = LogManager.getLogger(EASystem.class);
+	public static final Logger logger = LogManager.getLogger(EASystem.class);
 
 	private final GenotypeGenerator<T> genotypeGenerator;
 	private final FitnessEvaluator<T> fitnessEvaluator;
@@ -128,7 +128,7 @@ public class EASystem<T extends Comparable<T>> {
 
 	private final double offspringRatio;
 
-	private Selector<T> parentSelector;
+	private final Selector<T> parentSelector;
 
 	public EASystem(final AbstractEAConfiguration<T> _eaConfiguration,
 			final long _populationSize,
@@ -167,7 +167,7 @@ public class EASystem<T extends Comparable<T>> {
 	private List<T> evaluate(final long generation, final List<Genotype> population) {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(population);
-		Validate.isTrue(population.size() > 0);
+		Validate.isTrue(population.isEmpty() == false);
 
 		logger.debug("Evaluating population of size {}", population.size());
 		final List<T> fitnesses = fitnessEvaluator.evaluate(generation, population);
@@ -220,7 +220,7 @@ public class EASystem<T extends Comparable<T>> {
 		Objects.requireNonNull(parents);
 		Objects.requireNonNull(genotypeCombinator);
 
-		final List<Genotype> children = IntStream.range(0, parents.size() / 2).parallel().boxed().flatMap(baseIndex -> {
+		return IntStream.range(0, parents.size() / 2).parallel().boxed().flatMap(baseIndex -> {
 			final int firstParentIndex = baseIndex * 2;
 			final Genotype firstParent = parents.getGenotype(firstParentIndex);
 			final T firstParentFitness = parents.getFitness(firstParentIndex);
@@ -245,8 +245,6 @@ public class EASystem<T extends Comparable<T>> {
 			final List<Genotype> offsprings = genotypeCombinator.combine(eaConfiguration, chromosomes);
 			return offsprings.stream();
 		}).toList();
-
-		return children;
 	}
 
 	/**
@@ -276,9 +274,7 @@ public class EASystem<T extends Comparable<T>> {
 		Validate.isTrue(selectedParents.size() % 2 == 0);
 
 		logger.info("Combining {} parents into offsprings", selectedParents.size());
-		final List<Genotype> offsprings = combineParents(selectedParents, genotypeCombinator);
-
-		return offsprings;
+		return combineParents(selectedParents, genotypeCombinator);
 	}
 
 	/**
@@ -325,9 +321,7 @@ public class EASystem<T extends Comparable<T>> {
 		logger.info("Generated {} offsprings", offpsrings.size());
 
 		logger.info("Mutating offsprigns");
-		final List<Genotype> mutatedOffsprings = mutateGenotypes(generation, offpsrings);
-
-		return mutatedOffsprings;
+		return mutateGenotypes(generation, offpsrings);
 	}
 
 	/**
@@ -407,7 +401,7 @@ public class EASystem<T extends Comparable<T>> {
 						.generateGenotypes(nextGenerationPopulationSize - newPopulation.size());
 				logger.debug("Number of generated individuals: {}", additionalIndividuals.size());
 
-				if (additionalIndividuals.size() > 0) {
+				if (additionalIndividuals.isEmpty() == false) {
 
 					final List<T> additionalFitness = evaluate(currentGeneration, additionalIndividuals);
 					newPopulation.addAll(Population.of(additionalIndividuals, additionalFitness));
@@ -458,7 +452,7 @@ public class EASystem<T extends Comparable<T>> {
 	public List<T> evaluateOnce(final long generation, final List<Genotype> genotypes) {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(genotypes);
-		Validate.isTrue(genotypes.size() > 0);
+		Validate.isTrue(genotypes.isEmpty() == false);
 
 		final List<EvolutionListener<T>> evolutionListeners = eaExecutionContext.evolutionListeners();
 

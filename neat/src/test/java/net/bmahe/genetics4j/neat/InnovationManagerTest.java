@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-public class InnovationManagerTest {
+class InnovationManagerTest {
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final var innovationManager = new InnovationManager();
 

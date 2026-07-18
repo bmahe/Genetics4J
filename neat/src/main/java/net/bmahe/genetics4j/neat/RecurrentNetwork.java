@@ -30,10 +30,10 @@ public class RecurrentNetwork {
 	public static final int DEFAULT_MAX_ITERATIONS = 12;
 
 	/** Default convergence threshold applied to node deltas between iterations. */
-	public static final float DEFAULT_CONVERGENCE_THRESHOLD = 1e-3f;
+	public static final float DEFAULT_CONVERGENCE_THRESHOLD = 1e-3F;
 
 	/** Default value assigned to non-input nodes before the first iteration. */
-	public static final float DEFAULT_INITIAL_STATE_VALUE = 0.0f;
+	public static final float DEFAULT_INITIAL_STATE_VALUE = 0.0F;
 
 	private final Set<Integer> inputNodeIndices;
 	private final Set<Integer> outputNodeIndices;
@@ -133,11 +133,11 @@ public class RecurrentNetwork {
 		for (int iteration = 0; iteration < maxIterations; iteration++) {
 			final Map<Integer, Float> nextValues = new HashMap<>(currentValues);
 
-			float maxDelta = 0.0f;
+			float maxDelta = 0.0F;
 			for (final Integer nodeIndex : evaluatedNodeIndices) {
 				final Set<Connection> incomingConnections = backwardConnections.getOrDefault(nodeIndex, Set.of());
 
-				float sum = 0.0f;
+				float sum = 0.0F;
 				for (final Connection incomingConnection : incomingConnections) {
 					final float weight = incomingConnection.weight();
 					final float incomingValue = currentValues

@@ -20,16 +20,16 @@ import net.bmahe.genetics4j.gp.OperationFactory;
 import net.bmahe.genetics4j.gp.math.Functions;
 import net.bmahe.genetics4j.gp.math.Terminals;
 
-public class ProgramHelperTest {
+class ProgramHelperTest {
 
 	@Test
-	public void checkRandomCtor() {
+	void checkRandomCtor() {
 
 		assertThrows(NullPointerException.class, () -> new ProgramHelper(null));
 	}
 
 	@Test
-	public void pickRandomFunctionNoProgram() {
+	void pickRandomFunctionNoProgram() {
 
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
@@ -38,7 +38,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomFunctionButNoFunction() {
+	void pickRandomFunctionButNoFunction() {
 
 		final Random random = new Random();
 		final Program mockProgram = mock(Program.class, withSettings().withoutAnnotations());
@@ -61,7 +61,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomFunctionSingleFunction() {
+	void pickRandomFunctionSingleFunction() {
 
 		final Random random = new Random();
 		final Program mockProgram = mock(Program.class);
@@ -89,7 +89,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomFunction() {
+	void pickRandomFunction() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
 		when(mockRandom.nextInt(anyInt())).thenReturn(2);
@@ -125,7 +125,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomFunctionWithConstraintButNoFunctionAvailable() {
+	void pickRandomFunctionWithConstraintButNoFunctionAvailable() {
 
 		final Random random = new Random();
 
@@ -159,7 +159,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomFunctionWithConstraint() {
+	void pickRandomFunctionWithConstraint() {
 
 		final Random random = new Random();
 
@@ -201,7 +201,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalNoProgram() {
+	void pickRandomTerminalNoProgram() {
 
 		final Random random = new Random();
 		final ProgramHelper programHelper = new ProgramHelper(random);
@@ -210,7 +210,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalButNoTerminal() {
+	void pickRandomTerminalButNoTerminal() {
 
 		final Random random = new Random();
 		final Program mockProgram = mock(Program.class);
@@ -232,7 +232,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalSingleFunction() {
+	void pickRandomTerminalSingleFunction() {
 
 		final Random random = new Random();
 		final Program mockProgram = mock(Program.class);
@@ -253,11 +253,11 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram);
-		assertEquals(terminals.iterator().next(), randomTerminal);
+		assertEquals(terminals.getFirst(), randomTerminal);
 	}
 
 	@Test
-	public void pickRandomTerminal() {
+	void pickRandomTerminal() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
 		when(mockRandom.nextInt(anyInt())).thenReturn(2);
@@ -293,7 +293,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalWithConstraintButNoTerminalAvailable() {
+	void pickRandomTerminalWithConstraintButNoTerminalAvailable() {
 
 		final Random random = new Random();
 
@@ -327,7 +327,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalWithConstraint() {
+	void pickRandomTerminalWithConstraint() {
 
 		final Random random = new Random();
 
@@ -368,7 +368,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalOrFunciton() {
+	void pickRandomTerminalOrFunciton() {
 
 		final Random mockRandom = mock(Random.class, withSettings().withoutAnnotations());
 		when(mockRandom.nextInt(anyInt())).thenReturn(2).thenReturn(6);
@@ -407,7 +407,7 @@ public class ProgramHelperTest {
 	}
 
 	@Test
-	public void pickRandomTerminalOrFunctionWithConstraint() {
+	void pickRandomTerminalOrFunctionWithConstraint() {
 
 		final Random random = new Random();
 

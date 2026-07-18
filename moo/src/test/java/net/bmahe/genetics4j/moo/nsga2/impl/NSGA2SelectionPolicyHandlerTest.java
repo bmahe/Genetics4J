@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.moo.nsga2.impl;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,31 +23,31 @@ import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableNSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableNSGA2Selection.Builder;
 import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 
-public class NSGA2SelectionPolicyHandlerTest {
+class NSGA2SelectionPolicyHandlerTest {
 
 	private final EAConfiguration<Integer> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<Integer>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Integer.MAX_VALUE * 10)
+			.fitness(genoType -> genoType.hashCode() / Integer.MAX_VALUE * 10)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void canHandleNullArg() {
+	void canHandleNullArg() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 		assertThrows(NullPointerException.class, () -> selectionPolicyHandler.canHandle(null));
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		assertTrue(selectionPolicyHandler.canHandle(nsga2Selection));
@@ -54,14 +55,14 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoGSD() {
+	void resolveNoGSD() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -82,14 +83,14 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSpec() {
+	void resolveNoSpec() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -106,14 +107,14 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSHR() {
+	void resolveNoSHR() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -131,14 +132,14 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveNoSelectionSpec() {
+	void resolveNoSelectionSpec() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -153,7 +154,7 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolveWrongSelectionSpec() {
+	void resolveWrongSelectionSpec() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -174,14 +175,14 @@ public class NSGA2SelectionPolicyHandlerTest {
 	}
 
 	@Test
-	public void resolve() {
+	void resolve() {
 		final NSGA2SelectionPolicyHandler<Integer> selectionPolicyHandler = new NSGA2SelectionPolicyHandler<>();
 
 		final Builder<Integer> builder = ImmutableNSGA2Selection.builder();
 		builder.distance((a, b, m) -> 1);
 		builder.dominance(Comparator.naturalOrder());
 		builder.numberObjectives(2);
-		builder.objectiveComparator((m) -> Comparator.naturalOrder());
+		builder.objectiveComparator(m -> Comparator.naturalOrder());
 		final NSGA2Selection<Integer> nsga2Selection = builder.build();
 
 		final net.bmahe.genetics4j.core.spec.ImmutableEAExecutionContext.Builder<Integer> eaExecutionContextBuilder = EAExecutionContexts
@@ -199,6 +200,6 @@ public class NSGA2SelectionPolicyHandlerTest {
 					nsga2Selection);
 
 		assertNotNull(selector);
-		assertTrue(selector instanceof NSGA2Selector<?>);
+		assertInstanceOf(NSGA2Selector.class, selector);
 	}
 }

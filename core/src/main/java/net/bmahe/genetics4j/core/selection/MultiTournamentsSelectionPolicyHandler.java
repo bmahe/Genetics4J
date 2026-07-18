@@ -21,7 +21,7 @@ import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 import net.bmahe.genetics4j.core.spec.selection.Tournament;
 
 public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> implements SelectionPolicyHandler<T> {
-	final static public Logger logger = LogManager.getLogger(MultiTournamentsSelectionPolicyHandler.class);
+	public static final Logger logger = LogManager.getLogger(MultiTournamentsSelectionPolicyHandler.class);
 
 	private final RandomGenerator randomGenerator;
 
@@ -30,7 +30,7 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 		Objects.requireNonNull(randomGenerator);
 		Objects.requireNonNull(population);
 		Objects.requireNonNull(fitnessScore);
-		Validate.isTrue(fitnessScore.size() > 0);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "fitnessScore cannot be empty");
 		Validate.isTrue(numCandidates > 0);
 
 		return randomGenerator.ints(0, fitnessScore.size())
@@ -101,7 +101,7 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(MultiTournaments.class, selectionPolicy);
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,

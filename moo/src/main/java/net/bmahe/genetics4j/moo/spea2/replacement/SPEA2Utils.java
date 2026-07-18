@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.moo.spea2.replacement;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -21,8 +22,8 @@ public class SPEA2Utils {
 		Validate.isTrue(index >= 0);
 		Validate.isTrue(index < population.size());
 
-		Validate.notNull(fitness);
-		Validate.notNull(population);
+		Objects.requireNonNull(fitness);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 
 		int dominatedCount = 0;
@@ -43,9 +44,9 @@ public class SPEA2Utils {
 		Validate.isTrue(index >= 0);
 		Validate.isTrue(index < population.size());
 
-		Validate.notNull(strengths);
-		Validate.notNull(fitness);
-		Validate.notNull(population);
+		Objects.requireNonNull(strengths);
+		Objects.requireNonNull(fitness);
+		Objects.requireNonNull(population);
 		Validate.isTrue(population.size() > 0);
 		Validate.isTrue(population.size() == strengths.length);
 
@@ -66,12 +67,12 @@ public class SPEA2Utils {
 
 	public static <T extends Comparable<T>> List<Pair<Integer, Double>> kthDistances(final double[][] distanceObjectives,
 			final int index, final T fitness, final Population<T> combinedPopulation) {
-		Validate.notNull(distanceObjectives);
+		Objects.requireNonNull(distanceObjectives);
 		Validate.isTrue(index >= 0);
 		Validate.isTrue(index < combinedPopulation.size());
 
-		Validate.notNull(fitness);
-		Validate.notNull(combinedPopulation);
+		Objects.requireNonNull(fitness);
+		Objects.requireNonNull(combinedPopulation);
 		Validate.isTrue(combinedPopulation.size() > 0);
 
 		return IntStream.range(0, combinedPopulation.size())

@@ -5,14 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
-public class CoefficientOperationTest {
+class CoefficientOperationTest {
 
 	@Test
-	public void acceptedTypes() {
+	void acceptedTypes() {
 
 		final Long VALUE = 123456L;
 		final String NAME = "LONG_COEFFICIENT";
-		final CoefficientOperation<Long> coefficientOperation = new CoefficientOperation<Long>() {
+		final CoefficientOperation<Long> coefficientOperation = new CoefficientOperation<>() {
 
 			@Override
 			public Long value() {

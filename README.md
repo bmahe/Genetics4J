@@ -23,9 +23,9 @@ Genetics4j is a cutting-edge, high-performance Java library for evolutionary alg
 
 ```xml
 <dependency>
-    <groupId>net.bmahe.genetics4j</groupId>
-    <artifactId>core</artifactId>
-    <version>5.1</version>
+	<groupId>net.bmahe.genetics4j</groupId>
+	<artifactId>core</artifactId>
+	<version>5.3</version>
 </dependency>
 ```
 

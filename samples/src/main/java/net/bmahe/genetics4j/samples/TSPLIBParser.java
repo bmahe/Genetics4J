@@ -18,15 +18,15 @@ public class TSPLIBParser {
 
 		final FileReader fileReader = new FileReader(filename, StandardCharsets.UTF_8);
 
-		final Map<String, String> attributes = new HashMap<String, String>();
-		final List<Position> cities = new ArrayList<Position>();
+		final Map<String, String> attributes = new HashMap<>();
+		final List<Position> cities = new ArrayList<>();
 
 		try (final BufferedReader bufferReader = new BufferedReader(fileReader)) {
 
 			boolean parsingHeaders = true;
 			String line;
 			while ((line = bufferReader.readLine()) != null) {
-				System.out.println(line);
+				IO.println(line);
 
 				if ("NODE_COORD_SECTION".equals(line)) {
 					parsingHeaders = false;

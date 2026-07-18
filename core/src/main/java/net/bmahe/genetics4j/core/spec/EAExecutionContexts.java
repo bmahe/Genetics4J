@@ -14,7 +14,7 @@ public class EAExecutionContexts {
 	}
 
 	public static <T extends Comparable<T>> Builder<T> standard() {
-		return ImmutableEAExecutionContext.<T>builder();
+		return ImmutableEAExecutionContext.builder();
 	}
 
 	/**
@@ -42,7 +42,7 @@ public class EAExecutionContexts {
 	 */
 	public static <T extends Number & Comparable<T>> Builder<T> forScalarFitness() {
 
-		final Builder<T> builder = ImmutableEAExecutionContext.<T>builder();
+		final Builder<T> builder = ImmutableEAExecutionContext.builder();
 		return enrichForScalarFitness(builder);
 	}
 }

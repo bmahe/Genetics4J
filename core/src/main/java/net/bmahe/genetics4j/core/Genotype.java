@@ -45,7 +45,7 @@ public class Genotype {
 	 */
 	public Genotype(final Collection<Chromosome> _chromosomes) {
 		Objects.requireNonNull(_chromosomes);
-		Validate.isTrue(_chromosomes.size() > 0);
+		Validate.isTrue(_chromosomes.isEmpty() == false);
 
 		final Chromosome[] chromosomesArray = _chromosomes.toArray(new Chromosome[_chromosomes.size()]);
 
@@ -110,22 +110,22 @@ public class Genotype {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + Arrays.hashCode(chromosomes);
-		return result;
+		return prime * result + Arrays.hashCode(chromosomes);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		Genotype other = (Genotype) obj;
-		if (!Arrays.equals(chromosomes, other.chromosomes))
-			return false;
-		return true;
+		return Arrays.equals(chromosomes, other.chromosomes);
 	}
 
 	@Override

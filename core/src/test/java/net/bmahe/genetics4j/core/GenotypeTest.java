@@ -14,25 +14,25 @@ import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
-public class GenotypeTest {
+class GenotypeTest {
 
 	@Test
-	public void nullChromosomeArrayCtor() {
+	void nullChromosomeArrayCtor() {
 		assertThrows(NullPointerException.class, () -> new Genotype((Chromosome[]) null));
 	}
 
 	@Test
-	public void nullChromosomeCollectionCtor() {
+	void nullChromosomeCollectionCtor() {
 		assertThrows(NullPointerException.class, () -> new Genotype((Collection<Chromosome>) null));
 	}
 
 	@Test
-	public void emptyChromosomeCollectionCtor() {
+	void emptyChromosomeCollectionCtor() {
 		assertThrows(IllegalArgumentException.class, () -> new Genotype(Collections.emptyList()));
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 
 		final BitChromosome bitChromosome = new BitChromosome(3, BitSet.valueOf(new long[] { 123456, 456 }));
 		final IntChromosome intChromosome = new IntChromosome(4, 0, 10, new int[] { 0, 1, 2, 3 });

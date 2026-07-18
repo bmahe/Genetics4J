@@ -38,7 +38,7 @@ public class QuickStart {
 				.parentSelectionPolicy(Tournament.of(5))
 				.combinationPolicy(MultiPointCrossover.of(2))
 				.mutationPolicies(RandomMutation.of(0.15))
-				.fitness((genoType) -> {
+				.fitness(genoType -> {
 					final IntChromosome intChromosome = genoType.getChromosome(0, IntChromosome.class);
 					int correctCount = 0;
 					for (int i = 0; i < intChromosome.getNumAlleles(); i++) {

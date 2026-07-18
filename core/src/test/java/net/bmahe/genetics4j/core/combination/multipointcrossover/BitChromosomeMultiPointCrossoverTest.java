@@ -18,15 +18,15 @@ import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.spec.combination.ImmutableMultiPointCrossover;
 
-public class BitChromosomeMultiPointCrossoverTest {
+class BitChromosomeMultiPointCrossoverTest {
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new BitChromosomeMultiPointCrossover<Integer>(null, null));
 	}
 
 	@Test
-	public void combineTest() {
+	void combineTest() {
 		final RandomGenerator mockRandom = mock(RandomGenerator.class);
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));
@@ -51,7 +51,7 @@ public class BitChromosomeMultiPointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final BitChromosome firstCombinedChromosome = (BitChromosome) combinedChromosomes.get(0);
+		final BitChromosome firstCombinedChromosome = (BitChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

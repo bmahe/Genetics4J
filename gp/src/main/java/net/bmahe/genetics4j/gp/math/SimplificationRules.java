@@ -18,9 +18,9 @@ import net.bmahe.genetics4j.gp.spec.mutation.Rule;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class SimplificationRules {
-	final static public Logger logger = LogManager.getLogger(SimplificationRules.class);
+	public static final Logger logger = LogManager.getLogger(SimplificationRules.class);
 
-	public final static double DEFAULT_EPSILON = 0.0001;
+	public static final double DEFAULT_EPSILON = 0.0001;
 
 	protected static boolean isOperation(final TreeNode<Operation<?>> node, final String name) {
 		Objects.requireNonNull(node);
@@ -60,8 +60,8 @@ public class SimplificationRules {
 	}
 
 	@SuppressWarnings("unchecked")
-	final public static Rule ADD_TWO_COEFFCIENTS = ImmutableRule.of(
-			(t) -> isOperation(t, Functions.NAME_ADD) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
+	public static final Rule ADD_TWO_COEFFCIENTS = ImmutableRule.of(
+			t -> isOperation(t, Functions.NAME_ADD) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
 				(program, t) -> {
 
@@ -82,8 +82,8 @@ public class SimplificationRules {
 				});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MUL_TWO_COEFFICIENTS = ImmutableRule.of(
-			(t) -> isOperation(t, Functions.NAME_MUL) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
+	public static final Rule MUL_TWO_COEFFICIENTS = ImmutableRule.of(
+			t -> isOperation(t, Functions.NAME_MUL) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
 				(program, t) -> {
 
@@ -104,8 +104,8 @@ public class SimplificationRules {
 				});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule SUB_TWO_COEFFICIENTS = ImmutableRule.of(
-			(t) -> isOperation(t, Functions.NAME_SUB) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
+	public static final Rule SUB_TWO_COEFFICIENTS = ImmutableRule.of(
+			t -> isOperation(t, Functions.NAME_SUB) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
 				(program, t) -> {
 
@@ -126,7 +126,7 @@ public class SimplificationRules {
 				});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule SUB_INPUT_FROM_SAME_INPUT = ImmutableRule.of((t) -> {
+	public static final Rule SUB_INPUT_FROM_SAME_INPUT = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_SUB) == false) {
 			return false;
 		}
@@ -157,7 +157,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule SUB_ZERO_FROM_INPUT = ImmutableRule.of((t) -> {
+	public static final Rule SUB_ZERO_FROM_INPUT = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_SUB) == false) {
 			return false;
 		}
@@ -194,7 +194,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule DIV_TWO_COEFFICIENT_FINITE = ImmutableRule.of((t) -> {
+	public static final Rule DIV_TWO_COEFFICIENT_FINITE = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_DIV) == false) {
 			return false;
 		}
@@ -231,7 +231,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule ADD_INPUT_TO_SAME_INPUT = ImmutableRule.of((t) -> {
+	public static final Rule ADD_INPUT_TO_SAME_INPUT = ImmutableRule.of(t -> {
 		boolean result = isOperation(t, Functions.NAME_ADD) && hasChildOperation(t, 0, Terminals.TYPE_INPUT)
 				&& hasChildOperation(t, 1, Terminals.TYPE_INPUT);
 
@@ -247,22 +247,22 @@ public class SimplificationRules {
 
 		final InputSpec inputSpec = program.inputSpec();
 
-		final TreeNode<Operation<?>> multBaseTreeNode = new TreeNode<Operation<?>>(Functions.MUL.build(inputSpec));
+		final TreeNode<Operation<?>> multBaseTreeNode = new TreeNode<>(Functions.MUL.build(inputSpec));
 
 		final OperationFactory coefficientFactory = OperationFactories
 				.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, 2.0d);
-		final TreeNode<Operation<?>> timesTwoTreeNode = new TreeNode<Operation<?>>(coefficientFactory.build(inputSpec));
+		final TreeNode<Operation<?>> timesTwoTreeNode = new TreeNode<>(coefficientFactory.build(inputSpec));
 		multBaseTreeNode.addChild(timesTwoTreeNode);
 
 		final InputOperation<?> firstInput = (InputOperation<Double>) t.getChild(0).getData();
-		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<Operation<?>>(firstInput);
+		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<>(firstInput);
 		multBaseTreeNode.addChild(firstInputTreeNode);
 
 		return multBaseTreeNode;
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MULTIPLY_INPUT_WITH_SAME_INPUT = ImmutableRule.of((t) -> {
+	public static final Rule MULTIPLY_INPUT_WITH_SAME_INPUT = ImmutableRule.of(t -> {
 
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
@@ -284,22 +284,22 @@ public class SimplificationRules {
 
 		final InputSpec inputSpec = program.inputSpec();
 
-		final TreeNode<Operation<?>> expBaseTreeNode = new TreeNode<Operation<?>>(Functions.EXP.build(inputSpec));
+		final TreeNode<Operation<?>> expBaseTreeNode = new TreeNode<>(Functions.EXP.build(inputSpec));
 
 		final InputOperation<?> firstInput = (InputOperation<Double>) t.getChild(0).getData();
-		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<Operation<?>>(firstInput);
+		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<>(firstInput);
 		expBaseTreeNode.addChild(firstInputTreeNode);
 
 		final OperationFactory coefficientFactory = OperationFactories
 				.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, 2.0d);
-		final TreeNode<Operation<?>> twoTreeNode = new TreeNode<Operation<?>>(coefficientFactory.build(inputSpec));
+		final TreeNode<Operation<?>> twoTreeNode = new TreeNode<>(coefficientFactory.build(inputSpec));
 		expBaseTreeNode.addChild(twoTreeNode);
 
 		return expBaseTreeNode;
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MULTIPLY_INPUT_WITH_EXP_SAME_INPUT_COEFF = ImmutableRule.of((t) -> {
+	public static final Rule MULTIPLY_INPUT_WITH_EXP_SAME_INPUT_COEFF = ImmutableRule.of(t -> {
 		// ex: MULT( EXP( INPUT[0], 3), INPUT[0]) ==> EXP( INPUT[0], 4)
 
 		if (isOperation(t, Functions.NAME_MUL) == false) {
@@ -333,22 +333,22 @@ public class SimplificationRules {
 					1,
 					CoefficientOperation.class);
 
-		final TreeNode<Operation<?>> expBaseTreeNode = new TreeNode<Operation<?>>(Functions.EXP.build(inputSpec));
+		final TreeNode<Operation<?>> expBaseTreeNode = new TreeNode<>(Functions.EXP.build(inputSpec));
 
 		final InputOperation<?> firstInput = (InputOperation<Double>) t.getChild(0).getData();
-		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<Operation<?>>(firstInput);
+		final TreeNode<Operation<?>> firstInputTreeNode = new TreeNode<>(firstInput);
 		expBaseTreeNode.addChild(firstInputTreeNode);
 
 		final OperationFactory coefficientFactory = OperationFactories
 				.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, originalCoefficientExp.value() + 1.0d);
-		final TreeNode<Operation<?>> newCoeffTreeNode = new TreeNode<Operation<?>>(coefficientFactory.build(inputSpec));
+		final TreeNode<Operation<?>> newCoeffTreeNode = new TreeNode<>(coefficientFactory.build(inputSpec));
 		expBaseTreeNode.addChild(newCoeffTreeNode);
 
 		return expBaseTreeNode;
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MUL_1_WITH_ANYTHING = ImmutableRule.of((t) -> {
+	public static final Rule MUL_1_WITH_ANYTHING = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
 		}
@@ -360,13 +360,10 @@ public class SimplificationRules {
 		final CoefficientOperation<Double> firstCoefficient = (CoefficientOperation<Double>) t.getChild(0).getData();
 
 		return firstCoefficient.value() < 1 + 0.0001 && firstCoefficient.value() > 1 - .0001;
-	}, (program, t) -> {
-
-		return t.getChild(1);
-	});
+	}, (program, t) -> t.getChild(1));
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MUL_ANYTHING_WITH_1 = ImmutableRule.of((t) -> {
+	public static final Rule MUL_ANYTHING_WITH_1 = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
 		}
@@ -378,13 +375,10 @@ public class SimplificationRules {
 		final CoefficientOperation<Double> secondCoefficient = (CoefficientOperation<Double>) t.getChild(1).getData();
 
 		return isEqual(secondCoefficient.value(), 1);
-	}, (program, t) -> {
-
-		return t.getChild(0);
-	});
+	}, (program, t) -> t.getChild(0));
 
 	@SuppressWarnings("unchecked")
-	final public static Rule ADD_0_WITH_ANYTHING = ImmutableRule.of((t) -> {
+	public static final Rule ADD_0_WITH_ANYTHING = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_ADD) == false) {
 			return false;
 		}
@@ -396,13 +390,10 @@ public class SimplificationRules {
 		final CoefficientOperation<Double> firstCoefficient = (CoefficientOperation<Double>) t.getChild(0).getData();
 
 		return isEqual(firstCoefficient.value(), 0.0d);
-	}, (program, t) -> {
-
-		return t.getChild(1);
-	});
+	}, (program, t) -> t.getChild(1));
 
 	@SuppressWarnings("unchecked")
-	final public static Rule ADD_ANYTHING_WITH_0 = ImmutableRule.of((t) -> {
+	public static final Rule ADD_ANYTHING_WITH_0 = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_ADD) == false) {
 			return false;
 		}
@@ -414,13 +405,10 @@ public class SimplificationRules {
 		final CoefficientOperation<Double> secondCoefficient = (CoefficientOperation<Double>) t.getChild(1).getData();
 
 		return isEqual(secondCoefficient.value(), 0.0d);
-	}, (program, t) -> {
-
-		return t.getChild(0);
-	});
+	}, (program, t) -> t.getChild(0));
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MUL_0_WITH_ANYTHING = ImmutableRule.of((t) -> {
+	public static final Rule MUL_0_WITH_ANYTHING = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
 		}
@@ -443,7 +431,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule MUL_ANYTHING_WITH_0 = ImmutableRule.of((t) -> {
+	public static final Rule MUL_ANYTHING_WITH_0 = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
 		}
@@ -465,7 +453,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule POW_0 = ImmutableRule.of((t) -> {
+	public static final Rule POW_0 = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_POW) == false) {
 			return false;
 		}
@@ -487,7 +475,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule POW_1 = ImmutableRule.of((t) -> {
+	public static final Rule POW_1 = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_POW) == false) {
 			return false;
 		}
@@ -499,13 +487,10 @@ public class SimplificationRules {
 		final CoefficientOperation<Double> secondCoefficient = (CoefficientOperation<Double>) t.getChild(1).getData();
 
 		return isEqual(secondCoefficient.value(), 1);
-	}, (program, t) -> {
-
-		return t.getChild(0);
-	});
+	}, (program, t) -> t.getChild(0));
 
 	@SuppressWarnings("unchecked")
-	final public static Rule COS_OF_COEFFICIENT = ImmutableRule.of((t) -> {
+	public static final Rule COS_OF_COEFFICIENT = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_COS) == false) {
 			return false;
 		}
@@ -526,7 +511,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule SIN_OF_COEFFICIENT = ImmutableRule.of((t) -> {
+	public static final Rule SIN_OF_COEFFICIENT = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_SIN) == false) {
 			return false;
 		}
@@ -546,7 +531,7 @@ public class SimplificationRules {
 		return new TreeNode<>(sinValueOperationFactory.build(inputSpec));
 	});
 
-	final public static Rule SUB_SAME_BRANCHES = ImmutableRule.of((t) -> {
+	public static final Rule SUB_SAME_BRANCHES = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_SUB) == false) {
 			return false;
 		}
@@ -562,7 +547,7 @@ public class SimplificationRules {
 		return new TreeNode<>(zeroFactory.build(inputSpec));
 	});
 
-	final public static Rule ADD_SAME_BRANCHES = ImmutableRule.of((t) -> {
+	public static final Rule ADD_SAME_BRANCHES = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_ADD) == false) {
 			return false;
 		}
@@ -583,7 +568,7 @@ public class SimplificationRules {
 		return baseAdd;
 	});
 
-	final public static Rule DIV_SAME_BRANCHES = ImmutableRule.of((t) -> {
+	public static final Rule DIV_SAME_BRANCHES = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_DIV) == false) {
 			return false;
 		}
@@ -600,7 +585,7 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule EXP_OF_COEFFICIENT = ImmutableRule.of((t) -> {
+	public static final Rule EXP_OF_COEFFICIENT = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_EXP) == false) {
 			return false;
 		}
@@ -621,8 +606,8 @@ public class SimplificationRules {
 	});
 
 	@SuppressWarnings("unchecked")
-	final public static Rule POW_TWO_COEFFICIENTS = ImmutableRule.of(
-			(t) -> isOperation(t, Functions.NAME_POW) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
+	public static final Rule POW_TWO_COEFFICIENTS = ImmutableRule.of(
+			t -> isOperation(t, Functions.NAME_POW) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
 				(program, t) -> {
 
@@ -645,7 +630,7 @@ public class SimplificationRules {
 	/**
 	 * multiplication of the same branch -> square of the first branch
 	 */
-	final public static Rule MUL_SAME_BRANCHES = ImmutableRule.of((t) -> {
+	public static final Rule MUL_SAME_BRANCHES = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_MUL) == false) {
 			return false;
 		}
@@ -665,7 +650,7 @@ public class SimplificationRules {
 		return powNode;
 	});
 
-	final public static Rule COS_PI = ImmutableRule.of((t) -> {
+	public static final Rule COS_PI = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_COS) == false) {
 			return false;
 		}
@@ -681,7 +666,7 @@ public class SimplificationRules {
 		return new TreeNode<>(minusOneFactory.build(inputSpec));
 	});
 
-	final public static Rule SIN_PI = ImmutableRule.of((t) -> {
+	public static final Rule SIN_PI = ImmutableRule.of(t -> {
 		if (isOperation(t, Functions.NAME_SIN) == false) {
 			return false;
 		}
@@ -697,7 +682,7 @@ public class SimplificationRules {
 		return new TreeNode<>(zeroFactory.build(inputSpec));
 	});
 
-	final public static List<Rule> SIMPLIFY_RULES = Arrays.asList(
+	public static final List<Rule> SIMPLIFY_RULES = Arrays.asList(
 			MUL_SAME_BRANCHES,
 				ADD_TWO_COEFFCIENTS,
 				MUL_TWO_COEFFICIENTS,

@@ -1,7 +1,9 @@
 package net.bmahe.genetics4j.core.chromosomes.factory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -14,34 +16,34 @@ import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableBitChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.chromosome.ImmutableFloatChromosomeSpec;
 
-public class FloatChromosomeFactoryTest {
+class FloatChromosomeFactoryTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeFactory(null));
 	}
 
 	@Test
-	public void canHandleMissingParameter() {
+	void canHandleMissingParameter() {
 		final var floatChromosomeFactory = new FloatChromosomeFactory(new Random());
 		assertThrows(NullPointerException.class, () -> floatChromosomeFactory.canHandle(null));
 	}
 
 	@Test
-	public void canHandleTest() {
+	void canHandleTest() {
 		final Random random = new Random();
 
 		final var floatChromosomeFactory = new FloatChromosomeFactory(random);
 
-		assertEquals(true, floatChromosomeFactory.canHandle(ImmutableFloatChromosomeSpec.of(10, 0f, 5f)));
-		assertEquals(true, floatChromosomeFactory.canHandle(ImmutableFloatChromosomeSpec.of(100, 0f, 5f)));
-		assertEquals(false, floatChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
+		assertTrue(floatChromosomeFactory.canHandle(ImmutableFloatChromosomeSpec.of(10, 0f, 5f)));
+		assertTrue(floatChromosomeFactory.canHandle(ImmutableFloatChromosomeSpec.of(100, 0f, 5f)));
+		assertFalse(floatChromosomeFactory.canHandle(ImmutableBitChromosomeSpec.of(10)));
 	}
 
 	@Test
-	public void generateTest() {
+	void generateTest() {
 		final RandomGenerator random = mock(RandomGenerator.class);
 		final float[] expectedValues = new float[] { 0.0f, 1.0f, 2.0f, 3.0f, 9.0f };
 		when(random.nextFloat())
@@ -50,8 +52,8 @@ public class FloatChromosomeFactoryTest {
 		final var floatChromosomeFactory = new FloatChromosomeFactory(random);
 
 		final int floatChromosomeSize = 5;
-		final float minValue = 2.5f;
-		final float valueRange = 8.2f;
+		final float minValue = 2.5F;
+		final float valueRange = 8.2F;
 		final float maxValue = minValue + valueRange;
 		final var floatChromosomeSpec = ImmutableFloatChromosomeSpec.of(floatChromosomeSize, minValue, maxValue);
 

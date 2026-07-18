@@ -5,6 +5,7 @@ import static net.bmahe.genetics4j.core.termination.Terminations.or;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 
@@ -42,74 +43,74 @@ import net.bmahe.genetics4j.extras.evolutionlisteners.ColumnExtractor;
 import net.bmahe.genetics4j.samples.CLIUtils;
 
 public class Clustering {
-	final static public Logger logger = LogManager.getLogger(Clustering.class);
+	public static final Logger logger = LogManager.getLogger(Clustering.class);
 
-	final static public int DEFAULT_NUM_CLUSTERS = 6;
-	final static public int DEFAULT_NUMBER_TOURNAMENTS = 2;
-	final static public int DEFAULT_POPULATION_SIZE = 120;
-	final static public double DEFAULT_RANDOM_MUTATION_RATE = 0.15d;
-	final static public double DEFAULT_CREEP_MUTATION_RATE = 0.20d;
-	final static public double DEFAULT_CREEP_MUTATION_MEAN = 0.0d;
-	final static public double DEFAULT_CREEP_MUTATION_STDDEV = 5;
-	final static public int DEFAULT_COMBINATION_ARITHMETIC = 3;
-	final static public int DEFAULT_COMBINATION_CROSSOVER_ARITHMETIC = 3;
+	public static final int DEFAULT_NUM_CLUSTERS = 6;
+	public static final int DEFAULT_NUMBER_TOURNAMENTS = 2;
+	public static final int DEFAULT_POPULATION_SIZE = 120;
+	public static final double DEFAULT_RANDOM_MUTATION_RATE = 0.15D;
+	public static final double DEFAULT_CREEP_MUTATION_RATE = 0.20D;
+	public static final double DEFAULT_CREEP_MUTATION_MEAN = 0.0D;
+	public static final double DEFAULT_CREEP_MUTATION_STDDEV = 5;
+	public static final int DEFAULT_COMBINATION_ARITHMETIC = 3;
+	public static final int DEFAULT_COMBINATION_CROSSOVER_ARITHMETIC = 3;
 
-	final static public String PARAM_NUM_CLUSTERS = "n";
-	final static public String LONG_PARAM_NUM_CLUSTERS = "num-clusters";
+	public static final String PARAM_NUM_CLUSTERS = "n";
+	public static final String LONG_PARAM_NUM_CLUSTERS = "num-clusters";
 
-	final static public String PARAM_NUMBER_TOURNAMENTS = "t";
-	final static public String LONG_PARAM_NUMBER_TOURNAMENTS = "num-tournaments";
+	public static final String PARAM_NUMBER_TOURNAMENTS = "t";
+	public static final String LONG_PARAM_NUMBER_TOURNAMENTS = "num-tournaments";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String PARAM_SOURCE_CLUSTERS_CSV = "c";
-	final static public String LONG_PARAM_SOURCE_CUSTERS_CSV = "source-clusters";
+	public static final String PARAM_SOURCE_CLUSTERS_CSV = "c";
+	public static final String LONG_PARAM_SOURCE_CUSTERS_CSV = "source-clusters";
 
-	final static public String PARAM_SOURCE_DATA_CSV = "s";
-	final static public String LONG_PARAM_SOURCE_DATA_CSV = "source-data";
+	public static final String PARAM_SOURCE_DATA_CSV = "s";
+	public static final String LONG_PARAM_SOURCE_DATA_CSV = "source-data";
 
-	final static public String PARAM_FIXED_TERMINATION = "f";
-	final static public String LONG_PARAM_FIXED_TERMINATION = "fixed-termination";
+	public static final String PARAM_FIXED_TERMINATION = "f";
+	public static final String LONG_PARAM_FIXED_TERMINATION = "fixed-termination";
 
-	final static public String PARAM_RANDOM_MUTATION_RATE = "r";
-	final static public String LONG_PARAM_RANDOM_MUTATION_RATE = "random-mutation-rate";
+	public static final String PARAM_RANDOM_MUTATION_RATE = "r";
+	public static final String LONG_PARAM_RANDOM_MUTATION_RATE = "random-mutation-rate";
 
-	final static public String PARAM_CREEP_MUTATION_RATE = "m";
-	final static public String LONG_PARAM_CREEP_MUTATION_RATE = "creep-mutation-rate";
+	public static final String PARAM_CREEP_MUTATION_RATE = "m";
+	public static final String LONG_PARAM_CREEP_MUTATION_RATE = "creep-mutation-rate";
 
-	final static public String PARAM_CREEP_MUTATION_MEAN = "a";
-	final static public String LONG_PARAM_CREEP_MUTATION_MEAN = "creep-mutation-mean";
+	public static final String PARAM_CREEP_MUTATION_MEAN = "a";
+	public static final String LONG_PARAM_CREEP_MUTATION_MEAN = "creep-mutation-mean";
 
-	final static public String PARAM_CREEP_MUTATION_STD_DEV = "d";
-	final static public String LONG_PARAM_CREEP_MUTATION_STD_DEV = "creep-mutation-std-dev";
+	public static final String PARAM_CREEP_MUTATION_STD_DEV = "d";
+	public static final String LONG_PARAM_CREEP_MUTATION_STD_DEV = "creep-mutation-std-dev";
 
-	final static public String PARAM_COMBINATION_ARITHMETIC = "b";
-	final static public String LONG_PARAM_COMBINATION_ARITHMETIC = "combination-arithmetic";
+	public static final String PARAM_COMBINATION_ARITHMETIC = "b";
+	public static final String LONG_PARAM_COMBINATION_ARITHMETIC = "combination-arithmetic";
 
-	final static public String PARAM_COMBINATION_CROSSOVER = "e";
-	final static public String LONG_PARAM_COMBINATION_CROSSOVER = "combination-crossover";
+	public static final String PARAM_COMBINATION_CROSSOVER = "e";
+	public static final String LONG_PARAM_COMBINATION_CROSSOVER = "combination-crossover";
 
-	final static public String PARAM_OUTPUT_CSV = "o";
-	final static public String LONG_PARAM_OUTPUT_CSV = "output";
+	public static final String PARAM_OUTPUT_CSV = "o";
+	public static final String LONG_PARAM_OUTPUT_CSV = "output";
 
-	final static public String PARAM_OUTPUT_WITH_SSE_CSV = "g";
-	final static public String LONG_PARAM_OUTPUT_WITH_SSE_CSV = "output-sse";
+	public static final String PARAM_OUTPUT_WITH_SSE_CSV = "g";
+	public static final String LONG_PARAM_OUTPUT_WITH_SSE_CSV = "output-sse";
 
-	final static public String PARAM_BASE_DIR_OUTPUT = "i";
-	final static public String LONG_PARAM_BASE_DIR_OUTPUT = "base-dir";
+	public static final String PARAM_BASE_DIR_OUTPUT = "i";
+	public static final String LONG_PARAM_BASE_DIR_OUTPUT = "base-dir";
 
 	public static void cliError(final Options options, final String errorMessage) {
 		CLIUtils.cliHelpAndExit(logger, Clustering.class, options, errorMessage);
 	}
 
-	private final static double computeDistance(final double[][] array, final int i, final int j) {
+	private static double computeDistance(final double[][] array, final int i, final int j) {
 		final double xDiff = array[j][0] - array[i][0];
 		final double yDiff = array[j][1] - array[i][1];
 		return Math.sqrt((xDiff * xDiff) + (yDiff * yDiff));
 	}
 
-	private final static double[][] computeAllDistances(final double[][] array) {
+	private static double[][] computeAllDistances(final double[][] array) {
 
 		final double[][] distances = new double[array.length][array.length];
 
@@ -131,7 +132,7 @@ public class Clustering {
 	// tag::cluster_generation[]
 	public static double[][] generateClusters(final Random random, final int numClusters, final double minX,
 			final double maxX, final double minY, final double maxY) {
-		Validate.notNull(random);
+		Objects.requireNonNull(random);
 		Validate.isTrue(numClusters > 0);
 		Validate.isTrue(minX <= maxX);
 		Validate.isTrue(minY <= maxY);
@@ -151,8 +152,8 @@ public class Clustering {
 	// tag::data_generation[]
 	public static double[][] generateDataPoints(final Random random, final double[][] clusters, final int numDataPoints,
 			final double radius) {
-		Validate.notNull(random);
-		Validate.notNull(clusters);
+		Objects.requireNonNull(random);
+		Objects.requireNonNull(clusters);
 		Validate.isTrue(clusters.length > 0);
 
 		final int numClusters = clusters.length;
@@ -201,20 +202,19 @@ public class Clustering {
 							new CSVEvolutionListener.Builder<Double, Double>().filename(outputCSV)
 									.columnExtractors(
 											List.of(
-													ColumnExtractor.of("generation", (evolutionStep) -> evolutionStep.generation()),
-														ColumnExtractor.of("fitness", (evolutionStep) -> evolutionStep.fitness()),
+													ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
+														ColumnExtractor.of("fitness", evolutionStep -> evolutionStep.fitness()),
 														ColumnExtractor
-																.of("combination_arithmetic", (evolutionStep) -> combinationArithmetic),
+																.of("combination_arithmetic", evolutionStep -> combinationArithmetic),
 														ColumnExtractor
-																.of("combination_crossover", (evolutionStep) -> combinationCrossover),
+																.of("combination_crossover", evolutionStep -> combinationCrossover),
 														ColumnExtractor
-																.of("random_mutation_rate", (evolutionStep) -> randomMutationRate),
+																.of("random_mutation_rate", evolutionStep -> randomMutationRate),
+														ColumnExtractor.of("creep_mutation_mean", evolutionStep -> creepMutationMean),
 														ColumnExtractor
-																.of("creep_mutation_mean", (evolutionStep) -> creepMutationMean),
+																.of("creep_mutation_stddev", evolutionStep -> creepMutationStdDev),
 														ColumnExtractor
-																.of("creep_mutation_stddev", (evolutionStep) -> creepMutationStdDev),
-														ColumnExtractor
-																.of("creep_mutation_rate", (evolutionStep) -> creepMutationRate)))
+																.of("creep_mutation_rate", evolutionStep -> creepMutationRate)))
 									.build())
 				.build();
 
@@ -248,16 +248,14 @@ public class Clustering {
 		final int numClusters = clusters.length;
 		final int numDataPoints = data.length;
 
-		final List<LocationWrapper> clusterInput = new ArrayList<LocationWrapper>(numDataPoints);
+		final List<LocationWrapper> clusterInput = new ArrayList<>(numDataPoints);
 		for (int i = 0; i < numDataPoints; i++) {
 			clusterInput.add(new LocationWrapper(data[i]));
 		}
 
 		logger.info("Running kmeans");
 
-		final KMeansPlusPlusClusterer<LocationWrapper> clusterer = new KMeansPlusPlusClusterer<LocationWrapper>(
-				numClusters,
-				10_000);
+		final KMeansPlusPlusClusterer<LocationWrapper> clusterer = new KMeansPlusPlusClusterer<>(numClusters, 10_000);
 		final List<CentroidCluster<LocationWrapper>> clusterResults = clusterer.cluster(clusterInput);
 
 		final long durationMs = System.currentTimeMillis() - startTs;
@@ -405,7 +403,7 @@ public class Clustering {
 			boolean hasError = false;
 			for (final String extraArg : line.getArgList()) {
 				logger.info("\t[{}]", extraArg);
-				if (extraArg.isBlank() == false) {
+				if (!extraArg.isBlank()) {
 					hasError = true;
 				}
 			}
@@ -464,9 +462,8 @@ public class Clustering {
 		final int k = numClusters;
 		final var fitnessFunction = FitnessUtils.computeFitness(numDataPoints, data, distances, k);
 
-		final var terminations = paramFixedTermination
-				.map(maxGeneration -> Terminations.<Double>ofMaxGeneration(maxGeneration))
-				.orElseGet(() -> or(Terminations.<Double>ofMaxGeneration(500), Terminations.ofStableFitness(50)));
+		final var terminations = paramFixedTermination.map(Terminations::<Double>ofMaxGeneration)
+				.orElseGet(() -> or(Terminations.<Double>ofMaxGeneration(500), Terminations.<Double>ofStableFitness(50)));
 
 		logger.info("Terminations: {}", paramFixedTermination);
 		logger.info(

@@ -113,7 +113,7 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	 */
 	@Value.Default
 	public Predicate<Platform> platformFilters() {
-		return (platform) -> true;
+		return platform -> true;
 	}
 
 	/**
@@ -135,7 +135,7 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	 */
 	@Value.Default
 	public Predicate<Device> deviceFilters() {
-		return (device) -> true;
+		return device -> true;
 	}
 
 	/**

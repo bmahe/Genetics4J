@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.samples.symbolicregression;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.BiFunction;
@@ -34,7 +35,7 @@ public class SymbolicRegressionUtils {
 	}
 
 	public static Program buildProgram(final Random random) {
-		Validate.notNull(random);
+		Objects.requireNonNull(random);
 
 		// tag::program_def[]
 		final Builder programBuilder = ImmutableProgram.builder();
@@ -43,10 +44,9 @@ public class SymbolicRegressionUtils {
 
 		programBuilder.inputSpec(ImmutableInputSpec.of(List.of(Double.class)));
 		programBuilder.maxDepth(4);
-		final Program program = programBuilder.build();
-		// end::program_def[]
 
-		return program;
+		return programBuilder.build();
+		// end::program_def[]
 	}
 
 	public static double evaluate(final double x) {
@@ -59,8 +59,8 @@ public class SymbolicRegressionUtils {
 			final Function<EvolutionStep<T, List<Set<Integer>>>, Double> computeComplexity,
 			final BiFunction<List<Genotype>, List<T>, List<FitnessVector<Double>>> convert2FitnessVector) {
 		Validate.isTrue(StringUtils.isNotBlank(filename));
-		Validate.notNull(computeScore);
-		Validate.notNull(computeComplexity);
+		Objects.requireNonNull(computeScore);
+		Objects.requireNonNull(computeComplexity);
 
 		return CSVEvolutionListener.<T, List<Set<Integer>>>of(filename, (generation, population, fitness, isDone) -> {
 			final List<FitnessVector<Double>> fitnessAndSizeVectors = convert2FitnessVector.apply(population, fitness);
@@ -68,8 +68,8 @@ public class SymbolicRegressionUtils {
 		},
 					List.of(
 							ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
-								ColumnExtractor.of("score", evolutionStep -> computeScore.apply(evolutionStep)),
-								ColumnExtractor.of("complexity", evolutionStep -> computeComplexity.apply(evolutionStep)),
+								ColumnExtractor.of("score", computeScore::apply),
+								ColumnExtractor.of("complexity", computeComplexity::apply),
 								ColumnExtractor.of("rank", evolutionStep -> {
 
 									final List<Set<Integer>> rankedPopulation = evolutionStep.context().get();
@@ -103,8 +103,8 @@ public class SymbolicRegressionUtils {
 			final Function<EvolutionStep<FitnessVector<Double>, List<Set<Integer>>>, Double> computeScore,
 			final Function<EvolutionStep<FitnessVector<Double>, List<Set<Integer>>>, Double> computeComplexity) {
 		Validate.isTrue(StringUtils.isNotBlank(filename));
-		Validate.notNull(computeScore);
-		Validate.notNull(computeComplexity);
+		Objects.requireNonNull(computeScore);
+		Objects.requireNonNull(computeComplexity);
 
 		return csvLogger(filename, computeScore, computeComplexity, (population, fitness) -> fitness);
 	}
@@ -122,8 +122,8 @@ public class SymbolicRegressionUtils {
 			final Function<EvolutionStep<Double, List<Set<Integer>>>, Double> computeScore,
 			final Function<EvolutionStep<Double, List<Set<Integer>>>, Double> computeComplexity) {
 		Validate.isTrue(StringUtils.isNotBlank(filename));
-		Validate.notNull(computeScore);
-		Validate.notNull(computeComplexity);
+		Objects.requireNonNull(computeScore);
+		Objects.requireNonNull(computeComplexity);
 
 		return csvLogger(filename, computeScore, computeComplexity, (population, fitness) -> {
 			List<FitnessVector<Double>> fvs = new ArrayList<>();

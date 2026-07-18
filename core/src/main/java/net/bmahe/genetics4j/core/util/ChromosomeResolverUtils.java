@@ -1,8 +1,7 @@
 package net.bmahe.genetics4j.core.util;
 
 import java.util.List;
-
-import org.apache.commons.lang3.Validate;
+import java.util.Objects;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandler;
@@ -16,15 +15,15 @@ public class ChromosomeResolverUtils {
 	public static <T extends Comparable<T>> ChromosomeMutationHandler<? extends Chromosome> findMatchingChromosomeMutationPolicyHandler(
 			final AbstractEAExecutionContext<T> eaExecutionContext, final MutationPolicy mutationPolicy,
 			final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosomeSpec);
 
 		final List<ChromosomeMutationHandler<? extends Chromosome>> chromosomeMutationPolicyHandlers = eaExecutionContext
 				.chromosomeMutationPolicyHandlers();
 
 		return chromosomeMutationPolicyHandlers.stream()
-				.dropWhile((sph) -> sph.canHandle(mutationPolicy, chromosomeSpec) == false)
+				.dropWhile(sph -> sph.canHandle(mutationPolicy, chromosomeSpec) == false)
 				.findFirst()
 				.orElseThrow(
 						() -> new IllegalStateException(
@@ -35,9 +34,9 @@ public class ChromosomeResolverUtils {
 	public static <T extends Comparable<T>> ChromosomeMutationHandler<? extends Chromosome>[] resolveChromosomeMutationHandlers(
 			final AbstractEAExecutionContext<T> eaExecutionContext, final AbstractEAConfiguration<T> eaConfiguration,
 			final MutationPolicy mutationPolicy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(mutationPolicy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(mutationPolicy);
 
 		final ChromosomeMutationHandler<? extends Chromosome>[] chromosomePolicyHandlers = new ChromosomeMutationHandler[eaConfiguration
 				.chromosomeSpecs()

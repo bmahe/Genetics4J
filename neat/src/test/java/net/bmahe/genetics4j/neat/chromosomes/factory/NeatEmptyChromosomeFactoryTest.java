@@ -12,10 +12,10 @@ import net.bmahe.genetics4j.core.spec.chromosome.DoubleChromosomeSpec;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 
-public class NeatEmptyChromosomeFactoryTest {
+class NeatEmptyChromosomeFactoryTest {
 
 	@Test
-	public void invalidCanHandle() {
+	void invalidCanHandle() {
 		final var neatEmptyChromosomeFactory = new NeatEmptyChromosomeFactory();
 
 		assertThrows(NullPointerException.class, () -> neatEmptyChromosomeFactory.canHandle(null));
@@ -23,7 +23,7 @@ public class NeatEmptyChromosomeFactoryTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var neatEmptyChromosomeFactory = new NeatEmptyChromosomeFactory();
 
 		final var neatChromosomeSpec = NeatChromosomeSpec.of(3, 4, -10, 10);
@@ -31,7 +31,7 @@ public class NeatEmptyChromosomeFactoryTest {
 	}
 
 	@Test
-	public void invalidGenerate() {
+	void invalidGenerate() {
 		final var neatEmptyChromosomeFactory = new NeatEmptyChromosomeFactory();
 
 		assertThrows(NullPointerException.class, () -> neatEmptyChromosomeFactory.generate(null));
@@ -41,7 +41,7 @@ public class NeatEmptyChromosomeFactoryTest {
 	}
 
 	@Test
-	public void generate() {
+	void generate() {
 		final var neatEmptyChromosomeFactory = new NeatEmptyChromosomeFactory();
 		final var neatChromosomeSpec = NeatChromosomeSpec.of(3, 4, -10, 10);
 

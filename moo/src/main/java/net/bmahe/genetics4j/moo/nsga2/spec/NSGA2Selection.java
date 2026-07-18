@@ -36,7 +36,7 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 	 */
 	@Value.Default
 	public Comparator<T> dominance() {
-		return (a, b) -> a.compareTo(b);
+		return java.lang.Comparable::compareTo;
 	}
 
 	/**
@@ -70,7 +70,7 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 
 	/**
@@ -86,7 +86,7 @@ public abstract class NSGA2Selection<T extends Comparable<T>> implements Selecti
 
 		final var builder = new Builder<FitnessVector<U>>();
 
-		builder.objectiveComparator((m) -> (a, b) -> Double.compare(a.get(m).doubleValue(), b.get(m).doubleValue()))
+		builder.objectiveComparator(m -> (a, b) -> Double.compare(a.get(m).doubleValue(), b.get(m).doubleValue()))
 				.distance((a, b, m) -> Math.abs(b.get(m).doubleValue() - a.get(m).doubleValue()))
 				.numberObjectives(numberObjectives)
 				.deduplicate(Optional.ofNullable(deduplicate));

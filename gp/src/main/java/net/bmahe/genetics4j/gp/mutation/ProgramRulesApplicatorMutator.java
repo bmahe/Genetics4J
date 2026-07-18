@@ -23,14 +23,14 @@ import net.bmahe.genetics4j.gp.spec.mutation.Rule;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class ProgramRulesApplicatorMutator implements Mutator {
-	final static public Logger logger = LogManager.getLogger(ProgramRulesApplicatorMutator.class);
+	public static final Logger logger = LogManager.getLogger(ProgramRulesApplicatorMutator.class);
 
 	private final List<Rule> rules;
 	private final AbstractEAConfiguration eaConfiguration;
 
 	public ProgramRulesApplicatorMutator(final List<Rule> _rules, final AbstractEAConfiguration _eaConfiguration) {
 		Objects.requireNonNull(_rules);
-		Validate.isTrue(_rules.isEmpty() == false);
+		Validate.isTrue(_rules.isEmpty() == false, "Rules list cannot be empty");
 		Objects.requireNonNull(_eaConfiguration);
 
 		this.rules = _rules;
@@ -45,9 +45,9 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 		final Operation<?> rootOperation = root.getData();
 		final List<TreeNode<Operation<?>>> children = root.getChildren();
 
-		TreeNode<Operation<?>> currentRoot = new TreeNode<Operation<?>>(rootOperation);
+		TreeNode<Operation<?>> currentRoot = new TreeNode<>(rootOperation);
 
-		if (children.size() > 0) {
+		if (children.isEmpty() == false) {
 			final List<TreeNode<Operation<?>>> newChildren = new ArrayList<>();
 			for (int i = 0; i < children.size(); i++) {
 				final TreeNode<Operation<?>> childNode = children.get(i);
@@ -65,7 +65,7 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 
 			logger.trace("B - {}", TreeNodeUtils.toStringTreeNode(localRoot));
 
-			final Optional<Rule> applicableRule = rules.stream().filter((rule) -> rule.test(localRoot)).findFirst();
+			final Optional<Rule> applicableRule = rules.stream().filter(rule -> rule.test(localRoot)).findFirst();
 			final Optional<TreeNode<Operation<?>>> newRootOpt = applicableRule.map(x -> x.apply(program, localRoot));
 
 			done = newRootOpt.map(newRoot -> TreeNodeUtils.areSame(newRoot, localRoot)).orElse(true);
@@ -90,11 +90,11 @@ public class ProgramRulesApplicatorMutator implements Mutator {
 			final ChromosomeSpec chromosomeSpec = eaConfiguration.getChromosomeSpec(chromosomeIndex);
 			final Chromosome chromosome = chromosomes[chromosomeIndex];
 
-			if (chromosomeSpec instanceof ProgramTreeChromosomeSpec == false) {
+			if ((chromosomeSpec instanceof ProgramTreeChromosomeSpec) == false) {
 				throw new IllegalArgumentException("This mutator does not support chromosome specs " + chromosomeSpec);
 			}
 
-			if (chromosome instanceof TreeChromosome<?> == false) {
+			if ((chromosome instanceof TreeChromosome<?>) == false) {
 				throw new IllegalArgumentException(
 						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}

@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -26,13 +25,13 @@ import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
-public class EvolutionListenerLogTopNTest {
+class EvolutionListenerLogTopNTest {
 
 	private Logger mockLogger;
 	private AbstractEAConfiguration<Double> mockConfig;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		mockLogger = mock(Logger.class);
 		mockConfig = mock(AbstractEAConfiguration.class);
 		when(mockConfig.fitnessComparator()).thenReturn(Comparator.naturalOrder());
@@ -50,7 +49,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testConstructorValidation() {
+	void constructorValidation() {
 		// Test null logger
 		assertThrows(NullPointerException.class, () -> new EvolutionListenerLogTopN<Double>(null, 5, 0));
 
@@ -68,13 +67,13 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testPreEvaluationNullValidation() {
+	void preEvaluationNullValidation() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 3, 0);
 		assertThrows(NullPointerException.class, () -> listener.preEvaluation(null));
 	}
 
 	@Test
-	public void testPreEvaluationSetsUpComparator() {
+	void preEvaluationSetsUpComparator() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 3, 0);
 
 		// Should not throw
@@ -88,7 +87,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testOnEvolutionWithoutPreEvaluation() {
+	void onEvolutionWithoutPreEvaluation() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 3, 0);
 
 		List<Genotype> population = Arrays.asList(createTestGenotype("101"));
@@ -99,7 +98,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testBasicTopNLogging() {
+	void basicTopNLogging() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0);
 		listener.preEvaluation(mockConfig);
 
@@ -131,7 +130,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testGenerationSkipping() {
+	void generationSkipping() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 3);
 		listener.preEvaluation(mockConfig);
 
@@ -161,7 +160,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testCustomComparator() {
+	void customComparator() {
 		// Use reverse comparator for minimization
 		Comparator<Double> minComparator = Double::compare;
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0, minComparator, null);
@@ -188,7 +187,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testCustomPrettyPrinter() {
+	void customPrettyPrinter() {
 		Function<Genotype, String> customPrinter = genotype -> "PRETTY_" + genotype.toString();
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 1, 0, null, customPrinter);
 		listener.preEvaluation(mockConfig);
@@ -207,7 +206,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testDefaultPrettyPrinter() {
+	void defaultPrettyPrinter() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 1, 0);
 		listener.preEvaluation(mockConfig);
 
@@ -226,7 +225,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testTopNLargerThanPopulation() {
+	void topNLargerThanPopulation() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 10, 0); // topN = 10
 		listener.preEvaluation(mockConfig);
 
@@ -249,7 +248,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testEmptyPopulation() {
+	void emptyPopulation() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 3, 0);
 		listener.preEvaluation(mockConfig);
 
@@ -263,7 +262,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testSingleIndividual() {
+	void singleIndividual() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 5, 0);
 		listener.preEvaluation(mockConfig);
 
@@ -283,7 +282,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testStringFitnessType() {
+	void stringFitnessType() {
 		EvolutionListenerLogTopN<String> listener = new EvolutionListenerLogTopN<>(mockLogger, 2, 0);
 
 		@SuppressWarnings("unchecked")
@@ -306,12 +305,12 @@ public class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Alphabetically: "good" > "excellent" > "bad" (reversed for "best first")
-		assert arg1Values.get(1).equals("good"); // Best alphabetically
-		assert arg1Values.get(2).equals("excellent"); // Second best
+		assert "good".equals(arg1Values.get(1)); // Best alphabetically
+		assert "excellent".equals(arg1Values.get(2)); // Second best
 	}
 
 	@Test
-	public void testCustomFitnessType() {
+	void customFitnessType() {
 		// Test with a custom comparable class
 		class CustomFitness implements Comparable<CustomFitness> {
 			private final int value;
@@ -353,12 +352,12 @@ public class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Should be ordered by value: 15 > 10 (top 2)
-		assert arg1Values.get(1).toString().equals("CF{15}");
-		assert arg1Values.get(2).toString().equals("CF{10}");
+		assert "CF{15}".equals(arg1Values.get(1).toString());
+		assert "CF{10}".equals(arg1Values.get(2).toString());
 	}
 
 	@Test
-	public void testConvenienceConstructor() {
+	void convenienceConstructor() {
 		// Test the constructor that only takes logger, topN, and skipN
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 3, 2);
 		listener.preEvaluation(mockConfig);
@@ -373,7 +372,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testZeroSkipLogsEveryGeneration() {
+	void zeroSkipLogsEveryGeneration() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 1, 0);
 		listener.preEvaluation(mockConfig);
 
@@ -390,7 +389,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testLargeSkipValue() {
+	void largeSkipValue() {
 		EvolutionListenerLogTopN<Double> listener = new EvolutionListenerLogTopN<>(mockLogger, 1, 100);
 		listener.preEvaluation(mockConfig);
 
@@ -418,7 +417,7 @@ public class EvolutionListenerLogTopNTest {
 	}
 
 	@Test
-	public void testUsesEAConfigurationComparatorWhenUserComparatorIsNull() {
+	void usesEAConfigurationComparatorWhenUserComparatorIsNull() {
 		// Create a custom comparator for the EA configuration
 		Comparator<Double> configComparator = Comparator.reverseOrder();
 		when(mockConfig.fitnessComparator()).thenReturn(configComparator);

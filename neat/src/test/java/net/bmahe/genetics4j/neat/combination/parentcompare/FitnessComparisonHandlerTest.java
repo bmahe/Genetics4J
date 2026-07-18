@@ -15,10 +15,10 @@ import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessComparison;
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessThenSizeComparison;
 
-public class FitnessComparisonHandlerTest {
+class FitnessComparisonHandlerTest {
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final FitnessComparisonHandler fitnessComparisonHandler = new FitnessComparisonHandler();
 
@@ -27,7 +27,7 @@ public class FitnessComparisonHandlerTest {
 	}
 
 	@Test
-	public void compare() {
+	void compare() {
 
 		final FitnessComparisonHandler fitnessComparisonHandler = new FitnessComparisonHandler();
 		final FitnessComparison fitnessComparison = FitnessComparison.build();

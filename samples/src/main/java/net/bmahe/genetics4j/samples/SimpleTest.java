@@ -35,7 +35,7 @@ public class SimpleTest {
 				.combinationPolicy(MultiPointCrossover.of(2))
 				.mutationPolicies(RandomMutation.of(0.15), PartialMutation.of(0, RandomMutation.of(0.05)))
 				.optimization(Optimization.MINIMIZE)
-				.fitness((genoType) -> {
+				.fitness(genoType -> {
 					final IntChromosome intChromosome = genoType.getChromosome(0, IntChromosome.class);
 					double denominator = 0.0;
 					for (int i = 0; i < intChromosome.getNumAlleles(); i++) {
@@ -44,9 +44,9 @@ public class SimpleTest {
 
 					return denominator;
 				})
-				.termination((eaConfiguration, generation, population, fitness) -> {
-					return fitness.stream().min(Comparator.naturalOrder()).orElseThrow() < 0.0001;
-				});
+				.termination(
+						(eaConfiguration, generation, population,
+								fitness) -> fitness.stream().min(Comparator.naturalOrder()).orElseThrow() < 0.0001);
 		final EAConfiguration<Double> eaConfiguration = eaConfigurationBuilder.build();
 
 		final EAExecutionContext<Double> eaExecutionContext = EAExecutionContexts.<Double>forScalarFitness()

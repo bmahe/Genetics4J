@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.core.combination.multipointarithmetic;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -19,7 +20,7 @@ public class MultiPointArithmeticCombinationHandler<T extends Comparable<T>> imp
 	private final RandomGenerator randomGenerator;
 
 	public MultiPointArithmeticCombinationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -27,9 +28,9 @@ public class MultiPointArithmeticCombinationHandler<T extends Comparable<T>> imp
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof MultiPointArithmetic && (chromosome instanceof IntChromosomeSpec
 				|| chromosome instanceof DoubleChromosomeSpec || chromosome instanceof FloatChromosomeSpec);
@@ -38,21 +39,21 @@ public class MultiPointArithmeticCombinationHandler<T extends Comparable<T>> imp
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(MultiPointArithmetic.class, combinationPolicy);
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new IntChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new DoubleChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new FloatChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

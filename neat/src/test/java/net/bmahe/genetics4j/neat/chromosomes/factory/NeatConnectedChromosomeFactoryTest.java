@@ -20,13 +20,13 @@ import net.bmahe.genetics4j.neat.InnovationManager;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 
-public class NeatConnectedChromosomeFactoryTest {
+class NeatConnectedChromosomeFactoryTest {
 
 	private final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 	private final InnovationManager innovationManager = new InnovationManager();
 
 	@Test
-	public void validateConstructor() {
+	void validateConstructor() {
 		assertThrows(NullPointerException.class, () -> new NeatConnectedChromosomeFactory(null, innovationManager));
 		assertThrows(NullPointerException.class, () -> new NeatConnectedChromosomeFactory(randomGenerator, null));
 
@@ -34,7 +34,7 @@ public class NeatConnectedChromosomeFactoryTest {
 	}
 
 	@Test
-	public void invalidCanHandle() {
+	void invalidCanHandle() {
 
 		final var neatConnectedChromosomeFactory = new NeatConnectedChromosomeFactory(randomGenerator, innovationManager);
 
@@ -43,7 +43,7 @@ public class NeatConnectedChromosomeFactoryTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var neatConnectedChromosomeFactory = new NeatConnectedChromosomeFactory(randomGenerator, innovationManager);
 
 		final var neatChromosomeSpec = NeatChromosomeSpec.of(3, 4, -10, 10);
@@ -51,7 +51,7 @@ public class NeatConnectedChromosomeFactoryTest {
 	}
 
 	@Test
-	public void invalidGenerate() {
+	void invalidGenerate() {
 		final var neatConnectedChromosomeFactory = new NeatConnectedChromosomeFactory(randomGenerator, innovationManager);
 
 		assertThrows(NullPointerException.class, () -> neatConnectedChromosomeFactory.generate(null));
@@ -61,7 +61,7 @@ public class NeatConnectedChromosomeFactoryTest {
 	}
 
 	@Test
-	public void generate() {
+	void generate() {
 		final RandomGenerator spyRandomGenerator = spy(randomGenerator);
 
 		final var neatConnectedChromosomeFactory = new NeatConnectedChromosomeFactory(spyRandomGenerator,

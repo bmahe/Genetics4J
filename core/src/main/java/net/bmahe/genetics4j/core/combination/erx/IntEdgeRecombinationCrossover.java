@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.random.RandomGenerator;
@@ -21,14 +22,14 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 	private final RandomGenerator randomGenerator;
 
 	public IntEdgeRecombinationCrossover(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	protected void addEdges(final Map<Integer, Set<Integer>> edgeMap, final int[] chromosomeValues) {
-		Validate.notNull(edgeMap);
-		Validate.notNull(chromosomeValues);
+		Objects.requireNonNull(edgeMap);
+		Objects.requireNonNull(chromosomeValues);
 
 		for (int i = 0; i < chromosomeValues.length; i++) {
 			final int j = chromosomeValues[i];
@@ -57,7 +58,7 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 	}
 
 	protected Optional<Integer> cityWithSmallestEdgeList(final Map<Integer, Set<Integer>> edgeMap) {
-		Validate.notNull(edgeMap);
+		Objects.requireNonNull(edgeMap);
 
 		int citySmallestEdgeList = -1;
 		int smallestEdgeListSize = Integer.MAX_VALUE;
@@ -77,7 +78,7 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 
 	protected Optional<Integer> cityWithSmallestEdgeList(final Map<Integer, Set<Integer>> edgeMap,
 			final Set<Integer> candidates) {
-		Validate.notNull(edgeMap);
+		Objects.requireNonNull(edgeMap);
 
 		int citySmallestEdgeList = -1;
 		int smallestEdgeListSize = Integer.MAX_VALUE;
@@ -99,8 +100,8 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 			final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-		Validate.notNull(chromosome1);
-		Validate.notNull(chromosome2);
+		Objects.requireNonNull(chromosome1);
+		Objects.requireNonNull(chromosome2);
 		Validate.isInstanceOf(IntChromosome.class, chromosome1);
 		Validate.isInstanceOf(IntChromosome.class, chromosome2);
 
@@ -138,7 +139,7 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 				final Set<Integer> citiesSet = edgeMap.keySet();
 				if (citiesSet.size() == 1) {
 					currentCity = citiesSet.iterator().next();
-				} else if (citiesSet.size() > 0) {
+				} else if (citiesSet.isEmpty() == false) {
 					currentCity = citiesSet.stream().skip(randomGenerator.nextInt(citiesSet.size() - 1)).findFirst().get();
 				}
 			}

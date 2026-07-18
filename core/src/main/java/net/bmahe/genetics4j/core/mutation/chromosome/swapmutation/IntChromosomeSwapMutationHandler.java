@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation.chromosome.swapmutation;
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -18,23 +19,23 @@ public class IntChromosomeSwapMutationHandler implements ChromosomeMutationHandl
 	private final RandomGenerator randomGenerator;
 
 	public IntChromosomeSwapMutationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof SwapMutation && chromosome instanceof IntChromosomeSpec;
 	}
 
 	@Override
 	public IntChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(SwapMutation.class, mutationPolicy);
 		Validate.isInstanceOf(IntChromosome.class, chromosome);
 
@@ -58,11 +59,9 @@ public class IntChromosomeSwapMutationHandler implements ChromosomeMutationHandl
 			newValues[value2Index] = value1;
 		}
 
-		final IntChromosome newIntChromosome = new IntChromosome(intChromosome.getSize(),
+		return new IntChromosome(intChromosome.getSize(),
 				intChromosome.getMinValue(),
 				intChromosome.getMaxValue(),
 				newValues);
-
-		return newIntChromosome;
 	}
 }

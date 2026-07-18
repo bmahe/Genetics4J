@@ -1,5 +1,6 @@
 package net.bmahe.genetics4j.gp.combination;
 
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -15,12 +16,12 @@ import net.bmahe.genetics4j.gp.spec.chromosome.ProgramTreeChromosomeSpec;
 import net.bmahe.genetics4j.gp.spec.combination.ProgramRandomCombine;
 
 public class ProgramRandomCombineHandler<T extends Comparable<T>> implements ChromosomeCombinatorHandler<T> {
-	final static public Logger logger = LogManager.getLogger(ProgramRandomCombineHandler.class);
+	public static final Logger logger = LogManager.getLogger(ProgramRandomCombineHandler.class);
 
 	final RandomGenerator randomGenerator;
 
 	public ProgramRandomCombineHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
@@ -28,9 +29,9 @@ public class ProgramRandomCombineHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public boolean canHandle(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return combinationPolicy instanceof ProgramRandomCombine && chromosome instanceof ProgramTreeChromosomeSpec;
 	}
@@ -38,9 +39,9 @@ public class ProgramRandomCombineHandler<T extends Comparable<T>> implements Chr
 	@Override
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosomeSpec) {
-		Validate.notNull(chromosomeCombinatorResolver);
-		Validate.notNull(combinationPolicy);
-		Validate.notNull(chromosomeSpec);
+		Objects.requireNonNull(chromosomeCombinatorResolver);
+		Objects.requireNonNull(combinationPolicy);
+		Objects.requireNonNull(chromosomeSpec);
 		Validate.isInstanceOf(
 				ProgramTreeChromosomeSpec.class,
 					chromosomeSpec,
@@ -49,6 +50,6 @@ public class ProgramRandomCombineHandler<T extends Comparable<T>> implements Chr
 
 		final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
 
-		return new ProgramChromosomeCombinator<T>(randomGenerator);
+		return new ProgramChromosomeCombinator<>(randomGenerator);
 	}
 }

@@ -60,8 +60,6 @@ public class BitChromosomeSwapMutationHandler implements ChromosomeMutationHandl
 			newBitSet.set(value1Index, value2);
 			newBitSet.set(value2Index, value1);
 		}
-		final BitChromosome newBitChromosome = new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
-
-		return newBitChromosome;
+		return new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
 	}
 }

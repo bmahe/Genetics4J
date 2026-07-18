@@ -1,6 +1,7 @@
 package net.bmahe.genetics4j.core.mutation.chromosome.swapmutation;
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 import org.apache.commons.lang3.Validate;
@@ -18,23 +19,23 @@ public class FloatChromosomeSwapMutationHandler implements ChromosomeMutationHan
 	private final RandomGenerator randomGenerator;
 
 	public FloatChromosomeSwapMutationHandler(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@Override
 	public boolean canHandle(final MutationPolicy mutationPolicy, final ChromosomeSpec chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 
 		return mutationPolicy instanceof SwapMutation && chromosome instanceof FloatChromosomeSpec;
 	}
 
 	@Override
 	public FloatChromosome mutate(final MutationPolicy mutationPolicy, final Chromosome chromosome) {
-		Validate.notNull(mutationPolicy);
-		Validate.notNull(chromosome);
+		Objects.requireNonNull(mutationPolicy);
+		Objects.requireNonNull(chromosome);
 		Validate.isInstanceOf(SwapMutation.class, mutationPolicy);
 		Validate.isInstanceOf(FloatChromosome.class, chromosome);
 

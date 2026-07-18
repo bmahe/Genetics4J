@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.gpu.spec.fitness.cldata;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 import org.jocl.cl_mem;
@@ -107,7 +109,7 @@ public interface CLData {
 	 * @throws IllegalArgumentException if clMem is null, clType is not positive, or size is not positive
 	 */
 	static CLData of(final cl_mem clMem, final int clType, final int size) {
-		Validate.notNull(clMem);
+		Objects.requireNonNull(clMem);
 		Validate.isTrue(clType > 0);
 		Validate.isTrue(size > 0);
 

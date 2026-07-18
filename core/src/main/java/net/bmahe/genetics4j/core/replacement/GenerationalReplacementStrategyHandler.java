@@ -1,5 +1,7 @@
 package net.bmahe.genetics4j.core.replacement;
 
+import java.util.Objects;
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
@@ -15,7 +17,7 @@ public class GenerationalReplacementStrategyHandler<T extends Comparable<T>> imp
 
 	@Override
 	public boolean canHandle(final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(replacementStrategy);
 
 		return replacementStrategy instanceof GenerationalReplacement;
 	}
@@ -25,10 +27,10 @@ public class GenerationalReplacementStrategyHandler<T extends Comparable<T>> imp
 			final AbstractEAConfiguration<T> eaConfiguration,
 			final SelectionPolicyHandlerResolver<T> selectionPolicyHandlerResolver,
 			final ReplacementStrategy replacementStrategy) {
-		Validate.notNull(eaExecutionContext);
-		Validate.notNull(eaConfiguration);
-		Validate.notNull(selectionPolicyHandlerResolver);
-		Validate.notNull(replacementStrategy);
+		Objects.requireNonNull(eaExecutionContext);
+		Objects.requireNonNull(eaConfiguration);
+		Objects.requireNonNull(selectionPolicyHandlerResolver);
+		Objects.requireNonNull(replacementStrategy);
 		Validate.isInstanceOf(GenerationalReplacement.class, replacementStrategy);
 
 		final GenerationalReplacement generationalReplacement = (GenerationalReplacement) replacementStrategy;
@@ -39,6 +41,6 @@ public class GenerationalReplacementStrategyHandler<T extends Comparable<T>> imp
 		final Selector<T> offspringSelector = offspringSelectionPolicyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, offspringSelectionPolicy);
 
-		return new GenerationalReplacementImpl<T>(generationalReplacement, offspringSelector);
+		return new GenerationalReplacementImpl<>(generationalReplacement, offspringSelector);
 	}
 }

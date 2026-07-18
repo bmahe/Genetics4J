@@ -25,41 +25,37 @@ import net.bmahe.genetics4j.moo.FitnessVector;
 import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableTournamentNSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
-public class TournamentNSGA2SelectorTest {
+class TournamentNSGA2SelectorTest {
 	private final TournamentNSGA2Selection<FitnessVector<Integer>> SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC = ImmutableTournamentNSGA2Selection
-			.<FitnessVector<Integer>>of(
-					2,
-						(m) -> (a, b) -> Double.compare(a.get(m), b.get(m)),
-						(a, b, m) -> b.get(m) - a.get(m),
-						3);
+			.of(2, m -> (a, b) -> Double.compare(a.get(m), b.get(m)), (a, b, m) -> b.get(m) - a.get(m), 3);
 
 	private final EAConfiguration<FitnessVector<Integer>> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<FitnessVector<Integer>>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC)
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
+			.fitness(genoType -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void ctorAllNull() {
+	void ctorAllNull() {
 		assertThrows(NullPointerException.class, () -> new TournamentNSGA2Selector<>(null, null));
 	}
 
 	@Test
-	public void ctorNullRandom() {
+	void ctorNullRandom() {
 		assertThrows(
 				NullPointerException.class,
 					() -> new TournamentNSGA2Selector<>(null, SIMPLE_TOURNAMENT_NSGA2_SELECTION_SPEC));
 	}
 
 	@Test
-	public void ctorNullSelectionSpec() {
+	void ctorNullSelectionSpec() {
 		assertThrows(NullPointerException.class, () -> new TournamentNSGA2Selector<>(new Random(), null));
 	}
 
 	@Test
-	public void selectNullEaConfiguration() {
+	void selectNullEaConfiguration() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -70,7 +66,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullPopulation() {
+	void selectNullPopulation() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -81,7 +77,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullFitness() {
+	void selectNullFitness() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -92,7 +88,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNothing() {
+	void selectNothing() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -104,7 +100,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectPopulationFitnessDontMatch() {
+	void selectPopulationFitnessDontMatch() {
 		final Random random = new Random();
 		final TournamentNSGA2Selection<Integer> nsga2Selection = mock(TournamentNSGA2Selection.class);
 
@@ -115,7 +111,7 @@ public class TournamentNSGA2SelectorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = mock(Random.class, withSettings().withoutAnnotations());
 		when(random.nextInt(anyInt())).thenReturn(0, 1, 0, 1, 0, 1, 0, 1, 0);
 

@@ -20,7 +20,6 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
-import net.bmahe.genetics4j.neat.mutation.chromosome.AbstractNeatChromosomeConnectionMutationHandler;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
@@ -29,7 +28,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	public static final Logger logger = LogManager.getLogger(AbstractNeatChromosomeConnectionMutationHandlerTest.class);
 
 	@Test
-	public void constructor() {
+	void constructor() {
 		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
 
 		assertThrows(NullPointerException.class, () -> {
@@ -57,11 +56,11 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 
 		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
 
-		final AbstractNeatChromosomeConnectionMutationHandler<AddNode> test = new AbstractNeatChromosomeConnectionMutationHandler<AddNode>(
+		final AbstractNeatChromosomeConnectionMutationHandler<AddNode> test = new AbstractNeatChromosomeConnectionMutationHandler<>(
 				AddNode.class,
 				randomGenerator) {
 
@@ -82,7 +81,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 	}
 
 	@Test
-	public void mutate() {
+	void mutate() {
 
 		final List<Connection> connections = List.of(
 				Connection.of(0, 1, 0.2f, true, 0),

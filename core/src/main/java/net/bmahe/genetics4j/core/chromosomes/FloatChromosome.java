@@ -80,7 +80,7 @@ public class FloatChromosome implements Chromosome {
 	public FloatChromosome(final int _size, final float _minValue, final float _maxValue, final float[] _values) {
 		Validate.isTrue(_size > 0);
 		Validate.isTrue(_minValue <= _maxValue);
-		Validate.notNull(_values);
+		Objects.requireNonNull(_values);
 		Validate.isTrue(_size == _values.length, "Provided size does not match the size of the content");
 
 		this.size = _size;
@@ -150,18 +150,20 @@ public class FloatChromosome implements Chromosome {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Arrays.hashCode(values);
-		result = prime * result + Objects.hash(maxValue, minValue, size);
-		return result;
+		return prime * result + Objects.hash(maxValue, minValue, size);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		FloatChromosome other = (FloatChromosome) obj;
 		return Float.floatToIntBits(maxValue) == Float.floatToIntBits(other.maxValue)
 				&& Float.floatToIntBits(minValue) == Float.floatToIntBits(other.minValue) && size == other.size

@@ -20,17 +20,17 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableFloatChromosomeSpec;
 import net.bmahe.genetics4j.core.spec.mutation.ImmutableRandomMutation;
 import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 
-public class FloatChromosomeRandomMutationHandlerTest {
+class FloatChromosomeRandomMutationHandlerTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeRandomMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final var floatChromosomeRandomMutationHandler = new FloatChromosomeRandomMutationHandler(new Random());
 
 		assertThrows(
@@ -39,7 +39,7 @@ public class FloatChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final var floatChromosomeRandomMutationHandler = new FloatChromosomeRandomMutationHandler(new Random());
 
 		assertThrows(
@@ -48,7 +48,7 @@ public class FloatChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var floatChromosomeRandomMutationHandler = new FloatChromosomeRandomMutationHandler(new Random());
 
 		assertTrue(
@@ -57,7 +57,7 @@ public class FloatChromosomeRandomMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIndex = 2;
 		final float flippedValue = -1.01f;
@@ -70,7 +70,7 @@ public class FloatChromosomeRandomMutationHandlerTest {
 
 		final int numInts = 5;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
+		final float maxValue = 10.0F;
 		final float[] values = new float[numInts];
 		for (int i = 0; i < numInts; i++) {
 			values[i] = i;

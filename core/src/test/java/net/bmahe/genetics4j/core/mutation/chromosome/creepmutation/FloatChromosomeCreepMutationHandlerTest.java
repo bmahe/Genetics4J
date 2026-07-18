@@ -23,15 +23,15 @@ import net.bmahe.genetics4j.core.spec.statistics.distributions.UniformDistributi
 
 public class FloatChromosomeCreepMutationHandlerTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
-	public void randomIsRequired() {
+	void randomIsRequired() {
 		assertThrows(NullPointerException.class, () -> new FloatChromosomeCreepMutationHandler(null));
 	}
 
 	@Test
-	public void canHandleNullMutationSpec() {
+	void canHandleNullMutationSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -40,7 +40,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandleNullChromosomeSpec() {
+	void canHandleNullChromosomeSpec() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertThrows(
@@ -49,7 +49,7 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void canHandle() {
+	void canHandle() {
 		final var floatChromosomeCreepMutationHandler = new FloatChromosomeCreepMutationHandler(new Random());
 
 		assertTrue(
@@ -89,24 +89,24 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidate() {
+	void mutateValidate() {
 
 		final int flippedIndex = 2;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 0.05f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 0.05F;
 
 		final float expectedFlippedValue = minValue + flippedValue * (maxValue - minValue) + flippedIndex - 2.5f;
 		mutateValidate(flippedIndex, flippedValue, expectedFlippedValue, minValue, maxValue);
 	}
 
 	@Test
-	public void mutateValidateBelowMin() {
+	void mutateValidateBelowMin() {
 
 		final int flippedIndex = 0;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 0.0f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 0.0F;
 
 		/**
 		 * Will end up -12.5 which is less than the minValue
@@ -116,12 +116,12 @@ public class FloatChromosomeCreepMutationHandlerTest {
 	}
 
 	@Test
-	public void mutateValidateAboveMax() {
+	void mutateValidateAboveMax() {
 
 		final int flippedIndex = 4;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 1.0f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 1.0F;
 
 		/**
 		 * Will end up 11 which is more than the maxValue

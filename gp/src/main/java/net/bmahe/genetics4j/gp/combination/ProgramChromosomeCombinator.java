@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
@@ -26,14 +27,14 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 	private final RandomGenerator randomGenerator;
 
 	public ProgramChromosomeCombinator(final RandomGenerator _randomGenerator) {
-		Validate.notNull(_randomGenerator);
+		Objects.requireNonNull(_randomGenerator);
 
 		this.randomGenerator = _randomGenerator;
 	}
 
 	@SuppressWarnings("rawtypes")
 	protected Map<Class, List<TreeNode<Operation<?>>>> returnedTypeToNode(final TreeNode<Operation<?>> root) {
-		Validate.notNull(root);
+		Objects.requireNonNull(root);
 
 		final Map<Class, List<TreeNode<Operation<?>>>> returnedTypeIndex = new HashMap<>();
 
@@ -59,9 +60,9 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 
 	protected TreeNode<Operation<?>> copyAndReplace(final TreeNode<Operation<?>> root,
 			final TreeNode<Operation<?>> replaced, final TreeNode<Operation<?>> replacement) {
-		Validate.notNull(root);
-		Validate.notNull(replaced);
-		Validate.notNull(replacement);
+		Objects.requireNonNull(root);
+		Objects.requireNonNull(replaced);
+		Objects.requireNonNull(replacement);
 
 		if (root == replaced) {
 			return copyAndReplace(replacement, replaced, replacement);
@@ -85,12 +86,12 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 	private final TreeNode<Operation<?>> mix(final TreeNode<Operation<?>> rootA, final TreeNode<Operation<?>> rootB,
 			final Set<Class> acceptableClasses, final Map<Class, List<TreeNode<Operation<?>>>> returnedTypeToNodeA,
 			final Map<Class, List<TreeNode<Operation<?>>>> returnedTypeToNodeB) {
-		Validate.notNull(rootA);
-		Validate.notNull(rootB);
-		Validate.notNull(acceptableClasses);
+		Objects.requireNonNull(rootA);
+		Objects.requireNonNull(rootB);
+		Objects.requireNonNull(acceptableClasses);
 		Validate.isTrue(acceptableClasses.isEmpty() == false);
-		Validate.notNull(returnedTypeToNodeA);
-		Validate.notNull(returnedTypeToNodeB);
+		Objects.requireNonNull(returnedTypeToNodeA);
+		Objects.requireNonNull(returnedTypeToNodeB);
 
 		final int targetClassIndex = randomGenerator.nextInt(acceptableClasses.size());
 		final Class targetClass = acceptableClasses.stream().skip(targetClassIndex).findFirst().get();
@@ -110,15 +111,15 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 	@Override
 	public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,
 			final T firstParentFitness, final Chromosome chromosome2, final T secondParentFitness) {
-		Validate.notNull(chromosome1);
-		Validate.notNull(chromosome2);
+		Objects.requireNonNull(chromosome1);
+		Objects.requireNonNull(chromosome2);
 
-		if (chromosome1 instanceof TreeChromosome<?> == false) {
+		if ((chromosome1 instanceof TreeChromosome<?>) == false) {
 			throw new IllegalArgumentException(
 					"This mutator does not support chromosome of type " + chromosome1.getClass().getSimpleName());
 		}
 
-		if (chromosome2 instanceof TreeChromosome<?> == false) {
+		if ((chromosome2 instanceof TreeChromosome<?>) == false) {
 			throw new IllegalArgumentException(
 					"This mutator does not support chromosome of type " + chromosome2.getClass().getSimpleName());
 		}
@@ -149,7 +150,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 						acceptableClasses,
 						returnedTypeToNode1,
 						returnedTypeToNode2);
-			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<Operation<?>>(child1);
+			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<>(child1);
 
 			final TreeNode<Operation<?>> child2 = mix(
 					root2,
@@ -157,7 +158,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 						acceptableClasses,
 						returnedTypeToNode2,
 						returnedTypeToNode1);
-			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<Operation<?>>(child2);
+			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<>(child2);
 
 			children.add(child1Chromosome);
 			children.add(child2Chromosome);

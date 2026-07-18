@@ -22,29 +22,26 @@ import net.bmahe.genetics4j.moo.FitnessVector;
 import net.bmahe.genetics4j.moo.nsga2.spec.ImmutableNSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 
-public class NSGA2SelectorTest {
+class NSGA2SelectorTest {
 
 	private final NSGA2Selection<FitnessVector<Integer>> SIMPLE_NSGA2_SELECTION_SPEC = ImmutableNSGA2Selection
-			.<FitnessVector<Integer>>of(
-					2,
-						(m) -> (a, b) -> Double.compare(a.get(m), b.get(m)),
-						(a, b, m) -> b.get(m) - a.get(m));
+			.of(2, m -> (a, b) -> Double.compare(a.get(m), b.get(m)), (a, b, m) -> b.get(m) - a.get(m));
 
 	private final EAConfiguration<FitnessVector<Integer>> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<FitnessVector<Integer>>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(SIMPLE_NSGA2_SELECTION_SPEC)
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
+			.fitness(genoType -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
 	@Test
-	public void ctorNoSelectionPolicy() {
+	void ctorNoSelectionPolicy() {
 		assertThrows(NullPointerException.class, () -> new NSGA2Selector<>(null));
 	}
 
 	@Test
-	public void selectNullEaConfiguration() {
+	void selectNullEaConfiguration() {
 
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
@@ -55,7 +52,7 @@ public class NSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullPopulation() {
+	void selectNullPopulation() {
 
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
@@ -66,7 +63,7 @@ public class NSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNullFitness() {
+	void selectNullFitness() {
 
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
@@ -77,7 +74,7 @@ public class NSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectNothing() {
+	void selectNothing() {
 
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
@@ -89,7 +86,7 @@ public class NSGA2SelectorTest {
 	}
 
 	@Test
-	public void selectPopulationFitnessDontMatch() {
+	void selectPopulationFitnessDontMatch() {
 
 		final NSGA2Selection<Integer> nsga2Selection = mock(NSGA2Selection.class);
 
@@ -100,7 +97,7 @@ public class NSGA2SelectorTest {
 	}
 
 	@Test
-	public void simple() {
+	void simple() {
 		final Random random = new Random();
 
 		final NSGA2Selector<FitnessVector<Integer>> nsga2Selector = new NSGA2Selector<>(SIMPLE_NSGA2_SELECTION_SPEC);
@@ -134,8 +131,8 @@ public class NSGA2SelectorTest {
 
 		// Cannot garantee the order
 		assertTrue(
-				population.get(0).equals(selectedTopThree.getGenotype(1))
-						|| population.get(0).equals(selectedTopThree.getGenotype(2)));
+				population.getFirst().equals(selectedTopThree.getGenotype(1))
+						|| population.getFirst().equals(selectedTopThree.getGenotype(2)));
 		assertTrue(
 				population.get(4).equals(selectedTopThree.getGenotype(1))
 						|| population.get(4).equals(selectedTopThree.getGenotype(2)));

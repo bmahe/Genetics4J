@@ -12,7 +12,7 @@ import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
 public class DataLoaders {
-	final static public Logger logger = LogManager.getLogger(DataLoaders.class);
+	public static final Logger logger = LogManager.getLogger(DataLoaders.class);
 
 	private DataLoaders() {
 	}
@@ -93,7 +93,7 @@ public class DataLoaders {
 		return (openCLExecutionContext, generation, genotypes) -> {
 			final var clContext = openCLExecutionContext.clContext();
 
-			final var firstchromosome = genotypes.get(0).getChromosome(chromosomeIndex, FloatChromosome.class);
+			final var firstchromosome = genotypes.getFirst().getChromosome(chromosomeIndex, FloatChromosome.class);
 			final int chromosomeSize = firstchromosome.getSize();
 
 			final float[] data = new float[genotypes.size() * chromosomeSize];
@@ -132,7 +132,7 @@ public class DataLoaders {
 		return (openCLExecutionContext, generation, genotypes) -> {
 			final var clContext = openCLExecutionContext.clContext();
 
-			final var firstchromosome = genotypes.get(0).getChromosome(chromosomeIndex, DoubleChromosome.class);
+			final var firstchromosome = genotypes.getFirst().getChromosome(chromosomeIndex, DoubleChromosome.class);
 			final int chromosomeSize = firstchromosome.getSize();
 
 			final double[] data = new double[genotypes.size() * chromosomeSize];

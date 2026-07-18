@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.moo;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -48,9 +49,9 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	 * @throws IllegalArgumentException if vectors are null, empty, or have different sizes
 	 */
 	public FitnessVector(final Collection<T> _vector, final Collection<Comparator<T>> _comparators) {
-		Validate.notNull(_vector);
-		Validate.isTrue(_vector.size() > 0);
-		Validate.notNull(_comparators);
+		Objects.requireNonNull(_vector);
+		Validate.isTrue(_vector.isEmpty() == false, "Fitness vector must not be empty");
+		Objects.requireNonNull(_comparators);
 		Validate.isTrue(_vector.size() == _comparators.size());
 
 		fitnesses = List.copyOf(_vector);
@@ -70,7 +71,7 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 		this(_vector,
 				IntStream.range(0, _vector.size())
 						.boxed()
-						.map((i) -> Comparator.<T>naturalOrder())
+						.map(i -> Comparator.<T>naturalOrder())
 						.collect(Collectors.toList()));
 	}
 
@@ -123,30 +124,36 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((comparators == null) ? 0 : comparators.hashCode());
-		result = prime * result + ((fitnesses == null) ? 0 : fitnesses.hashCode());
-		return result;
+		result = prime * result + (comparators == null ? 0 : comparators.hashCode());
+		return prime * result + (fitnesses == null ? 0 : fitnesses.hashCode());
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		FitnessVector other = (FitnessVector) obj;
 		if (comparators == null) {
-			if (other.comparators != null)
+			if (other.comparators != null) {
 				return false;
-		} else if (!comparators.equals(other.comparators))
+			}
+		} else if (!comparators.equals(other.comparators)) {
 			return false;
+		}
 		if (fitnesses == null) {
-			if (other.fitnesses != null)
+			if (other.fitnesses != null) {
 				return false;
-		} else if (!fitnesses.equals(other.fitnesses))
+			}
+		} else if (!fitnesses.equals(other.fitnesses)) {
 			return false;
+		}
 		return true;
 	}
 
@@ -177,8 +184,8 @@ public class FitnessVector<T extends Comparable<T>> implements Comparable<Fitnes
 	 * @throws IllegalArgumentException if vectors are null or have different dimensions
 	 */
 	public static <U extends Comparable<U>> int compare(final FitnessVector<U> fv1, final FitnessVector<U> fv2) {
-		Validate.notNull(fv1);
-		Validate.notNull(fv2);
+		Objects.requireNonNull(fv1);
+		Objects.requireNonNull(fv2);
 
 		if (fv1.dimensions() != fv2.dimensions()) {
 			throw new IllegalArgumentException("Can't compare FitnessVector with different dimensions");

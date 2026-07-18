@@ -30,7 +30,7 @@ public class SelectAllPolicyHandler<T extends Comparable<T>> implements Selectio
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(SelectAll.class, selectionPolicy);
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,
@@ -39,8 +39,8 @@ public class SelectAllPolicyHandler<T extends Comparable<T>> implements Selectio
 				Objects.requireNonNull(population);
 				Objects.requireNonNull(fitnessScore);
 				Validate.isTrue(numIndividuals > 0);
-				Validate.isTrue(population.size() > 0);
-				Validate.isTrue(fitnessScore.size() > 0);
+				Validate.isTrue(population.isEmpty() == false, "population cannot be empty");
+				Validate.isTrue(fitnessScore.isEmpty() == false, "fitnessScore cannot be empty");
 				Validate.isTrue(fitnessScore.size() == population.size());
 
 				final Population<T> selected = new Population<>();
