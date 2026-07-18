@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
+
 import org.apache.commons.lang3.Validate;
 
 /**
@@ -49,7 +50,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 					_genotype.size(),
 					_fitnesses.size());
 
-		this.genotypes = new ArrayList<Genotype>(_genotype);
+		this.genotypes = new ArrayList<>(_genotype);
 		this.fitnesses = new ArrayList<>(_fitnesses);
 	}
 
@@ -176,32 +177,38 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((fitnesses == null) ? 0 : fitnesses.hashCode());
-		result = prime * result + ((genotypes == null) ? 0 : genotypes.hashCode());
-		return result;
+		result = prime * result + (fitnesses == null ? 0 : fitnesses.hashCode());
+		return prime * result + (genotypes == null ? 0 : genotypes.hashCode());
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 
 		@SuppressWarnings("rawtypes")
 		Population other = (Population) obj;
 		if (fitnesses == null) {
-			if (other.fitnesses != null)
+			if (other.fitnesses != null) {
 				return false;
-		} else if (!fitnesses.equals(other.fitnesses))
+			}
+		} else if (!fitnesses.equals(other.fitnesses)) {
 			return false;
+		}
 		if (genotypes == null) {
-			if (other.genotypes != null)
+			if (other.genotypes != null) {
 				return false;
-		} else if (!genotypes.equals(other.genotypes))
+			}
+		} else if (!genotypes.equals(other.genotypes)) {
 			return false;
+		}
 		return true;
 	}
 
@@ -220,7 +227,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 	 * @throws IllegalArgumentException if genotypes or fitnesses are null, or if their sizes don't match
 	 */
 	public static <U extends Comparable<U>> Population<U> of(final List<Genotype> _genotype, final List<U> _fitnesses) {
-		return new Population<U>(_genotype, _fitnesses);
+		return new Population<>(_genotype, _fitnesses);
 	}
 
 	/**
@@ -238,7 +245,7 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 
 		final List<U> fitnesses = individuals.stream().map(Individual::fitness).toList();
 
-		return new Population<U>(genotypes, fitnesses);
+		return new Population<>(genotypes, fitnesses);
 	}
 
 	/**

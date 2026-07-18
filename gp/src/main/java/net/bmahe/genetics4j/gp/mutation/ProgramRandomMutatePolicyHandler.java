@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gp.mutation;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,7 +17,7 @@ import net.bmahe.genetics4j.gp.program.ProgramGenerator;
 import net.bmahe.genetics4j.gp.spec.mutation.ProgramRandomMutate;
 
 public class ProgramRandomMutatePolicyHandler<T extends Comparable<T>> implements MutationPolicyHandler<T> {
-	final static public Logger logger = LogManager.getLogger(ProgramRandomMutatePolicyHandler.class);
+	public static final Logger logger = LogManager.getLogger(ProgramRandomMutatePolicyHandler.class);
 
 	final RandomGenerator randomGenerator;
 	final ProgramGenerator programGenerator;

@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,7 +40,7 @@ public class FitnessEvaluatorBulkAsync<T extends Comparable<T>> implements Fitne
 	public List<T> evaluate(final long generation, final List<Genotype> genotypes) {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(genotypes);
-		Validate.isTrue(genotypes.size() > 0);
+		Validate.isTrue(genotypes.isEmpty() == false, "genotypes cannot be empty");
 
 		final FitnessBulkAsync<T> fitnessBulkAsync = eaConfigurationBulkAsync.fitness();
 

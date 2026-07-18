@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ import net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight;
 
 class NeatChromosomeConnectionWeightMutationHandlerTest {
 	private static final Logger logger = LogManager.getLogger(NeatChromosomeConnectionWeightMutationHandlerTest.class);
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
 	void constructor() {
@@ -86,7 +87,7 @@ class NeatChromosomeConnectionWeightMutationHandlerTest {
 		final Connection connection = Connection.of(4, 6, 0.25f, true, 12);
 
 		final float minValue = -10f;
-		final float maxValue = 10f;
+		final float maxValue = 10F;
 
 		assertTrue(
 				neatChromosomeConnectionWeightMutation

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
@@ -37,7 +38,7 @@ public abstract class AbstractNeatChromosomeConnectionMutationHandler<T>
 		return randomGenerator;
 	}
 
-	public AbstractNeatChromosomeConnectionMutationHandler(final Class<T> _mutationClazz,
+	protected AbstractNeatChromosomeConnectionMutationHandler(final Class<T> _mutationClazz,
 			final RandomGenerator _randomGenerator) {
 		Validate.notNull(_mutationClazz);
 		Validate.notNull(_randomGenerator);

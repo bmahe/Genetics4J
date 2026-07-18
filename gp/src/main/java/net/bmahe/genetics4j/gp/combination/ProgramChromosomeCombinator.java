@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -113,12 +114,12 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 		Validate.notNull(chromosome1);
 		Validate.notNull(chromosome2);
 
-		if (chromosome1 instanceof TreeChromosome<?> == false) {
+		if ((chromosome1 instanceof TreeChromosome<?>) == false) {
 			throw new IllegalArgumentException(
 					"This mutator does not support chromosome of type " + chromosome1.getClass().getSimpleName());
 		}
 
-		if (chromosome2 instanceof TreeChromosome<?> == false) {
+		if ((chromosome2 instanceof TreeChromosome<?>) == false) {
 			throw new IllegalArgumentException(
 					"This mutator does not support chromosome of type " + chromosome2.getClass().getSimpleName());
 		}
@@ -149,7 +150,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 						acceptableClasses,
 						returnedTypeToNode1,
 						returnedTypeToNode2);
-			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<Operation<?>>(child1);
+			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<>(child1);
 
 			final TreeNode<Operation<?>> child2 = mix(
 					root2,
@@ -157,7 +158,7 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 						acceptableClasses,
 						returnedTypeToNode2,
 						returnedTypeToNode1);
-			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<Operation<?>>(child2);
+			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<>(child2);
 
 			children.add(child1Chromosome);
 			children.add(child2Chromosome);

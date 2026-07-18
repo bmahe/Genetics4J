@@ -9,13 +9,14 @@ import static org.mockito.Mockito.when;
 
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
 class FloatChromosomeSinglePointArithmeticTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {
@@ -29,7 +30,7 @@ class FloatChromosomeSinglePointArithmeticTest {
 		final int splitIndex = 2;
 		when(mockRandom.nextInt(anyInt())).thenReturn(splitIndex);
 
-		final float alpha = 0.2f;
+		final float alpha = 0.2F;
 		final var floatChromosomeSinglePointArithmetic = new FloatChromosomeSinglePointArithmetic<Integer>(mockRandom,
 				alpha);
 

@@ -31,6 +31,6 @@ public class NSGA2SelectionPolicyHandler<T extends Comparable<T>> implements Sel
 
 		final NSGA2Selection<T> nsga2Spec = (NSGA2Selection<T>) selectionPolicy;
 
-		return new NSGA2Selector<T>(nsga2Spec);
+		return new NSGA2Selector<>(nsga2Spec);
 	}
 }

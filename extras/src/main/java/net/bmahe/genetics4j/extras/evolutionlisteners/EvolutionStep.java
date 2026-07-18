@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.extras.evolutionlisteners;
 
 import java.util.Optional;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Genotype;

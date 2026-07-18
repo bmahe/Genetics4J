@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gp;
 import java.util.Arrays;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,7 @@ import net.bmahe.genetics4j.gp.program.StdProgramGenerator;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class SimpleGPTest {
-	final static public Logger logger = LogManager.getLogger(SimpleGPTest.class);
+	public static final Logger logger = LogManager.getLogger(SimpleGPTest.class);
 
 	@Test
 	void simple() {

@@ -25,30 +25,36 @@ public class TSPLIBProblem {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((attributes == null) ? 0 : attributes.hashCode());
-		result = prime * result + ((cities == null) ? 0 : cities.hashCode());
-		return result;
+		result = prime * result + (attributes == null ? 0 : attributes.hashCode());
+		return prime * result + (cities == null ? 0 : cities.hashCode());
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		TSPLIBProblem other = (TSPLIBProblem) obj;
 		if (attributes == null) {
-			if (other.attributes != null)
+			if (other.attributes != null) {
 				return false;
-		} else if (!attributes.equals(other.attributes))
+			}
+		} else if (!attributes.equals(other.attributes)) {
 			return false;
+		}
 		if (cities == null) {
-			if (other.cities != null)
+			if (other.cities != null) {
 				return false;
-		} else if (!cities.equals(other.cities))
+			}
+		} else if (!cities.equals(other.cities)) {
 			return false;
+		}
 		return true;
 	}
 

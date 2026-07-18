@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
+
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
@@ -192,9 +193,8 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 
 		sources.addAll(programSpec.content());
 
-		programSpec.resources().stream().map(resource -> loadResource(resource)).forEach(program -> {
-			sources.add(program);
-		});
+		programSpec.resources().stream().map(this::loadResource).forEach(program ->
+			sources.add(program));
 
 		return sources;
 	}
@@ -276,7 +276,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			logger.trace("============================");
 		}
 
-		Validate.isTrue(selectedPlatformToDevice.size() > 0);
+		Validate.isTrue(selectedPlatformToDevice.isEmpty() == false, "No compatible devices found for the given filters");
 
 		final List<String> programs = grabProgramSources();
 		final String[] programsArr = programs.toArray(new String[programs.size()]);
@@ -420,7 +420,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			fitness.beforeEvaluation(openCLExecutionContext, executorService, generation, subGenotype);
 
 			final var resultsCF = fitness.compute(openCLExecutionContext, executorService, generation, subGenotype)
-					.thenApply((results) -> {
+					.thenApply(results -> {
 
 						fitness.afterEvaluation(openCLExecutionContext, executorService, generation, subGenotype);
 						fitness.afterEvaluation(generation, subGenotype);

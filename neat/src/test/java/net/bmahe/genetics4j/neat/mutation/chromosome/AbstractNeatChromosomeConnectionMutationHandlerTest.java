@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -60,7 +61,7 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 
 		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
 
-		final AbstractNeatChromosomeConnectionMutationHandler<AddNode> test = new AbstractNeatChromosomeConnectionMutationHandler<AddNode>(
+		final AbstractNeatChromosomeConnectionMutationHandler<AddNode> test = new AbstractNeatChromosomeConnectionMutationHandler<>(
 				AddNode.class,
 				randomGenerator) {
 

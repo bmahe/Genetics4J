@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.moo.ObjectiveDistance;
@@ -19,7 +20,7 @@ public class NSGA2Utils {
 			final Function<Integer, Comparator<T>> objectiveComparator, final ObjectiveDistance<T> objectiveDistance) {
 		Validate.isTrue(numberObjectives > 0);
 		Validate.notNull(fitnessScore);
-		Validate.isTrue(fitnessScore.isEmpty() == false);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list must not be empty");
 		Validate.notNull(objectiveComparator);
 		Validate.notNull(objectiveDistance);
 
@@ -31,7 +32,7 @@ public class NSGA2Utils {
 			final int[] sortedIndexes = IntStream.range(0, fitnessScore.size())
 					.boxed()
 					.sorted((a, b) -> objective.compare(fitnessScore.get(a), fitnessScore.get(b)))
-					.mapToInt((e) -> e)
+					.mapToInt(e -> e)
 					.toArray();
 
 			distances[sortedIndexes[0]] = Double.POSITIVE_INFINITY;

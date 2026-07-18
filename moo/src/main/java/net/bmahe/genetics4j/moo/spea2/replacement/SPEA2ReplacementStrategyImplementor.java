@@ -14,6 +14,7 @@ import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -27,7 +28,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 import net.bmahe.genetics4j.moo.spea2.spec.replacement.SPEA2Replacement;
 
 public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implements ReplacementStrategyImplementor<T> {
-	final static public Logger logger = LogManager.getLogger(SPEA2ReplacementStrategyImplementor.class);
+	public static final Logger logger = LogManager.getLogger(SPEA2ReplacementStrategyImplementor.class);
 
 	private final SPEA2Replacement<T> spea2Replacement;
 
@@ -166,14 +167,12 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 			return Collections.emptyList();
 		}
 
-		final List<Integer> additionalIndividuals = IntStream.range(0, population.size())
+		return IntStream.range(0, population.size())
 				.boxed()
-				.filter((i) -> selectedIndex.contains(i) == false)
+				.filter(i -> selectedIndex.contains(i) == false)
 				.sorted((a, b) -> Double.compare(rawFitness[a], rawFitness[b]))
 				.limit(numIndividuals - selectedIndex.size())
 				.collect(Collectors.toList());
-
-		return additionalIndividuals;
 	}
 
 	protected void truncatePopulation(final List<List<Pair<Integer, Double>>> distances, final Population<T> population,
@@ -273,7 +272,7 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 		final Set<Integer> selectedIndex = IntStream.range(0, population.size())
 				.boxed()
-				.filter((i) -> finalFitness[i] < 1)
+				.filter(i -> finalFitness[i] < 1)
 				.collect(Collectors.toSet());
 
 		logger.trace("Selected index size: {}", selectedIndex.size());

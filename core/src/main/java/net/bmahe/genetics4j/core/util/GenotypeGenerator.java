@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -81,7 +82,7 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * @see net.bmahe.genetics4j.core.spec.AbstractEAConfiguration
  */
 public class GenotypeGenerator<T extends Comparable<T>> {
-	final static public Logger logger = LogManager.getLogger(GenotypeGenerator.class);
+	public static final Logger logger = LogManager.getLogger(GenotypeGenerator.class);
 
 	private final ChromosomeFactoryProvider chromosomeFactoryProvider;
 	private final AbstractEAConfiguration<T> eaConfiguration;

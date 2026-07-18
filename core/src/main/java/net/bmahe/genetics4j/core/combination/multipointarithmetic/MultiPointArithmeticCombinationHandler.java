@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.multipointarithmetic;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -44,15 +45,15 @@ public class MultiPointArithmeticCombinationHandler<T extends Comparable<T>> imp
 		Validate.isInstanceOf(MultiPointArithmetic.class, combinationPolicy);
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new IntChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new DoubleChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeMultiPointArithmetic<T>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
+			return new FloatChromosomeMultiPointArithmetic<>(randomGenerator, (MultiPointArithmetic) combinationPolicy);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

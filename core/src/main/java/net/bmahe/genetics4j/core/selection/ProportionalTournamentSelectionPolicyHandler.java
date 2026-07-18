@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.selection;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
@@ -36,6 +37,6 @@ public class ProportionalTournamentSelectionPolicyHandler<T extends Comparable<T
 		Validate.notNull(selectionPolicy);
 		Validate.isInstanceOf(ProportionalTournament.class, selectionPolicy);
 
-		return new ProportionalTournamentSelector<T>(selectionPolicy, randomGenerator);
+		return new ProportionalTournamentSelector<>(selectionPolicy, randomGenerator);
 	}
 }

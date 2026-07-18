@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.spec.selection;
 
 import java.util.Comparator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -92,6 +93,6 @@ public abstract class SelectiveRefinementTournament<T extends Comparable<T>> imp
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 }

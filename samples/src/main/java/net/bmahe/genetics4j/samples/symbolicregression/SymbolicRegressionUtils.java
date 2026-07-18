@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 
@@ -43,10 +44,9 @@ public class SymbolicRegressionUtils {
 
 		programBuilder.inputSpec(ImmutableInputSpec.of(List.of(Double.class)));
 		programBuilder.maxDepth(4);
-		final Program program = programBuilder.build();
-		// end::program_def[]
 
-		return program;
+		return programBuilder.build();
+		// end::program_def[]
 	}
 
 	public static double evaluate(final double x) {
@@ -68,8 +68,8 @@ public class SymbolicRegressionUtils {
 		},
 					List.of(
 							ColumnExtractor.of("generation", evolutionStep -> evolutionStep.generation()),
-								ColumnExtractor.of("score", evolutionStep -> computeScore.apply(evolutionStep)),
-								ColumnExtractor.of("complexity", evolutionStep -> computeComplexity.apply(evolutionStep)),
+								ColumnExtractor.of("score", computeScore::apply),
+								ColumnExtractor.of("complexity", computeComplexity::apply),
 								ColumnExtractor.of("rank", evolutionStep -> {
 
 									final List<Set<Integer>> rankedPopulation = evolutionStep.context().get();

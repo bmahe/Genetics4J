@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Fitness;
@@ -12,7 +13,7 @@ import net.bmahe.genetics4j.core.Fitness;
 public class FitnessUtils {
 
 	// tag::a_i[]
-	private final static double a_i(final double[][] data, final double[][] distances,
+	private static double aI(final double[][] data, final double[][] distances,
 			final Map<Integer, Set<Integer>> clusterToMembers, final int clusterIndex, final int i) {
 		Validate.notNull(data);
 		Validate.notNull(distances);
@@ -32,7 +33,7 @@ public class FitnessUtils {
 	// end::a_i[]
 
 	// tag::b_i[]
-	private final static double b_i(final double[][] data, final double[][] distances,
+	private static double bI(final double[][] data, final double[][] distances,
 			final Map<Integer, Set<Integer>> clusterToMembers, final int numClusters, final int clusterIndex,
 			final int i) {
 		Validate.notNull(data);
@@ -48,7 +49,7 @@ public class FitnessUtils {
 
 				final var members = clusterToMembers.get(otherClusterIndex);
 
-				if (members != null && members.size() > 0) {
+				if (members != null && members.isEmpty() == false) {
 					double sumDistances = 0.0;
 					for (final int memberIndex : members) {
 						sumDistances += distances[i][memberIndex];
@@ -67,7 +68,7 @@ public class FitnessUtils {
 	}
 	// end::b_i[]
 
-	public final static int[] assignDataToClusters(final double[][] data, double[][] distances,
+	public static int[] assignDataToClusters(final double[][] data, double[][] distances,
 			final double[][] clusters) {
 
 		final double[] closestClusterDistance = new double[data.length];
@@ -96,15 +97,15 @@ public class FitnessUtils {
 		return closestClusterIndex;
 	}
 
-	public final static double computeSilhouetteScore(final double[][] data, double[][] distances, final int numClusters,
+	public static double computeSilhouetteScore(final double[][] data, double[][] distances, final int numClusters,
 			final Map<Integer, Set<Integer>> clusterToMembers, final int[] closestClusterIndex, final int i) {
 
 		final int clusterI = closestClusterIndex[i];
 
-		double silhouetteScore = 0.0d;
+		double silhouetteScore = 0.0D;
 		if (clusterToMembers.getOrDefault(clusterI, Set.of()).size() > 1) {
-			final double ai = a_i(data, distances, clusterToMembers, clusterI, i);
-			final double bi = b_i(data, distances, clusterToMembers, numClusters, clusterI, i);
+			final double ai = aI(data, distances, clusterToMembers, clusterI, i);
+			final double bi = bI(data, distances, clusterToMembers, numClusters, clusterI, i);
 
 			silhouetteScore = (bi - ai) / Math.max(ai, bi);
 		}
@@ -112,11 +113,11 @@ public class FitnessUtils {
 		return silhouetteScore;
 	}
 
-	public final static double computeSumSquaredErrors(final double[][] data, double[][] distances,
+	public static double computeSumSquaredErrors(final double[][] data, double[][] distances,
 			final double[][] clusters, final Map<Integer, Set<Integer>> clusterToMembers,
 			final int[] closestClusterIndex) {
 
-		double sumSquareErrors = 0.0d;
+		double sumSquareErrors = 0.0D;
 		for (int i = 0; i < data.length; i++) {
 			final double[] cluster = clusters[closestClusterIndex[i]];
 
@@ -128,7 +129,7 @@ public class FitnessUtils {
 	}
 
 	// tag::fitness[]
-	public final static Fitness<Double> computeFitness(final int numDataPoints, final double[][] data,
+	public static Fitness<Double> computeFitness(final int numDataPoints, final double[][] data,
 			double[][] distances, final int numClusters) {
 		Validate.notNull(data);
 		Validate.notNull(distances);
@@ -137,7 +138,7 @@ public class FitnessUtils {
 		Validate.isTrue(numDataPoints == distances.length);
 		Validate.isTrue(numClusters > 0);
 
-		return (genoType) -> {
+		return genoType -> {
 
 			final double[][] clusters = PhenotypeUtils.toPhenotype(genoType);
 
@@ -161,7 +162,7 @@ public class FitnessUtils {
 	// end::fitness[]
 
 	// Copy/pasted for the Clustering doc tag::fitness_with_sse[]
-	public final static Fitness<Double> computeFitnessWithSSE(final int numDataPoints, final double[][] data,
+	public static Fitness<Double> computeFitnessWithSSE(final int numDataPoints, final double[][] data,
 			double[][] distances, final int numClusters) {
 		Validate.notNull(data);
 		Validate.notNull(distances);
@@ -170,7 +171,7 @@ public class FitnessUtils {
 		Validate.isTrue(numDataPoints == distances.length);
 		Validate.isTrue(numClusters > 0);
 
-		return (genoType) -> {
+		return genoType -> {
 
 			final double[][] clusters = PhenotypeUtils.toPhenotype(genoType);
 

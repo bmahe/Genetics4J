@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
@@ -18,7 +19,7 @@ import net.bmahe.genetics4j.core.spec.chromosome.ImmutableFloatChromosomeSpec;
 
 class FloatChromosomeFactoryTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {
@@ -52,8 +53,8 @@ class FloatChromosomeFactoryTest {
 		final var floatChromosomeFactory = new FloatChromosomeFactory(random);
 
 		final int floatChromosomeSize = 5;
-		final float minValue = 2.5f;
-		final float valueRange = 8.2f;
+		final float minValue = 2.5F;
+		final float valueRange = 8.2F;
 		final float maxValue = minValue + valueRange;
 		final var floatChromosomeSpec = ImmutableFloatChromosomeSpec.of(floatChromosomeSize, minValue, maxValue);
 

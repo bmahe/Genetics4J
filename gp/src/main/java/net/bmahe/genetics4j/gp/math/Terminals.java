@@ -6,6 +6,7 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.gp.OperationFactories;
@@ -13,12 +14,12 @@ import net.bmahe.genetics4j.gp.OperationFactory;
 
 public class Terminals {
 
-	public final static String TYPE_COEFFICIENT = "Coefficient";
-	public final static String TYPE_COEFFICIENT_INT = "CoefficientInt";
-	public final static String TYPE_INPUT = "Input";
+	public static final String TYPE_COEFFICIENT = "Coefficient";
+	public static final String TYPE_COEFFICIENT_INT = "CoefficientInt";
+	public static final String TYPE_INPUT = "Input";
 
-	public final static String NAME_PI = "PI";
-	public final static String NAME_E = "E";
+	public static final String NAME_PI = "PI";
+	public static final String NAME_E = "E";
 
 	public static OperationFactory PI = OperationFactories.ofTerminal(NAME_PI, Double.class, () -> Math.PI);
 
@@ -77,7 +78,7 @@ public class Terminals {
 		Validate.isTrue(inputIndex >= 0);
 		Objects.requireNonNull(clazz);
 
-		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
+		return OperationFactories.of(new Class[] {}, clazz, inputSpec -> {
 			final List<Class> types = inputSpec.types();
 			Validate.isTrue(types.get(inputIndex).isAssignableFrom(clazz));
 
@@ -96,10 +97,10 @@ public class Terminals {
 		Objects.requireNonNull(randomGenerator);
 		Objects.requireNonNull(clazz);
 
-		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
+		return OperationFactories.of(new Class[] {}, clazz, inputSpec -> {
 			final List<Class> types = inputSpec.types();
 			final List<Integer> candidates = IntStream.range(0, types.size())
-					.filter((i) -> types.get(i).isAssignableFrom(clazz))
+					.filter(i -> types.get(i).isAssignableFrom(clazz))
 					.boxed()
 					.collect(Collectors.toList());
 

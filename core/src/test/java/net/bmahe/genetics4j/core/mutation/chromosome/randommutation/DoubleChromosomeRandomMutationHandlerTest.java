@@ -12,6 +12,7 @@ import java.util.Random;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
@@ -23,7 +24,7 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 
 class DoubleChromosomeRandomMutationHandlerTest {
 
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
 	void randomIsRequired() {

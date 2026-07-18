@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.ordercrossover;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -39,6 +40,6 @@ public class IntOrderCrossoverHandler<T extends Comparable<T>> implements Chromo
 		Validate.notNull(chromosome);
 		Validate.isTrue(canHandle(chromosomeCombinatorResolver, combinationPolicy, chromosome));
 
-		return new IntChromosomeOrderCrossover<T>(randomGenerator);
+		return new IntChromosomeOrderCrossover<>(randomGenerator);
 	}
 }

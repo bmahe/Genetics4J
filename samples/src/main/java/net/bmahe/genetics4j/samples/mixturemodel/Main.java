@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -35,11 +36,11 @@ public class Main {
 	public static final int MIN_NUM_DISTRIBUTIONS = 3;
 	public static final int MAX_NUM_DISTRIBUTIONS = 6;
 
-	public static final float MIN_MEAN = 0f;
-	public static final float MAX_MEAN = 30f;
+	public static final float MIN_MEAN = 0F;
+	public static final float MAX_MEAN = 30F;
 
-	public static final float MIN_STD_DEV = 0.5f;
-	public static final float MAX_STD_DEV = 5f;
+	public static final float MIN_STD_DEV = 0.5F;
+	public static final float MAX_STD_DEV = 5F;
 
 	public static final int DISTRIBUTION_NUM_PARAMETERS = 6;
 

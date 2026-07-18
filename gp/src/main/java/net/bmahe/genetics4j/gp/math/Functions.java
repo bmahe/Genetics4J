@@ -38,6 +38,6 @@ public final class Functions {
 			.ofBinary(NAME_DIV, Double.class, Double.class, Double.class, (a, b) -> a / b);
 
 	public static final OperationFactory POW = OperationFactories
-			.ofBinary(NAME_POW, Double.class, Double.class, Double.class, (a, b) -> Math.pow(a, b));
+			.ofBinary(NAME_POW, Double.class, Double.class, Double.class, Math::pow);
 
 }

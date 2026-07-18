@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.spec;
 
 import java.util.Arrays;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.FitnessBulkAsync;

@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -262,7 +263,7 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 		logger.debug("After trimming, we have {} species", allTrimmedSpecies.size());
 
 		previousSpecies = allTrimmedSpecies;
-		if (allTrimmedSpecies.size() == 0) {
+		if (allTrimmedSpecies.isEmpty()) {
 			return Population.empty();
 		}
 

@@ -9,6 +9,7 @@ import java.util.TreeSet;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -22,7 +23,7 @@ import net.bmahe.genetics4j.moo.ParetoUtils;
 import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 
 public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
-	final static public Logger logger = LogManager.getLogger(NSGA2Selector.class);
+	public static final Logger logger = LogManager.getLogger(NSGA2Selector.class);
 
 	private final NSGA2Selection<T> nsga2Selection;
 
@@ -78,7 +79,7 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 
 		final Function<Integer, Comparator<T>> objectiveComparator = switch (eaConfiguration.optimization()) {
 			case MAXIMIZE -> nsga2Selection.objectiveComparator();
-			case MINIMIZE -> (m) -> nsga2Selection.objectiveComparator().apply(m).reversed();
+			case MINIMIZE -> m -> nsga2Selection.objectiveComparator().apply(m).reversed();
 		};
 
 		final ObjectiveDistance<T> objectiveDistance = nsga2Selection.distance();
@@ -98,7 +99,7 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 		final Population<T> selectedIndividuals = new Population<>();
 		int currentFrontIndex = 0;
 		while (selectedIndividuals.size() < numIndividuals && currentFrontIndex < rankedPopulation.size()
-				&& rankedPopulation.get(currentFrontIndex).size() > 0) {
+				&& rankedPopulation.get(currentFrontIndex).isEmpty() == false) {
 
 			final Set<Integer> currentFront = rankedPopulation.get(currentFrontIndex);
 

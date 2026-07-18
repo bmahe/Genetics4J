@@ -12,10 +12,7 @@ public class LocalMemoryAllocators {
 		Validate.isTrue(type > 0);
 		Validate.isTrue(size > 0);
 
-		return (openCLExecutionContext, kernelExecutionContext, generation, genotypes) -> {
-
-			return type * size;
-		};
+		return (openCLExecutionContext, kernelExecutionContext, generation, genotypes) -> type * size;
 	}
 
 	public static LocalMemoryAllocator ofWorkGroupSize(final int type, final int multiple) {

@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.function.Predicate;
 
+
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
 
@@ -92,7 +93,7 @@ public class PlatformFilters {
 	public static Predicate<Platform> ofProfile(final PlatformProfile platformProfile) {
 		Validate.notNull(platformProfile);
 
-		return (platform) -> platformProfile.equals(platform.profile());
+		return platform -> platformProfile.equals(platform.profile());
 	}
 
 	/**
@@ -105,7 +106,7 @@ public class PlatformFilters {
 	public static Predicate<Platform> ofExtension(final String extension) {
 		Validate.notBlank(extension);
 
-		return (platform) -> platform.extensions().contains(extension);
+		return platform -> platform.extensions().contains(extension);
 	}
 
 	/**
@@ -118,7 +119,7 @@ public class PlatformFilters {
 	public static Predicate<Platform> ofExtensions(final Set<String> extensions) {
 		Validate.notNull(extensions);
 
-		return (platform) -> CollectionUtils.containsAll(platform.extensions(), extensions);
+		return platform -> CollectionUtils.containsAll(platform.extensions(), extensions);
 	}
 
 	/**
@@ -144,7 +145,7 @@ public class PlatformFilters {
 	 */
 	public static Predicate<Platform> or(final Collection<Predicate<Platform>> predicates) {
 		Validate.notNull(predicates);
-		Validate.isTrue(predicates.size() > 0);
+		Validate.isTrue(predicates.isEmpty() == false);
 
 		return platform -> predicates.stream().anyMatch(predicate -> predicate.test(platform));
 	}
@@ -172,7 +173,7 @@ public class PlatformFilters {
 	 */
 	public static Predicate<Platform> and(final Collection<Predicate<Platform>> predicates) {
 		Validate.notNull(predicates);
-		Validate.isTrue(predicates.size() > 0);
+		Validate.isTrue(predicates.isEmpty() == false);
 
 		return platform -> predicates.stream().allMatch(predicate -> predicate.test(platform));
 	}

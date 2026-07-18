@@ -8,21 +8,22 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
 
 public class ParetoUtilsTest {
-	final static public Logger logger = LogManager.getLogger(ParetoUtilsTest.class);
+	public static final Logger logger = LogManager.getLogger(ParetoUtilsTest.class);
 
 	@Test
 	void simple() {
 		final Comparator<FitnessVector<Integer>> dominance = Comparator.naturalOrder();
 
-		final FitnessVector<Integer> fv1 = new FitnessVector<Integer>(2, 4);
-		final FitnessVector<Integer> fv2 = new FitnessVector<Integer>(3, 5);
-		final FitnessVector<Integer> fv3 = new FitnessVector<Integer>(2, 5);
-		final FitnessVector<Integer> fv4 = new FitnessVector<Integer>(6, 6);
+		final FitnessVector<Integer> fv1 = new FitnessVector<>(2, 4);
+		final FitnessVector<Integer> fv2 = new FitnessVector<>(3, 5);
+		final FitnessVector<Integer> fv3 = new FitnessVector<>(2, 5);
+		final FitnessVector<Integer> fv4 = new FitnessVector<>(6, 6);
 		final List<FitnessVector<Integer>> fitnessScore = List.of(fv1, fv2, fv3, fv4);
 		final List<Set<Integer>> rankedPopulation = ParetoUtils.rankedPopulation(dominance, fitnessScore);
 

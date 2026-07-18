@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.chromosomes;
 import java.util.Arrays;
 import java.util.Objects;
 
+
 import org.apache.commons.lang3.Validate;
 
 /**
@@ -150,18 +151,20 @@ public class FloatChromosome implements Chromosome {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Arrays.hashCode(values);
-		result = prime * result + Objects.hash(maxValue, minValue, size);
-		return result;
+		return prime * result + Objects.hash(maxValue, minValue, size);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		FloatChromosome other = (FloatChromosome) obj;
 		return Float.floatToIntBits(maxValue) == Float.floatToIntBits(other.maxValue)
 				&& Float.floatToIntBits(minValue) == Float.floatToIntBits(other.minValue) && size == other.size

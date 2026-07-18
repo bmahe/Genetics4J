@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+
 import org.apache.commons.lang3.Validate;
 
 public class ParetoUtils {
@@ -19,7 +20,7 @@ public class ParetoUtils {
 	public static <T> List<Set<Integer>> rankedPopulation(final Comparator<T> dominance, final List<T> fitnessScore) {
 		Validate.notNull(dominance);
 		Validate.notNull(fitnessScore);
-		Validate.isTrue(fitnessScore.isEmpty() == false);
+		Validate.isTrue(fitnessScore.isEmpty() == false, "Fitness score list must not be empty");
 
 		final Map<Integer, Set<Integer>> dominating = new HashMap<>();
 		final Map<Integer, Integer> dominatedCount = new HashMap<>();
@@ -39,7 +40,7 @@ public class ParetoUtils {
 
 					final int comparison = dominance.compare(individualFitness, otherFitness);
 					if (comparison > 0) {
-						dominating.computeIfAbsent(i, (k) -> new HashSet<>());
+						dominating.computeIfAbsent(i, k -> new HashSet<>());
 						dominating.get(i).add(otherIndex);
 					} else if (comparison < 0) {
 						dominated++;

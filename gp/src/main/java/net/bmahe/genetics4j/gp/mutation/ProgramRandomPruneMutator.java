@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -51,11 +52,11 @@ public class ProgramRandomPruneMutator implements Mutator {
 		if (nodeIndex == cutPoint) {
 			final OperationFactory randomTerminal = programHelper.pickRandomTerminal(program, rootData.returnedType());
 			final Operation<?> operation = randomTerminal.build(program.inputSpec());
-			return new TreeNode<Operation<?>>(operation);
+			return new TreeNode<>(operation);
 		} else {
 			final List<TreeNode<Operation<?>>> children = root.getChildren();
 
-			final TreeNode<Operation<?>> duplicateRoot = new TreeNode<Operation<?>>(rootData);
+			final TreeNode<Operation<?>> duplicateRoot = new TreeNode<>(rootData);
 
 			int currentIndex = nodeIndex + 1;
 			for (int i = 0; i < children.size(); i++) {
@@ -76,7 +77,7 @@ public class ProgramRandomPruneMutator implements Mutator {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(original);
 
-		if (randomGenerator.nextDouble() < populationMutationProbability == false) {
+		if ((randomGenerator.nextDouble() < populationMutationProbability) == false) {
 			return original;
 		}
 
@@ -86,11 +87,11 @@ public class ProgramRandomPruneMutator implements Mutator {
 			final ChromosomeSpec chromosomeSpec = eaConfiguration.getChromosomeSpec(chromosomeIndex);
 			final Chromosome chromosome = chromosomes[chromosomeIndex];
 
-			if (chromosomeSpec instanceof ProgramTreeChromosomeSpec == false) {
+			if ((chromosomeSpec instanceof ProgramTreeChromosomeSpec) == false) {
 				throw new IllegalArgumentException("This mutator does not support chromosome specs " + chromosomeSpec);
 			}
 
-			if (chromosome instanceof TreeChromosome<?> == false) {
+			if ((chromosome instanceof TreeChromosome<?>) == false) {
 				throw new IllegalArgumentException(
 						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}

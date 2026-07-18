@@ -97,24 +97,28 @@ public class TreeChromosome<T> implements Chromosome {
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((root == null) ? 0 : root.hashCode());
-		return result;
+		return prime * result + (root == null ? 0 : root.hashCode());
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		TreeChromosome other = (TreeChromosome) obj;
 		if (root == null) {
-			if (other.root != null)
+			if (other.root != null) {
 				return false;
-		} else if (!root.equals(other.root))
+			}
+		} else if (!root.equals(other.root)) {
 			return false;
+		}
 		return true;
 	}
 

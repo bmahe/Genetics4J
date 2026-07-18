@@ -9,13 +9,14 @@ import static org.mockito.Mockito.when;
 
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 
 class DoubleChromosomeSinglePointArithmeticTest {
 
-	private final static double EPSILON = 0.0001d;
+	private static final double EPSILON = 0.0001D;
 
 	@Test
 	void randomIsRequired() {
@@ -29,7 +30,7 @@ class DoubleChromosomeSinglePointArithmeticTest {
 		final int splitIndex = 2;
 		when(mockRandom.nextInt(anyInt())).thenReturn(splitIndex);
 
-		final double alpha = 0.2d;
+		final double alpha = 0.2D;
 		final var doubleChromosomeSinglePointArithmetic = new DoubleChromosomeSinglePointArithmetic<Integer>(mockRandom,
 				alpha);
 

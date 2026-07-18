@@ -5,7 +5,7 @@ import org.immutables.value.Value;
 @Value.Immutable
 public abstract class SinglePointArithmetic implements CombinationPolicy {
 
-	public static final double DEFAULT_ALPHA = 0.5d;
+	public static final double DEFAULT_ALPHA = 0.5D;
 
 	@Value.Parameter
 	@Value.Default

@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core;
 
 import java.util.Iterator;
 
+
 import org.apache.commons.lang3.Validate;
 
 /**

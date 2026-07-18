@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -19,7 +20,7 @@ import net.bmahe.genetics4j.core.spec.combination.ImmutableMultiPointCrossover;
 
 class FloatChromosomeMultiPointCrossoverTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {

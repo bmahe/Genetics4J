@@ -45,6 +45,6 @@ public class ElitismReplacementStrategyHandler<T extends Comparable<T>> implemen
 		final Selector<T> survivorSelector = survivorSelectionPolicyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, survivorSelectionPolicy);
 
-		return new ElitismImpl<T>(elitism, offspringSelector, survivorSelector);
+		return new ElitismImpl<>(elitism, offspringSelector, survivorSelector);
 	}
 }

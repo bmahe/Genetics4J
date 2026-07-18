@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.neat.spec.selection;
 
 import java.util.function.BiPredicate;
 
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -203,7 +204,7 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 
 	/**

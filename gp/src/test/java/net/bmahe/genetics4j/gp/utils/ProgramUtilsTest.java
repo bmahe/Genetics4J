@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
+
 import org.apache.commons.lang3.Validate;
 import org.junit.jupiter.api.Test;
 
@@ -21,22 +22,22 @@ import net.bmahe.genetics4j.gp.math.ImmutableInputOperation;
 
 public class ProgramUtilsTest {
 
-	final public static OperationFactory AND = OperationFactories
+	public static final OperationFactory AND = OperationFactories
 			.ofBinary("AND", Boolean.class, Boolean.class, Boolean.class, (a, b) -> a && b);
-	final public static OperationFactory OR = OperationFactories
+	public static final OperationFactory OR = OperationFactories
 			.ofBinary("OR", Boolean.class, Boolean.class, Boolean.class, (a, b) -> a || b);
 
-	final public static OperationFactory NOT = OperationFactories
-			.ofUnary("NOT", Boolean.class, Boolean.class, (a) -> !a);
+	public static final OperationFactory NOT = OperationFactories
+			.ofUnary("NOT", Boolean.class, Boolean.class, a -> !a);
 
-	final public static OperationFactory TRUE = OperationFactories.ofTerminal("True", Boolean.class, () -> true);
-	final public static OperationFactory FALSE = OperationFactories.ofTerminal("False", Boolean.class, () -> false);
+	public static final OperationFactory TRUE = OperationFactories.ofTerminal("True", Boolean.class, () -> true);
+	public static final OperationFactory FALSE = OperationFactories.ofTerminal("False", Boolean.class, () -> false);
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static <T> OperationFactory Input(final int inputIdx, final Class<T> clazz) {
 		Validate.notNull(clazz);
 
-		return OperationFactories.of(new Class[] {}, clazz, (inputSpec) -> {
+		return OperationFactories.of(new Class[] {}, clazz, inputSpec -> {
 			final List<Class> types = inputSpec.types();
 
 			if (inputIdx < 0 || inputIdx >= types.size() || types.get(inputIdx).isAssignableFrom(clazz) == false) {

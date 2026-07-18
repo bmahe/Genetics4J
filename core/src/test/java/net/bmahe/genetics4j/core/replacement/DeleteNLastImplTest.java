@@ -12,6 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ import net.bmahe.genetics4j.core.spec.replacement.DeleteNLast;
 import net.bmahe.genetics4j.core.spec.selection.RandomSelection;
 
 public class DeleteNLastImplTest {
-	final static public Logger logger = LogManager.getLogger(DeleteNLastImplTest.class);
+	public static final Logger logger = LogManager.getLogger(DeleteNLastImplTest.class);
 
 	@Test
 	void ctorNullArgs() {
@@ -55,7 +56,7 @@ public class DeleteNLastImplTest {
 			@Override
 			public Population<Integer> select(AbstractEAConfiguration<Integer> eaConfiguration, final long generation,
 					int numIndividuals, List<Genotype> population, List<Integer> fitnessScore) {
-				return new Population<Integer>(population.subList(0, numIndividuals),
+				return new Population<>(population.subList(0, numIndividuals),
 						fitnessScore.subList(0, numIndividuals));
 			}
 		});

@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.singlepointcrossover;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -46,19 +47,19 @@ public class SinglePointCrossoverHandler<T extends Comparable<T>> implements Chr
 		Validate.isInstanceOf(SinglePointCrossover.class, combinationPolicy);
 
 		if (chromosome instanceof BitChromosomeSpec) {
-			return new BitChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new BitChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new IntChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new DoubleChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeSinglePointCrossover<T>(randomGenerator);
+			return new FloatChromosomeSinglePointCrossover<>(randomGenerator);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

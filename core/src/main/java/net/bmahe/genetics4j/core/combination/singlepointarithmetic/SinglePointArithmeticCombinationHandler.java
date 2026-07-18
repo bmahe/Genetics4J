@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.singlepointarithmetic;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -49,15 +50,15 @@ public class SinglePointArithmeticCombinationHandler<T extends Comparable<T>>
 		final double alpha = singlePointArithmeticRecombination.alpha();
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeSinglePointArithmetic<T>(randomGenerator, alpha);
+			return new IntChromosomeSinglePointArithmetic<>(randomGenerator, alpha);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeSinglePointArithmetic<T>(randomGenerator, alpha);
+			return new DoubleChromosomeSinglePointArithmetic<>(randomGenerator, alpha);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeSinglePointArithmetic<T>(randomGenerator, (float) alpha);
+			return new FloatChromosomeSinglePointArithmetic<>(randomGenerator, (float) alpha);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

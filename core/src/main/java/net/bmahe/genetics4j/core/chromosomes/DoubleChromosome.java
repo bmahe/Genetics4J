@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.chromosomes;
 import java.util.Arrays;
 import java.util.Objects;
 
+
 import org.apache.commons.lang3.Validate;
 
 /**
@@ -143,18 +144,20 @@ public class DoubleChromosome implements Chromosome {
 		final int prime = 31;
 		int result = 1;
 		result = prime * result + Arrays.hashCode(values);
-		result = prime * result + Objects.hash(maxValue, minValue, size);
-		return result;
+		return prime * result + Objects.hash(maxValue, minValue, size);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		DoubleChromosome other = (DoubleChromosome) obj;
 		return Double.doubleToLongBits(maxValue) == Double.doubleToLongBits(other.maxValue)
 				&& Double.doubleToLongBits(minValue) == Double.doubleToLongBits(other.minValue) && size == other.size

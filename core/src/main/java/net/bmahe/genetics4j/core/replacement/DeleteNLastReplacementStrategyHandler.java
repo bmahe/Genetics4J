@@ -39,6 +39,6 @@ public class DeleteNLastReplacementStrategyHandler<T extends Comparable<T>> impl
 		final Selector<T> offspringSelector = offspringSelectionPolicyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, offspringSelectionPolicy);
 
-		return new DeleteNLastImpl<T>(deleteNLast, offspringSelector);
+		return new DeleteNLastImpl<>(deleteNLast, offspringSelector);
 	}
 }

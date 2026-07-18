@@ -3,8 +3,8 @@ package net.bmahe.genetics4j.neat.combination.parentcompare;
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
-import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessComparison;
+import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 
 public class FitnessComparisonHandler implements ParentComparisonHandler {
 

@@ -4,8 +4,8 @@ import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.spec.combination.CombinationPolicy;
-import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessComparison;
+import net.bmahe.genetics4j.neat.spec.combination.parentcompare.ParentComparisonPolicy;
 
 /**
  * Configuration policy for NEAT (NeuroEvolution of Augmenting Topologies) genetic crossover operations.
@@ -102,9 +102,9 @@ import net.bmahe.genetics4j.neat.spec.combination.parentcompare.FitnessCompariso
 @Value.Immutable
 public interface NeatCombination extends CombinationPolicy {
 
-	public static final double DEFAULT_INHERITANCE_THRESHOLD = 0.5d;
+	public static final double DEFAULT_INHERITANCE_THRESHOLD = 0.5D;
 
-	public static final double DEFAULT_REENABLE_GENE_INHERITANCE_THRESHOLD = 0.25d;
+	public static final double DEFAULT_REENABLE_GENE_INHERITANCE_THRESHOLD = 0.25D;
 
 	/**
 	 * Returns the inheritance threshold for biasing gene selection toward fitter parents.
@@ -125,7 +125,7 @@ public interface NeatCombination extends CombinationPolicy {
 	 * @return inheritance threshold value between 0.0 and 1.0 (inclusive)
 	 */
 	@Value.Default
-	default public double inheritanceThresold() {
+	public default double inheritanceThresold() {
 		return DEFAULT_INHERITANCE_THRESHOLD;
 	}
 
@@ -148,7 +148,7 @@ public interface NeatCombination extends CombinationPolicy {
 	 * @return re-enabling threshold value between 0.0 and 1.0 (inclusive)
 	 */
 	@Value.Default
-	default public double reenableGeneInheritanceThresold() {
+	public default double reenableGeneInheritanceThresold() {
 		return DEFAULT_REENABLE_GENE_INHERITANCE_THRESHOLD;
 	}
 
@@ -170,7 +170,7 @@ public interface NeatCombination extends CombinationPolicy {
 	 * @return the parent comparison policy (defaults to fitness-based comparison)
 	 */
 	@Value.Default
-	default public ParentComparisonPolicy parentComparisonPolicy() {
+	public default ParentComparisonPolicy parentComparisonPolicy() {
 		return FitnessComparison.build();
 	}
 

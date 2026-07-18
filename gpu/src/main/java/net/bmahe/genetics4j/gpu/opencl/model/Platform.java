@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.opencl.model;
 
 import java.util.Set;
 
+
 import org.immutables.value.Value;
 import org.jocl.cl_platform_id;
 

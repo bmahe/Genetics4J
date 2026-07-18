@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.util;
 
 import java.util.List;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -24,7 +25,7 @@ public class ChromosomeResolverUtils {
 				.chromosomeMutationPolicyHandlers();
 
 		return chromosomeMutationPolicyHandlers.stream()
-				.dropWhile((sph) -> sph.canHandle(mutationPolicy, chromosomeSpec) == false)
+				.dropWhile(sph -> sph.canHandle(mutationPolicy, chromosomeSpec) == false)
 				.findFirst()
 				.orElseThrow(
 						() -> new IllegalStateException(

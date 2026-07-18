@@ -3,11 +3,12 @@ package net.bmahe.genetics4j.neat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+
 import org.junit.jupiter.api.Test;
 
 public class ActivationsTest {
 
-	public final static double EPSILON = 0.0001d;
+	public static final double EPSILON = 0.0001D;
 
 	@Test
 	void verifyNotNull() {

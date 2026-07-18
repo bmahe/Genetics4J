@@ -5,11 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+
 import org.junit.jupiter.api.Test;
 
 class FloatChromosomeTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void noValues() {
@@ -40,8 +41,8 @@ class FloatChromosomeTest {
 	void simple() {
 
 		final float[] values = { 10.0f, 2, 4, 3, 500, 21 };
-		final float minValue = 1.0f;
-		final float maxValue = 1000.0f;
+		final float minValue = 1.0F;
+		final float maxValue = 1000.0F;
 
 		final FloatChromosome floatChromosome1 = new FloatChromosome(values.length, minValue, maxValue, values);
 		final FloatChromosome floatChromosome2 = new FloatChromosome(values.length, minValue, maxValue, values);

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
@@ -450,7 +451,7 @@ public class NeatUtilsTest {
 		/**
 		 * 3 disjoint genes x c1 / n, where c2 = 10
 		 */
-		final float c2 = 10.0f;
+		final float c2 = 10.0F;
 		final int maxSize = Math.max(connectionsA.size(), connectionsB.size());
 		final float expectedCompatibilityDistance = 3 * c2 / maxSize;
 		assertTrue(maxSize > 20); // want to trigger the longer version of N

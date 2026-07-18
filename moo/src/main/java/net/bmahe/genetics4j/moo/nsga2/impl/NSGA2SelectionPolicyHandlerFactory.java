@@ -12,6 +12,6 @@ public class NSGA2SelectionPolicyHandlerFactory<T extends Comparable<T>> impleme
 	public SelectionPolicyHandler<T> apply(final AbstractEAExecutionContext<T> abstractEAExecutionContext) {
 		Objects.requireNonNull(abstractEAExecutionContext);
 
-		return new NSGA2SelectionPolicyHandler<T>();
+		return new NSGA2SelectionPolicyHandler<>();
 	}
 }

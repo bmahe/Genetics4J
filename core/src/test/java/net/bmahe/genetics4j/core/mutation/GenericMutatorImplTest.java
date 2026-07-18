@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -60,7 +61,7 @@ class GenericMutatorImplTest {
 
 	@Test
 	void mutate() {
-		final double RANDOM_VALUE = 0.5d;
+		final double RANDOM_VALUE = 0.5D;
 		final var randomGenerator = RandomGenerator.getDefault();
 		final var mockRandom = mock(RandomGenerator.class);
 		when(mockRandom.nextDouble()).thenReturn(RANDOM_VALUE);

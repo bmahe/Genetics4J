@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gp.math;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+
 import org.junit.jupiter.api.Test;
 
 class CoefficientOperationTest {
@@ -12,7 +13,7 @@ class CoefficientOperationTest {
 
 		final Long VALUE = 123456L;
 		final String NAME = "LONG_COEFFICIENT";
-		final CoefficientOperation<Long> coefficientOperation = new CoefficientOperation<Long>() {
+		final CoefficientOperation<Long> coefficientOperation = new CoefficientOperation<>() {
 
 			@Override
 			public Long value() {

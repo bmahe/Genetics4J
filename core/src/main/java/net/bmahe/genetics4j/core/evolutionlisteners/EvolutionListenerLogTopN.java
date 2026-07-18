@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.Logger;
 
@@ -95,7 +96,7 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 		this.topN = _topN;
 		this.skipN = _skipN;
 		this.userComparator = _userComparator;
-		this.prettyPrinter = _prettyPrinter != null ? _prettyPrinter : t -> t.toString();
+		this.prettyPrinter = _prettyPrinter != null ? _prettyPrinter : Genotype::toString;
 	}
 
 	/**
@@ -175,7 +176,7 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 				.sorted((a, b) -> comparator.compare(fitness.get(a), fitness.get(b)))
 				.limit(topN)
 				.forEach(
-						(index) -> logger.info(
+						index -> logger.info(
 								"  Fitness: {} -> {}",
 									fitness.get(index),
 									this.prettyPrinter.apply(population.get(index))));

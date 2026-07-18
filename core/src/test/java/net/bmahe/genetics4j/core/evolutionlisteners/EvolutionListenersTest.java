@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.function.Function;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;

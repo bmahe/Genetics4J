@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.BitSet;
 import java.util.function.Function;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
@@ -25,7 +26,7 @@ class FitnessTest {
 		final Genotype genotype = new Genotype(bitChromosome);
 
 		// Create fitness function that counts set bits
-		final Function<BitChromosome, Integer> countSetBits = chromosome -> chromosome.countOnes();
+		final Function<BitChromosome, Integer> countSetBits = BitChromosome::countOnes;
 		final Fitness<Integer> fitness = Fitness.forChromosome(0, countSetBits);
 
 		// Test
@@ -90,7 +91,7 @@ class FitnessTest {
 		final Genotype genotype = new Genotype(bitChromosome);
 
 		// Create fitness function expecting IntChromosome but will get BitChromosome
-		final Function<IntChromosome, Integer> intFunction = chromosome -> chromosome.getSize();
+		final Function<IntChromosome, Integer> intFunction = IntChromosome::getSize;
 		final Fitness<Integer> fitness = Fitness.forChromosome(0, intFunction);
 
 		// Test that ClassCastException occurs when types don't match

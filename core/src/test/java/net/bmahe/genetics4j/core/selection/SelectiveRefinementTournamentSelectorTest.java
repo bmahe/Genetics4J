@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -35,7 +36,7 @@ class SelectiveRefinementTournamentSelectorTest {
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
@@ -484,7 +485,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness()).reversed()) // Prefer
+				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer
 																																					// lower
 																																					// fitness
 																																					// for
@@ -523,7 +524,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		final SelectiveRefinementTournament<Double> tournament = new SelectiveRefinementTournament.Builder<Double>()
 				.tournament(Tournament.of(2))
-				.refinementComparator(Comparator.comparing((Individual<Double> ind) -> ind.fitness()).reversed()) // Prefer
+				.refinementComparator(Comparator.comparing(Individual<Double>::fitness).reversed()) // Prefer
 																																					// lower
 																																					// fitness
 																																					// for

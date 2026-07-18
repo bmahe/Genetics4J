@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.samples.symbolicregression;
 import java.util.Comparator;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -35,7 +36,7 @@ import net.bmahe.genetics4j.gp.utils.ProgramUtils;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class SymbolicRegressionWithEnforcedMaxDepth {
-	final static public Logger logger = LogManager.getLogger(SymbolicRegressionWithEnforcedMaxDepth.class);
+	public static final Logger logger = LogManager.getLogger(SymbolicRegressionWithEnforcedMaxDepth.class);
 
 	@SuppressWarnings("unchecked")
 	public void run() {
@@ -43,7 +44,7 @@ public class SymbolicRegressionWithEnforcedMaxDepth {
 
 		final Program program = SymbolicRegressionUtils.buildProgram(random);
 
-		final Fitness<Double> computeFitness = (genoType) -> {
+		final Fitness<Double> computeFitness = genoType -> {
 			final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genoType.getChromosome(0);
 			final Double[][] inputs = new Double[100][1];
 			for (int i = 0; i < 100; i++) {
@@ -92,7 +93,7 @@ public class SymbolicRegressionWithEnforcedMaxDepth {
 		eaExecutionContextBuilder.numberOfPartitions(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
 
 		eaExecutionContextBuilder.addEvolutionListeners(
-				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), (genotype) -> {
+				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), genotype -> {
 					final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genotype.getChromosome(0);
 					final TreeNode<Operation<?>> root = chromosome.getRoot();
 

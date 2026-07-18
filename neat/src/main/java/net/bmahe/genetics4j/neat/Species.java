@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Individual;
@@ -233,12 +234,15 @@ public class Species<T extends Comparable<T>> {
 	// Should it be id only?
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		Species other = (Species) obj;
 		return Objects.equals(ancestors, other.ancestors) && id == other.id && Objects.equals(members, other.members);
 	}

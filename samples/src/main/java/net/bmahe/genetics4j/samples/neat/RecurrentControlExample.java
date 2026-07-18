@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -47,11 +48,11 @@ public final class RecurrentControlExample {
 
 	// tag::control_scenarios[]
 	private static final List<Float> START_POSITIONS = List.of(-4.0f, -2.5f, 2.5f, 4.0f);
-	private static final float TARGET_POSITION = 0.0f;
-	private static final float DT = 0.25f;
+	private static final float TARGET_POSITION = 0.0F;
+	private static final float DT = 0.25F;
 	private static final int HORIZON_STEPS = 28;
-	private static final float MAX_THRUST = 1.0f;
-	private static final float POSITION_NORMALIZER = 5.0f;
+	private static final float MAX_THRUST = 1.0F;
+	private static final float POSITION_NORMALIZER = 5.0F;
 	// end::control_scenarios[]
 
 	public static void main(final String[] args) {
@@ -117,7 +118,7 @@ public final class RecurrentControlExample {
 			final RecurrentNetwork network = buildNetwork(chromosome);
 			final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
-			float cumulativeError = 0.0f;
+			float cumulativeError = 0.0F;
 			for (final float startPosition : START_POSITIONS) {
 				cumulativeError += simulateEpisode(network, outputNodeIndex, startPosition, verbose);
 			}
@@ -131,8 +132,8 @@ public final class RecurrentControlExample {
 	private static float simulateEpisode(final RecurrentNetwork network, final Integer outputNodeIndex,
 			final float startPosition, final boolean verbose) {
 		float position = startPosition;
-		float velocity = 0.0f;
-		float episodeError = 0.0f;
+		float velocity = 0.0F;
+		float episodeError = 0.0F;
 
 		network.resetState();
 

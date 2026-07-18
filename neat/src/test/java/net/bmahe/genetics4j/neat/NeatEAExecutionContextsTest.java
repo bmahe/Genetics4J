@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.neat;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
@@ -20,12 +21,12 @@ class NeatEAExecutionContextsTest {
 				eaExecutionContext.chromosomeFactoryProvider()
 						.chromosomeFactories()
 						.stream()
-						.anyMatch(chromosomeFactory -> chromosomeFactory instanceof NeatConnectedChromosomeFactory));
+						.anyMatch(NeatConnectedChromosomeFactory.class::isInstance));
 	}
 
 	@Test
 	void standard() {
-		final Builder<Integer> standardBuilder = NeatEAExecutionContexts.<Integer>standard();
+		final Builder<Integer> standardBuilder = NeatEAExecutionContexts.standard();
 		EAExecutionContext<Integer> eaExecutionContext = standardBuilder.build();
 
 		validate(eaExecutionContext);
@@ -33,7 +34,7 @@ class NeatEAExecutionContextsTest {
 
 	@Test
 	void enrichWithNeat() {
-		final Builder<Integer> builder = EAExecutionContexts.<Integer>forScalarFitness();
+		final Builder<Integer> builder = EAExecutionContexts.forScalarFitness();
 		final Builder<Integer> neatBuilder = NeatEAExecutionContexts.enrichWithNeat(builder);
 
 		final EAExecutionContext<Integer> eaExecutionContext = neatBuilder.build();

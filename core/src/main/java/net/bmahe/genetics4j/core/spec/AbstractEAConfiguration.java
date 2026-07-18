@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -164,7 +165,7 @@ public abstract class AbstractEAConfiguration<T extends Comparable<T>> {
 	 */
 	@Value.Check
 	protected void check() {
-		Validate.isTrue(chromosomeSpecs().size() > 0, "No chromosomes were specified");
+		Validate.isTrue(chromosomeSpecs().isEmpty() == false, "No chromosomes were specified");
 		Validate.inclusiveBetween(0.0d, 1.0d, offspringGeneratedRatio());
 	}
 

@@ -6,6 +6,7 @@ import java.util.BitSet;
 import java.util.List;
 import java.util.Objects;
 
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -38,20 +39,20 @@ import net.bmahe.genetics4j.extras.evolutionlisteners.ColumnExtractor;
 
 public class FitnessSharingExample {
 
-	final static public Logger logger = LogManager.getLogger(FitnessSharingExample.class);
+	public static final Logger logger = LogManager.getLogger(FitnessSharingExample.class);
 
-	final static public String PARAM_DEST_CSV_WITHOUT_SHARING = "w";
-	final static public String LONG_PARAM_DEST_CSV_WITHOUT_SHARING = "without-sharing-dest";
+	public static final String PARAM_DEST_CSV_WITHOUT_SHARING = "w";
+	public static final String LONG_PARAM_DEST_CSV_WITHOUT_SHARING = "without-sharing-dest";
 
-	final static public String PARAM_DEST_CSV_WITH_SHARING = "s";
-	final static public String LONG_PARAM_DEST_CSV_WITH_SHARING = "with-sharing-dest";
+	public static final String PARAM_DEST_CSV_WITH_SHARING = "s";
+	public static final String LONG_PARAM_DEST_CSV_WITH_SHARING = "with-sharing-dest";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String DEFAULT_DEST_CSV_WITHOUT_SHARING = "withoutFitnessSharing.csv";
-	final static public String DEFAULT_DEST_CSV_WITH_SHARING = "withFitnessSharing.csv";
-	final static public int DEFAULT_POPULATION_SIZE = 50;
+	public static final String DEFAULT_DEST_CSV_WITHOUT_SHARING = "withoutFitnessSharing.csv";
+	public static final String DEFAULT_DEST_CSV_WITH_SHARING = "withFitnessSharing.csv";
+	public static final int DEFAULT_POPULATION_SIZE = 50;
 
 	public static void cliError(final Options options, final String errorMessage) {
 		final HelpFormatter formatter = new HelpFormatter();
@@ -127,7 +128,7 @@ public class FitnessSharingExample {
 				.parentSelectionPolicy(Tournament.of(2))
 				.combinationPolicy(MultiPointCrossover.of(2))
 				.mutationPolicies(RandomMutation.of(0.05))
-				.fitness((genotype) -> {
+				.fitness(genotype -> {
 					final int x = toPhenotype(genotype);
 					return x < 0 || x > 100 ? 0.0 : Math.abs(30 * Math.sin(x / 10));
 				})

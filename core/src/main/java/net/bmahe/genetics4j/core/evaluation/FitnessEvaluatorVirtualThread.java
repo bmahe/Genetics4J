@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -97,9 +98,7 @@ public class FitnessEvaluatorVirtualThread<T extends Comparable<T>> implements F
 
 		// Create one virtual thread task per genotype - no partitioning needed
 		for (final Genotype genotype : population) {
-			final CompletableFuture<T> evaluationTask = CompletableFuture.supplyAsync(() -> {
-				return fitness.compute(genotype);
-			}, virtualThreadExecutor);
+			final CompletableFuture<T> evaluationTask = CompletableFuture.supplyAsync(() -> fitness.compute(genotype), virtualThreadExecutor);
 
 			evaluationTasks.add(evaluationTask);
 		}

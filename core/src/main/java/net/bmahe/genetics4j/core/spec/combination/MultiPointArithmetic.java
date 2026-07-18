@@ -6,7 +6,7 @@ import org.immutables.value.Value;
 @Value.Immutable
 public abstract class MultiPointArithmetic implements CombinationPolicy {
 
-	public static final double DEFAULT_ALPHA = 0.5d;
+	public static final double DEFAULT_ALPHA = 0.5D;
 
 	@Value.Parameter
 	public abstract int numCrossovers();

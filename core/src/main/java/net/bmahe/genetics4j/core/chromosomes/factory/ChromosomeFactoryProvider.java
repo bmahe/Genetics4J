@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.immutables.value.Value;
@@ -16,7 +17,7 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
 
 @Value.Immutable
 public abstract class ChromosomeFactoryProvider {
-	final static public Logger logger = LogManager.getLogger(ChromosomeFactoryProvider.class);
+	public static final Logger logger = LogManager.getLogger(ChromosomeFactoryProvider.class);
 
 	public abstract RandomGenerator randomGenerator();
 
@@ -58,7 +59,7 @@ public abstract class ChromosomeFactoryProvider {
 		logger.trace("Known chromosome factories: {}", chromosomeFactories);
 
 		return chromosomeFactories.stream()
-				.dropWhile((chromosomeFactory) -> chromosomeFactory.canHandle(chromosomeSpec) == false)
+				.dropWhile(chromosomeFactory -> chromosomeFactory.canHandle(chromosomeSpec) == false)
 				.findFirst()
 				.orElseThrow(
 						() -> new IllegalStateException(

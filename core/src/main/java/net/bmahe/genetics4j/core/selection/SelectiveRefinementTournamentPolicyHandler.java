@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.selection;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
@@ -35,7 +36,7 @@ public class SelectiveRefinementTournamentPolicyHandler<T extends Comparable<T>>
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(SelectiveRefinementTournament.class, selectionPolicy);
 
-		return new SelectiveRefinementTournamentSelector<T>((SelectiveRefinementTournament<T>) selectionPolicy,
+		return new SelectiveRefinementTournamentSelector<>((SelectiveRefinementTournament<T>) selectionPolicy,
 				randomGenerator);
 	}
 }

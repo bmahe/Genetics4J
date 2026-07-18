@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.evolutionlisteners;
 import java.util.Comparator;
 import java.util.function.Function;
 
+
 import org.apache.logging.log4j.Logger;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -18,32 +19,32 @@ public class EvolutionListeners {
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final int skipN) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, skipN);
+		return new EvolutionListenerLogTopN<>(logger, topN, skipN);
 	}
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final Comparator<U> comparator) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, 0, comparator, null);
+		return new EvolutionListenerLogTopN<>(logger, topN, 0, comparator, null);
 	}
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final Comparator<U> comparator, final Function<Genotype, String> prettyPrinter) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, 0, comparator, prettyPrinter);
+		return new EvolutionListenerLogTopN<>(logger, topN, 0, comparator, prettyPrinter);
 	}
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final Function<Genotype, String> prettyPrinter) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, 0, null, prettyPrinter);
+		return new EvolutionListenerLogTopN<>(logger, topN, 0, null, prettyPrinter);
 	}
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final int skipN, final Comparator<U> comparator) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, skipN, comparator, null);
+		return new EvolutionListenerLogTopN<>(logger, topN, skipN, comparator, null);
 	}
 
 	public static <U extends Comparable<U>> EvolutionListener<U> ofLogTopN(final Logger logger, final int topN,
 			final int skipN, final Comparator<U> comparator, final Function<Genotype, String> prettyPrinter) {
-		return new EvolutionListenerLogTopN<U>(logger, topN, skipN, comparator, prettyPrinter);
+		return new EvolutionListenerLogTopN<>(logger, topN, skipN, comparator, prettyPrinter);
 	}
 
 	/**
@@ -54,7 +55,7 @@ public class EvolutionListeners {
 	 * @return a new DefaultEvolutionListener instance
 	 */
 	public static <U extends Comparable<U>> EvolutionListener<U> ofDefault() {
-		return new DefaultEvolutionListener<U>();
+		return new DefaultEvolutionListener<>();
 	}
 
 	/**
@@ -65,7 +66,7 @@ public class EvolutionListeners {
 	 * @return a new DefaultEvolutionListener instance
 	 */
 	public static <U extends Comparable<U>> EvolutionListener<U> ofDefault(final int skipN) {
-		return new DefaultEvolutionListener<U>(1, skipN);
+		return new DefaultEvolutionListener<>(1, skipN);
 	}
 
 	/**
@@ -77,7 +78,7 @@ public class EvolutionListeners {
 	 * @return a new DefaultEvolutionListener instance
 	 */
 	public static <U extends Comparable<U>> EvolutionListener<U> ofDefault(final int topN, final int skipN) {
-		return new DefaultEvolutionListener<U>(topN, skipN);
+		return new DefaultEvolutionListener<>(topN, skipN);
 	}
 
 	/**
@@ -90,7 +91,7 @@ public class EvolutionListeners {
 	 */
 	public static <U extends Comparable<U>> EvolutionListener<U> ofDefault(final int topN,
 			final Function<Genotype, String> prettyPrinter) {
-		return new DefaultEvolutionListener<U>(topN, prettyPrinter);
+		return new DefaultEvolutionListener<>(topN, prettyPrinter);
 	}
 
 	/**
@@ -104,6 +105,6 @@ public class EvolutionListeners {
 	 */
 	public static <U extends Comparable<U>> EvolutionListener<U> ofDefault(final int topN, final int skipN,
 			final Function<Genotype, String> prettyPrinter) {
-		return new DefaultEvolutionListener<U>(topN, skipN, null, prettyPrinter);
+		return new DefaultEvolutionListener<>(topN, skipN, null, prettyPrinter);
 	}
 }

@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -39,7 +40,7 @@ import net.bmahe.genetics4j.gp.spec.mutation.Rule;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class ProgramRulesApplicatorMutatorTest {
-	final static public Logger logger = LogManager.getLogger(ProgramRulesApplicatorMutatorTest.class);
+	public static final Logger logger = LogManager.getLogger(ProgramRulesApplicatorMutatorTest.class);
 
 	@Test
 	void ctorNoRules() {
@@ -82,11 +83,11 @@ public class ProgramRulesApplicatorMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
@@ -95,7 +96,7 @@ public class ProgramRulesApplicatorMutatorTest {
 		final EAConfiguration mockEaConfiguration = mock(EAConfiguration.class);
 
 		final List<Rule> rules = List
-				.of(ImmutableRule.of((node) -> false, (p, n) -> new TreeNode<>(Terminals.E.build(inputSpec))));
+				.of(ImmutableRule.of(node -> false, (p, n) -> new TreeNode<>(Terminals.E.build(inputSpec))));
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,
 				mockEaConfiguration);
 
@@ -133,11 +134,11 @@ public class ProgramRulesApplicatorMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
@@ -148,7 +149,7 @@ public class ProgramRulesApplicatorMutatorTest {
 
 		final List<Rule> rules = List.of(
 				ImmutableRule
-						.of((node) -> Functions.NAME_STR_TO_DOUBLE.equals(node.getData().getName()), (p, n) -> replacement));
+						.of(node -> Functions.NAME_STR_TO_DOUBLE.equals(node.getData().getName()), (p, n) -> replacement));
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,
 				mockEaConfiguration);
 
@@ -189,18 +190,18 @@ public class ProgramRulesApplicatorMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
 		///////////////////////
 
 		final List<Rule> rules = List
-				.of(ImmutableRule.of((node) -> false, (p, n) -> new TreeNode<>(Terminals.E.build(inputSpec))));
+				.of(ImmutableRule.of(node -> false, (p, n) -> new TreeNode<>(Terminals.E.build(inputSpec))));
 
 		final net.bmahe.genetics4j.core.spec.EAConfiguration.Builder eaConfigurationBuilder = new EAConfiguration.Builder();
 		eaConfigurationBuilder.chromosomeSpecs(ProgramTreeChromosomeSpec.of(program))
@@ -210,7 +211,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				.mutationPolicies(ProgramApplyRules.of(rules))
 				.optimization(Optimization.MINIMIZE)
 				.termination(Terminations.ofMaxGeneration(1000))
-				.fitness((genoType) -> 0.0d);
+				.fitness(genoType -> 0.0d);
 		final EAConfiguration eaConfiguration = eaConfigurationBuilder.build();
 
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,
@@ -255,11 +256,11 @@ public class ProgramRulesApplicatorMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
@@ -269,7 +270,7 @@ public class ProgramRulesApplicatorMutatorTest {
 
 		final List<Rule> rules = List.of(
 				ImmutableRule
-						.of((node) -> Functions.NAME_STR_TO_DOUBLE.equals(node.getData().getName()), (p, n) -> replacement));
+						.of(node -> Functions.NAME_STR_TO_DOUBLE.equals(node.getData().getName()), (p, n) -> replacement));
 		final net.bmahe.genetics4j.core.spec.EAConfiguration.Builder eaConfigurationBuilder = new EAConfiguration.Builder();
 		eaConfigurationBuilder.chromosomeSpecs(ProgramTreeChromosomeSpec.of(program))
 				.parentSelectionPolicy(Tournament.of(3))
@@ -278,7 +279,7 @@ public class ProgramRulesApplicatorMutatorTest {
 				.mutationPolicies(ProgramApplyRules.of(rules))
 				.optimization(Optimization.MINIMIZE)
 				.termination(Terminations.ofMaxGeneration(1000))
-				.fitness((genoType) -> 0.0d);
+				.fitness(genoType -> 0.0d);
 		final EAConfiguration eaConfiguration = eaConfigurationBuilder.build();
 
 		final ProgramRulesApplicatorMutator programRulesApplicatorMutator = new ProgramRulesApplicatorMutator(rules,

@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination;
 
 import java.util.List;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -25,7 +26,7 @@ public class PickFirstParentHandler<T extends Comparable<T>> implements Chromoso
 	public ChromosomeCombinator<T> resolve(final ChromosomeCombinatorResolver<T> chromosomeCombinatorResolver,
 			final CombinationPolicy combinationPolicy, final ChromosomeSpec chromosome) {
 
-		return new ChromosomeCombinator<T>() {
+		return new ChromosomeCombinator<>() {
 
 			@Override
 			public List<Chromosome> combine(final AbstractEAConfiguration<T> eaConfiguration, final Chromosome chromosome1,

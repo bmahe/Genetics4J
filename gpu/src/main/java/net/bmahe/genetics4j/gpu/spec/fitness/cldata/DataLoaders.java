@@ -12,7 +12,7 @@ import net.bmahe.genetics4j.core.chromosomes.DoubleChromosome;
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
 public class DataLoaders {
-	final static public Logger logger = LogManager.getLogger(DataLoaders.class);
+	public static final Logger logger = LogManager.getLogger(DataLoaders.class);
 
 	private DataLoaders() {
 	}

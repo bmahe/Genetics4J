@@ -39,6 +39,6 @@ public class GenerationalReplacementStrategyHandler<T extends Comparable<T>> imp
 		final Selector<T> offspringSelector = offspringSelectionPolicyHandler
 				.resolve(eaExecutionContext, eaConfiguration, selectionPolicyHandlerResolver, offspringSelectionPolicy);
 
-		return new GenerationalReplacementImpl<T>(generationalReplacement, offspringSelector);
+		return new GenerationalReplacementImpl<>(generationalReplacement, offspringSelector);
 	}
 }

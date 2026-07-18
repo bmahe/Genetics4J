@@ -4,6 +4,7 @@ import java.util.BitSet;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
@@ -60,8 +61,6 @@ public class BitChromosomeSwapMutationHandler implements ChromosomeMutationHandl
 			newBitSet.set(value1Index, value2);
 			newBitSet.set(value2Index, value1);
 		}
-		final BitChromosome newBitChromosome = new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
-
-		return newBitChromosome;
+		return new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
 	}
 }

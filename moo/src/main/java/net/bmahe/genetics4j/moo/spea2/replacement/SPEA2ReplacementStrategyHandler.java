@@ -33,7 +33,7 @@ public class SPEA2ReplacementStrategyHandler<T extends Comparable<T>> implements
 		@SuppressWarnings("unchecked")
 		final SPEA2Replacement<T> spea2Replacement = (SPEA2Replacement<T>) replacementStrategy;
 
-		return new SPEA2ReplacementStrategyImplementor<T>(spea2Replacement);
+		return new SPEA2ReplacementStrategyImplementor<>(spea2Replacement);
 	}
 
 }

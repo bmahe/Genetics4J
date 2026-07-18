@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.csv.CSVRecord;
@@ -17,7 +18,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class IOUtils {
-	final static public Logger logger = LogManager.getLogger(IOUtils.class);
+	public static final Logger logger = LogManager.getLogger(IOUtils.class);
 
 	public static double[][] loadClusters(final String filename) {
 		logger.info("Loading clusters from {}", filename);

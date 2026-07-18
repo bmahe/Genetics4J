@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.spec.selection;
 
 import java.util.Comparator;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Individual;

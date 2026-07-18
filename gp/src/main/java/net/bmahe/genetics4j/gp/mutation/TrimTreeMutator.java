@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -22,7 +23,7 @@ import net.bmahe.genetics4j.gp.spec.chromosome.ProgramTreeChromosomeSpec;
 import net.bmahe.genetics4j.gp.spec.mutation.TrimTree;
 
 public class TrimTreeMutator implements Mutator {
-	final static public Logger logger = LogManager.getLogger(TrimTreeMutator.class);
+	public static final Logger logger = LogManager.getLogger(TrimTreeMutator.class);
 
 	private final ProgramGenerator programGenerator;
 	private final RandomGenerator randomGenerator;
@@ -57,7 +58,7 @@ public class TrimTreeMutator implements Mutator {
 
 		final List<TreeNode<Operation<?>>> children = root.getChildren();
 
-		final TreeNode<Operation<?>> duplicateRoot = new TreeNode<Operation<?>>(rootData);
+		final TreeNode<Operation<?>> duplicateRoot = new TreeNode<>(rootData);
 
 		for (int i = 0; i < children.size(); i++) {
 			final TreeNode<Operation<?>> treeNode = children.get(i);
@@ -74,7 +75,7 @@ public class TrimTreeMutator implements Mutator {
 		Objects.requireNonNull(program);
 		Objects.requireNonNull(trimTree);
 
-		return trimTree.maxDepth().orElseGet(() -> program.maxDepth());
+		return trimTree.maxDepth().orElseGet(program::maxDepth);
 	}
 
 	@Override
@@ -90,11 +91,11 @@ public class TrimTreeMutator implements Mutator {
 			final ChromosomeSpec chromosomeSpec = eaConfiguration.getChromosomeSpec(chromosomeIndex);
 			final Chromosome chromosome = chromosomes[chromosomeIndex];
 
-			if (chromosomeSpec instanceof ProgramTreeChromosomeSpec == false) {
+			if ((chromosomeSpec instanceof ProgramTreeChromosomeSpec) == false) {
 				throw new IllegalArgumentException("This mutator does not support chromosome specs " + chromosomeSpec);
 			}
 
-			if (chromosome instanceof TreeChromosome<?> == false) {
+			if ((chromosome instanceof TreeChromosome<?>) == false) {
 				throw new IllegalArgumentException(
 						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}

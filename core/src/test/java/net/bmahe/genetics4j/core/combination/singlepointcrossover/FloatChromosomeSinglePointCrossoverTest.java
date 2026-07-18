@@ -9,13 +9,14 @@ import static org.mockito.Mockito.when;
 
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
 
 class FloatChromosomeSinglePointCrossoverTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {

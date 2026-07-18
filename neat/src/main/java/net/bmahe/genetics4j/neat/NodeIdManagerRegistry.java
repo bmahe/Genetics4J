@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.neat;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
+
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
@@ -190,7 +191,7 @@ public class FeedForwardNetwork {
 			if (CollectionUtils.isNotEmpty(layer)) {
 
 				for (Integer nodeIndex : layer) {
-					float sum = 0.0f;
+					float sum = 0.0F;
 					final var incomingNodes = backwardConnections.getOrDefault(nodeIndex, Set.of());
 					for (final Connection incomingConnection : incomingNodes) {
 						if (incomingConnection.toNodeIndex() != nodeIndex) {

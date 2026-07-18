@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.chromosomes;
 import java.util.Arrays;
 import java.util.Objects;
 
+
 import org.apache.commons.lang3.Validate;
 
 /**
@@ -162,28 +163,31 @@ public class IntChromosome implements Chromosome {
 		result = prime * result + maxValue;
 		result = prime * result + minValue;
 		result = prime * result + size;
-		result = prime * result + Arrays.hashCode(values);
-		return result;
+		return prime * result + Arrays.hashCode(values);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (obj == null) {
 			return false;
-		if (getClass() != obj.getClass())
+		}
+		if (getClass() != obj.getClass()) {
 			return false;
+		}
 		IntChromosome other = (IntChromosome) obj;
-		if (maxValue != other.maxValue)
+		if (maxValue != other.maxValue) {
 			return false;
-		if (minValue != other.minValue)
+		}
+		if (minValue != other.minValue) {
 			return false;
-		if (size != other.size)
+		}
+		if (size != other.size) {
 			return false;
-		if (!Arrays.equals(values, other.values))
-			return false;
-		return true;
+		}
+		return Arrays.equals(values, other.values);
 	}
 
 	@Override

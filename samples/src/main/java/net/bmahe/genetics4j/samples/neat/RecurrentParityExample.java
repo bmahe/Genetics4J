@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -55,7 +56,7 @@ public final class RecurrentParityExample {
 
 	// tag::training_dataset[]
 	private static final List<List<Integer>> TRAINING_SEQUENCES = random.ints(100)
-			.<List<Integer>>mapToObj(i -> random.doubles(4).mapToInt(j -> j <= 0.5 ? 0 : 1).boxed().toList())
+			.mapToObj(i -> random.doubles(4).mapToInt(j -> j <= 0.5 ? 0 : 1).boxed().toList())
 			.toList();
 	// end::training_dataset[]
 
@@ -167,7 +168,7 @@ public final class RecurrentParityExample {
 
 	// tag::parity_fitness[]
 	private Fitness<Float> createParityFitness(final boolean verbose) {
-		return (genotype) -> {
+		return genotype -> {
 			final NeatChromosome chromosome = genotype.getChromosome(0, NeatChromosome.class);
 
 			if (chromosome.getConnections().isEmpty()) {
@@ -177,7 +178,7 @@ public final class RecurrentParityExample {
 			final RecurrentNetwork network = buildNetwork(chromosome);
 			final Integer outputNodeIndex = chromosome.getOutputNodeIds().getFirst();
 
-			float cumulativeError = 0f;
+			float cumulativeError = 0F;
 			for (final List<Integer> sequence : TRAINING_SEQUENCES) {
 				network.resetState();
 
@@ -200,8 +201,7 @@ public final class RecurrentParityExample {
 
 			}
 
-			final float fitness = MAX_THEORETICAL_FITNESS - cumulativeError;
-			return fitness;
+			return MAX_THEORETICAL_FITNESS - cumulativeError;
 		};
 	}
 	// end::parity_fitness[]

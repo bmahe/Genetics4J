@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gp.combination;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -15,7 +16,7 @@ import net.bmahe.genetics4j.gp.spec.chromosome.ProgramTreeChromosomeSpec;
 import net.bmahe.genetics4j.gp.spec.combination.ProgramRandomCombine;
 
 public class ProgramRandomCombineHandler<T extends Comparable<T>> implements ChromosomeCombinatorHandler<T> {
-	final static public Logger logger = LogManager.getLogger(ProgramRandomCombineHandler.class);
+	public static final Logger logger = LogManager.getLogger(ProgramRandomCombineHandler.class);
 
 	final RandomGenerator randomGenerator;
 
@@ -49,6 +50,6 @@ public class ProgramRandomCombineHandler<T extends Comparable<T>> implements Chr
 
 		final ProgramTreeChromosomeSpec programTreeChromosomeSpec = (ProgramTreeChromosomeSpec) chromosomeSpec;
 
-		return new ProgramChromosomeCombinator<T>(randomGenerator);
+		return new ProgramChromosomeCombinator<>(randomGenerator);
 	}
 }

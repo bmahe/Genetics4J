@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -25,16 +26,16 @@ import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 class NSGA2SelectorTest {
 
 	private final NSGA2Selection<FitnessVector<Integer>> SIMPLE_NSGA2_SELECTION_SPEC = ImmutableNSGA2Selection
-			.<FitnessVector<Integer>>of(
+			.of(
 					2,
-						(m) -> (a, b) -> Double.compare(a.get(m), b.get(m)),
+						m -> (a, b) -> Double.compare(a.get(m), b.get(m)),
 						(a, b, m) -> b.get(m) - a.get(m));
 
 	private final EAConfiguration<FitnessVector<Integer>> SIMPLE_MAXIMIZING_EA_CONFIGURATION = new EAConfiguration.Builder<FitnessVector<Integer>>()
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(SIMPLE_NSGA2_SELECTION_SPEC)
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
+			.fitness(genoType -> new FitnessVector<>(1, genoType.hashCode() / Integer.MAX_VALUE * 10))
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 

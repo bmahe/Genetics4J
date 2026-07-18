@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -49,7 +50,7 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 	public List<T> evaluate(final long generation, final List<Genotype> population) {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(population);
-		Validate.isTrue(population.size() > 0);
+		Validate.isTrue(population.isEmpty() == false, "population cannot be empty");
 
 		final Fitness<T> fitness = eaConfigurationSync.fitness();
 		final int numPartitions = eaExecutionContext.numberOfPartitions();
@@ -67,8 +68,7 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 					final T fitnessIndividual = fitness.compute(partition.get(j));
 					fitnessPartition.add(fitnessIndividual);
 				}
-				final var taskResult = new TaskResult<>(partitionStart, fitnessPartition);
-				return taskResult;
+				return new TaskResult<>(partitionStart, fitnessPartition);
 			}, executorService);
 			tasks.add(asyncFitnessCompute);
 
@@ -81,9 +81,8 @@ public class FitnessEvaluatorSync<T extends Comparable<T>> implements FitnessEva
 		tasks.stream()
 				.map(CompletableFuture::join)
 				.sorted(Comparator.comparingInt(TaskResult::from))
-				.forEach(taskResult -> {
-					fitnessScores.addAll(taskResult.fitness());
-				});
+				.forEach(taskResult ->
+					fitnessScores.addAll(taskResult.fitness()));
 
 		return fitnessScores;
 	}

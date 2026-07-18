@@ -6,6 +6,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.gp.math.ImmutableCoefficientOperation;
@@ -129,9 +130,7 @@ public final class OperationFactories {
 		Objects.requireNonNull(returnedType);
 		Objects.requireNonNull(compute);
 
-		return of(name, new Class[] {}, returnedType, (input, parameter) -> {
-			return compute.get();
-		});
+		return of(name, new Class[] {}, returnedType, (input, parameter) -> compute.get());
 	}
 
 	public static <T, U> OperationFactory ofUnary(final String name, final Class<T> acceptedType,

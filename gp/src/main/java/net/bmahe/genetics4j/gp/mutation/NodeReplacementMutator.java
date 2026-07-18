@@ -7,6 +7,7 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -52,7 +53,7 @@ public class NodeReplacementMutator implements Mutator {
 		final Operation<?> rootData = root.getData();
 		final List<TreeNode<Operation<?>>> children = root.getChildren();
 
-		final TreeNode<Operation<?>> duplicateRoot = new TreeNode<Operation<?>>(rootData);
+		final TreeNode<Operation<?>> duplicateRoot = new TreeNode<>(rootData);
 
 		int currentIndex = nodeIndex + 1;
 		for (int i = 0; i < children.size(); i++) {
@@ -79,11 +80,8 @@ public class NodeReplacementMutator implements Mutator {
 		final Set<OperationFactory> functions = program.functions();
 		final Set<OperationFactory> terminals = program.terminal();
 
-		final List<OperationFactory> candidates = Stream.concat(functions.stream(), terminals.stream())
-				.filter(opFactory -> {
-					final boolean b = returnedType.isAssignableFrom(opFactory.returnedType());
-					return b;
-				})
+		return Stream.concat(functions.stream(), terminals.stream())
+				.filter(opFactory -> returnedType.isAssignableFrom(opFactory.returnedType()))
 				.filter(opFactory -> {
 
 					if (opFactory.acceptedTypes().length != acceptedTypes.size()) {
@@ -100,8 +98,6 @@ public class NodeReplacementMutator implements Mutator {
 					return true;
 				})
 				.collect(Collectors.toList());
-
-		return candidates;
 	}
 
 	protected TreeNode<Operation<?>> duplicateAndReplaceNode(final Program program, final TreeNode<Operation<?>> root,
@@ -115,12 +111,12 @@ public class NodeReplacementMutator implements Mutator {
 
 			final List<OperationFactory> candidates = findReplacementCandidates(program, root);
 
-			if (candidates.size() > 0) {
+			if (candidates.isEmpty() == false) {
 
 				final OperationFactory chosenOperationFactory = candidates.get(randomGenerator.nextInt(candidates.size()));
 				final Operation operation = chosenOperationFactory.build(program.inputSpec());
 
-				final TreeNode<Operation<?>> replacedNode = new TreeNode<Operation<?>>(operation);
+				final TreeNode<Operation<?>> replacedNode = new TreeNode<>(operation);
 				int currentIndex = nodeIndex + 1;
 				for (final TreeNode<Operation<?>> child : root.getChildren()) {
 					final int childSize = child.getSize();
@@ -145,7 +141,7 @@ public class NodeReplacementMutator implements Mutator {
 		Validate.isTrue(generation >= 0);
 		Objects.requireNonNull(original);
 
-		if (randomGenerator.nextDouble() < populationMutationProbability == false) {
+		if ((randomGenerator.nextDouble() < populationMutationProbability) == false) {
 			return original;
 		}
 
@@ -155,11 +151,11 @@ public class NodeReplacementMutator implements Mutator {
 			final ChromosomeSpec chromosomeSpec = eaConfiguration.getChromosomeSpec(chromosomeIndex);
 			final Chromosome chromosome = chromosomes[chromosomeIndex];
 
-			if (chromosomeSpec instanceof ProgramTreeChromosomeSpec == false) {
+			if ((chromosomeSpec instanceof ProgramTreeChromosomeSpec) == false) {
 				throw new IllegalArgumentException("This mutator does not support chromosome specs " + chromosomeSpec);
 			}
 
-			if (chromosome instanceof TreeChromosome<?> == false) {
+			if ((chromosome instanceof TreeChromosome<?>) == false) {
 				throw new IllegalArgumentException(
 						"This mutator does not support chromosome of type " + chromosome.getClass().getSimpleName());
 			}

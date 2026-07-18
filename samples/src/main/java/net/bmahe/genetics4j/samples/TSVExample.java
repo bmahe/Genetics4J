@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -61,7 +62,7 @@ public class TSVExample {
 		final int numCities = cities.size();
 
 		// @formatter:off
-		final Builder<Double> eaConfigurationBuilder = new EAConfiguration.Builder<Double>();
+		final Builder<Double> eaConfigurationBuilder = new EAConfiguration.Builder<>();
 		eaConfigurationBuilder.chromosomeSpecs(IntChromosomeSpec.of(numCities, 0, numCities))
 				.parentSelectionPolicy(
 						MultiSelections.of(RouletteWheel.build(), Tournament.of(5)))

@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.TreeNode;
@@ -12,15 +13,15 @@ import net.bmahe.genetics4j.gp.Operation;
 
 public class MultiProgramGenerator implements ProgramGenerator {
 
-	final private List<ProgramGenerator> programGenerators = new ArrayList<ProgramGenerator>();
+	private final List<ProgramGenerator> programGenerators = new ArrayList<>();
 
-	final private RandomGenerator randomGenerator;
+	private final RandomGenerator randomGenerator;
 
 	public MultiProgramGenerator(final RandomGenerator _randomGenerator,
 			final Collection<ProgramGenerator> _programGenerators) {
 		Validate.notNull(_randomGenerator);
 		Validate.notNull(_programGenerators);
-		Validate.isTrue(_programGenerators.size() > 0);
+		Validate.isTrue(_programGenerators.isEmpty() == false, "At least one program generator must be provided");
 
 		this.randomGenerator = _randomGenerator;
 		this.programGenerators.addAll(_programGenerators);

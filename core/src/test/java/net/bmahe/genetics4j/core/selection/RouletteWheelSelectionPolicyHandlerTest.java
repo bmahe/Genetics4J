@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -35,7 +36,7 @@ class RouletteWheelSelectionPolicyHandlerTest {
 			.addChromosomeSpecs(ImmutableBitChromosomeSpec.of(3))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
@@ -69,7 +70,7 @@ class RouletteWheelSelectionPolicyHandlerTest {
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {
@@ -112,7 +113,7 @@ class RouletteWheelSelectionPolicyHandlerTest {
 		when(random.nextDouble()).thenReturn(0.1, 0.6, 0.8);
 
 		final int populationSize = 5;
-		final List<Genotype> population = new ArrayList<Genotype>(populationSize);
+		final List<Genotype> population = new ArrayList<>(populationSize);
 		final List<Double> fitnessScore = new ArrayList<>(populationSize);
 
 		for (int i = 0; i < populationSize; i++) {

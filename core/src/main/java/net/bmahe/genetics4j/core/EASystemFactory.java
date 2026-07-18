@@ -161,9 +161,7 @@ public class EASystemFactory {
 		final CombinationPolicy combinationPolicy = eaConfiguration.combinationPolicy();
 		final List<ChromosomeCombinator<T>> chromosomeCombinators = eaConfiguration.chromosomeSpecs()
 				.stream()
-				.map((chromosome) -> {
-					return chromosomeCombinatorResolver.resolve(combinationPolicy, chromosome);
-				})
+				.map(chromosome -> chromosomeCombinatorResolver.resolve(combinationPolicy, chromosome))
 				.collect(Collectors.toList());
 
 		final List<Mutator> mutators = new ArrayList<>();

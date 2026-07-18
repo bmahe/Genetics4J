@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
 
+
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -305,8 +306,8 @@ class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Alphabetically: "good" > "excellent" > "bad" (reversed for "best first")
-		assert arg1Values.get(1).equals("good"); // Best alphabetically
-		assert arg1Values.get(2).equals("excellent"); // Second best
+		assert "good".equals(arg1Values.get(1)); // Best alphabetically
+		assert "excellent".equals(arg1Values.get(2)); // Second best
 	}
 
 	@Test
@@ -352,8 +353,8 @@ class EvolutionListenerLogTopNTest {
 
 		List<Object> arg1Values = arg1Captor.getAllValues();
 		// Should be ordered by value: 15 > 10 (top 2)
-		assert arg1Values.get(1).toString().equals("CF{15}");
-		assert arg1Values.get(2).toString().equals("CF{10}");
+		assert "CF{15}".equals(arg1Values.get(1).toString());
+		assert "CF{10}".equals(arg1Values.get(2).toString());
 	}
 
 	@Test

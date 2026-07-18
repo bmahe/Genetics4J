@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.postevaluationprocess;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -12,9 +13,9 @@ import net.bmahe.genetics4j.core.Population;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
 public class FitnessSharingTest {
-	final static public Logger logger = LogManager.getLogger(FitnessSharingTest.class);
+	public static final Logger logger = LogManager.getLogger(FitnessSharingTest.class);
 
-	final static public double EPSION = 0.001;
+	public static final double EPSION = 0.001;
 
 	@Test
 	void simple() {

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.mock;
 import java.util.List;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,7 @@ import net.bmahe.genetics4j.gp.program.Program;
 import net.bmahe.genetics4j.gp.program.ProgramHelper;
 
 public class NodeReplacementMutatorTest {
-	final static public Logger logger = LogManager.getLogger(NodeReplacementMutatorTest.class);
+	public static final Logger logger = LogManager.getLogger(NodeReplacementMutatorTest.class);
 
 	@Test
 	void noMutate() {
@@ -38,11 +39,11 @@ public class NodeReplacementMutatorTest {
 		final InputSpec inputSpec = ImmutableInputSpec.of(List.of(Double.class, String.class));
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
@@ -89,11 +90,11 @@ public class NodeReplacementMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<Operation<?>>(
+		final TreeNode<Operation<?>> nodeStrToDouble = new TreeNode<>(
 				Functions.STR_TO_DOUBLE.build(inputSpec));
 		nodeStrToDouble.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(nodeStrToDouble);
@@ -147,11 +148,11 @@ public class NodeReplacementMutatorTest {
 		final Program program = programBuilder.build();
 
 		///////////////////////
-		final TreeNode<Operation<?>> root = new TreeNode<Operation<?>>(ADD.build(inputSpec));
-		final TreeNode<Operation<?>> PINode = new TreeNode<Operation<?>>(Terminals.PI.build(inputSpec));
+		final TreeNode<Operation<?>> root = new TreeNode<>(ADD.build(inputSpec));
+		final TreeNode<Operation<?>> PINode = new TreeNode<>(Terminals.PI.build(inputSpec));
 		root.addChild(PINode);
 
-		final TreeNode<Operation<?>> cosNode = new TreeNode<Operation<?>>(Functions.COS.build(inputSpec));
+		final TreeNode<Operation<?>> cosNode = new TreeNode<>(Functions.COS.build(inputSpec));
 		cosNode.addChild(new TreeNode<Operation<?>>(Terminals.InputString(random).build(inputSpec)));
 		root.addChild(cosNode);
 		///////////////////////

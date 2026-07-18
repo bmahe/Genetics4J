@@ -7,6 +7,7 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -14,7 +15,7 @@ import org.apache.logging.log4j.Logger;
 import net.bmahe.genetics4j.gp.OperationFactory;
 
 public class ProgramHelper {
-	public final static Logger logger = LogManager.getLogger(ProgramHelper.class);
+	public static final Logger logger = LogManager.getLogger(ProgramHelper.class);
 
 	private final RandomGenerator randomGenerator;
 
@@ -26,7 +27,7 @@ public class ProgramHelper {
 
 	public OperationFactory pickRandomFunction(final Program program) {
 		Objects.requireNonNull(program);
-		Validate.isTrue(program.functions().size() > 0);
+		Validate.isTrue(program.functions().isEmpty() == false, "Program has no functions");
 
 		final Set<OperationFactory> functions = program.functions();
 		return functions.stream().skip(randomGenerator.nextInt(functions.size())).findFirst().get();
@@ -35,12 +36,12 @@ public class ProgramHelper {
 	public <T> OperationFactory pickRandomFunction(final Program program, final Class<T> requiredClass) {
 		Objects.requireNonNull(program);
 		Objects.requireNonNull(requiredClass);
-		Validate.isTrue(program.functions().size() > 0);
+		Validate.isTrue(program.functions().isEmpty() == false, "Program has no functions");
 
 		final Set<OperationFactory> functions = program.functions();
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> candidates = functions.stream()
-				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
+				.filter(operationFactory -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		if (candidates == null || candidates.isEmpty()) {
@@ -57,7 +58,7 @@ public class ProgramHelper {
 		final Set<OperationFactory> terminals = program.terminal();
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> candidates = terminals.stream()
-				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
+				.filter(operationFactory -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		if (candidates == null || candidates.isEmpty()) {
@@ -100,7 +101,7 @@ public class ProgramHelper {
 
 		@SuppressWarnings("unchecked")
 		final List<OperationFactory> filteredCandidates = candidates
-				.filter((operationFactory) -> operationFactory.returnedType().isAssignableFrom(requiredClass))
+				.filter(operationFactory -> operationFactory.returnedType().isAssignableFrom(requiredClass))
 				.collect(Collectors.toList());
 
 		final int filteredCandidatesCount = filteredCandidates.size();

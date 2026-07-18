@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.erx;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -39,6 +40,6 @@ public class EdgeRecombinationCrossoverHandler<T extends Comparable<T>> implemen
 		Validate.notNull(chromosome);
 		Validate.isTrue(canHandle(chromosomeCombinatorResolver, combinationPolicy, chromosome));
 
-		return new IntEdgeRecombinationCrossover<T>(randomGenerator);
+		return new IntEdgeRecombinationCrossover<>(randomGenerator);
 	}
 }

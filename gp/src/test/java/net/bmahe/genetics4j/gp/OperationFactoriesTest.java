@@ -9,18 +9,19 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+
 import org.junit.jupiter.api.Test;
 
 class OperationFactoriesTest {
 
 	@Test
 	void ofOperationSupplierNullAccept() {
-		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, (inputSpec) -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, inputSpec -> null));
 	}
 
 	@Test
 	void ofOperationSupplierNullReturned() {
-		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, (inputSpec) -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, inputSpec -> null));
 	}
 
 	@Test
@@ -51,12 +52,12 @@ class OperationFactoriesTest {
 
 	@Test
 	void ofFunctionNullAccept() {
-		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, (inputSpec) -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.of(null, Double.class, inputSpec -> null));
 	}
 
 	@Test
 	void ofFunctionNullReturned() {
-		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, (inputSpec) -> null));
+		assertThrows(NullPointerException.class, () -> OperationFactories.of(new Class[] {}, null, inputSpec -> null));
 	}
 
 	@Test
@@ -73,7 +74,7 @@ class OperationFactoriesTest {
 					Float.class,
 					(String[] str, Object[] obj) -> str[0].toLowerCase());
 
-		final Function<InputSpec, Operation> operationBuilder = (inputSpec) -> operation;
+		final Function<InputSpec, Operation> operationBuilder = inputSpec -> operation;
 
 		final OperationFactory operationFactory = OperationFactories
 				.of(new Class[] { Integer.class }, Double.class, operationBuilder);
@@ -190,35 +191,35 @@ class OperationFactoriesTest {
 	void ofUnaryNullName() {
 		assertThrows(
 				NullPointerException.class,
-					() -> OperationFactories.ofUnary(null, Double.class, Double.class, (p) -> null));
+					() -> OperationFactories.ofUnary(null, Double.class, Double.class, p -> null));
 	}
 
 	@Test
 	void ofUnaryEmptyName() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> OperationFactories.ofUnary("", Double.class, Double.class, (p) -> null));
+					() -> OperationFactories.ofUnary("", Double.class, Double.class, p -> null));
 	}
 
 	@Test
 	void ofUnaryBlankName() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> OperationFactories.ofUnary("  ", Double.class, Double.class, (p) -> null));
+					() -> OperationFactories.ofUnary("  ", Double.class, Double.class, p -> null));
 	}
 
 	@Test
 	void ofUnaryNullAccepted() {
 		assertThrows(
 				NullPointerException.class,
-					() -> OperationFactories.ofUnary("test", null, Double.class, (p) -> null));
+					() -> OperationFactories.ofUnary("test", null, Double.class, p -> null));
 	}
 
 	@Test
 	void ofUnaryNullReturned() {
 		assertThrows(
 				NullPointerException.class,
-					() -> OperationFactories.ofUnary("test", Double.class, null, (p) -> null));
+					() -> OperationFactories.ofUnary("test", Double.class, null, p -> null));
 	}
 
 	@Test
@@ -232,7 +233,7 @@ class OperationFactoriesTest {
 	void ofUnary() {
 
 		final String value = "This is a test";
-		final Function<String, Integer> compute = (p) -> p.length();
+		final Function<String, Integer> compute = String::length;
 
 		final OperationFactory operationFactory = OperationFactories
 				.ofUnary("terminal", String.class, Integer.class, compute);

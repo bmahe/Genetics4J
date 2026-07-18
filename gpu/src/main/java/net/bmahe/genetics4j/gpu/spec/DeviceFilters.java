@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Predicate;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.gpu.opencl.model.Device;
@@ -92,7 +93,7 @@ public class DeviceFilters {
 	public static Predicate<Device> ofType(final DeviceType deviceType) {
 		Validate.notNull(deviceType);
 
-		return (device) -> device.deviceType().contains(deviceType);
+		return device -> device.deviceType().contains(deviceType);
 	}
 
 	/**
@@ -140,7 +141,7 @@ public class DeviceFilters {
 	 */
 	public static Predicate<Device> or(final Collection<Predicate<Device>> predicates) {
 		Validate.notNull(predicates);
-		Validate.isTrue(predicates.size() > 0);
+		Validate.isTrue(predicates.isEmpty() == false);
 
 		return device -> predicates.stream().anyMatch(predicate -> predicate.test(device));
 	}
@@ -169,7 +170,7 @@ public class DeviceFilters {
 	 */
 	public static Predicate<Device> and(final Collection<Predicate<Device>> predicates) {
 		Validate.notNull(predicates);
-		Validate.isTrue(predicates.size() > 0);
+		Validate.isTrue(predicates.isEmpty() == false);
 
 		return device -> predicates.stream().allMatch(predicate -> predicate.test(device));
 	}

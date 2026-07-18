@@ -12,6 +12,7 @@ import java.util.Random;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -20,7 +21,7 @@ import net.bmahe.genetics4j.core.spec.combination.MultiPointArithmetic;
 
 class FloatChromosomeMultiPointArithmeticTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {
@@ -44,7 +45,7 @@ class FloatChromosomeMultiPointArithmeticTest {
 
 		when(mockRandom.ints(anyInt(), anyInt())).thenReturn(IntStream.of(1, 3, 4));
 
-		final float alpha = 0.8f;
+		final float alpha = 0.8F;
 		final var floatChromosomeMultiPointArithmetic = new FloatChromosomeMultiPointArithmetic<Integer>(mockRandom,
 				MultiPointArithmetic.of(3, alpha));
 

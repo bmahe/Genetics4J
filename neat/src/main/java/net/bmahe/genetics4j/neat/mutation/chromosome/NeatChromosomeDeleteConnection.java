@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,7 +52,7 @@ public class NeatChromosomeDeleteConnection implements ChromosomeMutationHandler
 		final var oldConnections = neatChromosome.getConnections();
 		final List<Connection> newConnections = new ArrayList<>(oldConnections);
 
-		if (oldConnections.size() > 0) {
+		if (oldConnections.isEmpty() == false) {
 			final int connectionToDeleteIndex = randomGenerator.nextInt(oldConnections.size());
 			newConnections.remove(connectionToDeleteIndex);
 		}

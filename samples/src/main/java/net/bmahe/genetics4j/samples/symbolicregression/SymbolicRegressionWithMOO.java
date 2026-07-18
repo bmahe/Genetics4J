@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -49,17 +50,17 @@ import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
 public class SymbolicRegressionWithMOO {
-	final static public Logger logger = LogManager.getLogger(SymbolicRegressionWithMOO.class);
+	public static final Logger logger = LogManager.getLogger(SymbolicRegressionWithMOO.class);
 
-	final static public String PARAM_DEST_CSV = "d";
-	final static public String LONG_PARAM_DEST_CSV = "csv-dest";
+	public static final String PARAM_DEST_CSV = "d";
+	public static final String LONG_PARAM_DEST_CSV = "csv-dest";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String DEFAULT_DEST_CSV = SymbolicRegressionWithMOO.class.getSimpleName() + ".csv";
+	public static final String DEFAULT_DEST_CSV = SymbolicRegressionWithMOO.class.getSimpleName() + ".csv";
 
-	final static public int DEFAULT_POPULATION_SIZE = 500;
+	public static final int DEFAULT_POPULATION_SIZE = 500;
 
 	public static void cliError(final Options options, final String errorMessage) {
 		final HelpFormatter formatter = new HelpFormatter();
@@ -80,7 +81,7 @@ public class SymbolicRegressionWithMOO {
 		final Comparator<Genotype> deduplicator = (a, b) -> TreeNodeUtils.compare(a, b, 0);
 
 		// tag::compute_fitness[]
-		final Fitness<FitnessVector<Double>> computeFitness = (genoType) -> {
+		final Fitness<FitnessVector<Double>> computeFitness = genoType -> {
 			final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genoType.getChromosome(0);
 			final Double[][] inputs = new Double[100][1];
 			for (int i = 0; i < 100; i++) {
@@ -128,8 +129,8 @@ public class SymbolicRegressionWithMOO {
 							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE)
 				.termination(
-						Terminations.or(
-								Terminations.<FitnessVector<Double>>ofMaxGeneration(200),
+						Terminations.<FitnessVector<Double>>or(
+								Terminations.ofMaxGeneration(200),
 									(eaConfiguration, generation, population, fitness) -> fitness.stream()
 											.anyMatch(fv -> fv.get(0) <= 0.000001 && fv.get(1) <= 20))) // <4>
 				.fitness(computeFitness);
@@ -147,7 +148,7 @@ public class SymbolicRegressionWithMOO {
 						logger,
 							5,
 							Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
-							(genotype) -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
+							genotype -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
 					SymbolicRegressionUtils.csvLogger(
 							csvFilename,
 								evolutionStep -> evolutionStep.fitness().get(0),
@@ -167,13 +168,13 @@ public class SymbolicRegressionWithMOO {
 			final int depth = i;
 			final Optional<Integer> optIdx = IntStream.range(0, evolutionResult.fitness().size())
 					.boxed()
-					.filter((idx) -> evolutionResult.fitness().get(idx).get(depthIdx) == depth)
+					.filter(idx -> evolutionResult.fitness().get(idx).get(depthIdx) == depth)
 					.sorted(
 							(a, b) -> Double
 									.compare(evolutionResult.fitness().get(a).get(0), evolutionResult.fitness().get(b).get(0)))
 					.findFirst();
 
-			optIdx.stream().forEach((idx) -> {
+			optIdx.stream().forEach(idx -> {
 				final TreeChromosome<Operation<?>> treeChromosome = (TreeChromosome<Operation<?>>) evolutionResult
 						.population()
 						.get(idx)

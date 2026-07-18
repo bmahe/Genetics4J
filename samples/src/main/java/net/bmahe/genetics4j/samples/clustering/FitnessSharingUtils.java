@@ -5,13 +5,13 @@ import net.bmahe.genetics4j.core.postevaluationprocess.FitnessSharing;
 public class FitnessSharingUtils {
 
 	// tag::fitness_sharing[]
-	public final static FitnessSharing clusterDistance = FitnessSharing.ofStandard((i0, i1) -> {
+	public static final FitnessSharing clusterDistance = FitnessSharing.ofStandard((i0, i1) -> {
 		final var cluster0 = PhenotypeUtils.toPhenotype(i0);
 		final var cluster1 = PhenotypeUtils.toPhenotype(i1);
 
-		double distanceAcc = 0.0d;
+		double distanceAcc = 0.0D;
 		for (int i = 0; i < cluster0.length; i++) {
-			double distance = 0.0d;
+			double distance = 0.0D;
 			distance += (cluster1[i][0] - cluster0[i][0]) * (cluster1[i][0] - cluster0[i][0]);
 			distance += (cluster1[i][1] - cluster0[i][1]) * (cluster1[i][1] - cluster0[i][1]);
 
@@ -22,7 +22,7 @@ public class FitnessSharingUtils {
 	}, 5.0);
 	// end::fitness_sharing[]
 
-	public final static FitnessSharing hausDorffFitnessSharing = FitnessSharing.ofStandard((i0, i1) -> {
+	public static final FitnessSharing hausDorffFitnessSharing = FitnessSharing.ofStandard((i0, i1) -> {
 		final var p0 = PhenotypeUtils.toPhenotype(i0);
 		final var p1 = PhenotypeUtils.toPhenotype(i1);
 

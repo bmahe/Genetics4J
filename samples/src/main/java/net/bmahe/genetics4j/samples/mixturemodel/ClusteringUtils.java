@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.lang3.Validate;
@@ -28,7 +29,7 @@ import net.bmahe.genetics4j.core.spec.EvolutionResult;
 import net.bmahe.genetics4j.moo.FitnessVector;
 
 public class ClusteringUtils {
-	final static public Logger logger = LogManager.getLogger(ClusteringUtils.class);
+	public static final Logger logger = LogManager.getLogger(ClusteringUtils.class);
 
 	public static int[] assignClustersDoubleChromosome(final int distributionNumParameters, final double[][] samples,
 			final Genotype genotype) {
@@ -42,7 +43,7 @@ public class ClusteringUtils {
 			bestProb[c] = Double.MIN_VALUE;
 		}
 
-		double sumAlpha = 0.0f;
+		double sumAlpha = 0.0F;
 		int k = 0;
 		while (k < fChromosome.getSize()) {
 			sumAlpha += fChromosome.getAllele(k);
@@ -92,7 +93,7 @@ public class ClusteringUtils {
 			bestProb[c] = Double.MIN_VALUE;
 		}
 
-		double sumAlpha = 0.0f;
+		double sumAlpha = 0.0F;
 		int k = 0;
 		while (k < fChromosome.getSize()) {
 			sumAlpha += fChromosome.getAllele(k);

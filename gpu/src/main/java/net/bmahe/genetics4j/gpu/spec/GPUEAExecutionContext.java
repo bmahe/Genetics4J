@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec;
 
 import java.util.function.Predicate;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
@@ -113,7 +114,7 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	 */
 	@Value.Default
 	public Predicate<Platform> platformFilters() {
-		return (platform) -> true;
+		return platform -> true;
 	}
 
 	/**
@@ -135,7 +136,7 @@ public abstract class GPUEAExecutionContext<T extends Comparable<T>> extends Abs
 	 */
 	@Value.Default
 	public Predicate<Device> deviceFilters() {
-		return (device) -> true;
+		return device -> true;
 	}
 
 	/**

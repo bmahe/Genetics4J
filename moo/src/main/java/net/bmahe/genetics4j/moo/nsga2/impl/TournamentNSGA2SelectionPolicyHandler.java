@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.moo.nsga2.impl;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
@@ -41,6 +42,6 @@ public class TournamentNSGA2SelectionPolicyHandler<T extends Comparable<T>> impl
 
 		final TournamentNSGA2Selection<T> tournamentNsga2Spec = (TournamentNSGA2Selection<T>) selectionPolicy;
 
-		return new TournamentNSGA2Selector<T>(randomGenerator, tournamentNsga2Spec);
+		return new TournamentNSGA2Selector<>(randomGenerator, tournamentNsga2Spec);
 	}
 }

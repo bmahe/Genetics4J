@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -39,7 +40,7 @@ public class RouletteWheelSelectionPolicyHandler<T extends Number & Comparable<T
 		Objects.requireNonNull(selectionPolicy);
 		Validate.isInstanceOf(RouletteWheel.class, selectionPolicy);
 
-		return new Selector<T>() {
+		return new Selector<>() {
 
 			@Override
 			public Population<T> select(final AbstractEAConfiguration<T> eaConfiguration, final long generation,

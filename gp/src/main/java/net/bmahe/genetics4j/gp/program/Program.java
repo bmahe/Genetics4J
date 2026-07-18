@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gp.program;
 import java.util.Objects;
 import java.util.Set;
 
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 import org.immutables.value.Value.Parameter;
@@ -28,9 +29,9 @@ public abstract class Program {
 	@Value.Check
 	protected void check() {
 		Objects.requireNonNull(functions());
-		Validate.isTrue(functions().size() > 0);
+		Validate.isTrue(functions().isEmpty() == false, "Function set cannot be empty");
 
 		Objects.requireNonNull(terminal());
-		Validate.isTrue(terminal().size() > 0);
+		Validate.isTrue(terminal().isEmpty() == false, "Terminal set cannot be empty");
 	}
 }

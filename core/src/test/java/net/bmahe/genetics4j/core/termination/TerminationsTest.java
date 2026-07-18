@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,7 @@ class TerminationsTest {
 			.addChromosomeSpecs(ImmutableIntChromosomeSpec.of(CHROMOSOME_SIZE, 0, 10))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();
 
@@ -37,7 +38,7 @@ class TerminationsTest {
 			.addChromosomeSpecs(ImmutableIntChromosomeSpec.of(CHROMOSOME_SIZE, 0, 10))
 			.parentSelectionPolicy(RandomSelection.build())
 			.combinationPolicy(SinglePointCrossover.build())
-			.fitness((genoType) -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
+			.fitness(genoType -> genoType.hashCode() / Double.MAX_VALUE * 10.0)
 			.optimization(Optimization.MINIMIZE)
 			.termination(Terminations.ofMaxGeneration(100))
 			.build();

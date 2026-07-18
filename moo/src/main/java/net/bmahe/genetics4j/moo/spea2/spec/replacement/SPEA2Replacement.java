@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.BiFunction;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.core.Genotype;
@@ -20,7 +21,7 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 	 */
 	@Value.Default
 	public Comparator<T> dominance() {
-		return (a, b) -> a.compareTo(b);
+		return java.lang.Comparable::compareTo;
 	}
 
 	/**
@@ -57,7 +58,7 @@ public abstract class SPEA2Replacement<T extends Comparable<T>> implements Repla
 	}
 
 	public static <U extends Comparable<U>> Builder<U> builder() {
-		return new Builder<U>();
+		return new Builder<>();
 	}
 
 	/**

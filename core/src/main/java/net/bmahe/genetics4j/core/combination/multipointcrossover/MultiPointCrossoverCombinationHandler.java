@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.core.combination.multipointcrossover;
 
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -46,19 +47,19 @@ public class MultiPointCrossoverCombinationHandler<T extends Comparable<T>> impl
 		Validate.isInstanceOf(MultiPointCrossover.class, combinationPolicy);
 
 		if (chromosome instanceof BitChromosomeSpec) {
-			return new BitChromosomeMultiPointCrossover<T>(randomGenerator, (MultiPointCrossover) combinationPolicy);
+			return new BitChromosomeMultiPointCrossover<>(randomGenerator, (MultiPointCrossover) combinationPolicy);
 		}
 
 		if (chromosome instanceof IntChromosomeSpec) {
-			return new IntChromosomeMultiPointCrossover<T>(randomGenerator, (MultiPointCrossover) combinationPolicy);
+			return new IntChromosomeMultiPointCrossover<>(randomGenerator, (MultiPointCrossover) combinationPolicy);
 		}
 
 		if (chromosome instanceof DoubleChromosomeSpec) {
-			return new DoubleChromosomeMultiPointCrossover<T>(randomGenerator, (MultiPointCrossover) combinationPolicy);
+			return new DoubleChromosomeMultiPointCrossover<>(randomGenerator, (MultiPointCrossover) combinationPolicy);
 		}
 
 		if (chromosome instanceof FloatChromosomeSpec) {
-			return new FloatChromosomeMultiPointCrossover<T>(randomGenerator, (MultiPointCrossover) combinationPolicy);
+			return new FloatChromosomeMultiPointCrossover<>(randomGenerator, (MultiPointCrossover) combinationPolicy);
 		}
 
 		throw new IllegalArgumentException("Could not handle chromosome " + chromosome);

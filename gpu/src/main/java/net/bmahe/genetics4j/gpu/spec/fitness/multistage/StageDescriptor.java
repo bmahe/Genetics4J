@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec.fitness.multistage;
 
 import java.util.Map;
 
+
 import org.immutables.value.Value;
 
 import net.bmahe.genetics4j.gpu.spec.fitness.cldata.DataLoader;

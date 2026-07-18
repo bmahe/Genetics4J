@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gpu.opencl;
 import java.util.Arrays;
 import java.util.List;
 
+
 import org.apache.commons.lang3.Validate;
 import org.jocl.CL;
 import org.jocl.Pointer;
@@ -79,7 +80,7 @@ public class DeviceUtils {
 	public static int numDevices(final cl_platform_id platformId, final long deviceType) {
 		Validate.notNull(platformId);
 
-		final int numDevices[] = new int[1];
+		final int[] numDevices = new int[1];
 		CL.clGetDeviceIDs(platformId, deviceType, 0, null, numDevices);
 
 		return numDevices[0];
@@ -113,7 +114,7 @@ public class DeviceUtils {
 		Validate.notNull(platformId);
 		Validate.isTrue(numDevices > 0);
 
-		cl_device_id deviceIds[] = new cl_device_id[numDevices];
+		cl_device_id[] deviceIds = new cl_device_id[numDevices];
 		CL.clGetDeviceIDs(platformId, deviceType, numDevices, deviceIds, null);
 
 		return Arrays.asList(deviceIds);

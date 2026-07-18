@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.combination.ChromosomeCombinator;
@@ -40,7 +41,7 @@ public class MultiCombinationsHandler<T extends Comparable<T>> implements Chromo
 
 		return multiCombinations.combinationPolicies()
 				.stream()
-				.allMatch((cp) -> chromosomeCombinatorResolver.canHandle(cp, chromosome));
+				.allMatch(cp -> chromosomeCombinatorResolver.canHandle(cp, chromosome));
 	}
 
 	@Override
@@ -55,11 +56,9 @@ public class MultiCombinationsHandler<T extends Comparable<T>> implements Chromo
 
 		final List<ChromosomeCombinator<T>> chromosomeCombinators = multiCombinations.combinationPolicies()
 				.stream()
-				.map((cp) -> {
-					return chromosomeCombinatorResolver.resolve(cp, chromosome);
-				})
+				.map(cp -> chromosomeCombinatorResolver.resolve(cp, chromosome))
 				.collect(Collectors.toList());
 
-		return new MultiChromosomeCombinations<T>(randomGenerator, chromosomeCombinators);
+		return new MultiChromosomeCombinations<>(randomGenerator, chromosomeCombinators);
 	}
 }

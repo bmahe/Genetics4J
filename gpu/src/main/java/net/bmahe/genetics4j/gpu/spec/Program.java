@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
@@ -131,7 +132,7 @@ public abstract class Program {
 	@Value.Check
 	protected void check() {
 		Validate.notNull(kernelNames());
-		Validate.isTrue(kernelNames().isEmpty() == false);
+		Validate.isTrue(kernelNames().isEmpty() == false, "At least one kernel name must be specified");
 	}
 
 	/**

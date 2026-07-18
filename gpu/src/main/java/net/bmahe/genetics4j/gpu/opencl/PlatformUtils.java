@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.gpu.opencl;
 import java.util.Arrays;
 import java.util.List;
 
+
 import org.apache.commons.lang3.Validate;
 import org.jocl.CL;
 import org.jocl.Pointer;

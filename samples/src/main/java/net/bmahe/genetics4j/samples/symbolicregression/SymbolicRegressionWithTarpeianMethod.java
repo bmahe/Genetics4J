@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.Random;
 
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -49,17 +50,17 @@ import net.bmahe.genetics4j.gp.utils.ProgramUtils;
 import net.bmahe.genetics4j.gp.utils.TreeNodeUtils;
 
 public class SymbolicRegressionWithTarpeianMethod {
-	final static public Logger logger = LogManager.getLogger(SymbolicRegressionWithTarpeianMethod.class);
+	public static final Logger logger = LogManager.getLogger(SymbolicRegressionWithTarpeianMethod.class);
 
-	final static public String PARAM_DEST_CSV = "d";
-	final static public String LONG_PARAM_DEST_CSV = "csv-dest";
+	public static final String PARAM_DEST_CSV = "d";
+	public static final String LONG_PARAM_DEST_CSV = "csv-dest";
 
-	final static public String PARAM_POPULATION_SIZE = "p";
-	final static public String LONG_PARAM_POPULATION_SIZE = "population-size";
+	public static final String PARAM_POPULATION_SIZE = "p";
+	public static final String LONG_PARAM_POPULATION_SIZE = "population-size";
 
-	final static public String DEFAULT_DEST_CSV = SymbolicRegressionWithTarpeianMethod.class.getSimpleName() + ".csv";
+	public static final String DEFAULT_DEST_CSV = SymbolicRegressionWithTarpeianMethod.class.getSimpleName() + ".csv";
 
-	final static public int DEFAULT_POPULATION_SIZE = 500;
+	public static final int DEFAULT_POPULATION_SIZE = 500;
 
 	public static void cliError(final Options options, final String errorMessage) {
 		final HelpFormatter formatter = new HelpFormatter();
@@ -78,7 +79,7 @@ public class SymbolicRegressionWithTarpeianMethod {
 		final Program program = SymbolicRegressionUtils.buildProgram(random);
 
 		// tag::compute_fitness[]
-		final Fitness<Double> computeFitness = (genoType) -> {
+		final Fitness<Double> computeFitness = genoType -> {
 			final TreeChromosome<Operation<?>> chromosome = (TreeChromosome<Operation<?>>) genoType.getChromosome(0);
 			final Double[][] inputs = new Double[100][1];
 			for (int i = 0; i < 100; i++) {
@@ -127,7 +128,7 @@ public class SymbolicRegressionWithTarpeianMethod {
 		eaExecutionContextBuilder.numberOfPartitions(Math.max(1, Runtime.getRuntime().availableProcessors() - 1));
 
 		eaExecutionContextBuilder.addEvolutionListeners(
-				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), (genotype) -> {
+				EvolutionListeners.ofLogTopN(logger, 5, Comparator.<Double>reverseOrder(), genotype -> {
 					final TreeChromosome<Operation<?>> chromosome = genotype.getChromosome(0, TreeChromosome.class);
 					final TreeNode<Operation<?>> root = chromosome.getRoot();
 

@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.lang3.Validate;
@@ -31,7 +32,7 @@ import net.bmahe.genetics4j.core.evolutionlisteners.EvolutionListener;
  */
 @Value.Immutable
 public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implements EvolutionListener<T> {
-	final static public Logger logger = LogManager.getLogger(CSVEvolutionListener.class);
+	public static final Logger logger = LogManager.getLogger(CSVEvolutionListener.class);
 
 	public static final boolean DEFAULT_AUTO_FLUSH = true;
 
@@ -40,7 +41,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	protected CSVPrinter openPrinter() {
 
 		final List<String> headers = columnExtractors().stream()
-				.map(ce -> ce.header())
+				.map(ColumnExtractor::header)
 				.collect(Collectors.toUnmodifiableList());
 
 		try {
@@ -92,7 +93,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 	 */
 	@Value.Default
 	public Function<Stream<EvolutionStep<T, U>>, Stream<EvolutionStep<T, U>>> filter() {
-		return (stream) -> stream;
+		return stream -> stream;
 	}
 
 	/**
@@ -117,7 +118,7 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 		Validate.isTrue(generation >= 0);
 		Validate.notNull(population);
 		Validate.notNull(fitness);
-		Validate.isTrue(population.size() > 0);
+		Validate.isTrue(population.isEmpty() == false, "Population cannot be empty");
 		Validate.isTrue(population.size() == fitness.size());
 
 		if (isDone == false && skipN() > 0 && generation % skipN() != 0) {

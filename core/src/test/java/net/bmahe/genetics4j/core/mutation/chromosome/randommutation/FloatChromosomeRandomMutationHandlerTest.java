@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
@@ -22,7 +23,7 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 
 class FloatChromosomeRandomMutationHandlerTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {
@@ -70,7 +71,7 @@ class FloatChromosomeRandomMutationHandlerTest {
 
 		final int numInts = 5;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
+		final float maxValue = 10.0F;
 		final float[] values = new float[numInts];
 		for (int i = 0; i < numInts; i++) {
 			values[i] = i;

@@ -18,8 +18,8 @@ public class TSPLIBParser {
 
 		final FileReader fileReader = new FileReader(filename, StandardCharsets.UTF_8);
 
-		final Map<String, String> attributes = new HashMap<String, String>();
-		final List<Position> cities = new ArrayList<Position>();
+		final Map<String, String> attributes = new HashMap<>();
+		final List<Position> cities = new ArrayList<>();
 
 		try (final BufferedReader bufferReader = new BufferedReader(fileReader)) {
 

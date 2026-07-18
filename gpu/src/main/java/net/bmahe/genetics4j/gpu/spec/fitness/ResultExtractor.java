@@ -2,6 +2,7 @@ package net.bmahe.genetics4j.gpu.spec.fitness;
 
 import java.util.Map;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -107,8 +108,7 @@ public class ResultExtractor {
 			throw new IllegalArgumentException("No data defined for argument " + argumentIndex);
 		}
 
-		final var clData = deviceResults.get(argumentIndex);
-		return clData;
+		return deviceResults.get(argumentIndex);
 	}
 
 	/**

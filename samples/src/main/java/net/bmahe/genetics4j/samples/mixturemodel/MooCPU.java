@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.IntStream;
 
+
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.math3.distribution.MultivariateNormalDistribution;
 import org.apache.commons.math3.exception.MathUnsupportedOperationException;
@@ -46,7 +47,7 @@ import net.bmahe.genetics4j.moo.nsga2.spec.NSGA2Selection;
 import net.bmahe.genetics4j.moo.nsga2.spec.TournamentNSGA2Selection;
 
 public class MooCPU {
-	final static public Logger logger = LogManager.getLogger(MooCPU.class);
+	public static final Logger logger = LogManager.getLogger(MooCPU.class);
 
 	private final int distributionNumParameters;
 	private final Comparator<Genotype> deduplicator;
@@ -66,10 +67,10 @@ public class MooCPU {
 
 	// tag::moo_cpu_fitness[]
 	public Fitness<FitnessVector<Float>> fitnessCPU(final int numDistributions, final double[][] samples) {
-		return (genotype) -> {
+		return genotype -> {
 			final var fChromosome = genotype.getChromosome(0, FloatChromosome.class);
 
-			float sumAlpha = 0.0f;
+			float sumAlpha = 0.0F;
 			int k = 0;
 			while (k < fChromosome.getSize()) {
 				final float alpha = fChromosome.getAllele(k);
@@ -103,7 +104,7 @@ public class MooCPU {
 				i += distributionNumParameters;
 			}
 
-			float sumLogs = 0.0f;
+			float sumLogs = 0.0F;
 			for (int j = 0; j < samples.length; j++) {
 				sumLogs += Math.log(likelyhoods[j]);
 			}
@@ -113,7 +114,7 @@ public class MooCPU {
 			final Set<Integer> uniqueAssigned = new HashSet<>();
 			uniqueAssigned.addAll(IntStream.of(assigned).boxed().toList());
 
-			final float numUnusedCluster = uniqueAssigned.size() == 0 ? -10f
+			final float numUnusedCluster = uniqueAssigned.isEmpty() ? -10f
 					: (float) (numDistributions - uniqueAssigned.size());
 
 			return new FitnessVector<>(sumLogs / samples.length, numUnusedCluster);

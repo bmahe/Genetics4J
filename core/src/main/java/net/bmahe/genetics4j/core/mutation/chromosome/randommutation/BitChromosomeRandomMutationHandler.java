@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.mutation.chromosome.randommutation;
 import java.util.BitSet;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
@@ -48,8 +49,6 @@ public class BitChromosomeRandomMutationHandler implements ChromosomeMutationHan
 		final int bitFlipIndex = randomGenerator.nextInt(bitChromosome.getNumAlleles());
 		newBitSet.flip(bitFlipIndex);
 
-		final BitChromosome newBitChromosome = new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
-
-		return newBitChromosome;
+		return new BitChromosome(bitChromosome.getNumAlleles(), newBitSet);
 	}
 }

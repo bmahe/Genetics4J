@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.neat.Connection;
@@ -65,12 +66,12 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 				.getAsInt() + 1;
 
 		assertEquals(1, mutatedConnections.stream()
-				.filter(connection -> connection.isEnabled())
+				.filter(Connection::isEnabled)
 				.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
 				.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
 				.count());
 		assertEquals(1, mutatedConnections.stream()
-				.filter(connection -> connection.isEnabled())
+				.filter(Connection::isEnabled)
 				.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
 				.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
 				.count());
@@ -82,7 +83,7 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 		assertEquals(
 				toMutateConnection.weight(),
 					mutatedConnections.stream()
-							.filter(connection -> connection.isEnabled())
+							.filter(Connection::isEnabled)
 							.mapToDouble(Connection::weight)
 							.reduce(1.0, (acc, weight) -> acc * weight),
 					0.0001);

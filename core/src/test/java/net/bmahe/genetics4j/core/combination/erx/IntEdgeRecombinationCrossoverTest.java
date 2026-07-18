@@ -3,6 +3,7 @@ package net.bmahe.genetics4j.core.combination.erx;
 import java.util.List;
 import java.util.Random;
 
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
@@ -11,7 +12,7 @@ import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 
 public class IntEdgeRecombinationCrossoverTest {
-	final static public Logger logger = LogManager.getLogger(IntEdgeRecombinationCrossoverTest.class);
+	public static final Logger logger = LogManager.getLogger(IntEdgeRecombinationCrossoverTest.class);
 
 	@Test
 	void simple() {

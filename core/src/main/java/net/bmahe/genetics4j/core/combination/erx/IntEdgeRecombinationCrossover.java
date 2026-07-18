@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.chromosomes.Chromosome;
@@ -138,7 +139,7 @@ public class IntEdgeRecombinationCrossover<T extends Comparable<T>> implements C
 				final Set<Integer> citiesSet = edgeMap.keySet();
 				if (citiesSet.size() == 1) {
 					currentCity = citiesSet.iterator().next();
-				} else if (citiesSet.size() > 0) {
+				} else if (citiesSet.isEmpty() == false) {
 					currentCity = citiesSet.stream().skip(randomGenerator.nextInt(citiesSet.size() - 1)).findFirst().get();
 				}
 			}

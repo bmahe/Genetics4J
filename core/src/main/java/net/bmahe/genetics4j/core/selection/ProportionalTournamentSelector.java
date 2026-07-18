@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+
 import org.apache.commons.lang3.Validate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -17,7 +18,7 @@ import net.bmahe.genetics4j.core.spec.selection.ProportionalTournament;
 import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 public class ProportionalTournamentSelector<T extends Comparable<T>> implements Selector<T> {
-	final static public Logger logger = LogManager.getLogger(ProportionalTournamentSelector.class);
+	public static final Logger logger = LogManager.getLogger(ProportionalTournamentSelector.class);
 
 	private final SelectionPolicy selectionPolicy;
 	private final RandomGenerator randomGenerator;
@@ -71,7 +72,7 @@ public class ProportionalTournamentSelector<T extends Comparable<T>> implements 
 
 			final Individual<T> selected = randomGenerator.ints(numCandidates, 0, population.size())
 					.boxed()
-					.map((i) -> Individual.of(population.get(i), fitnessScore.get(i)))
+					.map(i -> Individual.of(population.get(i), fitnessScore.get(i)))
 					.max(comparator)
 					.get();
 

@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Random;
 
+
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
@@ -83,7 +84,7 @@ class FullProgramGeneratorTest {
 		functions.add(Functions.COS);
 		functions.add(Functions.SIN);
 		functions.add(Functions.EXP);
-		functions.add(OperationFactories.ofUnary("toString", Double.class, String.class, (d) -> Double.toString(d)));
+		functions.add(OperationFactories.ofUnary("toString", Double.class, String.class, d -> Double.toString(d)));
 		when(mockProgram.functions()).thenReturn(functions);
 
 		final OperationFactory spaceStringTerminalFactory = OperationFactories

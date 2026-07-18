@@ -12,6 +12,7 @@ import java.util.BitSet;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;

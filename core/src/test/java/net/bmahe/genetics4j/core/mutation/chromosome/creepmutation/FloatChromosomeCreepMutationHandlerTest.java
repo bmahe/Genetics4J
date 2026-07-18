@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
+
 import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.FloatChromosome;
@@ -23,7 +24,7 @@ import net.bmahe.genetics4j.core.spec.statistics.distributions.UniformDistributi
 
 public class FloatChromosomeCreepMutationHandlerTest {
 
-	private final static float EPSILON = 0.0001f;
+	private static final float EPSILON = 0.0001F;
 
 	@Test
 	void randomIsRequired() {
@@ -93,8 +94,8 @@ public class FloatChromosomeCreepMutationHandlerTest {
 
 		final int flippedIndex = 2;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 0.05f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 0.05F;
 
 		final float expectedFlippedValue = minValue + flippedValue * (maxValue - minValue) + flippedIndex - 2.5f;
 		mutateValidate(flippedIndex, flippedValue, expectedFlippedValue, minValue, maxValue);
@@ -105,8 +106,8 @@ public class FloatChromosomeCreepMutationHandlerTest {
 
 		final int flippedIndex = 0;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 0.0f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 0.0F;
 
 		/**
 		 * Will end up -12.5 which is less than the minValue
@@ -120,8 +121,8 @@ public class FloatChromosomeCreepMutationHandlerTest {
 
 		final int flippedIndex = 4;
 		final float minValue = -10.0f;
-		final float maxValue = 10.0f;
-		final float flippedValue = 1.0f;
+		final float maxValue = 10.0F;
+		final float flippedValue = 1.0F;
 
 		/**
 		 * Will end up 11 which is more than the maxValue
