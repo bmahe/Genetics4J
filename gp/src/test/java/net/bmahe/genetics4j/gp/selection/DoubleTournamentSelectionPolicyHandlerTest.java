@@ -210,6 +210,6 @@ public class DoubleTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(1), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 	}
 }

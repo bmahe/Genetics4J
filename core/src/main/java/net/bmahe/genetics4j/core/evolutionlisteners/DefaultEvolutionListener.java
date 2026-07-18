@@ -202,14 +202,14 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 					status);
 
 		if (fitness.isEmpty()) {
-			System.out.println("  No individuals to display");
+			IO.println("  No individuals to display");
 			return;
 		}
 
 		final int displayCount = Math.min(topN, fitness.size());
 
 		if (displayCount == 1) {
-			System.out.println("\tBest individual:");
+			IO.println("\tBest individual:");
 		} else {
 			System.out.printf("\tTop %d individuals:%n", displayCount);
 		}
@@ -225,7 +225,7 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 				});
 
 		if (isDone) {
-			System.out.println("Evolution completed successfully!");
+			IO.println("Evolution completed successfully!");
 		}
 	}
 }

@@ -134,8 +134,8 @@ public class NSGA2SelectorTest {
 
 		// Cannot garantee the order
 		assertTrue(
-				population.get(0).equals(selectedTopThree.getGenotype(1))
-						|| population.get(0).equals(selectedTopThree.getGenotype(2)));
+				population.getFirst().equals(selectedTopThree.getGenotype(1))
+						|| population.getFirst().equals(selectedTopThree.getGenotype(2)));
 		assertTrue(
 				population.get(4).equals(selectedTopThree.getGenotype(1))
 						|| population.get(4).equals(selectedTopThree.getGenotype(2)));

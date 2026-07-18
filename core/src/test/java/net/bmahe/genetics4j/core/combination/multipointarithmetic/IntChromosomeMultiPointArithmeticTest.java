@@ -54,7 +54,7 @@ public class IntChromosomeMultiPointArithmeticTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final IntChromosome firstCombinedChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final IntChromosome firstCombinedChromosome = (IntChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

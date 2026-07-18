@@ -56,7 +56,7 @@ public class DoubleChromosomeMultiPointArithmeticTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var firstCombinedChromosome = (DoubleChromosome) combinedChromosomes.get(0);
+		final var firstCombinedChromosome = (DoubleChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

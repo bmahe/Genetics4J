@@ -253,7 +253,7 @@ public class ProgramHelperTest {
 		final ProgramHelper programHelper = new ProgramHelper(random);
 
 		final OperationFactory randomTerminal = programHelper.pickRandomTerminal(mockProgram);
-		assertEquals(terminals.iterator().next(), randomTerminal);
+		assertEquals(terminals.getFirst(), randomTerminal);
 	}
 
 	@Test

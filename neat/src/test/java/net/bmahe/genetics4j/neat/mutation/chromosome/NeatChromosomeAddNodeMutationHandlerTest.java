@@ -53,11 +53,11 @@ public class NeatChromosomeAddNodeMutationHandlerTest {
 				.mutateConnection(AddNode.of(0.2), originalNeatChromosome, toMutateConnection, toMutateIndex);
 		assertNotNull(mutatedConnections);
 		assertEquals(3, mutatedConnections.size());
-		assertEquals(toMutateConnection.fromNodeIndex(), mutatedConnections.get(0).fromNodeIndex());
-		assertEquals(toMutateConnection.toNodeIndex(), mutatedConnections.get(0).toNodeIndex());
-		assertEquals(toMutateConnection.innovation(), mutatedConnections.get(0).innovation());
-		assertEquals(toMutateConnection.weight(), mutatedConnections.get(0).weight(), 0.0001f);
-		assertEquals(false, mutatedConnections.get(0).isEnabled());
+		assertEquals(toMutateConnection.fromNodeIndex(), mutatedConnections.getFirst().fromNodeIndex());
+		assertEquals(toMutateConnection.toNodeIndex(), mutatedConnections.getFirst().toNodeIndex());
+		assertEquals(toMutateConnection.innovation(), mutatedConnections.getFirst().innovation());
+		assertEquals(toMutateConnection.weight(), mutatedConnections.getFirst().weight(), 0.0001f);
+		assertEquals(false, mutatedConnections.getFirst().isEnabled());
 
 		final int expectedNewNodeValue = originalConnections.stream()
 				.mapToInt(connection -> Math.max(connection.fromNodeIndex(), connection.toNodeIndex()))
@@ -109,7 +109,7 @@ public class NeatChromosomeAddNodeMutationHandlerTest {
 		final var ancestralConnection = Connection.of(0, 3, 0.5f, true, 0);
 		final var original = new NeatChromosome(3, 1, -1, 1, List.of(ancestralConnection));
 		final var firstSplit = handler.mutateConnection(AddNode.of(1.0), original, ancestralConnection, 0);
-		final var reenabledConnection = Connection.builder().from(firstSplit.get(0)).isEnabled(true).build();
+		final var reenabledConnection = Connection.builder().from(firstSplit.getFirst()).isEnabled(true).build();
 		final var chromosome = new NeatChromosome(3,
 				1,
 				-1,

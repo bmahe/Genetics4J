@@ -145,7 +145,7 @@ public class RouletteWheelSelectionPolicyHandlerTest {
 
 		assertNotNull(selected);
 		assertEquals(3, selected.size());
-		assertEquals(population.get(0), selected.getGenotype(0));
+		assertEquals(population.getFirst(), selected.getGenotype(0));
 		assertEquals(population.get(1), selected.getGenotype(1));
 		assertEquals(population.get(2), selected.getGenotype(2));
 	}

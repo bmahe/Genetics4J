@@ -15,6 +15,9 @@
 
 	<name>Genetic Programming</name>
 	<description>Library for supporting Genetic Programming</description>
+	<properties>
+		<argLine></argLine>
+	</properties>
 
 	<dependencies>
 		<dependency>
@@ -82,6 +85,17 @@
 			<plugin>
 				<groupId>org.pitest</groupId>
 				<artifactId>pitest-maven</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

@@ -242,8 +242,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 		final SelectiveRefinementTournamentSelector<Double> selector = new SelectiveRefinementTournamentSelector<>(
 				tournament,
 				new Random());
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 10.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 20.0);
 
 		assertThrows(NullPointerException.class, () -> selector.selectForRefinement(null, candidateA, candidateB));
 	}
@@ -259,7 +259,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 20.0);
 
 		assertThrows(
 				NullPointerException.class,
@@ -277,7 +277,7 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 10.0);
 
 		assertThrows(
 				NullPointerException.class,
@@ -295,8 +295,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 30.0);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 30.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 20.0);
 
 		final Individual<Double> result = selector.selectForRefinement(refinementComparator, candidateA, candidateB);
 
@@ -314,8 +314,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				new Random());
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 10.0);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 30.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 10.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 30.0);
 
 		final Individual<Double> result = selector.selectForRefinement(refinementComparator, candidateA, candidateB);
 
@@ -336,8 +336,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				mockRandom);
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 20.0);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 20.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 20.0);
 
 		final Individual<Double> result = selector.selectForRefinement(refinementComparator, candidateA, candidateB);
 
@@ -358,8 +358,8 @@ public class SelectiveRefinementTournamentSelectorTest {
 				tournament,
 				mockRandom);
 		final Comparator<Individual<Double>> refinementComparator = Comparator.comparing(Individual::fitness);
-		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).get(0), 20.0);
-		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).get(0), 20.0);
+		final Individual<Double> candidateA = Individual.of(createTestPopulation(1).getFirst(), 20.0);
+		final Individual<Double> candidateB = Individual.of(createTestPopulation(1).getFirst(), 20.0);
 
 		final Individual<Double> result = selector.selectForRefinement(refinementComparator, candidateA, candidateB);
 

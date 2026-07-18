@@ -38,7 +38,7 @@ public class IntChromosomeSinglePointCrossoverTest {
 				.combine(null, chromosome1, 1, chromosome2, 1);
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
-		final IntChromosome combinedFirstChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final IntChromosome combinedFirstChromosome = (IntChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

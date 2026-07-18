@@ -329,7 +329,7 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 					"There are less selected individual [{}] than desired [{}]. Will include additional invididuals",
 						selected.size(),
 						numIndividuals);
-			final Population<T> speciesPopulation = trimmedPopulations.get(decreasingFitnessIndex.get(0));
+			final Population<T> speciesPopulation = trimmedPopulations.get(decreasingFitnessIndex.getFirst());
 
 			selected.addAll(
 					speciesSelector.select(

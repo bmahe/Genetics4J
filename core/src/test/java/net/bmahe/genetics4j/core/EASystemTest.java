@@ -139,7 +139,7 @@ public class EASystemTest {
 
 		assertNotNull(fitness, "Fitness list should not be null");
 		assertEquals(3, fitness.size(), "Should have fitness for each genotype");
-		assertEquals(Integer.valueOf(4), fitness.get(0), "All bits set should give fitness 4");
+		assertEquals(Integer.valueOf(4), fitness.getFirst(), "All bits set should give fitness 4");
 		assertEquals(Integer.valueOf(0), fitness.get(1), "No bits set should give fitness 0");
 		assertEquals(Integer.valueOf(2), fitness.get(2), "Two bits set should give fitness 2");
 	}
@@ -176,7 +176,7 @@ public class EASystemTest {
 		// Should get consistent results
 		assertEquals(fitness0, fitness10, "Generation 0 and 10 should give same results");
 		assertEquals(fitness0, fitness100, "Generation 0 and 100 should give same results");
-		assertEquals(Integer.valueOf(2), fitness0.get(0), "Should count 2 bits correctly");
+		assertEquals(Integer.valueOf(2), fitness0.getFirst(), "Should count 2 bits correctly");
 	}
 
 	@Test

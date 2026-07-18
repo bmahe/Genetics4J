@@ -17,6 +17,7 @@
 	<description>Samples programs demonstrating Genetics4j capabilities</description>
 
 	<properties>
+		<argLine></argLine>
 		<exec.cleanupDaemonThreads>false</exec.cleanupDaemonThreads>
 		<base.site.build.directory>${project.build.directory}/site/en</base.site.build.directory>
 
@@ -1028,6 +1029,17 @@
 						</configuration>
 					</execution>
 
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
 				</executions>
 			</plugin>
 		</plugins>

@@ -48,7 +48,7 @@ public class NeatChromosomeSwitchStateHandlerTest {
 			assertNotNull(mutatedConnections);
 			assertEquals(1, mutatedConnections.size());
 
-			final Connection mutatedConnection = mutatedConnections.get(0);
+			final Connection mutatedConnection = mutatedConnections.getFirst();
 			assertEquals(oldConnection.fromNodeIndex(), mutatedConnection.fromNodeIndex());
 			assertEquals(oldConnection.toNodeIndex(), mutatedConnection.toNodeIndex());
 			assertEquals(oldConnection.innovation(), mutatedConnection.innovation());

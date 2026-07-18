@@ -38,7 +38,7 @@ public class FloatChromosomeSinglePointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var combinedFirstChromosome = (FloatChromosome) combinedChromosomes.get(0);
+		final var combinedFirstChromosome = (FloatChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

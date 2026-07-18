@@ -43,7 +43,7 @@ public class FloatChromosomeMultiPointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.get(0);
+		final var firstCombinedChromosome = (FloatChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(5, firstCombinedChromosome.getNumAlleles());
 

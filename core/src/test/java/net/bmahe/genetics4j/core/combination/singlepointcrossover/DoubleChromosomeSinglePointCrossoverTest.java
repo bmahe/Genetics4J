@@ -39,7 +39,7 @@ public class DoubleChromosomeSinglePointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final var combinedFirstChromosome = (DoubleChromosome) combinedChromosomes.get(0);
+		final var combinedFirstChromosome = (DoubleChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

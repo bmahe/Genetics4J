@@ -72,8 +72,8 @@ public class PopulationIteratorTest {
 
 		// First call to next should still return first element
 		final Individual<Integer> first = iterator.next();
-		assertEquals(testGenotypes.get(0), first.genotype());
-		assertEquals(testFitnesses.get(0), first.fitness());
+		assertEquals(testGenotypes.getFirst(), first.genotype());
+		assertEquals(testFitnesses.getFirst(), first.fitness());
 	}
 
 	@Test
@@ -93,8 +93,8 @@ public class PopulationIteratorTest {
 		final Individual<Integer> individual = iterator.next();
 
 		assertNotNull(individual);
-		assertEquals(testGenotypes.get(0), individual.genotype());
-		assertEquals(testFitnesses.get(0), individual.fitness());
+		assertEquals(testGenotypes.getFirst(), individual.genotype());
+		assertEquals(testFitnesses.getFirst(), individual.fitness());
 	}
 
 	@Test
@@ -103,8 +103,8 @@ public class PopulationIteratorTest {
 
 		// Get first individual
 		final Individual<Integer> first = iterator.next();
-		assertEquals(testGenotypes.get(0), first.genotype());
-		assertEquals(testFitnesses.get(0), first.fitness());
+		assertEquals(testGenotypes.getFirst(), first.genotype());
+		assertEquals(testFitnesses.getFirst(), first.fitness());
 
 		// Get second individual
 		final Individual<Integer> second = iterator.next();

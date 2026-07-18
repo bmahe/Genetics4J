@@ -16,6 +16,9 @@
 	<name>Multi-Objective Optimization</name>
 	<description>Library for supporting Multi-Objective Optimization in the
 		context of Genetic Algorithms</description>
+	<properties>
+		<argLine></argLine>
+	</properties>
 
 	<dependencies>
 		<dependency>
@@ -80,6 +83,17 @@
 						<param>net.bmahe.genetics4j.core.spec.SelectionPolicyHandlerFactory</param>
 					</services>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

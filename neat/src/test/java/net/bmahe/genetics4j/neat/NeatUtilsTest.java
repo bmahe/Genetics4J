@@ -324,7 +324,7 @@ public class NeatUtilsTest {
 
 		assertNotNull(partitionLayers);
 		assertEquals(4, partitionLayers.size());
-		assertEquals(Set.of(0, 1), Set.copyOf(partitionLayers.get(0)));
+		assertEquals(Set.of(0, 1), Set.copyOf(partitionLayers.getFirst()));
 		assertEquals(Set.of(3), Set.copyOf(partitionLayers.get(1)));
 		assertEquals(Set.of(4), Set.copyOf(partitionLayers.get(2)));
 		assertEquals(Set.of(2), Set.copyOf(partitionLayers.get(3)));

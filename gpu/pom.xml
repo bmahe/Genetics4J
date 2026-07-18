@@ -15,6 +15,9 @@
 
 	<name>GPU</name>
 	<description>Library for supporting GPU based Genetic Algorithms</description>
+	<properties>
+		<argLine></argLine>
+	</properties>
 
 	<dependencies>
 		<dependency>
@@ -77,6 +80,17 @@
 			<plugin>
 				<groupId>org.pitest</groupId>
 				<artifactId>pitest-maven</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

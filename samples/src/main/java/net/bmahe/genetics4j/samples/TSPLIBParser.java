@@ -26,7 +26,7 @@ public class TSPLIBParser {
 			boolean parsingHeaders = true;
 			String line;
 			while ((line = bufferReader.readLine()) != null) {
-				System.out.println(line);
+				IO.println(line);
 
 				if ("NODE_COORD_SECTION".equals(line)) {
 					parsingHeaders = false;

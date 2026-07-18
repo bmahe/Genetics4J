@@ -36,7 +36,7 @@ public class IntChromosomeSinglePointArithmeticTest {
 		final var combinedChromosomes = intChromosomeSinglePointArithmetic.combine(null, chromosome1, 1, chromosome2, 1);
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
-		final var combinedFirstChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final var combinedFirstChromosome = (IntChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedFirstChromosome);
 		assertEquals(4, combinedFirstChromosome.getNumAlleles());
 		assertEquals(combinedFirstChromosome.getSize(), combinedFirstChromosome.getNumAlleles());

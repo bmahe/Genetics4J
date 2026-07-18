@@ -40,7 +40,7 @@ public class BitChromosomeSinglePointCrossoverTest {
 		assertNotNull(combinedChromosomes);
 		assertEquals(2, combinedChromosomes.size());
 
-		final BitChromosome firstCombinedChromosome = (BitChromosome) combinedChromosomes.get(0);
+		final BitChromosome firstCombinedChromosome = (BitChromosome) combinedChromosomes.getFirst();
 		assertNotNull(firstCombinedChromosome);
 		assertEquals(4, firstCombinedChromosome.getNumAlleles());
 

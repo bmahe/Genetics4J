@@ -141,17 +141,17 @@ public class NeatSelectorImplTest {
 				.eliminateLowestPerformers(mockAEAConfiguration, List.of(species, emptySpecies));
 		assertNotNull(maximizedPerformers);
 		assertEquals(1, maximizedPerformers.size());
-		final Species<Integer> maximizedSpecies = maximizedPerformers.get(0);
+		final Species<Integer> maximizedSpecies = maximizedPerformers.getFirst();
 		assertEquals(1, maximizedSpecies.getNumMembers());
-		assertEquals(individuals.get(3), maximizedSpecies.getMembers().get(0));
+		assertEquals(individuals.get(3), maximizedSpecies.getMembers().getFirst());
 
 		final List<Species<Integer>> minimizedPerformers = neatSelectorImpl
 				.eliminateLowestPerformers(mockAEAConfiguration, List.of(species, emptySpecies));
 		assertNotNull(minimizedPerformers);
 		assertEquals(1, minimizedPerformers.size());
-		final Species<Integer> minimizedSpecies = minimizedPerformers.get(0);
+		final Species<Integer> minimizedSpecies = minimizedPerformers.getFirst();
 		assertEquals(1, minimizedSpecies.getNumMembers());
-		assertEquals(individuals.get(0), minimizedSpecies.getMembers().get(0));
+		assertEquals(individuals.getFirst(), minimizedSpecies.getMembers().getFirst());
 	}
 
 	@Test
@@ -261,8 +261,8 @@ public class NeatSelectorImplTest {
 		 * Create a species with less than the minimum guaranteed number of survivors. We will expect no individual being
 		 * removed
 		 */
-		species.get(0).addAllMembers(List.of(Individual.of(genotype, 0), Individual.of(genotype, 1)));
-		assertTrue(species.get(0).getNumMembers() <= neatSelection.minSpeciesSize());
+		species.getFirst().addAllMembers(List.of(Individual.of(genotype, 0), Individual.of(genotype, 1)));
+		assertTrue(species.getFirst().getNumMembers() <= neatSelection.minSpeciesSize());
 
 		/**
 		 * We are above the minimum number of individual and expect 10% to be removed
@@ -290,7 +290,7 @@ public class NeatSelectorImplTest {
 		/**
 		 * No removal should have occurred
 		 */
-		assertEquals(species.get(0).getNumMembers(), bestPerformers.get(0).getNumMembers());
+		assertEquals(species.getFirst().getNumMembers(), bestPerformers.getFirst().getNumMembers());
 
 		assertEquals(
 				neatSelection.perSpeciesKeepRatio() * species.get(1).getNumMembers(),

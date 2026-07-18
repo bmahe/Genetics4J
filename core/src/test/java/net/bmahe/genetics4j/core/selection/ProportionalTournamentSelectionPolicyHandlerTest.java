@@ -123,14 +123,14 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(2), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected2);
 		assertEquals(2, selected2.size());
-		assertEquals(population.get(0), selected2.getGenotype(0));
+		assertEquals(population.getFirst(), selected2.getGenotype(0));
 		assertEquals(population.get(1), selected2.getGenotype(1));
 
 	}
@@ -185,7 +185,7 @@ public class ProportionalTournamentSelectionPolicyHandlerTest {
 		assertNotNull(selected);
 		assertEquals(2, selected.size());
 		assertEquals(population.get(1), selected.getGenotype(0));
-		assertEquals(population.get(0), selected.getGenotype(1));
+		assertEquals(population.getFirst(), selected.getGenotype(1));
 
 		final Population<Double> selected2 = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);

@@ -15,6 +15,9 @@
 
 	<name>Neural Networks through Augmenting Topologies (NEAT)</name>
 	<description>Library for supporting and implementing NEAT</description>
+	<properties>
+		<argLine></argLine>
+	</properties>
 
 	<dependencies>
 		<dependency>
@@ -78,6 +81,17 @@
 						<param>net.bmahe.genetics4j.neat.combination.parentcompare.ParentComparisonHandler</param>
 					</services>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

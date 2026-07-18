@@ -58,8 +58,7 @@ public class SymbolicRegressionWithEnforcedMaxDepth {
 				final Object result = ProgramUtils.execute(chromosome, input);
 
 				if (Double.isFinite(expected)) {
-					if (result instanceof Double) {
-						final Double resultDouble = (Double) result;
+					if (result instanceof Double resultDouble) {
 						mse += Double.isFinite(resultDouble) ? (expected - resultDouble) * (expected - resultDouble)
 								: 1_000_000_000;
 					} else {

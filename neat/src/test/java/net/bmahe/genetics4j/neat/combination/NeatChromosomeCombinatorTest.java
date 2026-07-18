@@ -149,7 +149,7 @@ public class NeatChromosomeCombinatorTest {
 
 		assertNotNull(combined);
 		assertTrue(combined.size() == 1);
-		final NeatChromosome combinedNeat = (NeatChromosome) combined.get(0);
+		final NeatChromosome combinedNeat = (NeatChromosome) combined.getFirst();
 
 		final List<Connection> baseExpected = pickBest ? neatChromosomeB.getConnections()
 				: neatChromosomeA.getConnections();
@@ -183,7 +183,7 @@ public class NeatChromosomeCombinatorTest {
 
 		assertNotNull(combined2);
 		assertTrue(combined2.size() == 1);
-		final NeatChromosome combinedNeat2 = (NeatChromosome) combined2.get(0);
+		final NeatChromosome combinedNeat2 = (NeatChromosome) combined2.getFirst();
 
 		final List<Connection> baseExpected2 = pickBest ? neatChromosomeA.getConnections()
 				: neatChromosomeB.getConnections();
@@ -211,7 +211,7 @@ public class NeatChromosomeCombinatorTest {
 									.isEnabled(reEnableGene && connection.innovation() > 0 ? true : connection.isEnabled())
 									.build())
 					.collect(Collectors.toCollection(() -> new ArrayList<>()));
-			expected2.add(0, neatChromosomeA.getConnections().get(0));
+			expected2.addFirst(neatChromosomeA.getConnections().getFirst());
 		}
 		assertEquals(expected2, combinedNeat2.getConnections());
 	}

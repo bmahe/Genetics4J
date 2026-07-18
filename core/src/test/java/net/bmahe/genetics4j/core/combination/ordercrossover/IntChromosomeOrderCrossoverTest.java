@@ -37,7 +37,7 @@ public class IntChromosomeOrderCrossoverTest {
 
 		final List<Chromosome> combinedChromosomes = intChromosomeOrderCrossover
 				.combine(null, chromosome1, 1, chromosome2, 1);
-		final IntChromosome combinedIntChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final IntChromosome combinedIntChromosome = (IntChromosome) combinedChromosomes.getFirst();
 		assertNotNull(combinedIntChromosome);
 		assertEquals(5, combinedIntChromosome.getNumAlleles());
 		assertEquals(combinedIntChromosome.getSize(), combinedIntChromosome.getNumAlleles());
@@ -72,7 +72,7 @@ public class IntChromosomeOrderCrossoverTest {
 
 		final List<Chromosome> combinedChromosomes = intChromosomeOrderCrossover
 				.combine(null, chromosome1, 1, chromosome2, 1);
-		final IntChromosome combinedIntChromosome = (IntChromosome) combinedChromosomes.get(0);
+		final IntChromosome combinedIntChromosome = (IntChromosome) combinedChromosomes.getFirst();
 
 		assertNotNull(combinedIntChromosome);
 		assertEquals(7, combinedIntChromosome.getNumAlleles());

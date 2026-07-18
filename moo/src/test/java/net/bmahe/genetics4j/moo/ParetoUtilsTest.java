@@ -31,7 +31,7 @@ public class ParetoUtilsTest {
 
 		assertNotNull(rankedPopulation);
 		assertEquals(5, rankedPopulation.size());
-		assertTrue(rankedPopulation.get(0).contains(3));
+		assertTrue(rankedPopulation.getFirst().contains(3));
 		assertTrue(rankedPopulation.get(1).contains(1));
 		assertTrue(rankedPopulation.get(2).contains(2));
 		assertTrue(rankedPopulation.get(3).contains(0));

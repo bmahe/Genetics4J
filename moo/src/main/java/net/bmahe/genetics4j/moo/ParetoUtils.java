@@ -26,7 +26,7 @@ public class ParetoUtils {
 
 		final List<Set<Integer>> rankedPopulation = new ArrayList<>();
 		rankedPopulation.add(new HashSet<>());
-		final Set<Integer> firstFront = rankedPopulation.get(0);
+		final Set<Integer> firstFront = rankedPopulation.getFirst();
 
 		for (int i = 0; i < fitnessScore.size(); i++) {
 

@@ -103,6 +103,6 @@ public class TSVExample {
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
 
 		final EvolutionResult<Double> evolutionResult = eaSystem.evolve();
-		System.out.println("Best genotype: " + evolutionResult.bestGenotype());
+		IO.println("Best genotype: " + evolutionResult.bestGenotype());
 	}
 }

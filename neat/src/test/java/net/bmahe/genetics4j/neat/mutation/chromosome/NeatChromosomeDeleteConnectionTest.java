@@ -95,7 +95,7 @@ public class NeatChromosomeDeleteConnectionTest {
 		final List<Connection> mutatedConnections = mutatedChromosome.getConnections();
 		assertNotNull(mutatedConnections);
 		assertEquals(originalConnections.size() - 1, mutatedConnections.size());
-		assertEquals(originalConnections.get(0), mutatedConnections.get(0));
+		assertEquals(originalConnections.getFirst(), mutatedConnections.getFirst());
 		assertEquals(originalConnections.get(1), mutatedConnections.get(1));
 		assertEquals(originalConnections.get(2), mutatedConnections.get(2));
 		assertEquals(originalConnections.get(4), mutatedConnections.get(3));
