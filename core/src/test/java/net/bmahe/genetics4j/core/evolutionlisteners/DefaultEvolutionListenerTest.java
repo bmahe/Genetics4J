@@ -19,7 +19,6 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.Genotype;
 import net.bmahe.genetics4j.core.chromosomes.BitChromosome;
-import net.bmahe.genetics4j.core.chromosomes.Chromosome;
 import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 
 public class DefaultEvolutionListenerTest {

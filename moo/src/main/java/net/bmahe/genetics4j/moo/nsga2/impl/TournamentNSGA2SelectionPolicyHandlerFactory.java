@@ -5,7 +5,6 @@ import java.util.random.RandomGenerator;
 import org.apache.commons.lang3.Validate;
 
 import net.bmahe.genetics4j.core.selection.SelectionPolicyHandler;
-import net.bmahe.genetics4j.core.selection.TournamentSelectionPolicyHandler;
 import net.bmahe.genetics4j.core.spec.AbstractEAExecutionContext;
 import net.bmahe.genetics4j.core.spec.SelectionPolicyHandlerFactory;
 

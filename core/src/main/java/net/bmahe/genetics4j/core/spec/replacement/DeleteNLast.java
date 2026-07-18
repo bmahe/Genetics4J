@@ -3,7 +3,6 @@ package net.bmahe.genetics4j.core.spec.replacement;
 import org.apache.commons.lang3.Validate;
 import org.immutables.value.Value;
 
-import net.bmahe.genetics4j.core.spec.replacement.ImmutableDeleteNLast;
 import net.bmahe.genetics4j.core.spec.selection.SelectionPolicy;
 
 /**

@@ -20,7 +20,6 @@ import org.junit.jupiter.api.Test;
 import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
-import net.bmahe.genetics4j.neat.mutation.chromosome.AbstractNeatChromosomeConnectionMutationHandler;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.mutation.AddConnection;
 import net.bmahe.genetics4j.neat.spec.mutation.AddNode;

@@ -22,7 +22,6 @@ import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
 import net.bmahe.genetics4j.neat.spec.mutation.AddNode;
-import net.bmahe.genetics4j.neat.spec.mutation.DeleteConnection;
 import net.bmahe.genetics4j.neat.spec.mutation.DeleteNode;
 
 public class NeatChromosomeDeleteNodeMutationHandlerTest {

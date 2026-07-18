@@ -17,7 +17,6 @@ import org.junit.jupiter.api.Test;
 
 import net.bmahe.genetics4j.core.chromosomes.IntChromosome;
 import net.bmahe.genetics4j.core.spec.chromosome.IntChromosomeSpec;
-import net.bmahe.genetics4j.core.spec.statistics.distributions.Distribution;
 import net.bmahe.genetics4j.core.spec.statistics.distributions.NormalDistribution;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
