@@ -21,20 +21,11 @@ Genetics4j is a cutting-edge, high-performance Java library for evolutionary alg
 
 ## Quick Start
 
-### Java compatibility
-
-| Genetics4j | Minimum Java version |
-|---|---|
-| 6.x | Java 25 |
-| 5.x | Java 21 |
-
-Projects that must remain on Java 21 should use Genetics4j 5.x.
-
 ```xml
 <dependency>
-    <groupId>net.bmahe.genetics4j</groupId>
-    <artifactId>core</artifactId>
-    <version>5.3</version>
+	<groupId>net.bmahe.genetics4j</groupId>
+	<artifactId>core</artifactId>
+	<version>5.3</version>
 </dependency>
 ```
 
