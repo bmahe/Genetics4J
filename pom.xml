@@ -74,7 +74,7 @@
 		<maven.asciidoctorj.diagram.version>3.2.1</maven.asciidoctorj.diagram.version>
 		<maven.asciidoctorj.diagram.ditaamini.version>1.0.3</maven.asciidoctorj.diagram.ditaamini.version>
 		<maven.asciidoctorj.diagram.plantuml.version>1.2026.2</maven.asciidoctorj.diagram.plantuml.version>
-		<maven.changelog.plugin.version>3.0.0-M1</maven.changelog.plugin.version>
+		<maven.changelog.plugin.version>3.0.0-M2</maven.changelog.plugin.version>
 		<maven.changes.plugin.version>3.0.0-M3</maven.changes.plugin.version>
 		<maven.central.publishing.maven.plugin.version>0.10.0</maven.central.publishing.maven.plugin.version>
 		<maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
@@ -97,14 +97,14 @@
 		<maven.resources.plugin.version>3.5.0</maven.resources.plugin.version>
 		<maven.serviceloader.plugin>1.4.0</maven.serviceloader.plugin>
 		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
-		<maven.site.plugin.version>3.21.0</maven.site.plugin.version>
+		<maven.site.plugin.version>3.22.0</maven.site.plugin.version>
 		<maven.surefire.plugin.version>3.5.6</maven.surefire.plugin.version>
 		<maven.taglist.plugin>3.2.2</maven.taglist.plugin>
 		<maven.versions.plugin>2.21.0</maven.versions.plugin>
 		<umldoclet.version>2.2.2</umldoclet.version>
-		<pitest.plugin.version>1.23.1</pitest.plugin.version>
+		<pitest.plugin.version>1.25.7</pitest.plugin.version>
 		<pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
-		<spotless.version>3.4.0</spotless.version>
+		<spotless.version>3.8.0</spotless.version>
 
 		<apache.commons.cli.version>1.11.0</apache.commons.cli.version>
 		<apache.commons.collections.version>4.5.0</apache.commons.collections.version>
@@ -112,11 +112,11 @@
 		<apache.commons.io.version>2.22.0</apache.commons.io.version>
 		<apache.commons.lang.version>3.20.0</apache.commons.lang.version>
 		<apache.commons.math.version>3.6.1</apache.commons.math.version>
-		<apache.log4j.version>2.25.4</apache.log4j.version>
-		<immutables.version>2.12.1</immutables.version>
+		<apache.log4j.version>2.26.1</apache.log4j.version>
+		<immutables.version>2.12.2</immutables.version>
 		<jackson.version>2.13.1</jackson.version>
 		<jocl.version>2.0.6</jocl.version>
-		<junit.version>5.14.4</junit.version>
+		<junit.version>6.1.2</junit.version>
 		<mockito.version>5.23.0</mockito.version>
 		<picocli.version>4.7.7</picocli.version>
 
@@ -241,13 +241,6 @@
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
-
-	<repositories>
-		<repository>
-			<id>gitlab-maven</id>
-			<url>https://gitlab.com/api/v4/projects/${gitlab.project.id}/packages/maven</url>
-		</repository>
-	</repositories>
 
 	<build>
 		<pluginManagement>
@@ -655,6 +648,8 @@
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>${maven.javadoc.plugin.version}</version>
 				<configuration>
+					<!-- Tells Javadoc is not aware of generated sources -->
+					<sourcepath>${project.basedir}/src/main/java:${project.build.directory}/generated-sources/annotations</sourcepath>
 					<doclet>nl.talsmasoftware.umldoclet.UMLDoclet</doclet>
 					<docletArtifact>
 						<groupId>nl.talsmasoftware</groupId>
@@ -740,9 +735,15 @@
 					</reportSet>
 				</reportSets>
 			</plugin>
-			<!-- Disabling until https://github.com/apache/maven-changelog-plugin/issues/200 
-				is fixed <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-changelog-plugin</artifactId> 
-				<version>${maven.changelog.plugin.version}</version> </plugin> -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-changelog-plugin</artifactId>
+				<version>${maven.changelog.plugin.version}</version>
+				<configuration>
+					<omitFileAndRevision>true</omitFileAndRevision>
+					<displayChangeSetDetailUrl>https://gitlab.com/bmahe/genetics4j/-/commit/%REV%</displayChangeSetDetailUrl>
+				</configuration>
+			</plugin>
 		</plugins>
 	</reporting>
 
