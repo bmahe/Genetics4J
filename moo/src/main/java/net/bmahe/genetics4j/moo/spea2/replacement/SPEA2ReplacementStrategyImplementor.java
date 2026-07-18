@@ -369,7 +369,7 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 		logger.trace("Using k={}", k);
 		Validate.isTrue(k > 0);
 
-		///////////////// Fitness computation //////////////////////
+		///////////////// Fitness computation
 		final double[] strengths = computeStrength(dominance, combinedPopulation);
 
 		final double[][] distanceObjectives = computeObjectiveDistances(spea2Replacement.distance(), combinedPopulation);
@@ -384,7 +384,7 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 		final double[] finalFitness = computeFinalFitness(rawFitness, density, combinedPopulation);
 
-		///////////////// Environmental Selection //////////////////
+		///////////////// Environmental Selection
 
 		final Set<Integer> selectedIndex = environmentalSelection(
 				distances,
