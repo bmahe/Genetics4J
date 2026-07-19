@@ -17,7 +17,7 @@
 	<description>Library for supporting Multi-Objective Optimization in the
 		context of Genetic Algorithms</description>
 	<properties>
-		<argLine />
+		<argLine/>
 	</properties>
 
 	<dependencies>
