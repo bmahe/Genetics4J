@@ -50,4 +50,5 @@ include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentControlExample.j
 
 The only structural difference from the parity demo is an increased generation limit and population size. The mutation
 stack and selection settings remain the same, highlighting that only the fitness and evaluation loop needed changes to
-support recurrent NEAT behaviour.
+support recurrent NEAT behaviour. Both examples opt into output-originating connections so evolution can create
+output-to-hidden and output-to-output feedback paths.

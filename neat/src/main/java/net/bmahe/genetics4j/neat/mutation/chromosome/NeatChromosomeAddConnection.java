@@ -179,6 +179,7 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 		Validate.isInstanceOf(AddConnection.class, mutationPolicy);
 		Validate.isInstanceOf(NeatChromosome.class, chromosome);
 
+		final var addConnectionPolicy = (AddConnection) mutationPolicy;
 		final var neatChromosome = (NeatChromosome) chromosome;
 		final var nodeLayout = neatChromosome.getNodeLayout();
 		final var minValue = neatChromosome.getMinWeightValue();
@@ -204,8 +205,10 @@ public class NeatChromosomeAddConnection implements ChromosomeMutationHandler<Ne
 
 		final boolean isFromNodeAnOutput = nodeLayout.isOutput(fromNode);
 		final boolean isToNodeAnInput = nodeLayout.isInput(toNode);
+		final boolean isOutputSourceAllowed = isFromNodeAnOutput == false
+				|| addConnectionPolicy.allowOutputNodeAsSource() == true;
 
-		if (fromNode != toNode && isConnectionExist == false && isToNodeAnInput == false && isFromNodeAnOutput == false) {
+		if (fromNode != toNode && isConnectionExist == false && isToNodeAnInput == false && isOutputSourceAllowed) {
 			final int innovation = innovationManager.computeNewId(fromNode, toNode);
 
 			final var newConnection = Connection.builder()

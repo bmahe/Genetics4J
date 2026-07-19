@@ -102,7 +102,10 @@ public final class RecurrentControlExample {
 							SwitchStateMutation.of(0.02f),
 								AddNode.of(0.2f),
 								DeleteNode.of(0.15f),
-								AddConnection.of(0.6f),
+								AddConnection.builder()
+										.populationMutationProbability(0.6f)
+										.allowOutputNodeAsSource(true)
+										.build(),
 								DeleteConnection.of(0.4f)));
 	}
 

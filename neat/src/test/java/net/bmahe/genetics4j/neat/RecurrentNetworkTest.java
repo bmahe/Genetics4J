@@ -29,6 +29,18 @@ class RecurrentNetworkTest {
 	}
 
 	@Test
+	void recurrentNetworkPropagatesFromOneOutputToAnother() {
+		final var connections = List.of(Connection.of(0, 1, 1.0f, true, 0), Connection.of(1, 2, 0.5f, true, 1));
+
+		final var recurrentNetwork = new RecurrentNetwork(Set
+				.of(0), Set.of(1, 2), connections, Activations.identityFloat, 4, 1e-4f, 0.0f);
+
+		final Map<Integer, Float> outputs = recurrentNetwork.compute(Map.of(0, 2.0f));
+		assertEquals(2.0f, outputs.get(1), 1e-6f);
+		assertEquals(1.0f, outputs.get(2), 1e-6f);
+	}
+
+	@Test
 	void recurrentNetworkResetsBetweenComputations() {
 		final var connections = List.of(
 				Connection.of(0, 2, 1.0f, true, 0),

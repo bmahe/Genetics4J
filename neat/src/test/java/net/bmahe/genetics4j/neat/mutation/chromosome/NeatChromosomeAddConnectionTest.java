@@ -183,6 +183,66 @@ public class NeatChromosomeAddConnectionTest {
 	}
 
 	@Test
+	void mutateConnectionFromOutputToHiddenWhenAllowed() {
+
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 5, 0.5f, true, 0),
+					Connection.of(5, 6, 1.5f, true, 1),
+					Connection.of(6, 7, 2.5f, true, 2),
+					Connection.of(7, 8, 3.5f, true, 3),
+					Connection.of(8, 3, 4.5f, true, 4));
+		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
+
+		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
+		when(randomGenerator.nextInt(anyInt())).thenReturn(3).thenReturn(7);
+		final InnovationManager innovationManager = new InnovationManager(5);
+
+		final var neatChromosomeAddConnection = new NeatChromosomeAddConnection(randomGenerator, innovationManager);
+		final var mutationPolicy = AddConnection.builder()
+				.populationMutationProbability(0.5)
+				.allowOutputNodeAsSource(true)
+				.build();
+
+		final NeatChromosome mutatedChromosome = neatChromosomeAddConnection
+				.mutate(mutationPolicy, originalNeatChromosome);
+
+		assertEquals(originalConnections.size() + 1, mutatedChromosome.getConnections().size());
+		final var addedConnection = mutatedChromosome.getConnections().getLast();
+		assertEquals(3, addedConnection.fromNodeIndex());
+		assertEquals(7, addedConnection.toNodeIndex());
+	}
+
+	@Test
+	void mutateConnectionFromOutputToOutputWhenAllowed() {
+
+		final List<Connection> originalConnections = List.of(
+				Connection.of(0, 5, 0.5f, true, 0),
+					Connection.of(5, 6, 1.5f, true, 1),
+					Connection.of(6, 7, 2.5f, true, 2),
+					Connection.of(7, 8, 3.5f, true, 3),
+					Connection.of(8, 3, 4.5f, true, 4));
+		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
+
+		final RandomGenerator randomGenerator = mock(RandomGenerator.class);
+		when(randomGenerator.nextInt(anyInt())).thenReturn(3).thenReturn(4);
+		final InnovationManager innovationManager = new InnovationManager(5);
+
+		final var neatChromosomeAddConnection = new NeatChromosomeAddConnection(randomGenerator, innovationManager);
+		final var mutationPolicy = AddConnection.builder()
+				.populationMutationProbability(0.5)
+				.allowOutputNodeAsSource(true)
+				.build();
+
+		final NeatChromosome mutatedChromosome = neatChromosomeAddConnection
+				.mutate(mutationPolicy, originalNeatChromosome);
+
+		assertEquals(originalConnections.size() + 1, mutatedChromosome.getConnections().size());
+		final var addedConnection = mutatedChromosome.getConnections().getLast();
+		assertEquals(3, addedConnection.fromNodeIndex());
+		assertEquals(4, addedConnection.toNodeIndex());
+	}
+
+	@Test
 	void mutateConnectionToInput() {
 
 		final List<Connection> originalConnections = List.of(
@@ -213,8 +273,12 @@ public class NeatChromosomeAddConnectionTest {
 					() -> neatChromosomeAddConnection
 							.mutate(AddConnection.of(0.2), new IntChromosome(3, 0, 10, new int[] { 0, 1, 2 })));
 
+		final var mutationPolicy = AddConnection.builder()
+				.populationMutationProbability(0.5)
+				.allowOutputNodeAsSource(true)
+				.build();
 		final NeatChromosome mutatedChromosome = neatChromosomeAddConnection
-				.mutate(AddConnection.of(0.5), originalNeatChromosome);
+				.mutate(mutationPolicy, originalNeatChromosome);
 		logger.info("Mutated chromosome: {}", mutatedChromosome);
 
 		assertNotNull(mutatedChromosome);

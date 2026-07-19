@@ -160,7 +160,10 @@ public final class RecurrentParityExample {
 					SwitchStateMutation.of(switchMutationProb),
 					AddNode.of(addNodeProb),
 					DeleteNode.of(deleteNodeProb),
-					AddConnection.of(addConnectionProb),
+					AddConnection.builder()
+							.populationMutationProbability(addConnectionProb)
+							.allowOutputNodeAsSource(true)
+							.build(),
 					DeleteConnection.of(deleteConnectionProb));
 	}
 	// end::config_mutation[]

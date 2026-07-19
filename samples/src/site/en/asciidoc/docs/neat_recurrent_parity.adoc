@@ -96,6 +96,9 @@ In terms of mutations, we will have 3 kinds of operators:
 
 Given the nature of the problem we want to solve, we do require additional connections and thus we note the probability to add a connection is far higher than the probability to add a node.
 
+The add-connection policy also allows output nodes as connection sources. This lets evolution create feedback from an
+output into a hidden node or another output, which the recurrent evaluator can propagate across its iterations.
+
 [source,java,indent=0]
 ----
 include::{sourcedir}/net/bmahe/genetics4j/samples/neat/RecurrentParityExample.java[tags=config_mutation_default_values]
