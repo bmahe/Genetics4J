@@ -241,12 +241,14 @@ release:
         then echo "CI settings missing\! If deploying to GitLab Maven Repository, please see https://gitlab.com/help/user/project/packages/maven_repository.md#creating-maven-packages-with-gitlab-cicd for instructions.";
       fi
     - apt-get update -yqq
-    - apt-get install -yqq openssh-client
-    - mkdir -p ~/.gnupg
-    - echo "${MVN_GPG_SIGN_PRIV_KEY_B64}" | base64 -d > ~/.gnupg/private_key.asc
-    - echo "${MVN_GPG_PASSP_B64}" | base64 -d > ~/.gnupg/passphrase.txt
-    - (yes | gpg --pinentry-mode=loopback --batch --passphrase-fd ~/.gnupg/passphrase.txt --import ~/.gnupg/private_key.asc) || true
-    - export MAVEN_GPG_PASSPHRASE=`cat ~/.gnupg/passphrase.txt`
+    - apt-get install -yqq gnupg openssh-client
+    - install -d -m 700 ~/.gnupg
+    - printf '%s' "${MVN_GPG_SIGN_PRIV_KEY_B64}" | base64 --decode > ~/.gnupg/private_key.asc
+    - printf '%s' "${MVN_GPG_PASSP_B64}" | base64 --decode > ~/.gnupg/passphrase.txt
+    - chmod 600 ~/.gnupg/private_key.asc ~/.gnupg/passphrase.txt
+    - gpg --pinentry-mode=loopback --batch --passphrase-file ~/.gnupg/passphrase.txt --import ~/.gnupg/private_key.asc
+    - gpg --batch --with-colons --list-secret-keys | grep -q '^sec:'
+    - export MAVEN_GPG_PASSPHRASE="$(cat ~/.gnupg/passphrase.txt)"
     - eval $(ssh-agent -s)
     - rm -rf ~/.ssh/*
     - mkdir -p ~/.ssh
