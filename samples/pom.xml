@@ -5,19 +5,19 @@
 	<parent>
 		<groupId>net.bmahe.genetics4j</groupId>
 		<artifactId>parent</artifactId>
-		<version>6.1-SNAPSHOT</version>
+		<version>6.1</version>
 	</parent>
 
 	<groupId>net.bmahe.genetics4j</groupId>
 	<artifactId>samples</artifactId>
-	<version>6.1-SNAPSHOT</version>
+	<version>6.1</version>
 	<packaging>jar</packaging>
 
 	<name>Samples</name>
 	<description>Samples programs demonstrating Genetics4j capabilities</description>
 
 	<properties>
-		<argLine/>
+		<argLine />
 		<exec.cleanupDaemonThreads>false</exec.cleanupDaemonThreads>
 		<base.site.build.directory>${project.build.directory}/site/en</base.site.build.directory>
 
@@ -1046,6 +1046,6 @@
 	</build>
 
 	<reporting>
-		<plugins/>
+		<plugins />
 	</reporting>
 </project>
