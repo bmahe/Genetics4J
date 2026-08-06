@@ -16,7 +16,7 @@
 	<name>Genetic Programming</name>
 	<description>Library for supporting Genetic Programming</description>
 	<properties>
-		<argLine />
+		<argLine/>
 	</properties>
 
 	<dependencies>

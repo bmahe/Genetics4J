@@ -16,7 +16,7 @@
 	<name>Additional utilities</name>
 	<description>Additional features and utilities which do not fit in the other modules</description>
 	<properties>
-		<argLine />
+		<argLine/>
 	</properties>
 
 	<dependencies>

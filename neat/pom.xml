@@ -16,7 +16,7 @@
 	<name>Neural Networks through Augmenting Topologies (NEAT)</name>
 	<description>Library for supporting and implementing NEAT</description>
 	<properties>
-		<argLine />
+		<argLine/>
 	</properties>
 
 	<dependencies>

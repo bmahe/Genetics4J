@@ -19,7 +19,10 @@ import net.bmahe.genetics4j.core.spec.EvolutionResult;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
-@Command(name = "RecurrentParityBenchmarkCLI", mixinStandardHelpOptions = true, version = "0.1", description = "Run benchmark for different hyperparameter values")
+@Command(name = "RecurrentParityBenchmarkCLI",
+		mixinStandardHelpOptions = true,
+		version = "0.1",
+		description = "Run benchmark for different hyperparameter values")
 public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 	private static final Logger logger = LogManager.getLogger(RecurrentParityBenchmarkCLI.class);
 
@@ -71,8 +74,10 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 	@Option(names = "--count", description = "How many steps to try")
 	private int countExecs = 1;
 
-	@Option(names = { "-f",
-			"--file" }, paramLabel = "FILE", description = "Destination filename for generated csv data", defaultValue = "recurrent_parity_benchmark.csv")
+	@Option(names = { "-f", "--file" },
+			paramLabel = "FILE",
+			description = "Destination filename for generated csv data",
+			defaultValue = "recurrent_parity_benchmark.csv")
 	private String destinationFilename;
 
 	public static void main(String... args) {
