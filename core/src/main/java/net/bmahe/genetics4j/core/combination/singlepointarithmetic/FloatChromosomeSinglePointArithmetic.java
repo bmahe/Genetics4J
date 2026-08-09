@@ -61,9 +61,9 @@ public class FloatChromosomeSinglePointArithmetic<T extends Comparable<T>> imple
 						intChromosome1.getMinValue(),
 						intChromosome1.getMaxValue(),
 						firstChildValues),
-					new FloatChromosome(numAlleles,
-							intChromosome1.getMinValue(),
-							intChromosome1.getMaxValue(),
-							secondChildValues));
+				new FloatChromosome(numAlleles,
+						intChromosome1.getMinValue(),
+						intChromosome1.getMaxValue(),
+						secondChildValues));
 	}
 }

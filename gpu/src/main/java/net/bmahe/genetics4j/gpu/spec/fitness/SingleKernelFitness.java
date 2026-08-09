@@ -302,21 +302,21 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 
 			logger.trace(
 					"Starting computation on kernel {} for {} genotypes and global work size {} and local work size {}",
-						kernelName,
-						genotypes.size(),
-						globalWorkSize,
-						workGroupSize);
+					kernelName,
+					genotypes.size(),
+					globalWorkSize,
+					workGroupSize);
 			final long startTime = System.nanoTime();
 			CL.clEnqueueNDRangeKernel(
 					clCommandQueue,
-						kernel,
-						globalWorkDimensions,
-						null,
-						globalWorkSize,
-						workGroupSize,
-						0,
-						null,
-						null);
+					kernel,
+					globalWorkDimensions,
+					null,
+					globalWorkSize,
+					workGroupSize,
+					0,
+					null,
+					null);
 
 			final long endTime = System.nanoTime();
 			final long duration = endTime - startTime;
@@ -330,11 +330,11 @@ public class SingleKernelFitness<T extends Comparable<T>> extends OpenCLFitness<
 			final var resultExtractor = new ResultExtractor(resultData);
 			return fitnessExtractor.compute(
 					openCLExecutionContext,
-						kernelExecutionContext,
-						executorService,
-						generation,
-						genotypes,
-						resultExtractor);
+					kernelExecutionContext,
+					executorService,
+					generation,
+					genotypes,
+					resultExtractor);
 		});
 	}
 

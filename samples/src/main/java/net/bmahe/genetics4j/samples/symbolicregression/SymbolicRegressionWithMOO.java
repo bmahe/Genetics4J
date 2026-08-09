@@ -123,15 +123,15 @@ public class SymbolicRegressionWithMOO {
 				.mutationPolicies(
 						MultiMutations.of(
 								ProgramRandomMutate.of(0.15 * 3),
-									ProgramRandomPrune.of(0.15 * 3),
-									NodeReplacement.of(0.15 * 3)),
-							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+								ProgramRandomPrune.of(0.15 * 3),
+								NodeReplacement.of(0.15 * 3)),
+						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE)
 				.termination(
 						Terminations.<FitnessVector<Double>>or(
 								Terminations.ofMaxGeneration(200),
-									(eaConfiguration, generation, population, fitness) -> fitness.stream()
-											.anyMatch(fv -> fv.get(0) <= 0.000001 && fv.get(1) <= 20))) // <4>
+								(eaConfiguration, generation, population, fitness) -> fitness.stream()
+										.anyMatch(fv -> fv.get(0) <= 0.000001 && fv.get(1) <= 20))) // <4>
 				.fitness(computeFitness);
 		final EAConfiguration<FitnessVector<Double>> eaConfiguration = eaConfigurationBuilder.build();
 		// end::ea_config[]
@@ -145,13 +145,13 @@ public class SymbolicRegressionWithMOO {
 		eaExecutionContextBuilder.addEvolutionListeners(
 				EvolutionListeners.ofLogTopN(
 						logger,
-							5,
-							Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
-							genotype -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
-					SymbolicRegressionUtils.csvLogger(
-							csvFilename,
-								evolutionStep -> evolutionStep.fitness().get(0),
-								evolutionStep -> evolutionStep.fitness().get(1)));
+						5,
+						Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
+						genotype -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
+				SymbolicRegressionUtils.csvLogger(
+						csvFilename,
+						evolutionStep -> evolutionStep.fitness().get(0),
+						evolutionStep -> evolutionStep.fitness().get(1)));
 
 		final EAExecutionContext<FitnessVector<Double>> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<FitnessVector<Double>> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
@@ -181,9 +181,9 @@ public class SymbolicRegressionWithMOO {
 
 				logger.info(
 						"Best genotype for depth {} - score {} -> {}",
-							depth,
-							evolutionResult.fitness().get(idx).get(0),
-							TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
+						depth,
+						evolutionResult.fitness().get(idx).get(0),
+						TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
 			});
 		}
 	}

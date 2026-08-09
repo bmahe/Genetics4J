@@ -88,11 +88,8 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selectionPolicyHandler.resolve(
-							null,
-								SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-								selectionPolicyHandlerResolver,
-								nsga2Selection));
+				() -> selectionPolicyHandler
+						.resolve(null, SIMPLE_MAXIMIZING_EA_CONFIGURATION, selectionPolicyHandlerResolver, nsga2Selection));
 	}
 
 	@Test
@@ -120,8 +117,8 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selectionPolicyHandler
-							.resolve(eaExecutionContext, null, selectionPolicyHandlerResolver, nsga2Selection));
+				() -> selectionPolicyHandler
+						.resolve(eaExecutionContext, null, selectionPolicyHandlerResolver, nsga2Selection));
 	}
 
 	@Test
@@ -146,8 +143,8 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selectionPolicyHandler
-							.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
+				() -> selectionPolicyHandler
+						.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
 	}
 
 	@Test
@@ -171,8 +168,8 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selectionPolicyHandler
-							.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
+				() -> selectionPolicyHandler
+						.resolve(eaExecutionContext, SIMPLE_MAXIMIZING_EA_CONFIGURATION, null, nsga2Selection));
 	}
 
 	@Test
@@ -190,11 +187,11 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> selectionPolicyHandler.resolve(
-							eaExecutionContext,
-								SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-								selectionPolicyHandlerResolver,
-								RandomSelection.build()));
+				() -> selectionPolicyHandler.resolve(
+						eaExecutionContext,
+						SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+						selectionPolicyHandlerResolver,
+						RandomSelection.build()));
 	}
 
 	@Test
@@ -220,9 +217,9 @@ class TournamentNSGA2SelectionPolicyHandlerTest {
 
 		final Selector<Integer> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					nsga2Selection);
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				nsga2Selection);
 
 		assertNotNull(selector);
 		assertInstanceOf(TournamentNSGA2Selector.class, selector);

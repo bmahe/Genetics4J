@@ -90,9 +90,9 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 		logger.debug("Computing crowding distance assignment");
 		double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
 				numberObjectives,
-					individuals.getAllFitnesses(),
-					objectiveComparator,
-					objectiveDistance);
+				individuals.getAllFitnesses(),
+				objectiveComparator,
+				objectiveDistance);
 
 		logger.debug("Selecting individuals");
 		final Population<T> selectedIndividuals = new Population<>();
@@ -115,10 +115,10 @@ public class NSGA2Selector<T extends Comparable<T>> implements Selector<T> {
 				if (logger.isTraceEnabled()) {
 					logger.trace(
 							"Adding individual with index {}, fitness {}, rank {}, crowding distance {}",
-								individualIndex,
-								individuals.getFitness(individualIndex),
-								currentFrontIndex,
-								crowdingDistanceAssignment[individualIndex]);
+							individualIndex,
+							individuals.getFitness(individualIndex),
+							currentFrontIndex,
+							crowdingDistanceAssignment[individualIndex]);
 				}
 
 				selectedIndividuals.add(individuals.getGenotype(individualIndex), individuals.getFitness(individualIndex));

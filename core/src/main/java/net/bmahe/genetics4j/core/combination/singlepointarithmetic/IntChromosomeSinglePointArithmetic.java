@@ -58,9 +58,9 @@ public class IntChromosomeSinglePointArithmetic<T extends Comparable<T>> impleme
 
 		return List.of(
 				new IntChromosome(numAlleles, intChromosome1.getMinValue(), intChromosome1.getMaxValue(), firstChildValues),
-					new IntChromosome(numAlleles,
-							intChromosome1.getMinValue(),
-							intChromosome1.getMaxValue(),
-							secondChildValues));
+				new IntChromosome(numAlleles,
+						intChromosome1.getMinValue(),
+						intChromosome1.getMaxValue(),
+						secondChildValues));
 	}
 }

@@ -100,9 +100,9 @@ class DoubleTournamentSelectionPolicyHandlerTest {
 				random);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					DoubleTournament.<Double>of(Tournament.of(2), (a, b) -> Double.compare(a.fitness(), b.fitness()), 2));
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				DoubleTournament.<Double>of(Tournament.of(2), (a, b) -> Double.compare(a.fitness(), b.fitness()), 2));
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
@@ -143,14 +143,14 @@ class DoubleTournamentSelectionPolicyHandlerTest {
 				random);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					ImmutableDoubleTournament.<Double>builder()
-							.doFitnessFirst(false)
-							.fitnessTournament(Tournament.of(2))
-							.parsimonyComparator((a, b) -> Double.compare(a.fitness(), b.fitness()))
-							.parsimonyTournamentSize(2)
-							.build());
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				ImmutableDoubleTournament.<Double>builder()
+						.doFitnessFirst(false)
+						.fitnessTournament(Tournament.of(2))
+						.parsimonyComparator((a, b) -> Double.compare(a.fitness(), b.fitness()))
+						.parsimonyTournamentSize(2)
+						.build());
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
@@ -197,14 +197,14 @@ class DoubleTournamentSelectionPolicyHandlerTest {
 		final var selectionPolicyHandler = new DoubleTournamentSelectionPolicyHandler<Double>(random);
 		final var selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					eaConfiguration,
-					selectionPolicyHandlerResolver,
-					DoubleTournament.<Double>of(
-							Tournament.of(2),
-								(a, b) -> Double.compare(
-										a.genotype().getChromosome(0, IntChromosome.class).getAllele(1),
-											b.genotype().getChromosome(0, IntChromosome.class).getAllele(1)),
-								2));
+				eaConfiguration,
+				selectionPolicyHandlerResolver,
+				DoubleTournament.<Double>of(
+						Tournament.of(2),
+						(a, b) -> Double.compare(
+								a.genotype().getChromosome(0, IntChromosome.class).getAllele(1),
+								b.genotype().getChromosome(0, IntChromosome.class).getAllele(1)),
+						2));
 		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);

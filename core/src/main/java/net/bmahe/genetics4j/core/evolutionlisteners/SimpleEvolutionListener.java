@@ -36,9 +36,9 @@ public class SimpleEvolutionListener<T extends Number & Comparable<T>> implement
 
 		logger.info(
 				"Generation: {} - Average fitness: {} - Min fitness: {} - Max fitness: {}",
-					generation,
-					average,
-					min,
-					max);
+				generation,
+				average,
+				min,
+				max);
 	}
 }

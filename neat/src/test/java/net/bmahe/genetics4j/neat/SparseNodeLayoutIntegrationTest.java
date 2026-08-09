@@ -31,10 +31,10 @@ class SparseNodeLayoutIntegrationTest {
 		assertEquals(List.of(102_000), connected.getOutputNodeIds());
 		assertEquals(
 				Set.of(new ConnectionPair(10, 102_000), new ConnectionPair(1_000, 102_000)),
-					connected.getConnections()
-							.stream()
-							.map(connection -> new ConnectionPair(connection.fromNodeIndex(), connection.toNodeIndex()))
-							.collect(java.util.stream.Collectors.toSet()));
+				connected.getConnections()
+						.stream()
+						.map(connection -> new ConnectionPair(connection.fromNodeIndex(), connection.toNodeIndex()))
+						.collect(java.util.stream.Collectors.toSet()));
 		assertEquals(LAYOUT, empty.getNodeLayout());
 		assertEquals(List.of(), empty.getConnections());
 	}
@@ -62,9 +62,9 @@ class SparseNodeLayoutIntegrationTest {
 	void chromosomeRejectsNodesOutsideTheLayoutNamespaces() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> new net.bmahe.genetics4j.neat.chromosomes.NeatChromosome(LAYOUT,
-							-1.0f,
-							1.0f,
-							List.of(Connection.of(10, 500_000, 1.0f, true, 0))));
+				() -> new net.bmahe.genetics4j.neat.chromosomes.NeatChromosome(LAYOUT,
+						-1.0f,
+						1.0f,
+						List.of(Connection.of(10, 500_000, 1.0f, true, 0))));
 	}
 }

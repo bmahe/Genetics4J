@@ -109,9 +109,9 @@ public class SymbolicRegressionWithTarpeianMethod {
 				.combinationPolicy(ProgramRandomCombine.build())
 				.mutationPolicies(
 						ProgramRandomMutate.of(0.10),
-							ProgramRandomPrune.of(0.12),
-							NodeReplacement.of(0.05),
-							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+						ProgramRandomPrune.of(0.12),
+						NodeReplacement.of(0.05),
+						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE) // <2>
 				.postEvaluationProcessor(TarpeianMethod.ofTreeChromosome(random, 0, 0.3, Double.MAX_VALUE)) // <3>
 				.termination(or(ofMaxGeneration(200), ofFitnessAtMost(0.00001d)))
@@ -133,12 +133,12 @@ public class SymbolicRegressionWithTarpeianMethod {
 
 					return TreeNodeUtils.toStringTreeNode(root);
 				}),
-					SymbolicRegressionUtils.csvLoggerDouble(
-							csvFilename,
-								evolutionStep -> evolutionStep.fitness(),
-								evolutionStep -> (double) evolutionStep.individual()
-										.getChromosome(0, TreeChromosome.class)
-										.getSize()));
+				SymbolicRegressionUtils.csvLoggerDouble(
+						csvFilename,
+						evolutionStep -> evolutionStep.fitness(),
+						evolutionStep -> (double) evolutionStep.individual()
+								.getChromosome(0, TreeChromosome.class)
+								.getSize()));
 		// end::ea_execution_config[]
 
 		final EAExecutionContext<Double> eaExecutionContext = eaExecutionContextBuilder.build();

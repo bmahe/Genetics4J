@@ -57,7 +57,7 @@ class NeatConnectedChromosomeFactoryTest {
 		assertThrows(NullPointerException.class, () -> neatConnectedChromosomeFactory.generate(null));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatConnectedChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
+				() -> neatConnectedChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
 	}
 
 	@Test
@@ -91,7 +91,7 @@ class NeatConnectedChromosomeFactoryTest {
 			assertTrue(connection.weight() <= neatChromosomeSpec.maxWeightValue());
 			assertEquals(
 					innovationManager.computeNewId(connection.fromNodeIndex(), connection.toNodeIndex()),
-						connection.innovation());
+					connection.innovation());
 		}
 	}
 }

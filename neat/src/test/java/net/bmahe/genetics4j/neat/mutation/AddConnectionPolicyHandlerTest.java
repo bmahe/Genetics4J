@@ -33,10 +33,10 @@ class AddConnectionPolicyHandlerTest {
 		assertThrows(NullPointerException.class, () -> randomMutationPolicyHandler.canHandle(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+				() -> randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> randomMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+				() -> randomMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(randomMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, AddConnection.of(0.2)));
 	}
@@ -55,9 +55,9 @@ class AddConnectionPolicyHandlerTest {
 
 		final var mutator = addConnectionPolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					AddConnection.of(0.2));
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				AddConnection.of(0.2));
 		assertNotNull(mutator);
 	}
 }

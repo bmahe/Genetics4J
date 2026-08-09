@@ -362,9 +362,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 							if (previousResultData == null) {
 								logger.error(
 										"[{}] Could not find previous argument with index {}. Known previous arguments: {}",
-											device.name(),
-											oldKeyArgument,
-											oldResultData);
+										device.name(),
+										oldKeyArgument,
+										oldResultData);
 
 								throw new IllegalArgumentException(
 										"Could not find previous argument with index " + oldKeyArgument);
@@ -372,9 +372,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 
 							logger.trace(
 									"[{}] Index {} - Reuse previous result that had index {}",
-										device.name(),
-										newKeyArgument,
-										oldKeyArgument);
+									device.name(),
+									newKeyArgument,
+									oldKeyArgument);
 							CL.clSetKernelArg(kernel, newKeyArgument, Sizeof.cl_mem, Pointer.to(previousResultData.clMem()));
 							reusedArguments.add(previousResultData);
 						}
@@ -389,9 +389,9 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 							if (previousResultData == null) {
 								logger.error(
 										"[{}] Could not find previous argument with index {}. Known previous arguments: {}",
-											device.name(),
-											oldKeyArgument,
-											oldResultData);
+										device.name(),
+										oldKeyArgument,
+										oldResultData);
 
 								throw new IllegalArgumentException(
 										"Could not find previous argument with index " + oldKeyArgument);
@@ -400,17 +400,17 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 							if (logger.isTraceEnabled()) {
 								logger.trace(
 										"[{}] Index {} - Setting previous result size of {} of previous argument index {}",
-											device.name(),
-											newKeyArgument,
-											previousResultData.size(),
-											oldKeyArgument);
+										device.name(),
+										newKeyArgument,
+										previousResultData.size(),
+										oldKeyArgument);
 							}
 
 							CL.clSetKernelArg(
 									kernel,
-										newKeyArgument,
-										Sizeof.cl_int,
-										Pointer.to(new int[] { previousResultData.size() }));
+									newKeyArgument,
+									Sizeof.cl_int,
+									Pointer.to(new int[] { previousResultData.size() }));
 						}
 					}
 
@@ -448,10 +448,10 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 						if (logger.isTraceEnabled()) {
 							logger.trace(
 									"[{}] Index {} - Allocate result data memory of type {} and size {}",
-										device.name(),
-										argumentIdx,
-										clDdata.clType(),
-										clDdata.size());
+									device.name(),
+									argumentIdx,
+									clDdata.clType(),
+									clDdata.size());
 						}
 
 						CL.clSetKernelArg(kernel, argumentIdx, Sizeof.cl_mem, Pointer.to(clDdata.clMem()));
@@ -467,23 +467,23 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 
 				logger.trace(
 						"[{}] Starting computation on kernel {} for {} genotypes and global work size {} and local work size {}",
-							device.name(),
-							kernelName,
-							genotypes.size(),
-							globalWorkSize,
-							workGroupSize);
+						device.name(),
+						kernelName,
+						genotypes.size(),
+						globalWorkSize,
+						workGroupSize);
 				try {
 					final long startTime = System.nanoTime();
 					CL.clEnqueueNDRangeKernel(
 							clCommandQueue,
-								kernel,
-								globalWorkDimensions,
-								null,
-								globalWorkSize,
-								workGroupSize,
-								0,
-								null,
-								null);
+							kernel,
+							globalWorkDimensions,
+							null,
+							globalWorkSize,
+							workGroupSize,
+							0,
+							null,
+							null);
 
 					// CL.clFinish(openCLExecutionContext.clCommandQueue());
 
@@ -493,10 +493,10 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 						final var deviceName = openCLExecutionContext.device().name();
 						logger.debug(
 								"[{}] -  Stage {} - Took {} microsec for {} genotypes",
-									deviceName,
-									i,
-									duration / 1000.,
-									genotypes.size());
+								deviceName,
+								i,
+								duration / 1000.,
+								genotypes.size());
 					}
 				} catch (Exception e) {
 					logger.error("[{}] Failure to compute", device.name(), e);
@@ -506,11 +506,11 @@ public class MultiStageFitness<T extends Comparable<T>> extends OpenCLFitness<T>
 				if (i == stageDescriptors.size() - 1) {
 					finalResults = fitnessExtractor.compute(
 							openCLExecutionContext,
-								kernelExecutionContext,
-								executorService,
-								generation,
-								genotypes,
-								new ResultExtractor(Map.of(device, resultData)));
+							kernelExecutionContext,
+							executorService,
+							generation,
+							genotypes,
+							new ResultExtractor(Map.of(device, resultData)));
 
 					clearResultData(resultData);
 				}

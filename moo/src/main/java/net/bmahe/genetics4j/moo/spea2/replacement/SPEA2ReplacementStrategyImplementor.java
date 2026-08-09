@@ -280,9 +280,9 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 			final List<Integer> additionalIndividuals = computeAdditionalIndividuals(
 					selectedIndex,
-						rawFitness,
-						population,
-						numIndividuals);
+					rawFitness,
+					population,
+					numIndividuals);
 
 			logger.trace("Adding {} additional individuals", additionalIndividuals.size());
 			selectedIndex.addAll(additionalIndividuals);
@@ -314,9 +314,9 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 		final long startTimeNanos = System.nanoTime();
 		logger.debug(
 				"Starting with requested {} individuals - {} population - {} offsprings",
-					numIndividuals,
-					population.size(),
-					offsprings.size());
+				numIndividuals,
+				population.size(),
+				offsprings.size());
 
 		final Population<T> archive = new Population<>(population, populationScores);
 		final Population<T> offspringPopulation = new Population<>(offsprings, offspringScores);
@@ -337,8 +337,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 			final int ingestedFromArchive = combinedPopulation.size();
 			logger.debug(
 					"Ingested {} individuals from the archive out of the {} available",
-						ingestedFromArchive,
-						archive.size());
+					ingestedFromArchive,
+					archive.size());
 
 			for (int i = 0; i < offspringPopulation.size(); i++) {
 				final Genotype genotype = offspringPopulation.getGenotype(i);
@@ -351,8 +351,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 			if (logger.isDebugEnabled()) {
 				logger.debug(
 						"Ingested {} individuals from the offsprings out of the {} available",
-							combinedPopulation.size() - ingestedFromArchive,
-							offspringPopulation.size());
+						combinedPopulation.size() - ingestedFromArchive,
+						offspringPopulation.size());
 			}
 
 		} else {
@@ -378,7 +378,7 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 		final List<List<Pair<Integer, Double>>> distances = computeSortedDistances(
 				distanceObjectives,
-					combinedPopulation);
+				combinedPopulation);
 
 		final double[] density = computeDensity(distances, k, combinedPopulation);
 
@@ -388,10 +388,10 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 
 		final Set<Integer> selectedIndex = environmentalSelection(
 				distances,
-					rawFitness,
-					finalFitness,
-					combinedPopulation,
-					numIndividuals);
+				rawFitness,
+				finalFitness,
+				combinedPopulation,
+				numIndividuals);
 
 		final Population<T> newPopulation = new Population<>();
 		for (final int i : selectedIndex) {
@@ -402,8 +402,8 @@ public class SPEA2ReplacementStrategyImplementor<T extends Comparable<T>> implem
 		if (logger.isDebugEnabled()) {
 			logger.debug(
 					"Finished with {} new population - Computation time: {}",
-						newPopulation.size(),
-						DurationFormatUtils.formatDurationHMS((endTimeNanos - startTimeNanos) / 1_000_000));
+					newPopulation.size(),
+					DurationFormatUtils.formatDurationHMS((endTimeNanos - startTimeNanos) / 1_000_000));
 		}
 
 		return newPopulation;

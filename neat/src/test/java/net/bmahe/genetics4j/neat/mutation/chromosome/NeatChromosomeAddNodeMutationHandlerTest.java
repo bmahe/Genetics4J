@@ -33,10 +33,10 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
-					Connection.of(5, 6, 1.5f, true, 1),
-					Connection.of(6, 7, 2.5f, true, 2),
-					Connection.of(7, 8, 3.5f, true, 3),
-					Connection.of(8, 3, 4.5f, true, 4));
+				Connection.of(5, 6, 1.5f, true, 1),
+				Connection.of(6, 7, 2.5f, true, 2),
+				Connection.of(7, 8, 3.5f, true, 3),
+				Connection.of(8, 3, 4.5f, true, 4));
 		final int maxOriginalInnovation = originalConnections.stream().mapToInt(Connection::innovation).max().getAsInt();
 
 		final RandomGenerator randomGenerator = RandomGenerator.getDefault();
@@ -66,18 +66,18 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 
 		assertEquals(
 				1,
-					mutatedConnections.stream()
-							.filter(Connection::isEnabled)
-							.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
-							.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
-							.count());
+				mutatedConnections.stream()
+						.filter(Connection::isEnabled)
+						.filter(connection -> connection.fromNodeIndex() == toMutateConnection.fromNodeIndex())
+						.filter(connection -> expectedNewNodeValue == connection.toNodeIndex())
+						.count());
 		assertEquals(
 				1,
-					mutatedConnections.stream()
-							.filter(Connection::isEnabled)
-							.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
-							.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
-							.count());
+				mutatedConnections.stream()
+						.filter(Connection::isEnabled)
+						.filter(connection -> connection.toNodeIndex() == toMutateConnection.toNodeIndex())
+						.filter(connection -> expectedNewNodeValue == connection.fromNodeIndex())
+						.count());
 
 		assertEquals(maxOriginalInnovation + 1, mutatedConnections.get(1).innovation());
 
@@ -85,11 +85,11 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 
 		assertEquals(
 				toMutateConnection.weight(),
-					mutatedConnections.stream()
-							.filter(Connection::isEnabled)
-							.mapToDouble(Connection::weight)
-							.reduce(1.0, (acc, weight) -> acc * weight),
-					0.0001);
+				mutatedConnections.stream()
+						.filter(Connection::isEnabled)
+						.mapToDouble(Connection::weight)
+						.reduce(1.0, (acc, weight) -> acc * weight),
+				0.0001);
 	}
 
 	@Test
@@ -123,20 +123,20 @@ class NeatChromosomeAddNodeMutationHandlerTest {
 		assertEquals(3, mutated.getConnections().size());
 		assertEquals(
 				1,
-					mutated.getConnections()
-							.stream()
-							.filter(
-									connection -> connection.fromNodeIndex() == firstSplit.get(1).fromNodeIndex()
-											&& connection.toNodeIndex() == firstSplit.get(1).toNodeIndex())
-							.count());
+				mutated.getConnections()
+						.stream()
+						.filter(
+								connection -> connection.fromNodeIndex() == firstSplit.get(1).fromNodeIndex()
+										&& connection.toNodeIndex() == firstSplit.get(1).toNodeIndex())
+						.count());
 		assertEquals(
 				1,
-					mutated.getConnections()
-							.stream()
-							.filter(
-									connection -> connection.fromNodeIndex() == firstSplit.get(2).fromNodeIndex()
-											&& connection.toNodeIndex() == firstSplit.get(2).toNodeIndex())
-							.count());
+				mutated.getConnections()
+						.stream()
+						.filter(
+								connection -> connection.fromNodeIndex() == firstSplit.get(2).fromNodeIndex()
+										&& connection.toNodeIndex() == firstSplit.get(2).toNodeIndex())
+						.count());
 	}
 
 	@Test

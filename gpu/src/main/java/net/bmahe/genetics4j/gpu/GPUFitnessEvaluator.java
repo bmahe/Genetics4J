@@ -297,7 +297,7 @@ public class GPUFitnessEvaluator<T extends Comparable<T>> implements FitnessEval
 			final cl_queue_properties queueProperties = new cl_queue_properties();
 			queueProperties.addProperty(
 					CL.CL_QUEUE_PROPERTIES,
-						CL.CL_QUEUE_PROFILING_ENABLE | CL.CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE);
+					CL.CL_QUEUE_PROFILING_ENABLE | CL.CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE);
 			final cl_command_queue commandQueue = CL
 					.clCreateCommandQueueWithProperties(context, device.deviceId(), queueProperties, null);
 

@@ -46,7 +46,7 @@ public class NeatChromosomeDeleteConnectionTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeDeleteConnection.canHandle(AddNode.of(0.2), null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeDeleteConnection.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
+				() -> neatChromosomeDeleteConnection.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
 
 		assertFalse(neatChromosomeDeleteConnection.canHandle(AddNode.of(0.2), NeatChromosomeSpec.of(3, 2, 0, 10)));
 		assertFalse(neatChromosomeDeleteConnection.canHandle(DeleteConnection.of(0.2), IntChromosomeSpec.of(10, 0, 10)));
@@ -59,10 +59,10 @@ public class NeatChromosomeDeleteConnectionTest {
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
-					Connection.of(5, 6, 1.5f, true, 1),
-					Connection.of(6, 7, 2.5f, true, 2),
-					Connection.of(7, 8, 3.5f, true, 3),
-					Connection.of(8, 3, 4.5f, true, 4));
+				Connection.of(5, 6, 1.5f, true, 1),
+				Connection.of(6, 7, 2.5f, true, 2),
+				Connection.of(7, 8, 3.5f, true, 3),
+				Connection.of(8, 3, 4.5f, true, 4));
 
 		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
@@ -74,17 +74,17 @@ public class NeatChromosomeDeleteConnectionTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeDeleteConnection.mutate(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeDeleteConnection.mutate(DeleteConnection.of(0.2), null));
+				() -> neatChromosomeDeleteConnection.mutate(DeleteConnection.of(0.2), null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeDeleteConnection.mutate(null, originalNeatChromosome));
+				() -> neatChromosomeDeleteConnection.mutate(null, originalNeatChromosome));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeDeleteConnection.mutate(AddNode.of(0.2), originalNeatChromosome));
+				() -> neatChromosomeDeleteConnection.mutate(AddNode.of(0.2), originalNeatChromosome));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeDeleteConnection
-							.mutate(DeleteConnection.of(0.2), new IntChromosome(3, 0, 10, new int[] { 0, 1, 2 })));
+				() -> neatChromosomeDeleteConnection
+						.mutate(DeleteConnection.of(0.2), new IntChromosome(3, 0, 10, new int[] { 0, 1, 2 })));
 
 		final NeatChromosome mutatedChromosome = neatChromosomeDeleteConnection
 				.mutate(DeleteConnection.of(0.5), originalNeatChromosome);
@@ -115,17 +115,17 @@ public class NeatChromosomeDeleteConnectionTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeDeleteConnection.mutate(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeDeleteConnection.mutate(DeleteConnection.of(0.2), null));
+				() -> neatChromosomeDeleteConnection.mutate(DeleteConnection.of(0.2), null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeDeleteConnection.mutate(null, originalNeatChromosome));
+				() -> neatChromosomeDeleteConnection.mutate(null, originalNeatChromosome));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeDeleteConnection.mutate(AddNode.of(0.2), originalNeatChromosome));
+				() -> neatChromosomeDeleteConnection.mutate(AddNode.of(0.2), originalNeatChromosome));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeDeleteConnection
-							.mutate(DeleteConnection.of(0.2), new IntChromosome(3, 0, 10, new int[] { 0, 1, 2 })));
+				() -> neatChromosomeDeleteConnection
+						.mutate(DeleteConnection.of(0.2), new IntChromosome(3, 0, 10, new int[] { 0, 1, 2 })));
 
 		final NeatChromosome mutatedChromosome = neatChromosomeDeleteConnection
 				.mutate(DeleteConnection.of(0.5), originalNeatChromosome);

@@ -24,9 +24,9 @@ public class NSGA2UtilsTest {
 
 		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
 				2,
-					fitnessScore,
-					m -> Comparator.naturalOrder(),
-					(a, b, m) -> b.get(m) - a.get(m));
+				fitnessScore,
+				m -> Comparator.naturalOrder(),
+				(a, b, m) -> b.get(m) - a.get(m));
 
 		logger.info("fitnessScore: {}", fitnessScore);
 		logger.info("CrowdingDistanceAssignment: {}", crowdingDistanceAssignment);

@@ -215,14 +215,14 @@ public class Main {
 		final long startGPU = System.currentTimeMillis();
 		mooGPU.run(
 				maxPossibleDistributions,
-					numDistributions,
-					samplesDouble,
-					samples,
-					x,
-					y,
-					"mixturemodel-moo-gpu",
-					List.of(),
-					bestCPUResult);
+				numDistributions,
+				samplesDouble,
+				samples,
+				x,
+				y,
+				"mixturemodel-moo-gpu",
+				List.of(),
+				bestCPUResult);
 		final long endGPU = System.currentTimeMillis();
 		final long durationGPUMs = endGPU - startGPU;
 
@@ -243,14 +243,14 @@ public class Main {
 		logger.info("GPU run with best seeds from commons math results");
 		mooGPU.run(
 				maxPossibleDistributions,
-					numDistributions,
-					samplesDouble,
-					samples,
-					x,
-					y,
-					"mixturemodel-moo-gpu-seed",
-					List.of(fittedCommonsMathGenotype),
-					bestCPUResult);
+				numDistributions,
+				samplesDouble,
+				samples,
+				x,
+				y,
+				"mixturemodel-moo-gpu-seed",
+				List.of(fittedCommonsMathGenotype),
+				bestCPUResult);
 
 		logger.info("Best results from apache commons math:");
 		final int[] mnmeAssigned = new int[samples.length];
@@ -278,9 +278,9 @@ public class Main {
 
 			logger.debug(
 					"\talpha: {} - means: {} - covariances: {}",
-						alpha,
-						distribution.getMeans(),
-						distribution.getCovariances());
+					alpha,
+					distribution.getMeans(),
+					distribution.getCovariances());
 		}
 
 		logger.info("Commons-math: log likelyhood: {}", mmmmm.getLogLikelihood());

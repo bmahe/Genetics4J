@@ -33,10 +33,10 @@ class NeatConnectionWeightPolicyHandlerTest {
 		assertThrows(NullPointerException.class, () -> neatConnectionWeightMutationPolicyHandler.canHandle(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatConnectionWeightMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+				() -> neatConnectionWeightMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatConnectionWeightMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+				() -> neatConnectionWeightMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(
 				neatConnectionWeightMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(
@@ -58,9 +58,9 @@ class NeatConnectionWeightPolicyHandlerTest {
 
 		final var mutator = neatConnectionWeightPolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					NeatConnectionWeight.build());
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				NeatConnectionWeight.build());
 		assertNotNull(mutator);
 	}
 }

@@ -76,10 +76,10 @@ public class SymbolicRegressionWithEnforcedMaxDepth {
 				.combinationPolicy(ProgramRandomCombine.build())
 				.mutationPolicies(
 						ProgramRandomMutate.of(0.10),
-							ProgramRandomPrune.of(0.12),
-							NodeReplacement.of(0.05),
-							TrimTree.build(),
-							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+						ProgramRandomPrune.of(0.12),
+						NodeReplacement.of(0.05),
+						TrimTree.build(),
+						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE)
 				.termination(Terminations.or(Terminations.ofMaxGeneration(100), Terminations.ofFitnessAtMost(0.0001d)))
 				.fitness(computeFitness);
@@ -98,12 +98,12 @@ public class SymbolicRegressionWithEnforcedMaxDepth {
 
 					return TreeNodeUtils.toStringTreeNode(root);
 				}),
-					SymbolicRegressionUtils.csvLoggerDouble(
-							"symbolicregression-output-enforced-max-depth.csv",
-								evolutionStep -> evolutionStep.fitness(),
-								evolutionStep -> (double) evolutionStep.individual()
-										.getChromosome(0, TreeChromosome.class)
-										.getSize()));
+				SymbolicRegressionUtils.csvLoggerDouble(
+						"symbolicregression-output-enforced-max-depth.csv",
+						evolutionStep -> evolutionStep.fitness(),
+						evolutionStep -> (double) evolutionStep.individual()
+								.getChromosome(0, TreeChromosome.class)
+								.getSize()));
 
 		final EAExecutionContext<Double> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);

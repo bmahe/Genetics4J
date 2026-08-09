@@ -37,7 +37,7 @@ public class IntChromosomeCreepMutationHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> intChromosomeCreepMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
+				() -> intChromosomeCreepMutationHandler.canHandle(null, ImmutableIntChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
@@ -46,7 +46,7 @@ public class IntChromosomeCreepMutationHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
+				() -> intChromosomeCreepMutationHandler.canHandle(CreepMutation.ofNormal(0.1, 0.0d, 1.0d), null));
 	}
 
 	@Test

@@ -63,67 +63,67 @@ public class SimplificationRules {
 	public static final Rule ADD_TWO_COEFFCIENTS = ImmutableRule.of(
 			t -> isOperation(t, Functions.NAME_ADD) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
-				(program, t) -> {
+			(program, t) -> {
 
-					final InputSpec inputSpec = program.inputSpec();
+				final InputSpec inputSpec = program.inputSpec();
 
-					final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
-					final Double firstValue = firstCoefficient.value();
+				final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
+				final Double firstValue = firstCoefficient.value();
 
-					final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
-					final Double secondValue = secondCoefficient.value();
+				final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
+				final Double secondValue = secondCoefficient.value();
 
-					final OperationFactory coefficientFactory = OperationFactories
-							.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue + secondValue);
+				final OperationFactory coefficientFactory = OperationFactories
+						.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue + secondValue);
 
-					final Operation<?> newOperation = coefficientFactory.build(inputSpec);
+				final Operation<?> newOperation = coefficientFactory.build(inputSpec);
 
-					return new TreeNode<>(newOperation);
-				});
+				return new TreeNode<>(newOperation);
+			});
 
 	@SuppressWarnings("unchecked")
 	public static final Rule MUL_TWO_COEFFICIENTS = ImmutableRule.of(
 			t -> isOperation(t, Functions.NAME_MUL) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
-				(program, t) -> {
+			(program, t) -> {
 
-					final InputSpec inputSpec = program.inputSpec();
+				final InputSpec inputSpec = program.inputSpec();
 
-					final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
-					final Double firstValue = firstCoefficient.value();
+				final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
+				final Double firstValue = firstCoefficient.value();
 
-					final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
-					final Double secondValue = secondCoefficient.value();
+				final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
+				final Double secondValue = secondCoefficient.value();
 
-					final OperationFactory coefficientFactory = OperationFactories
-							.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue * secondValue);
+				final OperationFactory coefficientFactory = OperationFactories
+						.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue * secondValue);
 
-					final Operation<?> newOperation = coefficientFactory.build(inputSpec);
+				final Operation<?> newOperation = coefficientFactory.build(inputSpec);
 
-					return new TreeNode<>(newOperation);
-				});
+				return new TreeNode<>(newOperation);
+			});
 
 	@SuppressWarnings("unchecked")
 	public static final Rule SUB_TWO_COEFFICIENTS = ImmutableRule.of(
 			t -> isOperation(t, Functions.NAME_SUB) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
-				(program, t) -> {
+			(program, t) -> {
 
-					final InputSpec inputSpec = program.inputSpec();
+				final InputSpec inputSpec = program.inputSpec();
 
-					final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
-					final Double firstValue = firstCoefficient.value();
+				final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
+				final Double firstValue = firstCoefficient.value();
 
-					final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
-					final Double secondValue = secondCoefficient.value();
+				final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
+				final Double secondValue = secondCoefficient.value();
 
-					final OperationFactory coefficientFactory = OperationFactories
-							.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue - secondValue);
+				final OperationFactory coefficientFactory = OperationFactories
+						.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, firstValue - secondValue);
 
-					final Operation<?> newOperation = coefficientFactory.build(inputSpec);
+				final Operation<?> newOperation = coefficientFactory.build(inputSpec);
 
-					return new TreeNode<>(newOperation);
-				});
+				return new TreeNode<>(newOperation);
+			});
 
 	@SuppressWarnings("unchecked")
 	public static final Rule SUB_INPUT_FROM_SAME_INPUT = ImmutableRule.of(t -> {
@@ -330,8 +330,8 @@ public class SimplificationRules {
 		final TreeNode<Operation<?>> originalExpTreeNode = t.getChild(0);
 		final CoefficientOperation<Double> originalCoefficientExp = getChildAs(
 				originalExpTreeNode,
-					1,
-					CoefficientOperation.class);
+				1,
+				CoefficientOperation.class);
 
 		final TreeNode<Operation<?>> expBaseTreeNode = new TreeNode<>(Functions.EXP.build(inputSpec));
 
@@ -609,23 +609,23 @@ public class SimplificationRules {
 	public static final Rule POW_TWO_COEFFICIENTS = ImmutableRule.of(
 			t -> isOperation(t, Functions.NAME_POW) && hasChildOperation(t, 0, Terminals.TYPE_COEFFICIENT)
 					&& hasChildOperation(t, 1, Terminals.TYPE_COEFFICIENT),
-				(program, t) -> {
+			(program, t) -> {
 
-					final InputSpec inputSpec = program.inputSpec();
+				final InputSpec inputSpec = program.inputSpec();
 
-					final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
-					final Double firstValue = firstCoefficient.value();
+				final CoefficientOperation<Double> firstCoefficient = getChildAs(t, 0, CoefficientOperation.class);
+				final Double firstValue = firstCoefficient.value();
 
-					final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
-					final Double secondValue = secondCoefficient.value();
+				final CoefficientOperation<Double> secondCoefficient = getChildAs(t, 1, CoefficientOperation.class);
+				final Double secondValue = secondCoefficient.value();
 
-					final OperationFactory coefficientFactory = OperationFactories
-							.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, Math.pow(firstValue, secondValue));
+				final OperationFactory coefficientFactory = OperationFactories
+						.ofCoefficient(Terminals.TYPE_COEFFICIENT, Double.class, Math.pow(firstValue, secondValue));
 
-					final Operation<?> newOperation = coefficientFactory.build(inputSpec);
+				final Operation<?> newOperation = coefficientFactory.build(inputSpec);
 
-					return new TreeNode<>(newOperation);
-				});
+				return new TreeNode<>(newOperation);
+			});
 
 	/**
 	 * multiplication of the same branch -> square of the first branch
@@ -684,30 +684,30 @@ public class SimplificationRules {
 
 	public static final List<Rule> SIMPLIFY_RULES = Arrays.asList(
 			MUL_SAME_BRANCHES,
-				ADD_TWO_COEFFCIENTS,
-				MUL_TWO_COEFFICIENTS,
-				SUB_TWO_COEFFICIENTS,
-				SUB_INPUT_FROM_SAME_INPUT,
-				SUB_ZERO_FROM_INPUT,
-				DIV_TWO_COEFFICIENT_FINITE,
-				ADD_INPUT_TO_SAME_INPUT,
-				MULTIPLY_INPUT_WITH_SAME_INPUT,
-				MUL_1_WITH_ANYTHING,
-				MUL_ANYTHING_WITH_1,
-				MUL_0_WITH_ANYTHING,
-				MUL_ANYTHING_WITH_0,
-				POW_0,
-				POW_1,
-				COS_OF_COEFFICIENT,
-				SIN_OF_COEFFICIENT,
-				SUB_SAME_BRANCHES,
-				ADD_SAME_BRANCHES,
-				DIV_SAME_BRANCHES,
-				EXP_OF_COEFFICIENT,
-				POW_TWO_COEFFICIENTS,
-				ADD_0_WITH_ANYTHING,
-				ADD_ANYTHING_WITH_0,
-				COS_PI,
-				SIN_PI);
+			ADD_TWO_COEFFCIENTS,
+			MUL_TWO_COEFFICIENTS,
+			SUB_TWO_COEFFICIENTS,
+			SUB_INPUT_FROM_SAME_INPUT,
+			SUB_ZERO_FROM_INPUT,
+			DIV_TWO_COEFFICIENT_FINITE,
+			ADD_INPUT_TO_SAME_INPUT,
+			MULTIPLY_INPUT_WITH_SAME_INPUT,
+			MUL_1_WITH_ANYTHING,
+			MUL_ANYTHING_WITH_1,
+			MUL_0_WITH_ANYTHING,
+			MUL_ANYTHING_WITH_0,
+			POW_0,
+			POW_1,
+			COS_OF_COEFFICIENT,
+			SIN_OF_COEFFICIENT,
+			SUB_SAME_BRANCHES,
+			ADD_SAME_BRANCHES,
+			DIV_SAME_BRANCHES,
+			EXP_OF_COEFFICIENT,
+			POW_TWO_COEFFICIENTS,
+			ADD_0_WITH_ANYTHING,
+			ADD_ANYTHING_WITH_0,
+			COS_PI,
+			SIN_PI);
 
 }

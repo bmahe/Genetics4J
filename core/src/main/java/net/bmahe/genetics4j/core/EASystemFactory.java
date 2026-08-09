@@ -150,9 +150,9 @@ public class EASystemFactory {
 
 		final var parentSelector = parentSelectionPolicyHandler.resolve(
 				eaExecutionContext,
-					eaConfiguration,
-					selectionPolicyHandlerResolver,
-					eaConfiguration.parentSelectionPolicy());
+				eaConfiguration,
+				selectionPolicyHandlerResolver,
+				eaConfiguration.parentSelectionPolicy());
 
 		final var mutationPolicyHandlerResolver = new MutationPolicyHandlerResolver<T>(eaExecutionContext);
 

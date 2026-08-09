@@ -45,9 +45,9 @@ public class Population<T extends Comparable<T>> implements Iterable<Individual<
 		Objects.requireNonNull(_fitnesses);
 		Validate.isTrue(
 				_genotype.size() == _fitnesses.size(),
-					"Size of genotype (%d) does not match size of fitnesses (%d)",
-					_genotype.size(),
-					_fitnesses.size());
+				"Size of genotype (%d) does not match size of fitnesses (%d)",
+				_genotype.size(),
+				_fitnesses.size());
 
 		this.genotypes = new ArrayList<>(_genotype);
 		this.fitnesses = new ArrayList<>(_fitnesses);

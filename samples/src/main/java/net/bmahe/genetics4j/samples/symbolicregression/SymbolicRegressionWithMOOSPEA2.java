@@ -120,15 +120,15 @@ public class SymbolicRegressionWithMOOSPEA2 {
 				.mutationPolicies(
 						MultiMutations.of(
 								ProgramRandomMutate.of(0.15 * 3),
-									ProgramRandomPrune.of(0.15 * 3),
-									NodeReplacement.of(0.15 * 3)),
-							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+								ProgramRandomPrune.of(0.15 * 3),
+								NodeReplacement.of(0.15 * 3)),
+						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE)
 				.termination(
 						Terminations.<FitnessVector<Double>>or(
 								Terminations.<FitnessVector<Double>>ofMaxGeneration(200),
-									(eaConfiguration, generation, population, fitness) -> fitness.stream()
-											.anyMatch(fv -> fv.get(0) <= 0.00001 && fv.get(1) <= 20)))
+								(eaConfiguration, generation, population, fitness) -> fitness.stream()
+										.anyMatch(fv -> fv.get(0) <= 0.00001 && fv.get(1) <= 20)))
 				.fitness(computeFitness);
 		final EAConfiguration<FitnessVector<Double>> eaConfiguration = eaConfigurationBuilder.build();
 		// end::ea_config[]
@@ -140,44 +140,44 @@ public class SymbolicRegressionWithMOOSPEA2 {
 		eaExecutionContextBuilder.addEvolutionListeners(
 				EvolutionListeners.ofLogTopN(
 						logger,
-							5,
-							Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
-							genotype -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
-					SymbolicRegressionUtils.csvLogger(
-							csvFilename,
-								evolutionStep -> evolutionStep.fitness().get(0),
-								evolutionStep -> evolutionStep.fitness().get(1)),
-					new EvolutionListener<FitnessVector<Double>>() {
+						5,
+						Comparator.<FitnessVector<Double>, Double>comparing(fv -> fv.get(0)).reversed(),
+						genotype -> TreeNodeUtils.toStringTreeNode(genotype, 0)),
+				SymbolicRegressionUtils.csvLogger(
+						csvFilename,
+						evolutionStep -> evolutionStep.fitness().get(0),
+						evolutionStep -> evolutionStep.fitness().get(1)),
+				new EvolutionListener<FitnessVector<Double>>() {
 
-						long startTime = -1;
-						long previousTime = -1;
+					long startTime = -1;
+					long previousTime = -1;
 
-						@Override
-						public void onEvolution(final long generation, final List<Genotype> population,
-								final List<FitnessVector<Double>> fitness, final boolean isDone) {
-							final long now = System.currentTimeMillis();
+					@Override
+					public void onEvolution(final long generation, final List<Genotype> population,
+							final List<FitnessVector<Double>> fitness, final boolean isDone) {
+						final long now = System.currentTimeMillis();
 
-							if (startTime < 0) {
-								startTime = now;
-							}
+						if (startTime < 0) {
+							startTime = now;
+						}
 
-							if (previousTime < 0) {
-								previousTime = now;
-							}
-
-							if (generation > 1) {
-								logger.info("Execution time:");
-								logger.info(
-										"\tCurrent generation duration: {}",
-											DurationFormatUtils.formatDurationHMS(now - previousTime));
-								logger.info(
-										"\tAverage duration: {}",
-											DurationFormatUtils.formatDurationHMS((now - startTime) / (generation - 1)));
-							}
-
+						if (previousTime < 0) {
 							previousTime = now;
 						}
-					});
+
+						if (generation > 1) {
+							logger.info("Execution time:");
+							logger.info(
+									"\tCurrent generation duration: {}",
+									DurationFormatUtils.formatDurationHMS(now - previousTime));
+							logger.info(
+									"\tAverage duration: {}",
+									DurationFormatUtils.formatDurationHMS((now - startTime) / (generation - 1)));
+						}
+
+						previousTime = now;
+					}
+				});
 
 		final EAExecutionContext<FitnessVector<Double>> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<FitnessVector<Double>> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);
@@ -207,9 +207,9 @@ public class SymbolicRegressionWithMOOSPEA2 {
 
 				logger.info(
 						"Best genotype for depth {} - score {} -> {}",
-							depth,
-							evolutionResult.fitness().get(idx).get(0),
-							TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
+						depth,
+						evolutionResult.fitness().get(idx).get(0),
+						TreeNodeUtils.toStringTreeNode(treeChromosome.getRoot()));
 			});
 		}
 	}

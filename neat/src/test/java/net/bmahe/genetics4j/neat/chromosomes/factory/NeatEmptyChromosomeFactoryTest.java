@@ -37,7 +37,7 @@ class NeatEmptyChromosomeFactoryTest {
 		assertThrows(NullPointerException.class, () -> neatEmptyChromosomeFactory.generate(null));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatEmptyChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
+				() -> neatEmptyChromosomeFactory.generate(DoubleChromosomeSpec.of(10, 0, 10)));
 	}
 
 	@Test

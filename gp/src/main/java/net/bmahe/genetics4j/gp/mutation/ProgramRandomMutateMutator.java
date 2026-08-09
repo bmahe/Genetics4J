@@ -68,10 +68,10 @@ public class ProgramRandomMutateMutator implements Mutator {
 
 			final TreeNode<Operation<?>> childCopy = duplicateAndMutate(
 					program,
-						treeNode,
-						cutPoint,
-						currentIndex,
-						currentDepth + 1);
+					treeNode,
+					cutPoint,
+					currentIndex,
+					currentDepth + 1);
 			duplicateRoot.addChild(childCopy);
 			currentIndex += childSize;
 		}
@@ -116,10 +116,10 @@ public class ProgramRandomMutateMutator implements Mutator {
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
 				final TreeNode<Operation<?>> newRoot = duplicateAndMutate(
 						programTreeChromosomeSpec.program(),
-							root,
-							cutPoint,
-							0,
-							0);
+						root,
+						cutPoint,
+						0,
+						0);
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);
 				newChromosomes[chromosomeIndex] = newTreeChromosome;
 			} else {

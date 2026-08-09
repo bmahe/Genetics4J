@@ -43,11 +43,11 @@ public class NeatUtilsTest {
 	void computeForwardLinksDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, true, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, true, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		assertThrows(IllegalArgumentException.class, () -> NeatUtils.computeForwardLinks(connections));
 	}
@@ -59,12 +59,12 @@ public class NeatUtilsTest {
 
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(4, 5, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, false, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(4, 5, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, false, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		/**
 		 * Deduct 1 because of the 4-5 and 4-2 start from the same node
@@ -113,11 +113,11 @@ public class NeatUtilsTest {
 	void computeBackwardLinksDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, true, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, true, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		assertThrows(IllegalArgumentException.class, () -> NeatUtils.computeBackwardLinks(connections));
 	}
@@ -129,12 +129,12 @@ public class NeatUtilsTest {
 
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(4, 5, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, false, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(4, 5, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, false, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		/**
 		 * Deduct 1 because of the 4-5 and 4-2 start from the same node
@@ -183,11 +183,11 @@ public class NeatUtilsTest {
 	void computeBackwardConnectionsDuplicateConnection() {
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, true, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, true, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		assertThrows(IllegalArgumentException.class, () -> NeatUtils.computeBackwardConnections(connections));
 	}
@@ -199,12 +199,12 @@ public class NeatUtilsTest {
 
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(4, 5, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(4, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, false, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(4, 5, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(4, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, false, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		/**
 		 * Deduct 1 because of the 4-5 and 4-2 start from the same node
@@ -248,15 +248,15 @@ public class NeatUtilsTest {
 
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(4, 2, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(5, 6, -4.1f, true, 0),
-					Connection.of(6, 5, -4.1f, true, 0),
-					Connection.of(0, 9, -4.1f, true, 0),
-					Connection.of(9, 10, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, false, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(4, 2, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(5, 6, -4.1f, true, 0),
+				Connection.of(6, 5, -4.1f, true, 0),
+				Connection.of(0, 9, -4.1f, true, 0),
+				Connection.of(9, 10, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, false, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		final var forwardLinks = NeatUtils.computeForwardLinks(connections);
 		assertNotNull(forwardLinks);
@@ -305,17 +305,17 @@ public class NeatUtilsTest {
 
 		List<Connection> connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 0),
-					Connection.of(4, 2, -0.2f, true, 0),
-					Connection.of(1, 3, 1.5f, true, 0),
-					Connection.of(5, 6, -4.1f, true, 0),
-					Connection.of(6, 5, -4.1f, true, 0),
-					Connection.of(0, 9, -4.1f, true, 0),
-					Connection.of(9, 10, -4.1f, true, 0),
-					Connection.of(10, 9, -4.1f, true, 0),
-					Connection.of(11, 2, -4.1f, true, 0),
-					Connection.of(1, 3, -.3f, false, 0),
-					Connection.of(0, 2, -1f, false, 0));
+				Connection.of(3, 4, -0.2f, true, 0),
+				Connection.of(4, 2, -0.2f, true, 0),
+				Connection.of(1, 3, 1.5f, true, 0),
+				Connection.of(5, 6, -4.1f, true, 0),
+				Connection.of(6, 5, -4.1f, true, 0),
+				Connection.of(0, 9, -4.1f, true, 0),
+				Connection.of(9, 10, -4.1f, true, 0),
+				Connection.of(10, 9, -4.1f, true, 0),
+				Connection.of(11, 2, -4.1f, true, 0),
+				Connection.of(1, 3, -.3f, false, 0),
+				Connection.of(0, 2, -1f, false, 0));
 
 		final var inputNodes = Set.of(0, 1);
 		final var outputNodes = Set.of(2);
@@ -340,31 +340,31 @@ public class NeatUtilsTest {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(4, 2, -0.2f, true, 2),
-					Connection.of(1, 3, 1.5f, true, 3),
-					Connection.of(5, 6, -4.1f, true, 4),
-					Connection.of(6, 5, -4.1f, true, 5),
-					Connection.of(0, 9, -4.1f, true, 6),
-					Connection.of(9, 10, -4.1f, true, 7),
-					Connection.of(10, 9, -4.1f, true, 8),
-					Connection.of(11, 2, -4.1f, true, 9),
-					Connection.of(1, 3, -.3f, false, 10),
-					Connection.of(0, 2, -1f, false, 11));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(4, 2, -0.2f, true, 2),
+				Connection.of(1, 3, 1.5f, true, 3),
+				Connection.of(5, 6, -4.1f, true, 4),
+				Connection.of(6, 5, -4.1f, true, 5),
+				Connection.of(0, 9, -4.1f, true, 6),
+				Connection.of(9, 10, -4.1f, true, 7),
+				Connection.of(10, 9, -4.1f, true, 8),
+				Connection.of(11, 2, -4.1f, true, 9),
+				Connection.of(1, 3, -.3f, false, 10),
+				Connection.of(0, 2, -1f, false, 11));
 
 		final List<Connection> connectionsB = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(4, 2, -0.2f, true, 2),
-					Connection.of(1, 3, 1.5f, true, 3),
-					Connection.of(5, 6, -4.1f, true, 4),
-					Connection.of(6, 5, -4.1f, true, 5),
-					Connection.of(0, 9, -4.1f, true, 6),
-					Connection.of(9, 10, -4.1f, true, 7),
-					Connection.of(10, 9, -4.1f, true, 8),
-					Connection.of(11, 2, -4.1f, true, 9),
-					Connection.of(1, 3, -.3f, false, 10),
-					Connection.of(0, 2, -1f, false, 11));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(4, 2, -0.2f, true, 2),
+				Connection.of(1, 3, 1.5f, true, 3),
+				Connection.of(5, 6, -4.1f, true, 4),
+				Connection.of(6, 5, -4.1f, true, 5),
+				Connection.of(0, 9, -4.1f, true, 6),
+				Connection.of(9, 10, -4.1f, true, 7),
+				Connection.of(10, 9, -4.1f, true, 8),
+				Connection.of(11, 2, -4.1f, true, 9),
+				Connection.of(1, 3, -.3f, false, 10),
+				Connection.of(0, 2, -1f, false, 11));
 
 		final NeatChromosome chromosomeA = new NeatChromosome(2, 1, -10, 10, connectionsA);
 		final Genotype genotypeA = new Genotype(chromosomeA);
@@ -381,17 +381,17 @@ public class NeatUtilsTest {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(4, 2, -0.2f, true, 2),
-					Connection.of(1, 3, 1.5f, true, 3),
-					Connection.of(5, 6, -4.1f, true, 4),
-					Connection.of(6, 5, -4.1f, true, 5),
-					Connection.of(0, 9, -4.1f, true, 6),
-					Connection.of(9, 10, -4.1f, true, 7),
-					Connection.of(10, 9, -4.1f, true, 8),
-					Connection.of(11, 2, -4.1f, true, 9),
-					Connection.of(1, 3, -.3f, false, 10),
-					Connection.of(0, 2, -1f, false, 11));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(4, 2, -0.2f, true, 2),
+				Connection.of(1, 3, 1.5f, true, 3),
+				Connection.of(5, 6, -4.1f, true, 4),
+				Connection.of(6, 5, -4.1f, true, 5),
+				Connection.of(0, 9, -4.1f, true, 6),
+				Connection.of(9, 10, -4.1f, true, 7),
+				Connection.of(10, 9, -4.1f, true, 8),
+				Connection.of(11, 2, -4.1f, true, 9),
+				Connection.of(1, 3, -.3f, false, 10),
+				Connection.of(0, 2, -1f, false, 11));
 
 		final List<Connection> connectionsB = new ArrayList<>(connectionsA);
 		connectionsB.addAll(List.of(Connection.of(0, 2, -1f, false, 12), Connection.of(0, 2, -1f, false, 13)));
@@ -414,29 +414,29 @@ public class NeatUtilsTest {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(4, 2, -0.2f, true, 2),
-					Connection.of(1, 3, 1.5f, true, 3),
-					Connection.of(5, 6, -4.1f, true, 4),
-					Connection.of(9, 10, -4.1f, true, 7),
-					Connection.of(10, 9, -4.1f, true, 8),
-					Connection.of(11, 2, -4.1f, true, 9),
-					Connection.of(1, 3, -.3f, false, 10),
-					Connection.of(0, 2, -1f, false, 11),
-					Connection.of(0, 2, -1f, false, 12),
-					Connection.of(0, 2, -1f, false, 13),
-					Connection.of(0, 2, -1f, false, 14),
-					Connection.of(0, 2, -1f, false, 15),
-					Connection.of(0, 2, -1f, false, 16),
-					Connection.of(0, 2, -1f, false, 17),
-					Connection.of(0, 2, -1f, false, 18),
-					Connection.of(0, 2, -1f, false, 19),
-					Connection.of(0, 2, -1f, false, 20),
-					Connection.of(0, 2, -1f, false, 21),
-					Connection.of(0, 2, -1f, false, 22),
-					Connection.of(0, 2, -1f, false, 23),
-					Connection.of(0, 2, -1f, false, 24),
-					Connection.of(0, 2, -1f, false, 25));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(4, 2, -0.2f, true, 2),
+				Connection.of(1, 3, 1.5f, true, 3),
+				Connection.of(5, 6, -4.1f, true, 4),
+				Connection.of(9, 10, -4.1f, true, 7),
+				Connection.of(10, 9, -4.1f, true, 8),
+				Connection.of(11, 2, -4.1f, true, 9),
+				Connection.of(1, 3, -.3f, false, 10),
+				Connection.of(0, 2, -1f, false, 11),
+				Connection.of(0, 2, -1f, false, 12),
+				Connection.of(0, 2, -1f, false, 13),
+				Connection.of(0, 2, -1f, false, 14),
+				Connection.of(0, 2, -1f, false, 15),
+				Connection.of(0, 2, -1f, false, 16),
+				Connection.of(0, 2, -1f, false, 17),
+				Connection.of(0, 2, -1f, false, 18),
+				Connection.of(0, 2, -1f, false, 19),
+				Connection.of(0, 2, -1f, false, 20),
+				Connection.of(0, 2, -1f, false, 21),
+				Connection.of(0, 2, -1f, false, 22),
+				Connection.of(0, 2, -1f, false, 23),
+				Connection.of(0, 2, -1f, false, 24),
+				Connection.of(0, 2, -1f, false, 25));
 
 		final List<Connection> connectionsB = new ArrayList<>(connectionsA.subList(1, connectionsA.size()));
 		connectionsB.addAll(List.of(Connection.of(6, 5, -4.1f, true, 5), Connection.of(0, 9, -4.1f, true, 6)));
@@ -456,12 +456,12 @@ public class NeatUtilsTest {
 		assertTrue(maxSize > 20); // want to trigger the longer version of N
 		assertEquals(
 				expectedCompatibilityDistance,
-					NeatUtils.compatibilityDistance(genotypeA, genotypeB, 0, 1, c2, 1),
-					0.001f);
+				NeatUtils.compatibilityDistance(genotypeA, genotypeB, 0, 1, c2, 1),
+				0.001f);
 		assertEquals(
 				expectedCompatibilityDistance,
-					NeatUtils.compatibilityDistance(genotypeB, genotypeA, 0, 1, c2, 1),
-					0.001f);
+				NeatUtils.compatibilityDistance(genotypeB, genotypeA, 0, 1, c2, 1),
+				0.001f);
 	}
 
 	@Test
@@ -469,24 +469,24 @@ public class NeatUtilsTest {
 
 		final List<Connection> connectionsA = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(4, 2, -0.2f, true, 2),
-					Connection.of(1, 3, 1.5f, true, 3),
-					Connection.of(5, 6, -4.1f, true, 4),
-					Connection.of(9, 10, -4.1f, true, 7),
-					Connection.of(10, 9, -4.1f, true, 8),
-					Connection.of(11, 2, -4.1f, true, 9),
-					Connection.of(1, 3, -.3f, false, 10),
-					Connection.of(0, 2, -1f, false, 11));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(4, 2, -0.2f, true, 2),
+				Connection.of(1, 3, 1.5f, true, 3),
+				Connection.of(5, 6, -4.1f, true, 4),
+				Connection.of(9, 10, -4.1f, true, 7),
+				Connection.of(10, 9, -4.1f, true, 8),
+				Connection.of(11, 2, -4.1f, true, 9),
+				Connection.of(1, 3, -.3f, false, 10),
+				Connection.of(0, 2, -1f, false, 11));
 
 		final List<Connection> connectionsB = connectionsA.stream()
 				.map(
 						connection -> Connection.of(
 								connection.fromNodeIndex(),
-									connection.toNodeIndex(),
-									connection.weight() + (connection.innovation() % 2 == 0 ? -1.0f : 1.0f),
-									connection.isEnabled(),
-									connection.innovation()))
+								connection.toNodeIndex(),
+								connection.weight() + (connection.innovation() % 2 == 0 ? -1.0f : 1.0f),
+								connection.isEnabled(),
+								connection.innovation()))
 				.toList();
 
 		final NeatChromosome chromosomeA = new NeatChromosome(2, 1, -10, 10, connectionsA);

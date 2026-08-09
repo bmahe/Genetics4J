@@ -39,9 +39,9 @@ public class ContiguousNeatNodeLayout implements NeatNodeLayout {
 		Validate.isTrue(externalEnd <= Integer.MAX_VALUE, "External node IDs exceed the int domain");
 		NeatNodeLayoutValidation.validate(
 				IntStream.range(0, _numInputs).boxed().toList(),
-					IntStream.range(_numInputs, _numInputs + _numOutputs).boxed().toList(),
-					_hiddenNodeIdStartInclusive,
-					_hiddenNodeIdEndExclusive);
+				IntStream.range(_numInputs, _numInputs + _numOutputs).boxed().toList(),
+				_hiddenNodeIdStartInclusive,
+				_hiddenNodeIdEndExclusive);
 
 		numInputs = _numInputs;
 		numOutputs = _numOutputs;

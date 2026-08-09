@@ -96,17 +96,14 @@ public final class RecurrentControlExample {
 		return List.of(
 				MultiMutations.of(
 						CreepMutation.of(0.75f, NormalDistribution.of(0.0, 0.333)),
-							RandomMutation.of(0.65f),
-							NeatConnectionWeight.builder().populationMutationProbability(0.8f).build()),
-					MultiMutations.of(
-							SwitchStateMutation.of(0.02f),
-								AddNode.of(0.2f),
-								DeleteNode.of(0.15f),
-								AddConnection.builder()
-										.populationMutationProbability(0.6f)
-										.allowOutputNodeAsSource(true)
-										.build(),
-								DeleteConnection.of(0.4f)));
+						RandomMutation.of(0.65f),
+						NeatConnectionWeight.builder().populationMutationProbability(0.8f).build()),
+				MultiMutations.of(
+						SwitchStateMutation.of(0.02f),
+						AddNode.of(0.2f),
+						DeleteNode.of(0.15f),
+						AddConnection.builder().populationMutationProbability(0.6f).allowOutputNodeAsSource(true).build(),
+						DeleteConnection.of(0.4f)));
 	}
 
 	// tag::control_fitness[]

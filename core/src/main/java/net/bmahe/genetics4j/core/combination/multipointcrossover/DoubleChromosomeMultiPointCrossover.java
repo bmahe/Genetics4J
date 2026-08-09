@@ -78,6 +78,6 @@ public class DoubleChromosomeMultiPointCrossover<T extends Comparable<T>> implem
 
 		return List.of(
 				new DoubleChromosome(numAlleles, minValue, maxValue, firstChildValues),
-					new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
+				new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
 	}
 }

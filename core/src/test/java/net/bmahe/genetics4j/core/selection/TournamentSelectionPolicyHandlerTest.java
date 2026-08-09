@@ -94,9 +94,9 @@ class TournamentSelectionPolicyHandlerTest {
 				random);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					Tournament.of(2));
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				Tournament.of(2));
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
@@ -141,9 +141,9 @@ class TournamentSelectionPolicyHandlerTest {
 				random);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					Tournament.of(2));
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				Tournament.of(2));
 		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);

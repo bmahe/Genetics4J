@@ -92,9 +92,9 @@ public abstract class AbstractNeatChromosomeConnectionMutationHandler<T>
 			final var oldConnection = oldConnections.get(i);
 			final var mutatedConnection = mutateConnection(
 					mutationClazz.cast(mutationPolicy),
-						neatChromosome,
-						oldConnection,
-						i);
+					neatChromosome,
+					oldConnection,
+					i);
 			newConnections.addAll(mutatedConnection);
 			i++;
 

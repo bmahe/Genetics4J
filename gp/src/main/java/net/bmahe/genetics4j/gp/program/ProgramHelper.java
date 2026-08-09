@@ -107,7 +107,7 @@ public class ProgramHelper {
 		if (filteredCandidatesCount == 0) {
 			logger.error(
 					"No candidate terminals or functions found that can return an instance of class {}",
-						requiredClass);
+					requiredClass);
 			logger.debug("\tKnown terminals: {}", program.terminal().stream());
 			logger.debug("\tKnown functions: {}", program.functions());
 

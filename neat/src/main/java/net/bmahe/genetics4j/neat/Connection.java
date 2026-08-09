@@ -41,10 +41,10 @@ import org.immutables.value.Value;
  * // Create a new connection
  * Connection connection = Connection.of(
  * 		0, // from node index
- * 			3, // to node index
- * 			0.75f, // connection weight
- * 			true, // enabled state
- * 			42 // innovation number
+ * 		3, // to node index
+ * 		0.75f, // connection weight
+ * 		true, // enabled state
+ * 		42 // innovation number
  * );
  * 
  * // Builder pattern for complex construction

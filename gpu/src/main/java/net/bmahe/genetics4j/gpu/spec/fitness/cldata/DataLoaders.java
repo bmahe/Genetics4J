@@ -27,10 +27,10 @@ public class DataLoaders {
 			final Pointer dataPtr = Pointer.to(data);
 			final cl_mem inputMem = CL.clCreateBuffer(
 					clContext,
-						CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
-						Sizeof.cl_float * data.length,
-						dataPtr,
-						null);
+					CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
+					Sizeof.cl_float * data.length,
+					dataPtr,
+					null);
 
 			return CLData.of(inputMem, Sizeof.cl_float, data.length);
 		};
@@ -46,10 +46,10 @@ public class DataLoaders {
 			final Pointer dataPtr = Pointer.to(data);
 			final cl_mem inputMem = CL.clCreateBuffer(
 					clContext,
-						CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
-						Sizeof.cl_int * data.length,
-						dataPtr,
-						null);
+					CL.CL_MEM_COPY_HOST_PTR | CL.CL_MEM_READ_ONLY,
+					Sizeof.cl_int * data.length,
+					dataPtr,
+					null);
 
 			return CLData.of(inputMem, Sizeof.cl_int, data.length);
 		};

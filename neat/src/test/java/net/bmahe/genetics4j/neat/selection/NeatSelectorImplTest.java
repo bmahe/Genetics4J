@@ -51,10 +51,10 @@ public class NeatSelectorImplTest {
 		assertThrows(NullPointerException.class, () -> new NeatSelectorImpl<>(mockRandomGenerator, null, null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> new NeatSelectorImpl<>(mockRandomGenerator, neatSelection, null, null));
+				() -> new NeatSelectorImpl<>(mockRandomGenerator, neatSelection, null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> new NeatSelectorImpl<>(mockRandomGenerator, neatSelection, speciesIdGenerator, null));
+				() -> new NeatSelectorImpl<>(mockRandomGenerator, neatSelection, speciesIdGenerator, null));
 		assertDoesNotThrow(
 				() -> new NeatSelectorImpl<>(mockRandomGenerator, neatSelection, speciesIdGenerator, mockSelector));
 	}
@@ -72,9 +72,9 @@ public class NeatSelectorImplTest {
 
 		final List<Individual<Integer>> individuals = List.of(
 				Individual.of(createGenotype(0), 0),
-					Individual.of(createGenotype(1), 1),
-					Individual.of(createGenotype(2), 2),
-					Individual.of(createGenotype(3), 3));
+				Individual.of(createGenotype(1), 1),
+				Individual.of(createGenotype(2), 2),
+				Individual.of(createGenotype(3), 3));
 
 		final Species<Integer> species = new Species<>(0, List.of());
 		species.addAllMembers(individuals);
@@ -114,9 +114,9 @@ public class NeatSelectorImplTest {
 
 		final List<Individual<Integer>> individuals = List.of(
 				Individual.of(createGenotype(0), 0),
-					Individual.of(createGenotype(1), 1),
-					Individual.of(createGenotype(2), 2),
-					Individual.of(createGenotype(3), 3));
+				Individual.of(createGenotype(1), 1),
+				Individual.of(createGenotype(2), 2),
+				Individual.of(createGenotype(3), 3));
 
 		final Species<Integer> species = new Species<>(0, List.of());
 		species.addAllMembers(individuals);
@@ -169,15 +169,15 @@ public class NeatSelectorImplTest {
 		 */
 		final List<Individual<Integer>> individuals = List.of(
 				Individual.of(createGenotype(0), 0),
-					Individual.of(createGenotype(1), 1),
-					Individual.of(createGenotype(2), 2),
-					Individual.of(createGenotype(3), 3),
-					Individual.of(createGenotype(0), 100),
-					Individual.of(createGenotype(1), 101),
-					Individual.of(createGenotype(2), 102),
-					Individual.of(createGenotype(3), 103),
-					Individual.of(createGenotype(0), 200),
-					Individual.of(createGenotype(1), 201));
+				Individual.of(createGenotype(1), 1),
+				Individual.of(createGenotype(2), 2),
+				Individual.of(createGenotype(3), 3),
+				Individual.of(createGenotype(0), 100),
+				Individual.of(createGenotype(1), 101),
+				Individual.of(createGenotype(2), 102),
+				Individual.of(createGenotype(3), 103),
+				Individual.of(createGenotype(0), 200),
+				Individual.of(createGenotype(1), 201));
 
 		final Population<Integer> population = Population.of(individuals);
 
@@ -272,15 +272,15 @@ public class NeatSelectorImplTest {
 				.addAllMembers(
 						List.of(
 								lowestPerformer,
-									Individual.of(genotype, lowestPerformer.fitness() + 1),
-									Individual.of(genotype, lowestPerformer.fitness() + 2),
-									Individual.of(genotype, lowestPerformer.fitness() + 3),
-									Individual.of(genotype, lowestPerformer.fitness() + 4),
-									Individual.of(genotype, lowestPerformer.fitness() + 5),
-									Individual.of(genotype, lowestPerformer.fitness() + 6),
-									Individual.of(genotype, lowestPerformer.fitness() + 7),
-									Individual.of(genotype, lowestPerformer.fitness() + 8),
-									Individual.of(genotype, lowestPerformer.fitness() + 9)));
+								Individual.of(genotype, lowestPerformer.fitness() + 1),
+								Individual.of(genotype, lowestPerformer.fitness() + 2),
+								Individual.of(genotype, lowestPerformer.fitness() + 3),
+								Individual.of(genotype, lowestPerformer.fitness() + 4),
+								Individual.of(genotype, lowestPerformer.fitness() + 5),
+								Individual.of(genotype, lowestPerformer.fitness() + 6),
+								Individual.of(genotype, lowestPerformer.fitness() + 7),
+								Individual.of(genotype, lowestPerformer.fitness() + 8),
+								Individual.of(genotype, lowestPerformer.fitness() + 9)));
 
 		final List<Species<Integer>> bestPerformers = neatSelectorImpl
 				.eliminateLowestPerformers(eaConfiguration, species);
@@ -294,7 +294,7 @@ public class NeatSelectorImplTest {
 
 		assertEquals(
 				neatSelection.perSpeciesKeepRatio() * species.get(1).getNumMembers(),
-					bestPerformers.get(1).getNumMembers());
+				bestPerformers.get(1).getNumMembers());
 
 		// Validate the lowest performer did get removed
 		assertTrue(bestPerformers.get(1).getMembers().stream().allMatch(i -> i.equals(lowestPerformer) == false));

@@ -41,25 +41,23 @@ public class NeatChromosomeCombinatorTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> combinator.combine(mock(AbstractEAConfiguration.class), first, 0, second, 0));
+				() -> combinator.combine(mock(AbstractEAConfiguration.class), first, 0, second, 0));
 	}
 
 	@Test
 	void constructorNeedsRandom() {
 		assertThrows(
 				NullPointerException.class,
-					() -> new NeatChromosomeCombinator<>(null,
-							NeatCombination.build(),
-							mock(ParentComparisonHandler.class)));
+				() -> new NeatChromosomeCombinator<>(null, NeatCombination.build(), mock(ParentComparisonHandler.class)));
 	}
 
 	@Test
 	void constructorNeedsCombinationPolicy() {
 		assertThrows(
 				NullPointerException.class,
-					() -> new NeatChromosomeCombinator<>(RandomGenerator.getDefault(),
-							null,
-							mock(ParentComparisonHandler.class)));
+				() -> new NeatChromosomeCombinator<>(RandomGenerator.getDefault(),
+						null,
+						mock(ParentComparisonHandler.class)));
 	}
 
 	private void shouldReEnable(final boolean expectEnable) {
@@ -123,9 +121,9 @@ public class NeatChromosomeCombinatorTest {
 				10,
 				List.of(
 						Connection.of(0, 1, 0, false, 0),
-							Connection.of(0, 2, 0, false, 1),
-							Connection.of(0, 3, 0, false, 2),
-							Connection.of(0, 4, 0, false, 3)));
+						Connection.of(0, 2, 0, false, 1),
+						Connection.of(0, 3, 0, false, 2),
+						Connection.of(0, 4, 0, false, 3)));
 
 		/**
 		 * Start after and has excess gene
@@ -136,9 +134,9 @@ public class NeatChromosomeCombinatorTest {
 				10,
 				List.of(
 						Connection.of(1, 2, 0, true, 1),
-							Connection.of(1, 3, 0, true, 2),
-							Connection.of(1, 4, 0, true, 3),
-							Connection.of(1, 5, 0, true, 4)));
+						Connection.of(1, 3, 0, true, 2),
+						Connection.of(1, 4, 0, true, 3),
+						Connection.of(1, 5, 0, true, 4)));
 
 		final AbstractEAConfiguration<Integer> eaConfiguration = mock(AbstractEAConfiguration.class);
 		when(eaConfiguration.fitnessComparator()).thenReturn((a, b) -> -1);

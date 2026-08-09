@@ -58,6 +58,6 @@ public class DoubleChromosomeSinglePointCrossover<T extends Comparable<T>> imple
 
 		return List.of(
 				new DoubleChromosome(numAlleles, minValue, maxValue, firstChildValues),
-					new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
+				new DoubleChromosome(numAlleles, minValue, maxValue, secondChildValues));
 	}
 }

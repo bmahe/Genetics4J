@@ -44,7 +44,7 @@ class SelectiveRefinementTournamentSelectorTest {
 		final RandomGenerator randomGenerator = new Random();
 		assertThrows(
 				NullPointerException.class,
-					() -> new SelectiveRefinementTournamentSelector<Double>(null, randomGenerator));
+				() -> new SelectiveRefinementTournamentSelector<Double>(null, randomGenerator));
 	}
 
 	@Test
@@ -56,7 +56,7 @@ class SelectiveRefinementTournamentSelectorTest {
 				.build();
 		assertThrows(
 				NullPointerException.class,
-					() -> new SelectiveRefinementTournamentSelector<Double>(tournament, null));
+				() -> new SelectiveRefinementTournamentSelector<Double>(tournament, null));
 	}
 
 	@Test
@@ -159,8 +159,8 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector
-							.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, null, fitnessScore));
+				() -> selector
+						.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, null, fitnessScore));
 	}
 
 	@Test
@@ -178,8 +178,8 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector
-							.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, null));
+				() -> selector
+						.selectForFitness(SIMPLE_MAXIMIZING_EA_CONFIGURATION, fitnessComparator, 2, population, null));
 	}
 
 	@Test
@@ -198,12 +198,12 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> selector.selectForFitness(
-							SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-								fitnessComparator,
-								2,
-								population,
-								fitnessScore));
+				() -> selector.selectForFitness(
+						SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+						fitnessComparator,
+						2,
+						population,
+						fitnessScore));
 	}
 
 	@Test
@@ -263,7 +263,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector.selectForRefinement(refinementComparator, null, candidateB));
+				() -> selector.selectForRefinement(refinementComparator, null, candidateB));
 	}
 
 	@Test
@@ -281,7 +281,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector.selectForRefinement(refinementComparator, candidateA, null));
+				() -> selector.selectForRefinement(refinementComparator, candidateA, null));
 	}
 
 	@Test
@@ -396,7 +396,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, null, fitnessScore));
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, null, fitnessScore));
 	}
 
 	@Test
@@ -413,7 +413,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, null));
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, null));
 	}
 
 	@Test
@@ -431,7 +431,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, -1L, 3, population, fitnessScore));
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, -1L, 3, population, fitnessScore));
 	}
 
 	@Test
@@ -449,7 +449,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 0, population, fitnessScore));
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 0, population, fitnessScore));
 	}
 
 	@Test
@@ -467,7 +467,7 @@ class SelectiveRefinementTournamentSelectorTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore));
+				() -> selector.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 3, population, fitnessScore));
 	}
 
 	@Test

@@ -97,11 +97,11 @@ public class NeatChromosomeConnectionWeightMutationHandler implements Chromosome
 				.map(
 						connection -> mutateConnection(
 								connection,
-									perturbationRatio,
-									distributionValueSupplier,
-									distributionNewValueSupplier,
-									minValue,
-									maxValue))
+								perturbationRatio,
+								distributionValueSupplier,
+								distributionNewValueSupplier,
+								minValue,
+								maxValue))
 				.toList();
 
 		return new NeatChromosome(neatChromosome.getNodeLayout(), minValue, maxValue, newConnections);

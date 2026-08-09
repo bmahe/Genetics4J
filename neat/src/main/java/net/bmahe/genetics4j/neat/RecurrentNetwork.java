@@ -113,9 +113,9 @@ public class RecurrentNetwork {
 		Objects.requireNonNull(inputValues);
 		Validate.isTrue(
 				inputValues.size() == inputNodeIndices.size(),
-					"Missing input values: expected %d entries but found %d",
-					inputNodeIndices.size(),
-					inputValues.size());
+				"Missing input values: expected %d entries but found %d",
+				inputNodeIndices.size(),
+				inputValues.size());
 
 		for (final Integer inputNodeIndex : inputNodeIndices) {
 			if (inputValues.containsKey(inputNodeIndex) == false) {

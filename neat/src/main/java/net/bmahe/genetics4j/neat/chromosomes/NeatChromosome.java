@@ -49,7 +49,7 @@ import net.bmahe.genetics4j.neat.spec.NeatNodeLayout;
  * // Create a basic NEAT chromosome
  * List<Connection> connections = List.of(
  * 		Connection.of(0, 2, 0.5f, true, 0), // input 0 -> output 0
- * 			Connection.of(1, 3, -0.3f, true, 1) // input 1 -> output 1
+ * 		Connection.of(1, 3, -0.3f, true, 1) // input 1 -> output 1
  * );
  * 
  * NeatChromosome chromosome = new NeatChromosome(2, // number of inputs
@@ -148,12 +148,12 @@ public class NeatChromosome implements Chromosome {
 			Objects.requireNonNull(connection);
 			Validate.isTrue(
 					_nodeLayout.isExternal(connection.fromNodeIndex()) || _nodeLayout.isHidden(connection.fromNodeIndex()),
-						"Connection source node %d is outside the node layout",
-						connection.fromNodeIndex());
+					"Connection source node %d is outside the node layout",
+					connection.fromNodeIndex());
 			Validate.isTrue(
 					_nodeLayout.isExternal(connection.toNodeIndex()) || _nodeLayout.isHidden(connection.toNodeIndex()),
-						"Connection target node %d is outside the node layout",
-						connection.toNodeIndex());
+					"Connection target node %d is outside the node layout",
+					connection.toNodeIndex());
 		}
 
 		this.nodeLayout = _nodeLayout;

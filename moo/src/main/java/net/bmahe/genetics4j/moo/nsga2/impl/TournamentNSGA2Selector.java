@@ -114,9 +114,9 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 		logger.debug("Computing crowding distance assignment");
 		final double[] crowdingDistanceAssignment = NSGA2Utils.crowdingDistanceAssignment(
 				numberObjectives,
-					individuals.getAllFitnesses(),
-					objectiveComparator,
-					objectiveDistance);
+				individuals.getAllFitnesses(),
+				objectiveComparator,
+				objectiveDistance);
 
 		logger.debug("Performing tournaments");
 		final Population<T> selectedIndividuals = new Population<>();
@@ -132,10 +132,10 @@ public class TournamentNSGA2Selector<T extends Comparable<T>> implements Selecto
 
 				logger.trace(
 						"\tCandidate - index {} - rank {} - crowding distance {} - fitness {}",
-							candidateIndex,
-							individual2Rank[candidateIndex],
-							crowdingDistanceAssignment[candidateIndex],
-							individuals.getFitness(candidateIndex));
+						candidateIndex,
+						individual2Rank[candidateIndex],
+						crowdingDistanceAssignment[candidateIndex],
+						individuals.getFitness(candidateIndex));
 
 				if (bestCandidate == null || individual2Rank[candidateIndex] < individual2Rank[bestCandidateIndex]
 						|| (individual2Rank[candidateIndex] == individual2Rank[bestCandidateIndex]

@@ -170,9 +170,9 @@ public class NodeReplacementMutator implements Mutator {
 				final TreeNode<Operation<?>> root = treeChromosome.getRoot();
 				final TreeNode<Operation<?>> newRoot = duplicateAndReplaceNode(
 						programTreeChromosomeSpec.program(),
-							root,
-							cutPoint,
-							0);
+						root,
+						cutPoint,
+						0);
 
 				final TreeChromosome<Operation<?>> newTreeChromosome = new TreeChromosome<>(newRoot);
 				newChromosomes[chromosomeIndex] = newTreeChromosome;

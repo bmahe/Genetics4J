@@ -61,9 +61,9 @@ public class DoubleChromosomeSinglePointArithmetic<T extends Comparable<T>> impl
 						intChromosome1.getMinValue(),
 						intChromosome1.getMaxValue(),
 						firstChildValues),
-					new DoubleChromosome(numAlleles,
-							intChromosome1.getMinValue(),
-							intChromosome1.getMaxValue(),
-							secondChildValues));
+				new DoubleChromosome(numAlleles,
+						intChromosome1.getMinValue(),
+						intChromosome1.getMaxValue(),
+						secondChildValues));
 	}
 }

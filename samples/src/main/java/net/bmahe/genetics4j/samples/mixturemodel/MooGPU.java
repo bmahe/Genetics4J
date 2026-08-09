@@ -104,8 +104,8 @@ public class MooGPU {
 						}
 						final int[] assignedClusters = ClusteringUtils.assignClustersFloatChromosome(
 								distributionNumParameters,
-									samples,
-									genotypes.get(genotypeIndex));
+								samples,
+								genotypes.get(genotypeIndex));
 						final Set<Integer> uniqueAssigned = new HashSet<>();
 						uniqueAssigned.addAll(IntStream.of(assignedClusters).boxed().toList());
 
@@ -200,8 +200,8 @@ public class MooGPU {
 				.putStaticDataLoaders(0, StaticDataLoaders.ofLinearize(samples))
 				.putStaticDataLoaders(
 						1,
-							StaticDataLoaders
-									.of(distributionNumParameters, maxPossibleDistributions, chromosomeSize, samples.length))
+						StaticDataLoaders
+								.of(distributionNumParameters, maxPossibleDistributions, chromosomeSize, samples.length))
 				.putDataLoaders(2, DataLoaders.ofGenerationAndPopulationSize())
 				.putDataLoaders(3, DataLoaders.ofLinearizeFloatChromosome(0))
 				.putDataLoaders(4, DataLoaders.ofFloatSupplier(computeSideData(maxPossibleDistributions)))
@@ -225,14 +225,14 @@ public class MooGPU {
 				.combinationPolicy(
 						MultiCombinations.of(
 								SinglePointArithmetic.of(0.9),
-									SinglePointCrossover.build(),
-									MultiPointCrossover.of(3),
-									MultiPointArithmetic.of(3, 0.9)))
+								SinglePointCrossover.build(),
+								MultiPointCrossover.of(3),
+								MultiPointArithmetic.of(3, 0.9)))
 				.mutationPolicies(
 						MultiMutations.of(
 								RandomMutation.of(0.40),
-									CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
-									SwapMutation.of(0.40, 5, false)))
+								CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
+								SwapMutation.of(0.40, 5, false)))
 				.program(Program.ofResource("/opencl/mixturemodel/main.cl", kernelName, ""))
 				.fitness(singleKernelFitness)
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
@@ -247,16 +247,16 @@ public class MooGPU {
 		// tag::moo_gpu_eaexeccontext[]
 		final var csvEvolutionListener = CSVEvolutionListener.<FitnessVector<Float>, Void>of(
 				baseDir + algorithmName + ".csv",
-					List.of(
-							ColumnExtractor.of("generation", e -> e.generation()),
-								ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
-								ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1)),
-								ColumnExtractor.of("numCluster", e -> maxPossibleDistributions - e.fitness().get(1))));
+				List.of(
+						ColumnExtractor.of("generation", e -> e.generation()),
+						ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
+						ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1)),
+						ColumnExtractor.of("numCluster", e -> maxPossibleDistributions - e.fitness().get(1))));
 
 		final var topNloggerEvolutionListener = EvolutionListeners.<FitnessVector<Float>>ofLogTopN(
 				logger,
-					5,
-					Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0)));
+				5,
+				Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0)));
 
 		final var eaExecutionContextBuilder = GPUEAExecutionContext.<FitnessVector<Float>>builder()
 				.deviceFilters(DeviceFilters.ofGPU())
@@ -268,7 +268,7 @@ public class MooGPU {
 		 */
 		eaExecutionContextBuilder.addSelectionPolicyHandlerFactories(
 				gsd -> new NSGA2SelectionPolicyHandler<>(),
-					gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
+				gsd -> new TournamentNSGA2SelectionPolicyHandler<>(gsd.randomGenerator()));
 
 		eaExecutionContextBuilder.addReplacementStrategyHandlerFactories(gsd -> new SPEA2ReplacementStrategyHandler<>());
 
@@ -285,12 +285,12 @@ public class MooGPU {
 
 		ClusteringUtils.categorizeByNumClusters(
 				distributionNumParameters,
-					maxPossibleDistributions,
-					x,
-					y,
-					samplesDouble,
-					evolutionResult,
-					baseDir,
-					algorithmName);
+				maxPossibleDistributions,
+				x,
+				y,
+				samplesDouble,
+				evolutionResult,
+				baseDir,
+				algorithmName);
 	}
 }

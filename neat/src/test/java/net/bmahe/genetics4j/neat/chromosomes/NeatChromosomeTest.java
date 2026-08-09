@@ -105,27 +105,23 @@ class NeatChromosomeTest {
 
 					assertNotEquals(
 							neatChromosome,
-								new NeatChromosome(numInput - 1, numOutput, -5 - numInput, 10 + numOutput, connections));
+							new NeatChromosome(numInput - 1, numOutput, -5 - numInput, 10 + numOutput, connections));
 
 					assertNotEquals(
 							neatChromosome,
-								new NeatChromosome(numInput, numOutput - 1, -5 - numInput, 10 + numOutput, connections));
+							new NeatChromosome(numInput, numOutput - 1, -5 - numInput, 10 + numOutput, connections));
 
 					assertNotEquals(
 							neatChromosome,
-								new NeatChromosome(numInput, numOutput, -4 - numInput, 10 + numOutput, connections));
+							new NeatChromosome(numInput, numOutput, -4 - numInput, 10 + numOutput, connections));
 
 					assertNotEquals(
 							neatChromosome,
-								new NeatChromosome(numInput, numOutput, -5 - numInput, 8 + numOutput, connections));
+							new NeatChromosome(numInput, numOutput, -5 - numInput, 8 + numOutput, connections));
 
 					assertNotEquals(
 							neatChromosome,
-								new NeatChromosome(numInput,
-										numOutput,
-										-5 - numInput,
-										10 + numOutput,
-										connections.subList(0, 1)));
+							new NeatChromosome(numInput, numOutput, -5 - numInput, 10 + numOutput, connections.subList(0, 1)));
 
 				}
 			}

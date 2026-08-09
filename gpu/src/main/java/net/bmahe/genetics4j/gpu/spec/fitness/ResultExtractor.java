@@ -152,16 +152,16 @@ public class ResultExtractor {
 		final byte[] data = new byte[width * height * numChannels * channelSize];
 		CL.clEnqueueReadImage(
 				clCommandQueue,
-					clData.clMem(),
-					CL.CL_TRUE,
-					new long[] { 0, 0, 0 },
-					new long[] { width, height, 1 },
-					0,
-					0,
-					Pointer.to(data),
-					0,
-					null,
-					null);
+				clData.clMem(),
+				CL.CL_TRUE,
+				new long[] { 0, 0, 0 },
+				new long[] { width, height, 1 },
+				0,
+				0,
+				Pointer.to(data),
+				0,
+				null,
+				null);
 
 		return data;
 	}
@@ -190,14 +190,14 @@ public class ResultExtractor {
 		final float[] data = new float[clData.size()];
 		CL.clEnqueueReadBuffer(
 				clCommandQueue,
-					clData.clMem(),
-					CL.CL_TRUE,
-					0,
-					clData.size() * Sizeof.cl_float,
-					Pointer.to(data),
-					0,
-					null,
-					null);
+				clData.clMem(),
+				CL.CL_TRUE,
+				0,
+				clData.size() * Sizeof.cl_float,
+				Pointer.to(data),
+				0,
+				null,
+				null);
 
 		return data;
 	}
@@ -226,14 +226,14 @@ public class ResultExtractor {
 		final int[] data = new int[clData.size()];
 		CL.clEnqueueReadBuffer(
 				clCommandQueue,
-					clData.clMem(),
-					CL.CL_TRUE,
-					0,
-					clData.size() * Sizeof.cl_int,
-					Pointer.to(data),
-					0,
-					null,
-					null);
+				clData.clMem(),
+				CL.CL_TRUE,
+				0,
+				clData.size() * Sizeof.cl_int,
+				Pointer.to(data),
+				0,
+				null,
+				null);
 
 		return data;
 	}
@@ -262,14 +262,14 @@ public class ResultExtractor {
 		final long[] data = new long[clData.size()];
 		CL.clEnqueueReadBuffer(
 				clCommandQueue,
-					clData.clMem(),
-					CL.CL_TRUE,
-					0,
-					clData.size() * Sizeof.cl_long,
-					Pointer.to(data),
-					0,
-					null,
-					null);
+				clData.clMem(),
+				CL.CL_TRUE,
+				0,
+				clData.size() * Sizeof.cl_long,
+				Pointer.to(data),
+				0,
+				null,
+				null);
 		return data;
 	}
 }

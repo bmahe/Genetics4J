@@ -25,9 +25,9 @@ class OperationTest {
 	void checkNotTerminal() {
 		final Operation<String> operation = ImmutableOperation.of(
 				"name",
-					Collections.singletonList(Double.class),
-					Double.class,
-					(String[] str, Object[] obj) -> str[0].toLowerCase());
+				Collections.singletonList(Double.class),
+				Double.class,
+				(String[] str, Object[] obj) -> str[0].toLowerCase());
 
 		assertNotNull(operation);
 		assertFalse(operation.isTerminal());
@@ -38,9 +38,9 @@ class OperationTest {
 
 		final Operation<String> operation = ImmutableOperation.of(
 				"name",
-					Arrays.asList(Double.class, Integer.class),
-					Double.class,
-					(String[] str, Object[] obj) -> str[0].toLowerCase());
+				Arrays.asList(Double.class, Integer.class),
+				Double.class,
+				(String[] str, Object[] obj) -> str[0].toLowerCase());
 
 		assertNotNull(operation);
 		assertEquals("name", operation.getName());

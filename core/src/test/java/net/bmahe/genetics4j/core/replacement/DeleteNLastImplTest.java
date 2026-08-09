@@ -81,12 +81,12 @@ public class DeleteNLastImplTest {
 
 		final Population<Integer> nextGeneration = deleteNLastImpl.select(
 				mockEAConfiguration,
-					0L,
-					populationSize,
-					population.getAllGenotypes(),
-					population.getAllFitnesses(),
-					offsprings.getAllGenotypes(),
-					offsprings.getAllFitnesses());
+				0L,
+				populationSize,
+				population.getAllGenotypes(),
+				population.getAllFitnesses(),
+				offsprings.getAllGenotypes(),
+				offsprings.getAllFitnesses());
 
 		assertNotNull(nextGeneration);
 		logger.info("\nNext Generation: {}", nextGeneration);

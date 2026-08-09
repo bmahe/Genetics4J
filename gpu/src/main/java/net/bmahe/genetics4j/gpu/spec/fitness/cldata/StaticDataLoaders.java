@@ -214,16 +214,16 @@ public class StaticDataLoaders {
 
 			CL.clEnqueueWriteImage(
 					clCommandQueue,
-						clMem,
-						true,
-						new long[] { 0, 0, 0 },
-						new long[] { width, height, 1 },
-						0,
-						0,
-						Pointer.to(data),
-						0,
-						null,
-						null);
+					clMem,
+					true,
+					new long[] { 0, 0, 0 },
+					new long[] { width, height, 1 },
+					0,
+					0,
+					Pointer.to(data),
+					0,
+					null,
+					null);
 
 			return CLData.of(clMem, 1, data.length);
 		};

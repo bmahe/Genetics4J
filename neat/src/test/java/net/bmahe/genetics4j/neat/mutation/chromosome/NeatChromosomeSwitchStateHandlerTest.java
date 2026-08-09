@@ -29,14 +29,14 @@ class NeatChromosomeSwitchStateHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeSwitchStateHandler.mutateConnection(null, null, null, 0));
+				() -> neatChromosomeSwitchStateHandler.mutateConnection(null, null, null, 0));
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
-					Connection.of(5, 6, -8.5f, false, 1),
-					Connection.of(6, 7, 2.5f, true, 2),
-					Connection.of(7, 8, 9.5f, false, 3),
-					Connection.of(8, 3, 4.5f, true, 4));
+				Connection.of(5, 6, -8.5f, false, 1),
+				Connection.of(6, 7, 2.5f, true, 2),
+				Connection.of(7, 8, 9.5f, false, 3),
+				Connection.of(8, 3, 4.5f, true, 4));
 
 		final NeatChromosome originalChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 

@@ -119,14 +119,14 @@ public class SingleObjectiveMethod {
 				.combinationPolicy(
 						MultiCombinations.of(
 								SinglePointArithmetic.of(0.9),
-									SinglePointCrossover.build(),
-									MultiPointCrossover.of(2),
-									MultiPointArithmetic.of(2, 0.9)))
+								SinglePointCrossover.build(),
+								MultiPointCrossover.of(2),
+								MultiPointArithmetic.of(2, 0.9)))
 				.mutationPolicies(
 						MultiMutations.of(
 								RandomMutation.of(0.40),
-									CreepMutation.of(0.40, NormalDistribution.of(0.0, 2)),
-									SwapMutation.of(0.30, 5, false)))
+								CreepMutation.of(0.40, NormalDistribution.of(0.0, 2)),
+								SwapMutation.of(0.30, 5, false)))
 				.fitness(fitnessCPU(maxPossibleDistributions, samples))
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
 
@@ -140,9 +140,9 @@ public class SingleObjectiveMethod {
 		// tag::som_eaexeccontext[]
 		final var csvEvolutionListener = CSVEvolutionListener.<Double, Void>of(
 				baseDir + "mixturemodel-so-cpu.csv",
-					List.of(
-							ColumnExtractor.of("generation", e -> e.generation()),
-								ColumnExtractor.of("fitness", e -> e.fitness())));
+				List.of(
+						ColumnExtractor.of("generation", e -> e.generation()),
+						ColumnExtractor.of("fitness", e -> e.fitness())));
 
 		final var eaExecutionContextBuilder = EAExecutionContexts.<Double>standard();
 		eaExecutionContextBuilder.populationSize(250)

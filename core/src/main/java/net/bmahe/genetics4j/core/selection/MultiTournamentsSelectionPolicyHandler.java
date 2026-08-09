@@ -69,10 +69,10 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 			for (int i = 0; i < numCandidates; i++) {
 				final Individual<T> candidate = runTournament(
 						randomGenerator,
-							tournaments,
-							population,
-							fitnessScore,
-							tournamentIndex - 1);
+						tournaments,
+						population,
+						fitnessScore,
+						tournamentIndex - 1);
 				candidates.add(candidate);
 			}
 		}
@@ -121,10 +121,10 @@ public class MultiTournamentsSelectionPolicyHandler<T extends Comparable<T>> imp
 				while (selectedIndividuals.size() < numIndividuals) {
 					final Individual<T> selectedIndividual = runTournament(
 							randomGenerator,
-								tournaments,
-								population,
-								fitnessScore,
-								tournaments.size() - 1);
+							tournaments,
+							population,
+							fitnessScore,
+							tournaments.size() - 1);
 					selectedIndividuals.add(selectedIndividual);
 				}
 

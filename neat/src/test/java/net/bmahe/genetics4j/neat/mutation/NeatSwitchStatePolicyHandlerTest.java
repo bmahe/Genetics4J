@@ -33,10 +33,10 @@ class NeatSwitchStatePolicyHandlerTest {
 		assertThrows(NullPointerException.class, () -> neatSwitchStateMutationPolicyHandler.canHandle(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatSwitchStateMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+				() -> neatSwitchStateMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatSwitchStateMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+				() -> neatSwitchStateMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(
 				neatSwitchStateMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(
@@ -57,9 +57,9 @@ class NeatSwitchStatePolicyHandlerTest {
 
 		final var mutator = neatSwitchStatePolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					SwitchStateMutation.of(0.2));
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				SwitchStateMutation.of(0.2));
 		assertNotNull(mutator);
 	}
 }

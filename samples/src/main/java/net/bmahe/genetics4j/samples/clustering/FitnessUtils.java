@@ -189,10 +189,10 @@ public class FitnessUtils {
 
 			final double sumSquaredError = computeSumSquaredErrors(
 					data,
-						distances,
-						clusters,
-						clusterToMembers,
-						closestClusterIndex);
+					distances,
+					clusters,
+					clusterToMembers,
+					closestClusterIndex);
 
 			return sum_si + (1.0 / sumSquaredError);
 		};

@@ -259,12 +259,12 @@ class EASystemTest {
 
 		assertEquals(
 				system1.getPopulationSize(),
-					system2.getPopulationSize(),
-					"Systems with same config should have same population size");
+				system2.getPopulationSize(),
+				"Systems with same config should have same population size");
 		assertEquals(
 				system1.getEAConfiguration(),
-					system2.getEAConfiguration(),
-					"Systems with same config should reference same configuration");
+				system2.getEAConfiguration(),
+				"Systems with same config should reference same configuration");
 	}
 
 	@Test
@@ -307,6 +307,6 @@ class EASystemTest {
 		// Since post-processor doubles fitness, values should be even and potentially higher than original bit count
 		assertTrue(
 				result.bestFitness() >= 0 && result.bestFitness() <= 8,
-					"Best fitness should be in expected range after post-processing");
+				"Best fitness should be in expected range after post-processing");
 	}
 }

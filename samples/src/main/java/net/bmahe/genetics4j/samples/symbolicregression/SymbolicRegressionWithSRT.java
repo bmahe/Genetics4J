@@ -135,9 +135,9 @@ public class SymbolicRegressionWithSRT {
 				.combinationPolicy(ProgramRandomCombine.build())
 				.mutationPolicies(
 						ProgramRandomMutate.of(0.10),
-							ProgramRandomPrune.of(0.12),
-							NodeReplacement.of(0.05),
-							ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
+						ProgramRandomPrune.of(0.12),
+						NodeReplacement.of(0.05),
+						ProgramApplyRules.of(SimplificationRules.SIMPLIFY_RULES))
 				.optimization(Optimization.MINIMIZE) // <3>
 				.termination(or(ofMaxGeneration(200), ofFitnessAtMost(0.00001)))
 				.fitness(computeFitness);
@@ -157,12 +157,12 @@ public class SymbolicRegressionWithSRT {
 
 					return TreeNodeUtils.toStringTreeNode(root);
 				}),
-					SymbolicRegressionUtils.csvLoggerDouble(
-							csvFilename,
-								evolutionStep -> evolutionStep.fitness(),
-								evolutionStep -> (double) evolutionStep.individual()
-										.getChromosome(0, TreeChromosome.class)
-										.getSize()));
+				SymbolicRegressionUtils.csvLoggerDouble(
+						csvFilename,
+						evolutionStep -> evolutionStep.fitness(),
+						evolutionStep -> (double) evolutionStep.individual()
+								.getChromosome(0, TreeChromosome.class)
+								.getSize()));
 
 		final EAExecutionContext<Double> eaExecutionContext = eaExecutionContextBuilder.build();
 		final EASystem<Double> eaSystem = EASystemFactory.from(eaConfiguration, eaExecutionContext);

@@ -104,9 +104,9 @@ class EvolutionListenerLogTopNTest {
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"),
-					createTestGenotype("010"),
-					createTestGenotype("111"),
-					createTestGenotype("000"));
+				createTestGenotype("010"),
+				createTestGenotype("111"),
+				createTestGenotype("000"));
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8, 0.5);
 
 		listener.onEvolution(5, population, fitness, false);
@@ -168,8 +168,8 @@ class EvolutionListenerLogTopNTest {
 
 		List<Genotype> population = Arrays.asList(
 				createTestGenotype("101"), // fitness 3.5
-					createTestGenotype("010"), // fitness 1.2
-					createTestGenotype("111") // fitness 4.8
+				createTestGenotype("010"), // fitness 1.2
+				createTestGenotype("111") // fitness 4.8
 		);
 		List<Double> fitness = Arrays.asList(3.5, 1.2, 4.8);
 

@@ -26,22 +26,22 @@ class FitnessVectorTest {
 	void ctorEmptyComparatorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> new FitnessVector<Double>(List.of(2.0d), Collections.emptyList()));
+				() -> new FitnessVector<Double>(List.of(2.0d), Collections.emptyList()));
 	}
 
 	@Test
 	void ctorEmptyVectorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> new FitnessVector<Double>(Collections.emptyList(), List.of(Comparator.<Double>naturalOrder())));
+				() -> new FitnessVector<Double>(Collections.emptyList(), List.of(Comparator.<Double>naturalOrder())));
 	}
 
 	@Test
 	void ctorNotSameSizeComparatorArg() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> new FitnessVector<Double>(List.of(2.0d),
-							List.of(Comparator.<Double>naturalOrder(), Comparator.<Double>reverseOrder())));
+				() -> new FitnessVector<Double>(List.of(2.0d),
+						List.of(Comparator.<Double>naturalOrder(), Comparator.<Double>reverseOrder())));
 	}
 
 	@Test
@@ -128,20 +128,20 @@ class FitnessVectorTest {
 		assertEquals(-1, new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(3, 2)));
 		assertEquals(
 				-1,
-					new FitnessVector<>(4f, 5.0201883f, 0.51985145f)
-							.compareTo(new FitnessVector<>(4f, 5.0217524f, 0.54367197f)));
+				new FitnessVector<>(4f, 5.0201883f, 0.51985145f)
+						.compareTo(new FitnessVector<>(4f, 5.0217524f, 0.54367197f)));
 
 		assertEquals(
 				1,
-					new FitnessVector<>(List.of(1, 2),
-							List.of(Comparator.<Integer>reverseOrder(), Comparator.<Integer>reverseOrder()))
-									.compareTo(new FitnessVector<>(3, 2)));
+				new FitnessVector<>(List.of(1, 2),
+						List.of(Comparator.<Integer>reverseOrder(), Comparator.<Integer>reverseOrder()))
+								.compareTo(new FitnessVector<>(3, 2)));
 	}
 
 	@Test
 	void dominanceCheckDifferentDimensions() {
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(0, 2, 3)));
+				() -> new FitnessVector<>(1, 2).compareTo(new FitnessVector<>(0, 2, 3)));
 	}
 }

@@ -42,8 +42,8 @@ import net.bmahe.genetics4j.gpu.opencl.model.DeviceType;
  * // Select high-performance GPU devices
  * Predicate<Device> highPerformanceGPU = DeviceFilters.and(
  * 		DeviceFilters.ofGPU(),
- * 			device -> device.maxComputeUnits() >= 8,
- * 			device -> device.maxWorkGroupSize() >= 256);
+ * 		device -> device.maxComputeUnits() >= 8,
+ * 		device -> device.maxWorkGroupSize() >= 256);
  * 
  * // Apply filter to device selection
  * GPUEAExecutionContext context = GPUEAExecutionContext.builder().deviceFilters(gpuFilter).build();

@@ -18,8 +18,8 @@ class RecurrentNetworkTest {
 	void recurrentNetworkConvergesWithFeedback() {
 		final var connections = List.of(
 				Connection.of(0, 2, 1.0f, true, 0),
-					Connection.of(2, 1, 1.0f, true, 1),
-					Connection.of(1, 2, 0.5f, true, 2));
+				Connection.of(2, 1, 1.0f, true, 1),
+				Connection.of(1, 2, 0.5f, true, 2));
 
 		final var recurrentNetwork = new RecurrentNetwork(Set
 				.of(0), Set.of(1), connections, Activations.identityFloat, 32, 1e-4f, 0.0f);
@@ -44,8 +44,8 @@ class RecurrentNetworkTest {
 	void recurrentNetworkResetsBetweenComputations() {
 		final var connections = List.of(
 				Connection.of(0, 2, 1.0f, true, 0),
-					Connection.of(2, 1, 1.0f, true, 1),
-					Connection.of(1, 2, 0.5f, true, 2));
+				Connection.of(2, 1, 1.0f, true, 1),
+				Connection.of(1, 2, 0.5f, true, 2));
 
 		final var recurrentNetwork = new RecurrentNetwork(Set
 				.of(0), Set.of(1), connections, Activations.identityFloat, 32, 1e-4f, 0.0f);
@@ -61,9 +61,9 @@ class RecurrentNetworkTest {
 	void recurrentNetworkMatchesFeedForwardOnAcyclicGraphs() {
 		final var connections = List.of(
 				Connection.of(0, 3, 0.2f, true, 0),
-					Connection.of(3, 4, -0.2f, true, 1),
-					Connection.of(1, 3, 1.5f, true, 2),
-					Connection.of(4, 2, -4.1f, true, 3));
+				Connection.of(3, 4, -0.2f, true, 1),
+				Connection.of(1, 3, 1.5f, true, 2),
+				Connection.of(4, 2, -4.1f, true, 3));
 
 		final var inputs = Map.of(0, 1.0f, 1, 1.0f);
 
@@ -85,8 +85,8 @@ class RecurrentNetworkTest {
 	void recurrentNetworkIgnoresDisabledConnections() {
 		final var connections = List.of(
 				Connection.of(0, 2, 1.0f, true, 0),
-					Connection.of(2, 1, 1.0f, true, 1),
-					Connection.of(1, 2, 10.0f, false, 2)); // Disabled feedback should not affect output
+				Connection.of(2, 1, 1.0f, true, 1),
+				Connection.of(1, 2, 10.0f, false, 2)); // Disabled feedback should not affect output
 
 		final var recurrentNetwork = new RecurrentNetwork(Set
 				.of(0), Set.of(1), connections, Activations.identityFloat, 8, 1e-4f, 0.0f);

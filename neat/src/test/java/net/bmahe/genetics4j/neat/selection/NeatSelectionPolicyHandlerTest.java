@@ -72,31 +72,27 @@ class NeatSelectionPolicyHandlerTest {
 		assertThrows(NullPointerException.class, () -> neatSelectionPolicyHandler.resolve(null, null, null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, null, null, null));
+				() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, null, null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatSelectionPolicyHandler
-							.resolve(abstractEAExecutionContext, abstractEAConfiguration, null, null));
+				() -> neatSelectionPolicyHandler.resolve(abstractEAExecutionContext, abstractEAConfiguration, null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatSelectionPolicyHandler.resolve(
-							abstractEAExecutionContext,
-								abstractEAConfiguration,
-								selectionPolicyHandlerResolver,
-								null));
+				() -> neatSelectionPolicyHandler
+						.resolve(abstractEAExecutionContext, abstractEAConfiguration, selectionPolicyHandlerResolver, null));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatSelectionPolicyHandler.resolve(
-							abstractEAExecutionContext,
-								abstractEAConfiguration,
-								selectionPolicyHandlerResolver,
-								Tournament.of(3)));
+				() -> neatSelectionPolicyHandler.resolve(
+						abstractEAExecutionContext,
+						abstractEAConfiguration,
+						selectionPolicyHandlerResolver,
+						Tournament.of(3)));
 
 		final Selector<Integer> selector = neatSelectionPolicyHandler.resolve(
 				abstractEAExecutionContext,
-					abstractEAConfiguration,
-					selectionPolicyHandlerResolver,
-					NeatSelection.ofDefault());
+				abstractEAConfiguration,
+				selectionPolicyHandlerResolver,
+				NeatSelection.ofDefault());
 		assertNotNull(selector);
 
 	}

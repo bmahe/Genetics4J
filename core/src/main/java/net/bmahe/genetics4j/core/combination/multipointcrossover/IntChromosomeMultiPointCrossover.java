@@ -72,9 +72,9 @@ public class IntChromosomeMultiPointCrossover<T extends Comparable<T>> implement
 
 		return List.of(
 				new IntChromosome(numAlleles, intChromosome1.getMinValue(), intChromosome2.getMaxValue(), firstChildValues),
-					new IntChromosome(numAlleles,
-							intChromosome1.getMinValue(),
-							intChromosome2.getMaxValue(),
-							secondChildValues));
+				new IntChromosome(numAlleles,
+						intChromosome1.getMinValue(),
+						intChromosome2.getMaxValue(),
+						secondChildValues));
 	}
 }

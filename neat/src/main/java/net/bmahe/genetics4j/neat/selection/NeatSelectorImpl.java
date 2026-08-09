@@ -183,11 +183,11 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 		if (logger.isDebugEnabled()) {
 			logger.debug(
 					"Species id: {}, size: {}, perSepciesKeepRatio: {}, we want to keep {} members - best fitness: {}",
-						species.getId(),
-						speciesSize,
-						perSpeciesKeepRatio,
-						numIndividualtoKeep,
-						members.stream().max(comparator).map(Individual::fitness));
+					species.getId(),
+					speciesSize,
+					perSpeciesKeepRatio,
+					numIndividualtoKeep,
+					members.stream().max(comparator).map(Individual::fitness));
 		}
 
 		final Species<T> trimmedSpecies = new Species<>(species.getId(), List.of());
@@ -247,10 +247,10 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 
 		final List<Species<T>> allSpecies = NeatUtils.speciate(
 				randomGenerator,
-					speciesIdGenerator,
-					previousSpecies,
-					population,
-					neatSelection.speciesPredicate());
+				speciesIdGenerator,
+				previousSpecies,
+				population,
+				neatSelection.speciesPredicate());
 
 		logger.debug("Number of species found: {}", allSpecies.size());
 		logger.trace("Species: {}", allSpecies);
@@ -307,16 +307,16 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 
 				logger.debug(
 						"sub selecting {} for index {} - species id: {}",
-							numIndividualSpecies,
-							speciesIndex,
-							allTrimmedSpecies.get(speciesIndex).getId());
+						numIndividualSpecies,
+						speciesIndex,
+						allTrimmedSpecies.get(speciesIndex).getId());
 
 				final var selectedFromSpecies = speciesSelector.select(
 						eaConfiguration,
-							generation,
-							numIndividualSpecies,
-							speciesPopulation.getAllGenotypes(),
-							speciesPopulation.getAllFitnesses());
+						generation,
+						numIndividualSpecies,
+						speciesPopulation.getAllGenotypes(),
+						speciesPopulation.getAllFitnesses());
 
 				selected.addAll(selectedFromSpecies);
 			}
@@ -327,17 +327,17 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 		if (selected.size() < numIndividuals) {
 			logger.debug(
 					"There are less selected individual [{}] than desired [{}]. Will include additional invididuals",
-						selected.size(),
-						numIndividuals);
+					selected.size(),
+					numIndividuals);
 			final Population<T> speciesPopulation = trimmedPopulations.get(decreasingFitnessIndex.getFirst());
 
 			selected.addAll(
 					speciesSelector.select(
 							eaConfiguration,
-								generation,
-								numIndividuals - selected.size(),
-								speciesPopulation.getAllGenotypes(),
-								speciesPopulation.getAllFitnesses()));
+							generation,
+							numIndividuals - selected.size(),
+							speciesPopulation.getAllGenotypes(),
+							speciesPopulation.getAllFitnesses()));
 		}
 
 		return selected;

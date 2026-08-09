@@ -43,10 +43,10 @@ class NeatChromosomeConnectionWeightMutationHandlerTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeConnectionWeightMutation.canHandle(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeConnectionWeightMutation.canHandle(AddNode.of(0.2), null));
+				() -> neatChromosomeConnectionWeightMutation.canHandle(AddNode.of(0.2), null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeConnectionWeightMutation.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
+				() -> neatChromosomeConnectionWeightMutation.canHandle(null, IntChromosomeSpec.of(10, 0, 10)));
 
 		assertFalse(
 				neatChromosomeConnectionWeightMutation.canHandle(AddNode.of(0.2), NeatChromosomeSpec.of(3, 2, 0, 10)));
@@ -67,7 +67,7 @@ class NeatChromosomeConnectionWeightMutationHandlerTest {
 
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeConnectionWeightMutation.perturbateWeight(0, 0, 10, 0));
+				() -> neatChromosomeConnectionWeightMutation.perturbateWeight(0, 0, 10, 0));
 		assertEquals(0.0f, neatChromosomeConnectionWeightMutation.perturbateWeight(0, 0, 0, 0), EPSILON);
 		assertEquals(5.0f, neatChromosomeConnectionWeightMutation.perturbateWeight(0, 5, -10, 10), EPSILON);
 		assertEquals(-4.0f, neatChromosomeConnectionWeightMutation.perturbateWeight(1, -5, -10, 10), EPSILON);
@@ -93,22 +93,22 @@ class NeatChromosomeConnectionWeightMutationHandlerTest {
 						.mutateConnection(connection, 0.5, () -> -5f, () -> 8f, minValue, maxValue) != null);
 		assertEquals(
 				8.0f,
-					neatChromosomeConnectionWeightMutation
-							.mutateConnection(connection, 0.5, () -> -5f, () -> 8f, minValue, maxValue)
-							.weight(),
-					EPSILON);
+				neatChromosomeConnectionWeightMutation
+						.mutateConnection(connection, 0.5, () -> -5f, () -> 8f, minValue, maxValue)
+						.weight(),
+				EPSILON);
 		assertEquals(
 				8.0f,
-					neatChromosomeConnectionWeightMutation
-							.mutateConnection(connection, 0.45, () -> -5f, () -> 8f, minValue, maxValue)
-							.weight(),
-					EPSILON);
+				neatChromosomeConnectionWeightMutation
+						.mutateConnection(connection, 0.45, () -> -5f, () -> 8f, minValue, maxValue)
+						.weight(),
+				EPSILON);
 		assertEquals(
 				0.25f - 5,
-					neatChromosomeConnectionWeightMutation
-							.mutateConnection(connection, 0.55, () -> -5f, () -> 8f, minValue, maxValue)
-							.weight(),
-					EPSILON);
+				neatChromosomeConnectionWeightMutation
+						.mutateConnection(connection, 0.55, () -> -5f, () -> 8f, minValue, maxValue)
+						.weight(),
+				EPSILON);
 
 		final Connection mutatedConnection = neatChromosomeConnectionWeightMutation
 				.mutateConnection(connection, 0.55, () -> -5f, () -> 8f, minValue, maxValue);
@@ -132,28 +132,28 @@ class NeatChromosomeConnectionWeightMutationHandlerTest {
 		assertThrows(NullPointerException.class, () -> neatChromosomeConnectionWeightMutation.mutate(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> neatChromosomeConnectionWeightMutation.mutate(NeatConnectionWeight.build(), null));
+				() -> neatChromosomeConnectionWeightMutation.mutate(NeatConnectionWeight.build(), null));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeConnectionWeightMutation
-							.mutate(NeatConnectionWeight.build(), new IntChromosome(2, 0, 10, new int[] { 2, 3 })));
+				() -> neatChromosomeConnectionWeightMutation
+						.mutate(NeatConnectionWeight.build(), new IntChromosome(2, 0, 10, new int[] { 2, 3 })));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> neatChromosomeConnectionWeightMutation
-							.mutate(AddNode.of(0.2), new NeatChromosome(3, 2, -10, 10, List.of())));
+				() -> neatChromosomeConnectionWeightMutation
+						.mutate(AddNode.of(0.2), new NeatChromosome(3, 2, -10, 10, List.of())));
 
 		final List<Connection> originalConnections = List.of(
 				Connection.of(0, 5, 0.5f, true, 0),
-					Connection.of(5, 6, 1.5f, true, 1),
-					Connection.of(6, 7, 2.5f, true, 2),
-					Connection.of(7, 8, 3.5f, true, 3),
-					Connection.of(8, 3, 4.5f, true, 4));
+				Connection.of(5, 6, 1.5f, true, 1),
+				Connection.of(6, 7, 2.5f, true, 2),
+				Connection.of(7, 8, 3.5f, true, 3),
+				Connection.of(8, 3, 4.5f, true, 4));
 		final NeatChromosome originalChromosome = new NeatChromosome(3, 2, -10, 10, originalConnections);
 
 		final double distributionMean = 1;
 		final NeatChromosome mutatedChromosome = neatChromosomeConnectionWeightMutation.mutate(
 				NeatConnectionWeight.builder().perturbationDistribution(NormalDistribution.of(distributionMean, 0)).build(),
-					originalChromosome);
+				originalChromosome);
 
 		logger.info("Got: {}", mutatedChromosome);
 		final List<Connection> mutatedConnections = mutatedChromosome.getConnections();

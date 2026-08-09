@@ -190,9 +190,9 @@ public class EASystem<T extends Comparable<T>> {
 			final var missingInitialIndividualCount = initialPopulationSize - genotypes.size();
 			logger.info(
 					"{} seed individual(s) added and generating {} individuals to reach the target of {} initial population size",
-						genotypes.size(),
-						missingInitialIndividualCount,
-						initialPopulationSize);
+					genotypes.size(),
+					missingInitialIndividualCount,
+					initialPopulationSize);
 
 			final var extraIndividuals = genotypeGenerator.generateGenotypes(missingInitialIndividualCount);
 			genotypes.addAll(extraIndividuals);
@@ -266,10 +266,10 @@ public class EASystem<T extends Comparable<T>> {
 		logger.info("Selecting {} parents as we expect to generate {} offsprings", parentsNeeded, offspringsNeeded);
 		final Population<T> selectedParents = parentSelector.select(
 				eaConfiguration,
-					generation,
-					parentsNeeded,
-					population.getAllGenotypes(),
-					population.getAllFitnesses());
+				generation,
+				parentsNeeded,
+				population.getAllGenotypes(),
+				population.getAllFitnesses());
 		logger.trace("Selected parents: {}", selectedParents);
 		Validate.isTrue(selectedParents.size() % 2 == 0);
 
@@ -388,12 +388,12 @@ public class EASystem<T extends Comparable<T>> {
 			final int nextGenerationPopulationSize = eaExecutionContext.populationSize();
 			final Population<T> newPopulation = replacementStrategyImplementor.select(
 					eaConfiguration,
-						currentGeneration,
-						nextGenerationPopulationSize,
-						population.getAllGenotypes(),
-						population.getAllFitnesses(),
-						childrenPopulation.getAllGenotypes(),
-						childrenPopulation.getAllFitnesses());
+					currentGeneration,
+					nextGenerationPopulationSize,
+					population.getAllGenotypes(),
+					population.getAllFitnesses(),
+					childrenPopulation.getAllGenotypes(),
+					childrenPopulation.getAllFitnesses());
 
 			if (newPopulation.size() < nextGenerationPopulationSize) {
 				logger.info("New population only has {} members. Generating more individuals", newPopulation.size());

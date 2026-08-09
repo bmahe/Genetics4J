@@ -35,7 +35,7 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 		final ProgramApplyRules mutationPolicy = ProgramApplyRules.of(List.of(ImmutableRule.of(n -> false, (p, t) -> t)));
 		assertThrows(
 				NullPointerException.class,
-					() -> programRulesApplicatorPolicyHandler.canHandle(null, mutationPolicy));
+				() -> programRulesApplicatorPolicyHandler.canHandle(null, mutationPolicy));
 	}
 
 	@Test
@@ -49,7 +49,7 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 		final MutationPolicyHandlerResolver mockMutationPolicyHandlerResolver = mock(MutationPolicyHandlerResolver.class);
 		assertThrows(
 				NullPointerException.class,
-					() -> programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
+				() -> programRulesApplicatorPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
 	}
 
 	@Test
@@ -84,9 +84,9 @@ class ProgramRulesApplicatorPolicyHandlerTest {
 
 		final Mutator mutator = programRulesApplicatorPolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					mutationPolicy);
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				mutationPolicy);
 		assertNotNull(mutator);
 		assertInstanceOf(ProgramRulesApplicatorMutator.class, mutator);
 	}

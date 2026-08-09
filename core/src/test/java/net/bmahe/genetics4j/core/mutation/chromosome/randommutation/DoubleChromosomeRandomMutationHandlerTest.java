@@ -36,7 +36,7 @@ class DoubleChromosomeRandomMutationHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> doubleChromosomeRandomMutationHandler.canHandle(null, ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
+				() -> doubleChromosomeRandomMutationHandler.canHandle(null, ImmutableDoubleChromosomeSpec.of(10, 0, 5)));
 	}
 
 	@Test
@@ -45,7 +45,7 @@ class DoubleChromosomeRandomMutationHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> doubleChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
+				() -> doubleChromosomeRandomMutationHandler.canHandle(ImmutableRandomMutation.of(0.1), null));
 	}
 
 	@Test

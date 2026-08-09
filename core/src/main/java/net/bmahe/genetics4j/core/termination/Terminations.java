@@ -34,8 +34,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
  * // Stop after 100 generations OR when fitness reaches 0.95 OR after 5 minutes
  * Termination<Double> complexTermination = Terminations.or(
  * 		Terminations.ofMaxGeneration(100),
- * 			Terminations.ofFitnessAtLeast(0.95),
- * 			Terminations.ofMaxTime(Duration.ofMinutes(5)));
+ * 		Terminations.ofFitnessAtLeast(0.95),
+ * 		Terminations.ofMaxTime(Duration.ofMinutes(5)));
  * 
  * // Stop only when BOTH conditions are met: good fitness AND stable evolution
  * Termination<Double> conservativeTermination = Terminations

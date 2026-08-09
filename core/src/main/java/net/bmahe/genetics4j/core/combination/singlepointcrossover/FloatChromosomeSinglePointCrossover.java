@@ -58,6 +58,6 @@ public class FloatChromosomeSinglePointCrossover<T extends Comparable<T>> implem
 
 		return List.of(
 				new FloatChromosome(numAlleles, minValue, maxValue, firstChildValues),
-					new FloatChromosome(numAlleles, minValue, maxValue, secondChildValues));
+				new FloatChromosome(numAlleles, minValue, maxValue, secondChildValues));
 	}
 }

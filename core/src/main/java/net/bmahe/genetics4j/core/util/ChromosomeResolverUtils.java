@@ -46,8 +46,8 @@ public class ChromosomeResolverUtils {
 			final ChromosomeSpec chromosomeSpec = chromosomeSpecs.get(i);
 			chromosomePolicyHandlers[i] = findMatchingChromosomeMutationPolicyHandler(
 					eaExecutionContext,
-						mutationPolicy,
-						chromosomeSpec);
+					mutationPolicy,
+					chromosomeSpec);
 		}
 
 		return chromosomePolicyHandlers;

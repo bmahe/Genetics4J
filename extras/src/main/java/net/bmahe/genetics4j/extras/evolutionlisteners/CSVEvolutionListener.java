@@ -137,11 +137,11 @@ public abstract class CSVEvolutionListener<T extends Comparable<T>, U> implement
 				.map(
 						individualIndex -> EvolutionStep.of(
 								context,
-									generation,
-									individualIndex,
-									population.get(individualIndex),
-									fitness.get(individualIndex),
-									isDone));
+								generation,
+								individualIndex,
+								population.get(individualIndex),
+								fitness.get(individualIndex),
+								isDone));
 
 		final var filteredStream = filter().apply(rawIndividualStream);
 

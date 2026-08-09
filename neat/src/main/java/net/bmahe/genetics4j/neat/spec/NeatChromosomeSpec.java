@@ -21,9 +21,9 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
  * <pre>{@code
  * NeatChromosomeSpec xorSpec = NeatChromosomeSpec.of(
  * 		2, // input IDs [0, 1]
- * 			1, // output ID [2]
- * 			-1.0f, // minimum connection weight
- * 			1.0f); // maximum connection weight
+ * 		1, // output ID [2]
+ * 		-1.0f, // minimum connection weight
+ * 		1.0f); // maximum connection weight
  * }</pre>
  *
  * <p>Explicit layouts support stable, ordered, non-contiguous external IDs and a dedicated hidden-node range:
@@ -31,9 +31,9 @@ import net.bmahe.genetics4j.core.spec.chromosome.ChromosomeSpec;
  * <pre>{@code
  * NeatNodeLayout layout = NeatNodeLayout.explicit(
  * 		List.of(10, 1_000, 1_001), // ordered input IDs
- * 			List.of(102_000), // ordered output IDs
- * 			1_000_000, // hidden range start, inclusive
- * 			2_000_000); // hidden range end, exclusive
+ * 		List.of(102_000), // ordered output IDs
+ * 		1_000_000, // hidden range start, inclusive
+ * 		2_000_000); // hidden range end, exclusive
  *
  * NeatChromosomeSpec sparseSpec = new NeatChromosomeSpec.Builder().nodeLayout(layout)
  * 		.minWeightValue(-2.0f)

@@ -49,9 +49,9 @@ class TreeNodeTest {
 	void staticFactoryMultipleChildren() {
 		final TreeNode<Integer> treeNode = TreeNode.of(
 				2,
-					List.of(
-							TreeNode.of(4, List.of(new TreeNode<>(6), new TreeNode<>(1))),
-								TreeNode.of(7, List.of(new TreeNode<>(9)))));
+				List.of(
+						TreeNode.of(4, List.of(new TreeNode<>(6), new TreeNode<>(1))),
+						TreeNode.of(7, List.of(new TreeNode<>(9)))));
 
 		assertNotNull(treeNode);
 		assertEquals(Integer.valueOf(2), treeNode.getData());

@@ -33,10 +33,10 @@ class AddNodePolicyHandlerTest {
 		assertThrows(NullPointerException.class, () -> addNodeMutationPolicyHandler.canHandle(null, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
+				() -> addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, null));
 		assertThrows(
 				NullPointerException.class,
-					() -> addNodeMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
+				() -> addNodeMutationPolicyHandler.canHandle(null, RandomMutation.of(0.2)));
 		assertFalse(addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, RandomMutation.of(0.2)));
 		assertTrue(addNodeMutationPolicyHandler.canHandle(mutationPolicyHandlerResolver, AddNode.of(0.2)));
 	}
@@ -54,9 +54,9 @@ class AddNodePolicyHandlerTest {
 
 		final var mutator = addNodePolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					AddNode.of(0.2));
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				AddNode.of(0.2));
 		assertNotNull(mutator);
 	}
 }

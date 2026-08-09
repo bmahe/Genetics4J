@@ -69,9 +69,9 @@ class ProportionalTournamentSelectionPolicyHandlerTest {
 				selectionPolicyHandler.canHandle(
 						ProportionalTournament.<Double>of(
 								2,
-									0.5,
-									Comparator.comparingDouble(Individual::fitness),
-									Comparator.comparingDouble(Individual::fitness))));
+								0.5,
+								Comparator.comparingDouble(Individual::fitness),
+								Comparator.comparingDouble(Individual::fitness))));
 		assertFalse(selectionPolicyHandler.canHandle(Tournament.of(2)));
 		assertFalse(selectionPolicyHandler.canHandle(RandomSelection.build()));
 		assertFalse(selectionPolicyHandler.canHandle(RouletteWheel.build()));
@@ -110,13 +110,13 @@ class ProportionalTournamentSelectionPolicyHandlerTest {
 				mockRandom);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					SIMPLE_MAXIMIZING_EA_CONFIGURATION,
-					selectionPolicyHandlerResolver,
-					ProportionalTournament.<Double>of(
-							2,
-								0.5,
-								Comparator.comparingDouble(Individual::fitness),
-								Comparator.comparingDouble(Individual<Double>::fitness).reversed()));
+				SIMPLE_MAXIMIZING_EA_CONFIGURATION,
+				selectionPolicyHandlerResolver,
+				ProportionalTournament.<Double>of(
+						2,
+						0.5,
+						Comparator.comparingDouble(Individual::fitness),
+						Comparator.comparingDouble(Individual<Double>::fitness).reversed()));
 		final Population<Double> selected = selector
 				.select(SIMPLE_MAXIMIZING_EA_CONFIGURATION, 0L, 2, population, fitnessScore);
 
@@ -173,13 +173,13 @@ class ProportionalTournamentSelectionPolicyHandlerTest {
 				mockRandom);
 		final Selector<Double> selector = selectionPolicyHandler.resolve(
 				eaExecutionContext,
-					eaConfiguration,
-					selectionPolicyHandlerResolver,
-					ProportionalTournament.<Double>of(
-							2,
-								0.5,
-								Comparator.comparingDouble(Individual::fitness),
-								Comparator.comparingDouble(Individual::fitness)));
+				eaConfiguration,
+				selectionPolicyHandlerResolver,
+				ProportionalTournament.<Double>of(
+						2,
+						0.5,
+						Comparator.comparingDouble(Individual::fitness),
+						Comparator.comparingDouble(Individual::fitness)));
 		final Population<Double> selected = selector.select(eaConfiguration, 0L, 2, population, fitnessScore);
 
 		assertNotNull(selected);

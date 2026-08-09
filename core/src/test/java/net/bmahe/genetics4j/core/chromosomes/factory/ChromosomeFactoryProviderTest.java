@@ -40,8 +40,8 @@ class ChromosomeFactoryProviderTest {
 
 		assertThrows(
 				IllegalStateException.class,
-					() -> chromosomeFactoryProvider.provideChromosomeFactory(new ChromosomeSpec() {
-					}));
+				() -> chromosomeFactoryProvider.provideChromosomeFactory(new ChromosomeSpec() {
+				}));
 	}
 
 	@Test

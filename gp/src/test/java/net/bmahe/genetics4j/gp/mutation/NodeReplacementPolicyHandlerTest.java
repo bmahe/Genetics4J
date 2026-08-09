@@ -64,7 +64,7 @@ class NodeReplacementPolicyHandlerTest {
 				MutationPolicyHandlerResolver.class);
 		assertThrows(
 				NullPointerException.class,
-					() -> nodeReplacementPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
+				() -> nodeReplacementPolicyHandler.canHandle(mockMutationPolicyHandlerResolver, null));
 	}
 
 	@Test
@@ -98,9 +98,9 @@ class NodeReplacementPolicyHandlerTest {
 
 		final Mutator mutator = nodeReplacementPolicyHandler.createMutator(
 				mockEaExecutionContext,
-					mockEaConfiguration,
-					mockMutationPolicyHandlerResolver,
-					mutationPolicy);
+				mockEaConfiguration,
+				mockMutationPolicyHandlerResolver,
+				mutationPolicy);
 		assertNotNull(mutator);
 		assertInstanceOf(NodeReplacementMutator.class, mutator);
 	}

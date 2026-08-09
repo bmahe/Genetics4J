@@ -47,18 +47,18 @@ class ProgramRandomCombineHandlerTest {
 		final Builder programBuilder = ImmutableProgram.builder();
 		programBuilder.addFunctions(
 				Functions.ADD,
-					Functions.MUL,
-					Functions.DIV,
-					Functions.SUB,
-					Functions.COS,
-					Functions.SIN,
-					Functions.EXP);
+				Functions.MUL,
+				Functions.DIV,
+				Functions.SUB,
+				Functions.COS,
+				Functions.SIN,
+				Functions.EXP);
 		programBuilder.addTerminal(
 				Terminals.InputDouble(random),
-					Terminals.PI,
-					Terminals.E,
-					Terminals.Coefficient(random, -50, 100),
-					Terminals.CoefficientRounded(random, -25, 25));
+				Terminals.PI,
+				Terminals.E,
+				Terminals.Coefficient(random, -50, 100),
+				Terminals.CoefficientRounded(random, -25, 25));
 
 		programBuilder.inputSpec(ImmutableInputSpec.of(Arrays.asList(Double.class, String.class)));
 		programBuilder.maxDepth(4);
@@ -101,8 +101,8 @@ class ProgramRandomCombineHandlerTest {
 		assertFalse(
 				programRandomCombineHandler.canHandle(
 						chromosomeCombinatorResolver,
-							MultiPointCrossover.of(10),
-							IntChromosomeSpec.of(10, 0, 100)));
+						MultiPointCrossover.of(10),
+						IntChromosomeSpec.of(10, 0, 100)));
 	}
 
 	@Test
@@ -114,18 +114,18 @@ class ProgramRandomCombineHandlerTest {
 		final Builder programBuilder = ImmutableProgram.builder();
 		programBuilder.addFunctions(
 				Functions.ADD,
-					Functions.MUL,
-					Functions.DIV,
-					Functions.SUB,
-					Functions.COS,
-					Functions.SIN,
-					Functions.EXP);
+				Functions.MUL,
+				Functions.DIV,
+				Functions.SUB,
+				Functions.COS,
+				Functions.SIN,
+				Functions.EXP);
 		programBuilder.addTerminal(
 				Terminals.InputDouble(random),
-					Terminals.PI,
-					Terminals.E,
-					Terminals.Coefficient(random, -50, 100),
-					Terminals.CoefficientRounded(random, -25, 25));
+				Terminals.PI,
+				Terminals.E,
+				Terminals.Coefficient(random, -50, 100),
+				Terminals.CoefficientRounded(random, -25, 25));
 
 		programBuilder.inputSpec(ImmutableInputSpec.of(Arrays.asList(Double.class, String.class)));
 		programBuilder.maxDepth(4);
@@ -181,7 +181,7 @@ class ProgramRandomCombineHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> programRandomCombineHandler.resolve(null, programRandomCombine, programTreeChromosomeSpec));
+				() -> programRandomCombineHandler.resolve(null, programRandomCombine, programTreeChromosomeSpec));
 	}
 
 	@Test
@@ -224,8 +224,7 @@ class ProgramRandomCombineHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> programRandomCombineHandler
-							.resolve(chromosomeCombinatorResolver, null, programTreeChromosomeSpec));
+				() -> programRandomCombineHandler.resolve(chromosomeCombinatorResolver, null, programTreeChromosomeSpec));
 	}
 
 	@Test
@@ -260,6 +259,6 @@ class ProgramRandomCombineHandlerTest {
 
 		assertThrows(
 				NullPointerException.class,
-					() -> programRandomCombineHandler.resolve(chromosomeCombinatorResolver, programRandomCombine, null));
+				() -> programRandomCombineHandler.resolve(chromosomeCombinatorResolver, programRandomCombine, null));
 	}
 }

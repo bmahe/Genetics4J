@@ -186,7 +186,7 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 		Objects.requireNonNull(fitness, "fitness cannot be null");
 		Objects.requireNonNull(
 				comparator,
-					"comaparator cannot be null and likely due to eaConfiguration was not passed on initialization");
+				"comaparator cannot be null and likely due to eaConfiguration was not passed on initialization");
 
 		if (skipN > 0 && generation % (skipN + 1) != 0) {
 			return;
@@ -195,11 +195,11 @@ public class DefaultEvolutionListener<T extends Comparable<T>> implements Evolut
 		final String status = isDone ? " (COMPLETED)" : "";
 		System.out.printf(
 				"%s - [%s] - Generation %d: Population size: %d%s%n",
-					LocalDateTime.now(),
-					Thread.currentThread().getName(),
-					generation,
-					population.size(),
-					status);
+				LocalDateTime.now(),
+				Thread.currentThread().getName(),
+				generation,
+				population.size(),
+				status);
 
 		if (fitness.isEmpty()) {
 			IO.println("  No individuals to display");

@@ -21,7 +21,7 @@ class NeatNodeLayoutValidation {
 		Validate.isTrue(hiddenNodeIdStartInclusive < hiddenNodeIdEndExclusive, "Hidden-node range must not be empty");
 		Validate.isTrue(
 				hiddenNodeIdEndExclusive <= NeatNodeLayout.MAX_NODE_ID_EXCLUSIVE,
-					"Hidden-node range exceeds the non-negative int domain");
+				"Hidden-node range exceeds the non-negative int domain");
 
 		final var inputIds = new HashSet<Integer>();
 		for (final Integer nodeId : inputNodeIds) {
@@ -43,7 +43,7 @@ class NeatNodeLayoutValidation {
 		Validate.isTrue(nodeId >= 0, "External node ID must be non-negative: %d", nodeId);
 		Validate.isTrue(
 				nodeId < hiddenNodeIdStartInclusive || nodeId >= hiddenNodeIdEndExclusive,
-					"External node ID %d conflicts with the hidden-node range",
-					nodeId);
+				"External node ID %d conflicts with the hidden-node range",
+				nodeId);
 	}
 }

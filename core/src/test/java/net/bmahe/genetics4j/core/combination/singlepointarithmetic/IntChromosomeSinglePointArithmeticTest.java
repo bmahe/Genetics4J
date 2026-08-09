@@ -53,17 +53,17 @@ class IntChromosomeSinglePointArithmeticTest {
 			if (i < splitIndex) {
 				assertEquals(
 						(int) (alpha * firstAllele + (1 - alpha) * secondAllele),
-							combinedFirstChromosome.getAllele(i));
+						combinedFirstChromosome.getAllele(i));
 				assertEquals(
 						(int) ((1 - alpha) * firstAllele + alpha * secondAllele),
-							combinedSecondChromosome.getAllele(i));
+						combinedSecondChromosome.getAllele(i));
 			} else {
 				assertEquals(
 						(int) ((1 - alpha) * firstAllele + alpha * secondAllele),
-							combinedFirstChromosome.getAllele(i));
+						combinedFirstChromosome.getAllele(i));
 				assertEquals(
 						(int) (alpha * firstAllele + (1 - alpha) * secondAllele),
-							combinedSecondChromosome.getAllele(i));
+						combinedSecondChromosome.getAllele(i));
 			}
 		}
 	}

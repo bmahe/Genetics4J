@@ -107,10 +107,9 @@ public class ProgramUtilsTest {
 
 		final TreeNode<Operation<?>> treeNode = TreeNode.of(
 				AND.build(inputSpec),
-					List.of(
-							TreeNode
-									.of(NOT.build(inputSpec), List.of(new TreeNode<>(Input(0, Boolean.class).build(inputSpec)))),
-								new TreeNode<>(Input(1, Boolean.class).build(inputSpec))));
+				List.of(
+						TreeNode.of(NOT.build(inputSpec), List.of(new TreeNode<>(Input(0, Boolean.class).build(inputSpec)))),
+						new TreeNode<>(Input(1, Boolean.class).build(inputSpec))));
 
 		final TreeChromosome<Operation<?>> treeChromosome = new TreeChromosome<>(treeNode);
 

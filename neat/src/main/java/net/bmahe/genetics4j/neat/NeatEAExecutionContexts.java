@@ -154,10 +154,10 @@ public class NeatEAExecutionContexts {
 			final ChromosomeFactoryProvider chromosomeFactoryProvider) {
 		return enrichWithNeat(
 				builder,
-					innovationManager,
-					speciesIdGenerator,
-					new NodeIdManagerRegistry(),
-					chromosomeFactoryProvider);
+				innovationManager,
+				speciesIdGenerator,
+				new NodeIdManagerRegistry(),
+				chromosomeFactoryProvider);
 	}
 
 	public static <T extends Number & Comparable<T>> Builder<T> enrichWithNeat(final Builder<T> builder,
@@ -174,23 +174,23 @@ public class NeatEAExecutionContexts {
 						ec -> new NeatSelectionPolicyHandler<>(ec.randomGenerator(), speciesIdGenerator))
 				.addMutationPolicyHandlerFactories(
 						ec -> new NeatSwitchStatePolicyHandler<>(ec.randomGenerator()),
-							ec -> new AddNodePolicyHandler<>(ec.randomGenerator()),
-							ec -> new DeleteNodePolicyHandler<>(ec.randomGenerator()),
-							ec -> new AddConnectionPolicyHandler<>(ec.randomGenerator()),
-							ec -> new DeleteConnectionPolicyHandler<>(ec.randomGenerator()),
-							ec -> new NeatConnectionWeightPolicyHandler<>(ec.randomGenerator()))
+						ec -> new AddNodePolicyHandler<>(ec.randomGenerator()),
+						ec -> new DeleteNodePolicyHandler<>(ec.randomGenerator()),
+						ec -> new AddConnectionPolicyHandler<>(ec.randomGenerator()),
+						ec -> new DeleteConnectionPolicyHandler<>(ec.randomGenerator()),
+						ec -> new NeatConnectionWeightPolicyHandler<>(ec.randomGenerator()))
 				.addChromosomeCombinatorHandlerFactories(ec -> new NeatCombinationHandler<>(ec.randomGenerator()))
 				.addChromosomeMutationPolicyHandlerFactories(
 						ec -> new NeatChromosomeSwitchStateHandler(ec.randomGenerator()),
-							ec -> new NeatChromosomeCreepMutationHandler(ec.randomGenerator()),
-							ec -> new NeatChromosomeRandomMutationHandler(ec.randomGenerator()),
-							ec -> new NeatChromosomeAddNodeMutationHandler(ec.randomGenerator(),
-									innovationManager,
-									nodeIdManagerRegistry),
-							ec -> new NeatChromosomeDeleteNodeMutationHandler(ec.randomGenerator()),
-							ec -> new NeatChromosomeAddConnection(ec.randomGenerator(), innovationManager),
-							ec -> new NeatChromosomeDeleteConnection(ec.randomGenerator()),
-							ec -> new NeatChromosomeConnectionWeightMutationHandler(ec.randomGenerator()));
+						ec -> new NeatChromosomeCreepMutationHandler(ec.randomGenerator()),
+						ec -> new NeatChromosomeRandomMutationHandler(ec.randomGenerator()),
+						ec -> new NeatChromosomeAddNodeMutationHandler(ec.randomGenerator(),
+								innovationManager,
+								nodeIdManagerRegistry),
+						ec -> new NeatChromosomeDeleteNodeMutationHandler(ec.randomGenerator()),
+						ec -> new NeatChromosomeAddConnection(ec.randomGenerator(), innovationManager),
+						ec -> new NeatChromosomeDeleteConnection(ec.randomGenerator()),
+						ec -> new NeatChromosomeConnectionWeightMutationHandler(ec.randomGenerator()));
 
 		return builder;
 	}

@@ -146,18 +146,18 @@ final class ProgramChromosomeCombinator<T extends Comparable<T>> implements Chro
 
 			final TreeNode<Operation<?>> child1 = mix(
 					root1,
-						root2,
-						acceptableClasses,
-						returnedTypeToNode1,
-						returnedTypeToNode2);
+					root2,
+					acceptableClasses,
+					returnedTypeToNode1,
+					returnedTypeToNode2);
 			final TreeChromosome<Operation<?>> child1Chromosome = new TreeChromosome<>(child1);
 
 			final TreeNode<Operation<?>> child2 = mix(
 					root2,
-						root1,
-						acceptableClasses,
-						returnedTypeToNode2,
-						returnedTypeToNode1);
+					root1,
+					acceptableClasses,
+					returnedTypeToNode2,
+					returnedTypeToNode1);
 			final TreeChromosome<Operation<?>> child2Chromosome = new TreeChromosome<>(child2);
 
 			children.add(child1Chromosome);

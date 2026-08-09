@@ -85,10 +85,10 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 
 		final List<Connection> connections = List.of(
 				Connection.of(0, 1, 0.2f, true, 0),
-					Connection.of(0, 2, 0.2f, true, 1),
-					Connection.of(0, 3, 0.2f, true, 2),
-					Connection.of(0, 4, 0.2f, true, 3),
-					Connection.of(0, 5, 0.2f, true, 4));
+				Connection.of(0, 2, 0.2f, true, 1),
+				Connection.of(0, 3, 0.2f, true, 2),
+				Connection.of(0, 4, 0.2f, true, 3),
+				Connection.of(0, 5, 0.2f, true, 4));
 		final NeatChromosome originalNeatChromosome = new NeatChromosome(3, 2, 0f, 10.0f, connections);
 
 		final int chosenIndex = 2;
@@ -97,8 +97,8 @@ public class AbstractNeatChromosomeConnectionMutationHandlerTest {
 
 		final List<Connection> mutatedConnections = List.of(
 				Connection.of(10, 11, 10.2f, true, 10),
-					Connection.of(10, 12, 10.2f, true, 11),
-					Connection.of(10, 13, 10.2f, true, 12));
+				Connection.of(10, 12, 10.2f, true, 11),
+				Connection.of(10, 13, 10.2f, true, 12));
 
 		final var mutateConnection = new AtomicInteger();
 		final var testNeatChromosomeMutationHandler = new AbstractNeatChromosomeConnectionMutationHandler<AddNode>(

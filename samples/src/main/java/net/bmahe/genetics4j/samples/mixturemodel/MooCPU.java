@@ -141,14 +141,14 @@ public class MooCPU {
 				.combinationPolicy(
 						MultiCombinations.of(
 								SinglePointArithmetic.of(0.9),
-									SinglePointCrossover.build(),
-									MultiPointCrossover.of(2),
-									MultiPointArithmetic.of(2, 0.9)))
+								SinglePointCrossover.build(),
+								MultiPointCrossover.of(2),
+								MultiPointArithmetic.of(2, 0.9)))
 				.mutationPolicies(
 						MultiMutations.of(
 								RandomMutation.of(0.40),
-									CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
-									SwapMutation.of(0.40, 5, false)))
+								CreepMutation.of(0.40, NormalDistribution.of(0.0, 1)),
+								SwapMutation.of(0.40, 5, false)))
 				.fitness(fitnessFunc)
 				.termination(Terminations.ofMaxGeneration(maxGenerations));
 
@@ -162,19 +162,19 @@ public class MooCPU {
 		// tag::moo_cpu_eaexeccontext[]
 		final var csvEvolutionListener = CSVEvolutionListener.<FitnessVector<Float>, Void>of(
 				baseDir + "mixturemodel-moo-cpu.csv",
-					List.of(
-							ColumnExtractor.of("generation", e -> e.generation()),
-								ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
-								ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1))));
+				List.of(
+						ColumnExtractor.of("generation", e -> e.generation()),
+						ColumnExtractor.of("fitness", e -> e.fitness().get(0)),
+						ColumnExtractor.of("numUnusedCluster", e -> e.fitness().get(1))));
 
 		final var eaExecutionContextBuilder = EAExecutionContexts.<FitnessVector<Float>>standard();
 		eaExecutionContextBuilder.populationSize(250)
 				.addEvolutionListeners(
 						csvEvolutionListener,
-							EvolutionListeners.<FitnessVector<Float>>ofLogTopN(
-									logger,
-										5,
-										Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0))))
+						EvolutionListeners.<FitnessVector<Float>>ofLogTopN(
+								logger,
+								5,
+								Comparator.<FitnessVector<Float>, Float>comparing(fv -> fv.get(0))))
 				.build();
 		final var eaExecutionContext = eaExecutionContextBuilder.build();
 		// end::moo_cpu_eaexeccontext[]
@@ -188,13 +188,13 @@ public class MooCPU {
 
 		ClusteringUtils.categorizeByNumClusters(
 				distributionNumParameters,
-					maxPossibleDistributions,
-					x,
-					y,
-					samples,
-					evolutionResult,
-					baseDir,
-					"moo-cpu");
+				maxPossibleDistributions,
+				x,
+				y,
+				samples,
+				evolutionResult,
+				baseDir,
+				"moo-cpu");
 
 		return evolutionResult;
 	}

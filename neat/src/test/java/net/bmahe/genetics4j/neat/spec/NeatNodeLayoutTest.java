@@ -43,7 +43,7 @@ class NeatNodeLayoutTest {
 		assertThrows(IllegalArgumentException.class, () -> NeatNodeLayout.explicit(List.of(1), List.of(2), 20, 20));
 		assertThrows(
 				IllegalArgumentException.class,
-					() -> NeatNodeLayout.explicit(List.of(1), List.of(2), 10, NeatNodeLayout.MAX_NODE_ID_EXCLUSIVE + 1));
+				() -> NeatNodeLayout.explicit(List.of(1), List.of(2), 10, NeatNodeLayout.MAX_NODE_ID_EXCLUSIVE + 1));
 	}
 
 	@Test

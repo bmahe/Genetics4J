@@ -105,7 +105,7 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 		Validate.isTrue(
 				(doFitnessFirst && parsimonyTournamentSize <= 2.0 && parsimonyTournamentSize >= 0.0)
 						|| doFitnessFirst == false,
-					"Parsimony tournament size must be between 0.0 and 2.0 when doing parsimony first");
+				"Parsimony tournament size must be between 0.0 and 2.0 when doing parsimony first");
 
 		final Comparator<Individual<T>> fitnessComparator = IndividualUtils.fitnessBasedComparator(eaConfiguration);
 
@@ -118,16 +118,16 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 			if (doFitnessFirst) {
 				final Individual<T> first = selectForFitness(
 						eaConfiguration,
-							fitnessComparator,
-							fitnessTournament.numCandidates(),
-							population,
-							fitnessScore);
+						fitnessComparator,
+						fitnessTournament.numCandidates(),
+						population,
+						fitnessScore);
 				final Individual<T> second = selectForFitness(
 						eaConfiguration,
-							fitnessComparator,
-							fitnessTournament.numCandidates(),
-							population,
-							fitnessScore);
+						fitnessComparator,
+						fitnessTournament.numCandidates(),
+						population,
+						fitnessScore);
 
 				final Individual<T> selected = parsimonyPick(parsimonyComparator, parsimonyTournamentSize, first, second);
 
@@ -143,9 +143,9 @@ public class DoubleTournamentSelector<T extends Comparable<T>> implements Select
 
 					final Individual<T> selected = parsimonyPick(
 							parsimonyComparator,
-								parsimonyTournamentSize,
-								first,
-								second);
+							parsimonyTournamentSize,
+							first,
+							second);
 
 					candidatesFitness.add(selected);
 				}

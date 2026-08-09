@@ -95,17 +95,17 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 			printWriter.println(
 					String.join(
 							",",
-								"delete_connection",
-								"add_connection",
-								"delete_node",
-								"add_node",
-								"duration_ns",
-								"best_fitness",
-								"generation",
-								"num_connections",
-								"num_connections_enabled",
-								"num_connections_disabled",
-								"num_nodes"));
+							"delete_connection",
+							"add_connection",
+							"delete_node",
+							"add_node",
+							"duration_ns",
+							"best_fitness",
+							"generation",
+							"num_connections",
+							"num_connections_enabled",
+							"num_connections_disabled",
+							"num_nodes"));
 
 			final double deleteConnectionStep = (endDeleteConnectionProb - startDeleteConnectionProb)
 					/ countDeleteConnectionProb;
@@ -128,11 +128,11 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 								final long startTimeNs = System.nanoTime();
 								final EvolutionResult<Float> evolutionResult = recurrentParityExample.run(
 										randomWeightsProb,
-											switchMutationProb,
-											addNodeProb,
-											deleteNodeProb,
-											addConnectionProb,
-											deleteConnectionProb);
+										switchMutationProb,
+										addNodeProb,
+										deleteNodeProb,
+										addConnectionProb,
+										deleteConnectionProb);
 								final long endTimeNs = System.nanoTime();
 								final long durationNs = endTimeNs - startTimeNs;
 
@@ -152,17 +152,17 @@ public class RecurrentParityBenchmarkCLI implements Callable<Integer> {
 
 								final String csvRow = String.format(
 										"%f,%f,%f,%f,%d,%f,%d,%d,%d,%d,%d",
-											deleteConnectionProb,
-											addConnectionProb,
-											deleteNodeProb,
-											addNodeProb,
-											durationNs,
-											bestFitness,
-											generation,
-											connections.size(),
-											numEnabledConnections,
-											numDisabledConnections,
-											uniqueNodes.size());
+										deleteConnectionProb,
+										addConnectionProb,
+										deleteNodeProb,
+										addNodeProb,
+										durationNs,
+										bestFitness,
+										generation,
+										connections.size(),
+										numEnabledConnections,
+										numDisabledConnections,
+										uniqueNodes.size());
 								printWriter.println(csvRow);
 								printWriter.flush();
 							}

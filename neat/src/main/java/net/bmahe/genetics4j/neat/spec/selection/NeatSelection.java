@@ -66,8 +66,8 @@ import net.bmahe.genetics4j.neat.NeatUtils;
  * // Aggressive diversity preservation
  * NeatSelection<Double> diverseSelection = NeatSelection.of(
  * 		0.95f, // Keep 95% of each species
- * 			compatibilityPredicate,
- * 			new ProportionalSelection() // Proportional selection within species
+ * 		compatibilityPredicate,
+ * 		new ProportionalSelection() // Proportional selection within species
  * );
  * }</pre>
  * 

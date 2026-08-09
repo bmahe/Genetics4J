@@ -177,8 +177,8 @@ public class EvolutionListenerLogTopN<T extends Comparable<T>> implements Evolut
 				.forEach(
 						index -> logger.info(
 								"  Fitness: {} -> {}",
-									fitness.get(index),
-									this.prettyPrinter.apply(population.get(index))));
+								fitness.get(index),
+								this.prettyPrinter.apply(population.get(index))));
 
 	}
 }

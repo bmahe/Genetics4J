@@ -37,10 +37,10 @@ import net.bmahe.genetics4j.gpu.opencl.OpenCLExecutionContext;
  * 	// Allocate and populate GPU memory
  * 	cl_mem buffer = clCreateBuffer(
  * 			context.context(),
- * 				CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR,
- * 				data.length * Sizeof.cl_float,
- * 				Pointer.to(data),
- * 				null);
+ * 			CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR,
+ * 			data.length * Sizeof.cl_float,
+ * 			Pointer.to(data),
+ * 			null);
  * 
  * 	return CLData.of(buffer, CL_FLOAT, data.length);
  * };

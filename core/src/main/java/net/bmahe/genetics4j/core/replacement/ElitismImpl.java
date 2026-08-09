@@ -64,10 +64,10 @@ public class ElitismImpl<T extends Comparable<T>> implements ReplacementStrategy
 
 		logger.debug(
 				"We have {} individuals requested and an offspring ratio of {}. Survivors:{}, Offsprings:{}",
-					numIndividuals,
-					elitismSpec.offspringRatio(),
-					adjustedSurvivorNeeded,
-					adjustedOffspringNeeded);
+				numIndividuals,
+				elitismSpec.offspringRatio(),
+				adjustedSurvivorNeeded,
+				adjustedOffspringNeeded);
 
 		final Population<T> selected = new Population<>();
 

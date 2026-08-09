@@ -48,9 +48,9 @@ import net.bmahe.genetics4j.neat.spec.NeatChromosomeSpec;
  * // Define network specification
  * NeatChromosomeSpec spec = NeatChromosomeSpec.of(
  * 		3, // 3 input nodes
- * 			2, // 2 output nodes
- * 			-1.0f, // minimum weight
- * 			1.0f // maximum weight
+ * 		2, // 2 output nodes
+ * 		-1.0f, // minimum weight
+ * 		1.0f // maximum weight
  * );
  * 
  * // Generate initial chromosome
