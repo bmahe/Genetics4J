@@ -27,6 +27,7 @@ import net.bmahe.genetics4j.core.mutation.MultiMutationsPolicyHandler;
 import net.bmahe.genetics4j.core.mutation.MutationPolicyHandler;
 import net.bmahe.genetics4j.core.mutation.PartialMutationPolicyHandler;
 import net.bmahe.genetics4j.core.mutation.RandomMutationPolicyHandler;
+import net.bmahe.genetics4j.core.mutation.RepeatedMutationPolicyHandler;
 import net.bmahe.genetics4j.core.mutation.SwapMutationPolicyHandler;
 import net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandler;
 import net.bmahe.genetics4j.core.mutation.chromosome.ChromosomeMutationHandlerFactory;
@@ -162,6 +163,7 @@ public abstract class AbstractEAExecutionContext<T extends Comparable<T>> {
 					new SwapMutationPolicyHandler<>(randomGenerator()),
 					new MultiMutationsPolicyHandler<>(randomGenerator()),
 					new PartialMutationPolicyHandler<>(),
+					new RepeatedMutationPolicyHandler<>(randomGenerator()),
 					new CreepMutationPolicyHandler<T>(randomGenerator()));
 	}
 

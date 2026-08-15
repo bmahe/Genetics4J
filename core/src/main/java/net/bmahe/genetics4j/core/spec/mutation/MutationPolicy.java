@@ -23,6 +23,7 @@ package net.bmahe.genetics4j.core.spec.mutation;
  * <li>{@link SwapMutation}: Exchanges positions of alleles (useful for permutations)</li>
  * <li>{@link PartialMutation}: Applies mutation to only a subset of chromosomes</li>
  * <li>{@link MultiMutations}: Combines multiple mutation strategies</li>
+ * <li>{@link RepeatedMutation}: Applies another mutation strategy repeatedly</li>
  * </ul>
  * 
  * <p>Mutation strategies vary by chromosome type and problem domain:
@@ -67,6 +68,7 @@ package net.bmahe.genetics4j.core.spec.mutation;
  * @see SwapMutation
  * @see PartialMutation
  * @see MultiMutations
+ * @see RepeatedMutation
  */
 public interface MutationPolicy {
 
