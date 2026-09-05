@@ -8,6 +8,15 @@ import net.bmahe.genetics4j.core.spec.mutation.RandomMutation;
 import net.bmahe.genetics4j.neat.Connection;
 import net.bmahe.genetics4j.neat.chromosomes.NeatChromosome;
 
+/**
+ * Mutation handler that applies random weight replacement to NEAT chromosomes using the core
+ * {@link RandomMutation} policy. Each mutated connection receives a new weight sampled uniformly
+ * from the chromosome's valid weight range.
+ *
+ * <p>For distribution-controlled weight mutation (e.g. Gaussian perturbation, configurable
+ * perturbation ratio), use {@link net.bmahe.genetics4j.neat.spec.mutation.NeatConnectionWeight}
+ * with {@link NeatChromosomeConnectionWeightMutationHandler} instead.
+ */
 public class NeatChromosomeRandomMutationHandler
 		extends AbstractNeatChromosomeConnectionMutationHandler<RandomMutation>
 {
@@ -30,7 +39,6 @@ public class NeatChromosomeRandomMutationHandler
 
 		final var randomGenerator = getRandomGenerator();
 
-		// TODO use distribution
 		float newWeight = randomGenerator.nextFloat(maxValue - minValue) + minValue;
 		connectionBuilder.weight(newWeight);
 		return List.of(connectionBuilder.build());

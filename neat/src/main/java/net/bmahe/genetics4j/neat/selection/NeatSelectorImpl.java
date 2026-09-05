@@ -288,10 +288,13 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 				.toList();
 
 		final Population<T> selected = new Population<>();
+		final List<Integer> selectedSpeciesIds = new ArrayList<>();
 
 		final List<Population<T>> trimmedPopulations = allTrimmedSpecies.stream()
 				.map(species -> Population.of(species.getMembers()))
 				.toList();
+
+		final boolean strictSpeciation = neatSelection.interspeciesMatingRate() == 0.0f;
 
 		int i = 0;
 		while (selected.size() < numIndividuals && i < sumFitnesses.length) {
@@ -303,22 +306,32 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 			}
 
 			if (numIndividualSpecies > 0) {
-				final Population<T> speciesPopulation = trimmedPopulations.get(speciesIndex);
+				if (strictSpeciation && numIndividualSpecies > 1) {
+					numIndividualSpecies = numIndividualSpecies - (numIndividualSpecies % 2);
+				}
 
-				logger.debug(
-						"sub selecting {} for index {} - species id: {}",
-						numIndividualSpecies,
-						speciesIndex,
-						allTrimmedSpecies.get(speciesIndex).getId());
+				if (numIndividualSpecies > 0) {
+					final Population<T> speciesPopulation = trimmedPopulations.get(speciesIndex);
+					final int speciesId = allTrimmedSpecies.get(speciesIndex).getId();
 
-				final var selectedFromSpecies = speciesSelector.select(
-						eaConfiguration,
-						generation,
-						numIndividualSpecies,
-						speciesPopulation.getAllGenotypes(),
-						speciesPopulation.getAllFitnesses());
+					logger.debug(
+							"sub selecting {} for index {} - species id: {}",
+							numIndividualSpecies,
+							speciesIndex,
+							speciesId);
 
-				selected.addAll(selectedFromSpecies);
+					final var selectedFromSpecies = speciesSelector.select(
+							eaConfiguration,
+							generation,
+							numIndividualSpecies,
+							speciesPopulation.getAllGenotypes(),
+							speciesPopulation.getAllFitnesses());
+
+					selected.addAll(selectedFromSpecies);
+					for (int j = 0; j < selectedFromSpecies.size(); j++) {
+						selectedSpeciesIds.add(speciesId);
+					}
+				}
 			}
 
 			i++;
@@ -330,16 +343,87 @@ public class NeatSelectorImpl<T extends Number & Comparable<T>> implements Selec
 					selected.size(),
 					numIndividuals);
 			final Population<T> speciesPopulation = trimmedPopulations.get(decreasingFitnessIndex.getFirst());
+			final int speciesId = allTrimmedSpecies.get(decreasingFitnessIndex.getFirst()).getId();
 
-			selected.addAll(
-					speciesSelector.select(
-							eaConfiguration,
-							generation,
-							numIndividuals - selected.size(),
-							speciesPopulation.getAllGenotypes(),
-							speciesPopulation.getAllFitnesses()));
+			int remainder = numIndividuals - selected.size();
+			if (strictSpeciation && remainder > 1) {
+				remainder = remainder - (remainder % 2);
+			}
+
+			if (remainder > 0) {
+				final var additionalSelected = speciesSelector.select(
+						eaConfiguration,
+						generation,
+						remainder,
+						speciesPopulation.getAllGenotypes(),
+						speciesPopulation.getAllFitnesses());
+
+				selected.addAll(additionalSelected);
+				for (int j = 0; j < additionalSelected.size(); j++) {
+					selectedSpeciesIds.add(speciesId);
+				}
+			}
+		}
+
+		if (strictSpeciation == false && selected.size() >= 2) {
+			applyInterspeciesMating(selected, selectedSpeciesIds, neatSelection.interspeciesMatingRate());
 		}
 
 		return selected;
+	}
+
+	/**
+	 * Randomly introduces cross-species pairs by swapping the second individual of some pairs with an individual from a
+	 * different species.
+	 *
+	 * <p>{@code EASystem} pairs consecutive indices (0+1, 2+3, ...). The selected population is ordered by species, so
+	 * by default pairs stay within species. For each pair, with probability {@code rate}, the second individual is
+	 * swapped
+	 * with a randomly chosen individual from a different species elsewhere in the population.
+	 *
+	 * @param selected           the selected population, modified in place
+	 * @param selectedSpeciesIds species id parallel to selected, modified in place
+	 * @param rate               probability of interspecies mating per pair
+	 */
+	private void applyInterspeciesMating(final Population<T> selected, final List<Integer> selectedSpeciesIds,
+			final float rate) {
+		final List<Genotype> genotypes = selected.getAllGenotypes();
+		final List<T> fitnesses = selected.getAllFitnesses();
+
+		for (int pairStart = 0; pairStart + 1 < selected.size(); pairStart += 2) {
+			if (randomGenerator.nextFloat() >= rate) {
+				continue;
+			}
+
+			final int firstSpeciesId = selectedSpeciesIds.get(pairStart);
+			int swapCandidate = randomGenerator.nextInt(selected.size());
+			int attempts = 0;
+			while (selectedSpeciesIds.get(swapCandidate) == firstSpeciesId && attempts < selected.size()) {
+				swapCandidate = randomGenerator.nextInt(selected.size());
+				attempts++;
+			}
+
+			if (selectedSpeciesIds.get(swapCandidate) == firstSpeciesId) {
+				continue;
+			}
+
+			final int secondIndex = pairStart + 1;
+			swap(genotypes, fitnesses, selectedSpeciesIds, secondIndex, swapCandidate);
+		}
+	}
+
+	private void swap(final List<Genotype> genotypes, final List<T> fitnesses, final List<Integer> speciesIds,
+			final int i, final int j) {
+		final Genotype tempGenotype = genotypes.get(i);
+		genotypes.set(i, genotypes.get(j));
+		genotypes.set(j, tempGenotype);
+
+		final T tempFitness = fitnesses.get(i);
+		fitnesses.set(i, fitnesses.get(j));
+		fitnesses.set(j, tempFitness);
+
+		final int tempSpeciesId = speciesIds.get(i);
+		speciesIds.set(i, speciesIds.get(j));
+		speciesIds.set(j, tempSpeciesId);
 	}
 }

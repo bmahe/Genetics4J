@@ -193,10 +193,37 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 	 */
 	public abstract SelectionPolicy speciesSelection();
 
+	/**
+	 * Returns the probability of mating between individuals from different species.
+	 * 
+	 * <p>Standard NEAT (Stanley & Miikkulainen, 2002) speciation isolates species for mating to protect structural
+	 * innovations. The original paper allows a small probability of interspecies mating (e.g. 0.001) to enable
+	 * occasional genetic mixing across species boundaries.
+	 * 
+	 * <p>The selector returns a flat population ordered by species. {@code EASystem} pairs consecutive individuals
+	 * (index 0+1, 2+3, ...). When this rate is 0, each species allocation is rounded to an even count so that every
+	 * consecutive pair stays within the same species. When the rate is greater than 0, the selector randomly swaps
+	 * the second individual of some pairs with an individual from a different species, at the given probability.
+	 * 
+	 * <p>Typical values:
+	 * <ul>
+	 * <li><strong>0.0 (default)</strong>: Strict speciation, no interspecies mating</li>
+	 * <li><strong>0.001</strong>: Paper's suggested rate, occasional cross-species pairing</li>
+	 * <li><strong>0.05-0.1</strong>: Aggressive genetic mixing</li>
+	 * </ul>
+	 * 
+	 * @return interspecies mating rate between 0.0 (inclusive) and 1.0 (inclusive)
+	 */
+	@Value.Default
+	public float interspeciesMatingRate() {
+		return 0.0f;
+	}
+
 	@Value.Check
 	public void check() {
 		Validate.inclusiveBetween(0.0f, 1.0f, perSpeciesKeepRatio());
 		Validate.isTrue(perSpeciesKeepRatio() > 0.0f);
+		Validate.inclusiveBetween(0.0f, 1.0f, interspeciesMatingRate());
 	}
 
 	public static class Builder<T extends Comparable<T>> extends ImmutableNeatSelection.Builder<T> {
@@ -263,6 +290,74 @@ public abstract class NeatSelection<T extends Comparable<T>> implements Selectio
 				.speciesPredicate(
 						(i1, i2) -> NeatUtils.compatibilityDistance(i1.genotype(), i2.genotype(), 0, 2, 2, 1f) < 1.0)
 				.speciesSelection(Tournament.of(3))
+				.build();
+	}
+
+	/**
+	 * Creates a NEAT selection policy using compatibility distance for speciation with default coefficients.
+	 *
+	 * <p>Default coefficients: excess=2.0, disjoint=2.0, weight difference=1.0
+	 *
+	 * @param <U>                    the fitness value type
+	 * @param compatibilityThreshold maximum compatibility distance for same-species membership
+	 * @param speciesSelection       selection policy for within-species parent selection
+	 * @return a new NEAT selection policy with default keep ratio and coefficients
+	 */
+	public static <U extends Comparable<U>> NeatSelection<U> ofCompatibilityDistance(final float compatibilityThreshold,
+			final SelectionPolicy speciesSelection) {
+		Validate.isTrue(compatibilityThreshold > 0.0f, "Compatibility threshold must be positive");
+		return new Builder<U>()
+				.speciesPredicate(
+						(i1, i2) -> NeatUtils
+								.compatibilityDistance(i1.genotype(), i2.genotype(), 0, 2, 2, 1f) < compatibilityThreshold)
+				.speciesSelection(speciesSelection)
+				.build();
+	}
+
+	/**
+	 * Creates a NEAT selection policy using compatibility distance for speciation with custom coefficients.
+	 *
+	 * @param <U>                    the fitness value type
+	 * @param compatibilityThreshold maximum compatibility distance for same-species membership
+	 * @param c1                     excess gene coefficient
+	 * @param c2                     disjoint gene coefficient
+	 * @param c3                     weight difference coefficient
+	 * @param speciesSelection       selection policy for within-species parent selection
+	 * @return a new NEAT selection policy with default keep ratio and custom coefficients
+	 */
+	public static <U extends Comparable<U>> NeatSelection<U> ofCompatibilityDistance(final float compatibilityThreshold,
+			final float c1, final float c2, final float c3, final SelectionPolicy speciesSelection) {
+		Validate.isTrue(compatibilityThreshold > 0.0f, "Compatibility threshold must be positive");
+		return new Builder<U>()
+				.speciesPredicate(
+						(i1, i2) -> NeatUtils
+								.compatibilityDistance(i1.genotype(), i2.genotype(), 0, c1, c2, c3) < compatibilityThreshold)
+				.speciesSelection(speciesSelection)
+				.build();
+	}
+
+	/**
+	 * Creates a NEAT selection policy using compatibility distance for speciation with custom keep ratio and
+	 * coefficients.
+	 *
+	 * @param <U>                    the fitness value type
+	 * @param perSpeciesKeepRatio    proportion of each species to preserve (0.0 < ratio <= 1.0)
+	 * @param compatibilityThreshold maximum compatibility distance for same-species membership
+	 * @param c1                     excess gene coefficient
+	 * @param c2                     disjoint gene coefficient
+	 * @param c3                     weight difference coefficient
+	 * @param speciesSelection       selection policy for within-species parent selection
+	 * @return a new NEAT selection policy with the specified parameters
+	 */
+	public static <U extends Comparable<U>> NeatSelection<U> ofCompatibilityDistance(final float perSpeciesKeepRatio,
+			final float compatibilityThreshold, final float c1, final float c2, final float c3,
+			final SelectionPolicy speciesSelection) {
+		Validate.isTrue(compatibilityThreshold > 0.0f, "Compatibility threshold must be positive");
+		return new Builder<U>().perSpeciesKeepRatio(perSpeciesKeepRatio)
+				.speciesPredicate(
+						(i1, i2) -> NeatUtils
+								.compatibilityDistance(i1.genotype(), i2.genotype(), 0, c1, c2, c3) < compatibilityThreshold)
+				.speciesSelection(speciesSelection)
 				.build();
 	}
 }
