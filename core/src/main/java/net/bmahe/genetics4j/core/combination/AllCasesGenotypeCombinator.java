@@ -13,8 +13,8 @@ import net.bmahe.genetics4j.core.spec.AbstractEAConfiguration;
 import net.bmahe.genetics4j.core.util.MultiIntCounter;
 
 /**
- * TODO TEST THE SHIT OUT OF ME
- * 
+ * Produces the cartesian product of all chromosome combinations across all chromosome positions.
+ *
  * @author bruno
  *
  */
